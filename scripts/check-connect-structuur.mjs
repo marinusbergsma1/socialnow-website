@@ -11,16 +11,16 @@ const fouten = [];
 const eis = (ok, tekst) => { console.log(`${ok ? "GROEN" : "ROOD "}  ${tekst}`); if (!ok) fouten.push(tekst); };
 const tsx = fs.readFileSync("proposal/ConnectExperts.tsx", "utf8");
 const css = fs.readFileSync("proposal/connect-experts.css", "utf8");
-const TOP = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen"];
+const TOP = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
 
 eis(!/aria-label="(Vorige|Volgende) experts"/.test(tsx) && !tsx.includes("scrollBy"), "geen slider meer: geen schuifpijlen en geen schuifrij");
 const top = tsx.match(/const DIRECTIE = \[([^\]]*)\]/);
-eis(!!top && top[1].split(",").length === TOP.length && TOP.every((n, i) => top[1].split(",").map(s => s.trim().replace(/"/g, ""))[i] === n), "bovenste laag Directie: Marinus, Gijsbert, Douwe, Tristan, Steef");
+eis(!!top && top[1].split(",").length === TOP.length && TOP.every((n, i) => top[1].split(",").map(s => s.trim().replace(/"/g, ""))[i] === n), "bovenste laag Directie: Marinus, Gijsbert, Douwe, Tristan, Steef, Albert");
 const plek = (k) => tsx.indexOf(`>${k}</p>`);
 // 4 november 2026 (Marinus): "de developers klopt verder ook niet hier. Haal developers maar gewoon weg." Dus twee lagen.
 eis(["Directie", "Vakgebieden"].every(k => plek(k) > 0) && plek("Developers") < 0 && plek("Eindverantwoordelijk") < 0, "lagen van boven naar beneden: Directie, Vakgebieden (geen Eindverantwoordelijk of Developers meer)");
 eis(plek("Directie") < plek("Vakgebieden"), "volgorde klopt in de code");
-eis(/\.cx-leiders \{[^}]*repeat\(5,/.test(css), "Directie: vijf portretten op één rij");
+eis(/\.cx-leiders \{[^}]*repeat\(6,/.test(css), "Directie: zes portretten op één rij");
 const foto = css.match(/\.cx-org-persoon img\s*\{[^}]*width:\s*(\d+)px/);
 eis(!!foto && Number(foto[1]) <= 64, `foto's klein (${foto ? foto[1] + " px" : "geen maat"}, hoogstens 64 px)`);
 const mobiel = [...css.matchAll(/@media \(max-width: (\d+)px\) \{([^@]*)/g)].filter(m => Number(m[1]) <= 640).map(m => m[2]).join("\n");
@@ -40,9 +40,9 @@ if (process.argv.includes("--dist")) {
   // 6 november 2026: Douwe, Gijsbert en Steef staan ook in hun eigen kernonderdeel (check-connect-takken.mjs); Indexworld is een bedrijf.
   const dubbel = namen.filter((n, i) => namen.indexOf(n) !== i && !TOP.includes(n));
   eis(namen.length >= 20 && dubbel.length === 0, `gebouwde pagina toont iedereen buiten de eindverantwoordelijken precies één keer (${namen.length}${dubbel.length ? ", dubbel: " + dubbel.join(", ") : ""})`);
-  eis(TOP.every((n, i) => namen[i] === n), "gebouwde pagina begint met de vijf mensen van de directie");
+  eis(TOP.every((n, i) => namen[i] === n), "gebouwde pagina begint met de zes mensen van de directie");
   eis(!html.includes('class="cx-raster"'), "gebouwde pagina heeft geen schuifrij meer");
-  const fotos = [...blok.matchAll(/<img[^>]*?\ssrc="([^"?]+)/g)].map(m => m[1]);
+  const fotos = [...blok.matchAll(/<img[^>]*?\ssrc="([^"?]+)/g)].map(m => m[1]).filter(f => !f.startsWith("/images/home-header/")); // bedrijfslogo's (Indexworld) tellen niet als portret
   const kwijt = fotos.filter(f => !fs.existsSync(`dist${f}`));
   eis(fotos.length === namen.length && kwijt.length === 0, `elke kleine foto bestaat echt (${fotos.length} foto's${kwijt.length ? ", kwijt: " + kwijt.slice(0, 3).join(" ") : ""})`);
 }

@@ -30,7 +30,9 @@ const VERSIE = "20261015-team";
 // Proef: scripts/check-connect-structuur.mjs.
 // 30 november 2026 (Marinus): "ik wil hier Directie van maken en Marinus Steef Gijsbert Douwe en Tristan." En: "Doe Steef maar als
 // laatst." De bovenste laag heet nu Directie, met Tristan erbij.
-const DIRECTIE = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen"];
+const DIRECTIE = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
+// Later die avond: "naast Steef graag Albert in Directie als Extern Adviseur gewoon." Proef: scripts/check-directie-albert.mjs.
+const ROL_DIRECTIE: Record<string, string> = { "Albert Deltour": "Extern Adviseur" };
 // 4 november 2026 (Marinus): "de developers klopt verder ook niet hier. Haal developers maar gewoon weg." De laag Developers is weg;
 // AI development en Web development staan dus ook niet als vakgebied in het organogram.
 // 6 november 2026 (Marinus): "Belangrijkste onderdelen zijn Cybersecurity - ERP & CRM en Growth", als drie takken naast elkaar
@@ -48,9 +50,7 @@ const TAKKEN: { naam: string; delen: Deel[] }[] = [
     { kop: "Lead Flow optimisation", leden: leden("Lead Flow optimisation") },
   ] },
   { naam: "Growth", delen: GROWTH.map((g) => ({ kop: g, leden: leden(g) })) },
-  // 6 november 2026 (Marinus): "Finance & operations Moet Wealth Management zijn en zet onder erp en Cybersecurity".
-  // Op een breed scherm staat dit vak onder Cybersecurity en ERP & CRM, naast de hoge Growth-kolom (zie .cx-tak.is-wealth).
-  { naam: "Wealth Management", delen: [{ leden: leden("Wealth Management") }] },
+  // 30 november 2026 (Marinus): de tak Wealth Management "Dit hele stuk slaat nergens op". Weg uit het organogram.
 ];
 const IN_TAK = new Set(["Lead Flow optimisation", "Wealth Management", ...GROWTH]);
 const VAKGEBIEDEN = expertGroepen
@@ -87,7 +87,7 @@ function Leider({ naam }: { naam: string }) {
   const binnen = <>
     <span className="cx-leider-foto"><img {...klein(persoon.image, "240px", [320, 480], undefined, VERSIE)} alt="" width="240" height="240" loading="lazy" /></span>
     <strong translate="no">{persoon.name}</strong>
-    <span>{persoon.role}</span>
+    <span>{ROL_DIRECTIE[persoon.name] ?? persoon.role}</span>
   </>;
   return <li className="cx-leider">
     {profiel ? <a href={profiel} target="_blank" rel="noopener noreferrer">{binnen}</a> : <Link to="/team">{binnen}</Link>}
@@ -98,7 +98,7 @@ function Leider({ naam }: { naam: string }) {
 // /team opent nu met dit blok (paginaKop: de kop is dan de h1). Verbeterd: snelfilters per kernonderdeel onder het zoekveld, een
 // teller hoeveel experts er gevonden zijn, en de inleiding zonder "ad-" die op een breed scherm midden in het woord afbrak.
 // Proef: scripts/proef-team-vind-expert.mjs.
-const FILTERS = ["Cybersecurity", "ERP & CRM", "Growth", "Wealth Management"];
+const FILTERS = ["Cybersecurity", "ERP & CRM", "Growth"];
 
 export default function ConnectExperts({ paginaKop = false }: { paginaKop?: boolean }) {
   const { t } = useLanguage();
@@ -143,18 +143,17 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
         {takken.length > 0 && <div className="cx-org-laag">
           <p className="cx-org-kop">Kernonderdelen</p>
           <div className="cx-takken">
-            {takken.map((t) => <div key={t.naam} className={`cx-tak${t.naam === "Growth" ? " is-groot" : ""}${t.naam === "Wealth Management" ? " is-wealth" : ""}`}>
+            {takken.map((t) => <div key={t.naam} className={`cx-tak${t.naam === "Growth" ? " is-groot" : ""}`}>
               <p className="cx-tak-naam">{t.naam}</p>
               <div className="cx-tak-delen">
                 {t.delen.map((d, i) => <div key={d.kop ?? i} className={`cx-tak-deel${d.kop && t.naam !== "Growth" ? " is-onder" : ""}`}>
                   {d.kop && <p className="cx-org-vaknaam">{d.kop}</p>}
                   <ul>
                     {d.leden.map((n) => <Persoon key={n} naam={n} />)}
+                    {/* 30 november 2026 (Marinus): Indexworld "graag alleen het icoon". */}
                     {d.bedrijven.map((b) => <li key={b.naam} className="cx-org-persoon is-bedrijf">
-                      <a href={b.href} target="_blank" rel="noopener noreferrer">
-                        <span className="cx-bedrijf-logo"><img src={b.logo} alt="" width="40" height="40" loading="lazy" /></span>
-                        <span className="cx-org-tekst"><strong translate="no">{b.naam}</strong><span>Odoo-partner · bouwt SocialNow OS</span></span>
-                        <ArrowUpRight className="cx-org-pijl" size={14} aria-hidden="true" />
+                      <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={b.naam}>
+                        <span className="cx-bedrijf-logo"><img src={b.logo} alt="" width="120" height="40" loading="lazy" /></span>
                       </a>
                     </li>)}
                   </ul>
