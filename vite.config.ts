@@ -8,9 +8,8 @@ import woordenboekSplit from "./scripts/woordenboek-split.mjs";
 function koppelAfspraak({ middlewares }: { middlewares: import("vite").Connect.Server }) {
   middlewares.use((req, _res, next) => {
     const url = req.url ?? "";
-    if (/^\/afspraak\/?(?:\?|$)/.test(url)) {
-      req.url = url.replace(/^\/afspraak\/?/, "/afspraak/index.html");
-    }
+    const pagina = /^\/(afspraak|book)\/?(?=\?|$)/.exec(url);
+    if (pagina) req.url = url.replace(pagina[0], `/${pagina[1]}/index.html`);
     next();
   });
 }

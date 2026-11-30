@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plan een kennismaking met Marinus | SocialNow</title>
 <meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="nl" href="https://socialnow.nl/afspraak">
+<link rel="alternate" hreflang="en" href="https://socialnow.nl/book">
 <script>if(!/[?&]ticket=/.test(location.search))window.vroegeTijden=fetch('/api/afspraak').then(r=>r.ok?r.json():Promise.reject()).catch(()=>null)</script>
 <style>
 :root{color-scheme:light;--ink:#172c40;--muted:#506278;--accent:#1760cc;--line:#dce4ed;--pale:#edf5ff}
@@ -19,17 +21,18 @@ main{position:relative;display:grid;grid-template-columns:300px minmax(0,1fr);ba
 header{padding:30px 27px;border-right:1px solid var(--line)}
 .portrait{display:block;width:116px;height:116px;object-fit:cover;border-radius:6px;margin:0 0 13px}
 .kicker{margin:0;color:var(--muted);font-size:14px;font-weight:700}
-h1{font-size:29px;line-height:1.15;letter-spacing:-.035em;margin:7px 0 18px}
+h1{font-size:29px;line-height:1.15;letter-spacing:0;margin:7px 0 18px}
 .meta{display:grid;gap:8px;color:var(--muted);font-size:14px;margin:0}
 .meta span{display:flex;align-items:center;gap:8px}
 .meta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
 .contact{display:grid;gap:5px;margin:17px 0 0;padding:0;font-size:14px;font-style:normal}
 .contact a{width:fit-content;color:var(--accent);text-underline-offset:3px}
 .intro{color:var(--muted);font-size:14px;margin:17px 0 0}
+.language{display:inline-block;margin:13px 0 0;color:var(--muted);font-size:13px;text-underline-offset:3px}
 .booking-panel{position:relative;padding:28px 26px;min-width:0}
 .booking-progress{display:none;position:absolute;inset:0 auto auto 0;width:66.6667%;height:1px;background:#168a42;pointer-events:none}
 .booking-panel:has(#booking:not([hidden]) #guest-step:not([hidden])) .booking-progress{display:block}
-h2{margin:0 0 15px;font-size:22px;letter-spacing:-.025em}
+h2{margin:0 0 15px;font-size:22px;letter-spacing:0}
 fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
 legend{padding:0;margin:0 0 9px;font-size:16px;font-weight:700}
 .schedule{display:grid;grid-template-columns:minmax(180px,1fr) minmax(145px,.62fr);gap:18px}
@@ -180,6 +183,7 @@ body:has(#done:not([hidden])) header .intro{display:none}
       <a href="tel:+31637404577">06 37 40 45 77</a>
     </address>
     <p class="intro">U ontvangt de agenda-uitnodiging met Meet-link per e-mail.</p>
+    <a class="language" href="/book" hreflang="en" lang="en">English</a>
   </header>
   <div class="booking-panel">
   <div class="booking-progress" aria-hidden="true"></div>
