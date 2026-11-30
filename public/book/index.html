@@ -490,7 +490,8 @@ function showSlots(slots) {
     for (let i = 0; i < count; i++) crossedDays.add(unavailable[(first + i) % unavailable.length]);
   }
   months = [month.toISOString().slice(0, 7), nextMonth.toISOString().slice(0, 7)];
-  monthIndex = 0;
+  // Open on the first month with free times (near month end the current one is often full).
+  monthIndex = Math.max(0, months.findIndex(m => [...days.keys()].some(day => day.startsWith(m))));
   schedule.hidden = false;
   drawCalendar();
 }

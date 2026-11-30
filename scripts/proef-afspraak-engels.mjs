@@ -128,6 +128,32 @@ try {
   eis(nlAntwoord?.status() === 200, "/afspraak geeft 200");
   eis(await nlPagina.locator('a[href="/book"]', { hasText: "English" }).count() === 1, "/afspraak heeft een link English naar /book");
   await nl.close();
+
+  // 4. Maandwissel: staan er deze maand geen vrije tijden meer, dan opent de kalender meteen op de eerste maand mét tijden.
+  //    Gesimuleerd: alle tijden (GET en POST slots) in de volgende maand. Boeken wordt geblokkeerd.
+  for (const [pad, zone, taal] of [["/book", "Asia/Kolkata", "en-IN"], ["/afspraak", "Europe/Amsterdam", "nl-NL"]]) {
+    // "Volgende maand" in de zone van de bezoeker; beide tijden op de 10e (09:00 en 10:00 UTC, in beide zones dezelfde dag).
+    const [jaar, maand] = new Intl.DateTimeFormat("sv-SE", { timeZone: zone }).format(new Date()).split("-").map(Number);
+    const tijd = uur => new Date(Date.UTC(jaar, maand, 10, uur)).toISOString();
+    const nepTijden = [{ start: tijd(9), end: tijd(9).replace(":00:00", ":30:00"), token: "proef-a" },
+      { start: tijd(10), end: tijd(10).replace(":00:00", ":30:00"), token: "proef-b" }];
+    const verwachteDag = tijd(9).slice(0, 10);
+    const ctx = await browser.newContext({ timezoneId: zone, locale: taal });
+    const p = await ctx.newPage();
+    let geboektNep = false;
+    await p.route("**/api/afspraak", route => {
+      const body = route.request().postData() || "";
+      if (/"operation":"book"/.test(body)) { geboektNep = true; return route.abort(); }
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(nepTijden) });
+    });
+    await p.goto(basis + pad, { waitUntil: "domcontentloaded" });
+    await p.waitForSelector("#schedule:not([hidden]), #refresh:not([hidden])", { timeout: 25000 }).catch(() => {});
+    const aantal = await p.locator("#options .option").count();
+    const dag = await p.locator("#calendar button[aria-pressed=true]").getAttribute("data-day").catch(() => null);
+    eis(aantal === 2 && dag === verwachteDag && !geboektNep,
+      `${pad} opent op de eerste maand met vrije tijden als deze maand vol is (${aantal} tijden, dag ${dag}, verwacht ${verwachteDag})`);
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   server?.close();
