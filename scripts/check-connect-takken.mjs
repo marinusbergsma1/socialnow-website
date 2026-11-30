@@ -28,7 +28,7 @@ eis(/naam: "Cybersecurity", delen: \[\{ leden: \["Douwe Kramer", "Gijsbert Weste
 eis(/leden: \["Steef Komen", "Douwe Kramer", "Gijsbert Westeneng"\], bedrijven: \[\{ naam: "Indexworld"/.test(takken), "ERP & CRM: Steef, Douwe, Gijsbert en Indexworld");
 eis(/kop: "Lead Flow optimisation"/.test(takken) && takken.indexOf("Lead Flow optimisation") > plek("ERP & CRM") && takken.indexOf("Lead Flow optimisation") < plek("Growth"), "Lead Flow optimisation als subtak onder ERP & CRM");
 eis(/const GROWTH = \["Ads & search", "Video, photo & design", "UGC & social media", "Sales", "Partnerships"\]/.test(tsx), "Growth met subkoppen per vak, sales en partnerships apart");
-eis(tsx.indexOf(">Eindverantwoordelijk<") < tsx.indexOf(">Kernonderdelen<") && tsx.indexOf(">Kernonderdelen<") < tsx.indexOf(">Vakgebieden<"), "lagen: Eindverantwoordelijk, Kernonderdelen, Vakgebieden");
+eis(tsx.indexOf(">Directie<") > 0 && tsx.indexOf(">Directie<") < tsx.indexOf(">Kernonderdelen<") && tsx.indexOf(">Kernonderdelen<") < tsx.indexOf(">Vakgebieden<"), "lagen: Directie, Kernonderdelen, Vakgebieden");
 eis(/\.cx-takken \{[^}]*grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\) minmax\(0, 2fr\)/.test(css), "drie takken naast elkaar, Growth het breedst");
 eis(/functie: "Lead Flow optimisation", mensen: \["Yvo Overhoff", "Maurits Poppelaars"\]/.test(trust) && /functie: "Sales"/.test(trust), "teampagina: Lead Flow optimisation en Sales als functie");
 eis(postbuild.includes("person('Yvo Overhoff', 'Lead Flow Engineer')") && postbuild.includes("person('Maurits Poppelaars', 'Lead Flow Analyst')"), "Yvo en Maurits in de gestructureerde teamgegevens");

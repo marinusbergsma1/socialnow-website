@@ -28,7 +28,9 @@ const VERSIE = "20261015-team";
 // Dus een organogram: bovenaan de vier eindverantwoordelijken uit het plan (plan-site structure.json, 27 oktober), daaronder de
 // developers, daaronder de vakgebieden naast elkaar. Iedereen staat er precies één keer, met een kleine vierkante foto.
 // Proef: scripts/check-connect-structuur.mjs.
-const EINDVERANTWOORDELIJK = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Steef Komen"];
+// 30 november 2026 (Marinus): "ik wil hier Directie van maken en Marinus Steef Gijsbert Douwe en Tristan." En: "Doe Steef maar als
+// laatst." De bovenste laag heet nu Directie, met Tristan erbij.
+const DIRECTIE = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen"];
 // 4 november 2026 (Marinus): "de developers klopt verder ook niet hier. Haal developers maar gewoon weg." De laag Developers is weg;
 // AI development en Web development staan dus ook niet als vakgebied in het organogram.
 // 6 november 2026 (Marinus): "Belangrijkste onderdelen zijn Cybersecurity - ERP & CRM en Growth", als drie takken naast elkaar
@@ -37,7 +39,7 @@ const EINDVERANTWOORDELIJK = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kr
 // apart. Hier mogen de eindverantwoordelijken wél terugkomen: dit is hun tak. "Zo moet de hierarchie er ook uitzien."
 // Proef: scripts/check-connect-takken.mjs.
 const GROWTH = ["Ads & search", "Video, photo & design", "UGC & social media", "Sales", "Partnerships"];
-const leden = (groep: string) => (expertGroepen.find((g) => g.name === groep)?.members ?? []).filter((n) => !EINDVERANTWOORDELIJK.includes(n));
+const leden = (groep: string) => (expertGroepen.find((g) => g.name === groep)?.members ?? []).filter((n) => !DIRECTIE.includes(n));
 type Deel = { kop?: string; leden: string[]; bedrijven?: { naam: string; href: string; logo: string }[] };
 const TAKKEN: { naam: string; delen: Deel[] }[] = [
   { naam: "Cybersecurity", delen: [{ leden: ["Douwe Kramer", "Gijsbert Westeneng"] }] },
@@ -110,7 +112,7 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
     const p = people.find((x) => x.name === naam);
     return !!p && `${p.name} ${p.role} ${t(groepVan(p.name))}`.toLowerCase().includes(q);
   };
-  const top = filter ? [] : EINDVERANTWOORDELIJK.filter(past);
+  const top = filter ? [] : DIRECTIE.filter(past);
   const takken = TAKKEN.filter((t) => !filter || t.naam === filter).map((t) => ({ ...t, delen: t.delen.map((d) => ({ ...d, leden: d.leden.filter(past), bedrijven: (d.bedrijven ?? []).filter((b) => !q || b.naam.toLowerCase().includes(q)) })).filter((d) => d.leden.length || d.bedrijven.length) })).filter((t) => t.delen.length);
   const vakken = filter ? [] : VAKGEBIEDEN.map((v) => ({ ...v, leden: v.leden.filter(past) })).filter((v) => v.leden.length);
   const leeg = !top.length && !takken.length && !vakken.length;
@@ -134,7 +136,7 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
       </div>
       <div className="cx-org">
         {top.length > 0 && <div className="cx-org-laag">
-          <p className="cx-org-kop">Eindverantwoordelijk</p>
+          <p className="cx-org-kop">Directie</p>
           <ul className="cx-leiders">{top.map((n) => <Leider key={n} naam={n} />)}</ul>
         </div>}
         {top.length > 0 && takken.length > 0 && <span className="cx-org-lijn" aria-hidden="true" />}
