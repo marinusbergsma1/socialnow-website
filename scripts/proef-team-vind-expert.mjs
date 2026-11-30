@@ -19,7 +19,7 @@ eis(!/<PageHeading|<Verhaal|HomeConnectBand/.test(team), "geen paginakop, verhaa
 eis(/ContactSlot/.test(team), "pagina eindigt nog bij de contacttegels");
 eis(/const Kop = paginaKop \? "h1" : "h2"/.test(cx), "op /team is Vind je expert de h1 (homepage houdt h2)");
 eis(!/ad-specialisten/.test(cx), "inleiding zonder \"ad-\" die midden in het woord afbreekt");
-eis(/className="cx-filter"/.test(cx) && /Cybersecurity", "ERP & CRM", "Growth", "Wealth Management"/.test(cx), "snelfilters per kernonderdeel onder het zoekveld");
+eis(/className="cx-filter"/.test(cx) && /Cybersecurity", "ERP & CRM", "Growth"\]/.test(cx), "snelfilters per kernonderdeel onder het zoekveld");
 eis(/aria-pressed/.test(cx), "filters melden hun stand aan schermlezers (aria-pressed)");
 eis(/experts gevonden/.test(cx) && /aria-live="polite"/.test(cx), "teller met het aantal gevonden experts tijdens zoeken of filteren");
 eis(/\.cx-filter\[aria-pressed="true"\]\s*\{[^}]*color:\s*#fff/.test(css), "actief filter: witte tekst op Connect-blauw");
