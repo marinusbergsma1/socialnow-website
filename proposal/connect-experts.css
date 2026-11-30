@@ -182,9 +182,14 @@ html:root .sn-site .cx-connect .cx-org-vaknaam { margin: 0; font-size: 14px; fon
 }
 
 
-/* Eindverantwoordelijk: vier vierkante portretten. */
-html:root .sn-site .cx-connect .cx-leiders { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0; list-style: none; }
-@media (max-width: 760px) { html:root .sn-site .cx-connect .cx-leiders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Directie: vijf vierkante portretten op één rij (30 nov 2026). */
+html:root .sn-site .cx-connect .cx-leiders { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; }
+@media (max-width: 900px) { html:root .sn-site .cx-connect .cx-leiders { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  html:root .sn-site .cx-connect .cx-leiders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Vijf mensen: de laatste (Steef) staat in het midden van zijn eigen rij. */
+  html:root .sn-site .cx-connect .cx-leiders > .cx-leider:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+}
 .sn-site .cx-leider a { display: flex; flex-direction: column; gap: 3px; color: #0b0f12; text-decoration: none; }
 .sn-site .cx-leider-foto { display: block; aspect-ratio: 1; margin-bottom: 10px; border-radius: 14px; overflow: hidden; background: #eef2f5; }
 .sn-site .cx-leider-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform .4s ease; }
