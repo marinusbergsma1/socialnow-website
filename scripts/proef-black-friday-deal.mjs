@@ -25,7 +25,8 @@ eis(fs.existsSync(POSTER_BF) && fs.statSync(POSTER_BF).size < 250_000, "oude pos
 // 27 nov 11:45 (Marinus): "Dit mag de Thumbnail zijn ook op het BLACK FRIDAY ONDERDEEL OP DE WEBSITE."
 const THUMB_BF = "public/video/black-friday/socialnow-black-friday-thumbnail.jpg", MAILPOSTER_BF = "public/video/black-friday/socialnow-black-friday-5x4-nl-poster-mail.jpg";
 eis(/const DEAL_POSTER = "\/video\/black-friday\/socialnow-black-friday-thumbnail\.jpg"/.test(kop) && fs.existsSync(THUMB_BF) && fs.statSync(THUMB_BF).size < 250_000, "gekozen thumbnail is poster en startbeeld van de dealfilm, kleiner dan 250 KB");
-eis(fs.existsSync(THUMB_BF) && fs.existsSync(MAILPOSTER_BF) && fs.readFileSync(THUMB_BF).equals(fs.readFileSync(MAILPOSTER_BF)), "poster-mail.jpg is hetzelfde gekozen beeld");
+// 1 dec 2026: de site kreeg het Growth Package Deal-beeld (scripts/proef-bf-thumbnail-growth.mjs); het mailbeeld blijft het oude.
+eis(fs.existsSync(THUMB_BF) && fs.existsSync(MAILPOSTER_BF), "thumbnail en poster-mail.jpg staan allebei in public/");
 eis(/DEAL_LOOP_AAN: boolean = false/.test(kop) && /DEAL_LOOP_AAN && dealFilm && !dealGestart/.test(kop), "loop staat uit, zodat de thumbnail het startbeeld is");
 eis(/\[data-staand="true"\]\{aspect-ratio:9\/16\}/.test(css) && !/\[data-dealfilm="true"\]\{aspect-ratio:9\/16\}/.test(css), "een liggende film krijgt op mobiel geen 9:16-kader");
 eis(/max-width:700px/.test(kop) && /DEAL_FILM_9X16/.test(kop), "op mobiel speelt de 9:16-versie");
