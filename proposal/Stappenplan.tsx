@@ -19,8 +19,9 @@ export const STAPPEN = [
   // 25 november 2026 (Marinus): "Kennismaken moet op 1." Eerst het gesprek, daarna de vier vakgebieden.
   { nr: "01", id: "stap-contact", titel: "Kennismaken", regel: "Een gesprek over jouw situatie. Alles is maatwerk." },
   { nr: "02", id: "stap-website", titel: "Website en branding", regel: "We beginnen bij je website en je merk. Altijd eerst een gratis websitedemo." },
-  { nr: "03", id: "stap-marketing", titel: "Marketing en advertenties", regel: "Content en advertenties die werken. Wat rendeert, schalen we op." },
-  { nr: "04", id: "stap-operations", titel: "Management en operations", regel: "CRM, processen en cijfers op een stevige basis." },
+  // 2 december 2026 (Marinus, bij de tegels 03 Marketing en 04 Management): "Gewoon 3 en 4 omwisselen." Management is nu 03, Marketing 04.
+  { nr: "03", id: "stap-operations", titel: "Management en operations", regel: "CRM, processen en cijfers op een stevige basis." },
+  { nr: "04", id: "stap-marketing", titel: "Marketing en advertenties", regel: "Content en advertenties die werken. Wat rendeert, schalen we op." },
   { nr: "05", id: "stap-os", titel: "Groei en opschalen", regel: "Je hele bedrijf in één systeem met Connect, zodat je kunt opschalen met de juiste experts erbij." },
 ] as const;
 
@@ -172,7 +173,7 @@ export function StappenSlot() {
     <article className="st-kaart" id="stap-operations">
       <Fotowissel />
       <div className="st-kaart-tekst">
-        <p className="st-label"><i />Stap 04 · Management en operations</p>
+        <p className="st-label"><i />Stap 03 · Management en operations</p>
         <h3>Grip op je processen, systemen en cijfers.</h3>
         <p>Je CRM, sales en finance komen samen op een stevige basis, zoals Odoo, AFAS, Exact of HubSpot. Wij richten het in rond hoe jouw bedrijf werkt en blijven verantwoordelijk tot het loopt.</p>
         <Punten items={["Doorlichting van processen, rollen en knelpunten", "Werkafspraken en een overzicht van de cijfers", "Invoering en begeleiding van je team"]} />
