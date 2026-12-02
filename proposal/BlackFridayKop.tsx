@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 // 27 november 2026 (Marinus): "Dit mogen ook nog wel even wat meer gekke teksten zijn zoals de video ... KAPITALS ... ÉN REBRANDING
-// EN AD CREATIVES!" Kop in kapitalen en zwaar.
+// EN AD CREATIVES!" Kop in kapitalen en zwaar. 2 december 2026: vervangen door een zakelijkere kop, zie BlackFridayKop() hieronder.
 // Daarna (Marinus): "Doe maar 1 pijltje die elke keer een ander stuk tekst selecteerd. Deze." (de I-beam-tekstcursor), en: "Deze niet
 // zo groot en iets rustiger selecteren en het selecteren in meerdere kleuren en infaden zoals de teksten bij het ELT project." en
 // "na selecteren moet ie weer terug veranderen in een muis." Dus: één kleine cursor. Onderweg een muispijl; bij het woord wordt het
@@ -71,50 +71,36 @@ function useSelectie(vak: React.RefObject<HTMLDivElement | null>, actief = true)
   }, [vak, actief]);
 }
 
-// 27 november 2026 (Marinus): "GLITCH EFFECT NET ALS IN DE VIDEO MET PIXELATION EN FREE FREE FREE bij zowel GROWTH PACKAGE SHOWCASE als
-// GRATIS WEBSITEDEMO ÉN REBRANDING ÉN AD CREATIVES!" Om de paar seconden: kleurscheiding en verspringende stroken, het pixel-filter uit
-// de film (90-black-friday-5x4-nl, #pix: blokken van groot naar scherp in stappen) en een flits FREE FREE FREE.
-const PIX_STAPPEN = [16, 12, 8, 5, 3, 1];
+// 27 november 2026 (Marinus) vroeg om een glitch zoals in de film. 2 december 2026 (Marinus): "glitches graag ook minder goedkoop
+// maken" en "iets zakelijker". Dus geen pixelation, verspringende stroken of FREE FREE FREE meer: om de ruim tien seconden één korte,
+// fijne kleurscheiding van een pixel over de kop. Bij reduced motion niets.
 function useGlitch(vak: React.RefObject<HTMLDivElement | null>, actief = true) {
   useEffect(() => {
     const root = vak.current;
     if (!actief || !root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const blok = root.querySelector<SVGFECompositeElement>(".gw2-pix-c"), dik = root.querySelector<SVGFEMorphologyElement>(".gw2-pix-m");
     const timers: number[] = [];
     const later = (f: () => void, ms: number) => timers.push(window.setTimeout(f, ms));
-    const pixel = (n: number) => { blok?.setAttribute("width", String(n)); blok?.setAttribute("height", String(n)); dik?.setAttribute("radius", String(Math.max(.5, n / 2))); };
     const ronde = () => {
       root.dataset.glitch = "aan";
-      root.dataset.pix = "aan";
-      PIX_STAPPEN.forEach((n, i) => later(() => pixel(n), i * 70));
-      later(() => { root.dataset.pix = "uit"; }, PIX_STAPPEN.length * 70);
-      later(() => { root.dataset.glitch = "uit"; }, 760);
-      later(ronde, 5200 + Math.random() * 2600);
+      later(() => { root.dataset.glitch = "uit"; }, 420);
+      later(ronde, 10000 + Math.random() * 4000);
     };
-    later(ronde, 2600);
+    later(ronde, 4200);
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, [vak, actief]);
-}
-function Glitchlaag({ id }: { id: string }) {
-  return <>
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true"><filter id={id} x="0" y="0" width="1" height="1">
-      <feFlood x="4" y="4" height="2" width="2" /><feComposite className="gw2-pix-c" width="28" height="28" /><feTile result="a" />
-      <feComposite in="SourceGraphic" in2="a" operator="in" /><feMorphology className="gw2-pix-m" operator="dilate" radius="14" /></filter></svg>
-    <span className="gw2-free" aria-hidden="true"><b>FREE</b> <b>FREE</b> <b>FREE</b></span>
-  </>;
 }
 
 export default function BlackFridayKop() {
   const vak = useRef<HTMLDivElement>(null);
   useSelectie(vak);
   useGlitch(vak);
-  return <div className="gw2-held-vak" ref={vak} style={{ "--pix": "url(#gw2-pix-kop)" } as React.CSSProperties}>
-    <Glitchlaag id="gw2-pix-kop" />
+  // 2 december 2026 (Marinus): "nieuwe titel etc focus op: AI Implementatie en op Bedrijven oprichten", zoals de nieuwe NL-video
+  // ("die door AI willen verder groeien of een nieuw AI-native bedrijf willen oprichten"). Gewone hoofdletters, zakelijker.
+  return <div className="gw2-held-vak" ref={vak}>
     <h1 id="gw2-kop" className="gw2-held">
-      <span className="gw2-held-regel"><span className="gw2-held-woord"><W i={0}>GRATIS</W></span></span>
-      <span className="gw2-held-regel"><span className="gw2-held-woord"><W i={1}>WEBSITEDEMO</W></span></span>
-      <span className="gw2-held-regel"><W i={2}>ÉN</W> <span className="gw2-held-woord"><W i={3}>REBRANDING</W></span></span>
-      <span className="gw2-held-regel"><W i={4}>ÉN</W> <span className="gw2-held-woord"><W i={5}>AD CREATIVES</W></span><W i={6}><span className="sn-alg-punt">!</span></W></span>
+      <span className="gw2-held-regel"><W i={0}>Groeien met</W> <span className="gw2-held-woord"><W i={2}>AI-implementatie</W></span><W i={3}><span className="sn-alg-punt">.</span></W></span>
+      <span className="gw2-held-regel"><W i={4}>Of een</W> <span className="gw2-held-woord"><W i={6}>AI-native bedrijf</W></span></span>
+      <span className="gw2-held-regel"><W i={7}>oprichten</W><W i={8}><span className="sn-alg-punt">.</span></W></span>
     </h1>
     <span className="gw2-muis" data-vorm="pijl" aria-hidden="true"><Pijl /><IBeam /></span>
   </div>;
@@ -134,12 +120,11 @@ export function ShowcaseKop() {
   }, []);
   useSelectie(vak, inBeeld);
   useGlitch(vak, inBeeld);
-  return <div className="gw2-held-vak gw2-showcase-vak" ref={vak} style={{ "--pix": "url(#gw2-pix-showcase)" } as React.CSSProperties}>
-    <Glitchlaag id="gw2-pix-showcase" />
-    <h2 id="gw2-showcase-kop" translate="no">
-      {/* 27 nov (Marinus): "Altijd GROWTH PACKAGE samen selecteren." */}
-      <span className="gw2-held-regel"><span className="gw2-held-woord"><W i={0}>GROWTH</W> <W i={1}>PACKAGE</W></span></span>
-      <span className="gw2-held-regel"><span className="gw2-held-woord"><W i={2}>SHOWCASE</W></span><W i={3}><span className="gw2-punt">.</span></W></span>
+  // 2 december 2026 (Marinus): zakelijker. Geen GROWTH PACKAGE SHOWCASE in kapitalen meer, maar de case zelf.
+  return <div className="gw2-held-vak gw2-showcase-vak" ref={vak}>
+    <h2 id="gw2-showcase-kop">
+      <span className="gw2-held-regel"><W i={0}>Showcase</W></span>
+      <span className="gw2-held-regel"><span className="gw2-held-woord" translate="no"><W i={1}>ELT Live</W></span><W i={2}><span className="gw2-punt">.</span></W></span>
     </h2>
     <span className="gw2-muis" data-vorm="pijl" aria-hidden="true"><Pijl /><IBeam /></span>
   </div>;
