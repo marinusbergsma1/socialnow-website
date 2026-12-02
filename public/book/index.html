@@ -565,11 +565,12 @@ function showBookingStep(details) {
   document.querySelector(details ? '#guest-title' : '#date-title').focus();
 }
 
-if (viaMail) {
+// 2 dec 2026 (Marinus): bedrijf is verplicht. Alleen een persoonlijke mailafspraak (ticket) kent het bedrijf al.
+if (mailTicket) {
   const { company, email, note } = form.elements;
   company.closest('label').hidden = true;
   company.disabled = true;
-  if (mailTicket) {
+  {
     email.closest('label').hidden = true;
     email.disabled = true;
     note.closest('label').hidden = true;
