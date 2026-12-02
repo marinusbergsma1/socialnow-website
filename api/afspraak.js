@@ -48,6 +48,15 @@ export default async function handler(req, res) {
   }
 
   const persoonlijk = Object.hasOwn(input, 'mailTicket');
+  // 2 dec 2026 (Marinus): "bedrijf verplicht". Een openbare boeking zonder bedrijfsnaam gaat nooit naar de agenda.
+  // Een persoonlijke mailafspraak (ticket) hoort bij een lead waarvan het bedrijf al bekend is.
+  if (!persoonlijk && input.operation === 'book') {
+    if (typeof input.company !== 'string' || input.company.trim().length < 2 || input.company.length > 100) {
+      return res.status(200).json({ status: 'invalid' });
+    }
+    input.company = input.company.trim();
+    delete input.viaMail;
+  }
   const salesSleutel = process.env.SIGNALFLOW_PLANNER_MELDING_KEY;
   if (persoonlijk && (typeof input.mailTicket !== 'string' || !/^[a-zA-Z0-9_-]{40,1100}$/.test(input.mailTicket))) {
     return res.status(200).json({ status: 'expired' });

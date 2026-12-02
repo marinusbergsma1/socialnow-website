@@ -103,7 +103,7 @@ export default function GratisWebsite() {
     if (stap === S.via && a.via === ANDERS && !a.viaAnders.trim()) return t("Vul in via wie je bij ons kwam.");
     if (stap === laatste) {
       if (!a.voornaam.trim() || !a.achternaam.trim()) return t("Vul je voor- en achternaam in.");
-      if (!a.bedrijf.trim()) return t("Vul je bedrijfsnaam in.");
+      if (a.bedrijf.trim().length < 2) return t("Vul je bedrijfsnaam in.");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(a.email.trim())) return t("Dat e-mailadres klopt nog niet.");
     }
     return "";
@@ -249,7 +249,7 @@ export default function GratisWebsite() {
           <label className="gw2-veld"><span>Voornaam</span><input autoComplete="given-name" maxLength={40} value={a.voornaam} onChange={(e) => zet("voornaam", e.target.value)} /></label>
           <label className="gw2-veld"><span>Achternaam</span><input autoComplete="family-name" maxLength={40} value={a.achternaam} onChange={(e) => zet("achternaam", e.target.value)} /></label>
         </div>
-        <label className="gw2-veld"><span>Bedrijfsnaam</span><input autoComplete="organization" maxLength={120} value={a.bedrijf} onChange={(e) => zet("bedrijf", e.target.value)} /></label>
+        <label className="gw2-veld"><span>Bedrijfsnaam</span><input required aria-required="true" autoComplete="organization" maxLength={120} value={a.bedrijf} onChange={(e) => zet("bedrijf", e.target.value)} /></label>
         <div className="gw2-rij">
           <label className="gw2-veld"><span>E-mailadres</span><input type="email" autoComplete="email" inputMode="email" maxLength={254} value={a.email} onChange={(e) => zet("email", e.target.value)} /></label>
           <label className="gw2-veld"><span>Telefoonnummer <em>(optioneel)</em></span><input type="tel" autoComplete="tel" inputMode="tel" maxLength={30} value={a.mobiel} onChange={(e) => zet("mobiel", e.target.value)} /></label>
