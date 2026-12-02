@@ -142,13 +142,15 @@ html:root .sn-site .gw2-mens small{font-family:"TT Norms",system-ui,sans-serif!i
 
 /* 27 november 2026 (Marinus): kop zoals de film. Kapitalen en zwaar, regels faden na elkaar in, AI-muisjes selecteren af en toe een woord. */
 .gw2-held-vak{position:relative}
-html:root .sn-site .sn-alg h1.gw2-held{display:flex;flex-direction:column;gap:.04em;margin:0;font-size:clamp(30px,3.9vw,60px);font-weight:900;line-height:1.02;white-space:nowrap;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+html:root .sn-site .sn-alg h1.gw2-held{display:flex;flex-direction:column;gap:.06em;margin:0;max-width:100%;font-size:clamp(28px,3.2vw,52px);font-weight:700;line-height:1.1;white-space:normal;letter-spacing:0;word-spacing:.24em;text-transform:none;color:#fff}
+/* 2 december 2026 (Marinus): "iets zakelijker". Gewone hoofdletters en vet in plaats van zwaar. */
 .gw2-held-regel{display:block}
 /* Infaden zoals de koppen op de ELT-site: per woord vanuit blur en iets lager, met een kleine vertraging per woord. */
 .gw2-bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:gw2-kop-in .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 110ms + .15s)}
 @keyframes gw2-kop-in{to{opacity:1;transform:none;filter:none}}
 html:root .sn-site .sn-alg h1.gw2-held :is(.gw2-held-regel,.gw2-held-woord){color:#fff}
 .gw2-held-woord{border-radius:6px;padding:0 .06em;margin:0 -.06em;background:linear-gradient(var(--selectie,#25d366),var(--selectie,#25d366)) no-repeat left center;background-size:0% 100%;transition:background-size .5s ease}
+.gw2-held-woord{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .gw2-held-woord.gekozen{background-size:100% 100%;color:#fff;transition:background-size .75s linear}
 .gw2-muis{position:absolute;left:0;top:0;z-index:2;display:block;pointer-events:none;opacity:0;transform:translate(40%,120%)}
 .gw2-muis[data-zichtbaar="true"]{opacity:1}
@@ -189,7 +191,7 @@ html:root .sn-site .sn-alg.gw2-kop .sn-alg-uitleg strong{font-size:clamp(17px,1.
 html:root .sn-site .gw2-showcase{position:relative;isolation:isolate;max-width:1400px;padding:110px 20px 120px;color:#fff}
 .gw2-showcase::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);border-radius:36px 36px 0 0;background:#000 radial-gradient(#ffffff21 1px,transparent 1px) 0 0/32px 32px;box-shadow:0 -30px 80px #0b0f1240}
 html:root .sn-site .gw2-showcase .gw2-showcase-label{margin:0;font-family:var(--v-mono,ui-monospace,Menlo,monospace);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#25d366}
-html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{margin:12px 0 14px;font-size:clamp(40px,7vw,104px)!important;line-height:1;letter-spacing:.01em;word-spacing:.24em;text-transform:uppercase;color:#fff}
+html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{margin:12px 0 14px;font-size:clamp(40px,6vw,88px)!important;line-height:1.04;letter-spacing:0;word-spacing:.24em;text-transform:none;color:#fff}
 html:root .sn-site .gw2-showcase .gw2-showcase-sub{margin:0;max-width:720px;font-size:clamp(15px,1.4vw,18px);line-height:1.5;color:#ffffffb3}
 html:root .sn-site .gw2-showcase .gw2-showcase-venster{margin-top:40px;border-color:#ffffff26;box-shadow:0 40px 100px #000}
 html:root .sn-site .gw2-showcase .gw2-showcase-venster iframe{height:min(86vh,920px)}
@@ -200,7 +202,7 @@ html:root .sn-site .gw2-showcase .gw2-showcase-open{color:#fff;text-decoration-c
 .gw2-vel{position:sticky;top:var(--vel-top,0px);z-index:0}
 html:root .sn-site .gw2-showcase{z-index:1}
 .gw2-showcase-vak{margin:12px 0 14px}
-html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{display:flex;flex-direction:column;gap:.04em;margin:0;font-weight:900;white-space:nowrap}
+html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{display:flex;flex-direction:column;gap:.04em;margin:0;font-weight:700;white-space:nowrap}
 html:root .sn-site .gw2-showcase h2#gw2-showcase-kop :is(.gw2-held-regel,.gw2-held-woord){color:#fff}
 .gw2-showcase:not(.in-beeld) .gw2-bw{animation-play-state:paused}
 .gw2-showcase :is(.gw2-showcase-label,.gw2-showcase-sub,.gw2-showcase-venster,.gw2-showcase-open){opacity:0;filter:blur(10px);transform:translateY(24px);transition:opacity .8s ease,filter .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -211,23 +213,16 @@ html:root .sn-site .gw2-showcase h2#gw2-showcase-kop :is(.gw2-held-regel,.gw2-he
 @media(max-width:900px){html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.gw2-vel{position:static}.gw2-showcase :is(.gw2-showcase-label,.gw2-showcase-sub,.gw2-showcase-venster,.gw2-showcase-open){opacity:1;filter:none;transform:none;transition:none}}
 
-/* 27 november 2026 (Marinus): glitch zoals in de film, met pixelation en FREE FREE FREE, op beide Black Friday-koppen. */
+/* 2 december 2026 (Marinus): "glitches graag ook minder goedkoop maken". Eén korte, fijne kleurscheiding van een pixel; geen pixelation,
+   stroken of FREE-flits meer. */
 .gw2-held-vak :is(h1,h2){position:relative}
-.gw2-held-vak[data-glitch="aan"] :is(h1,h2){animation:gw2-glitch .76s steps(1) both}
-.gw2-held-vak[data-pix="aan"] :is(h1,h2){filter:var(--pix)}
+.gw2-held-vak[data-glitch="aan"] :is(h1,h2){animation:gw2-glitch .42s ease-out both}
 @keyframes gw2-glitch{
-  0%{text-shadow:-4px 0 #00a3e0,4px 0 #e5397a;transform:translate(0)}
-  12%{text-shadow:6px 0 #00a3e0,-6px 0 #e5397a;transform:translate(-5px,1px);clip-path:inset(8% 0 62% 0)}
-  24%{text-shadow:-3px 0 #25d366,3px 0 #e5397a;transform:translate(4px,0);clip-path:inset(48% 0 18% 0)}
-  36%{text-shadow:none;transform:translate(0);clip-path:none}
-  48%{text-shadow:-5px 0 #00a3e0,5px 0 #f59e0b;transform:translate(-3px,-1px);clip-path:inset(30% 0 40% 0)}
-  60%{text-shadow:2px 0 #00a3e0,-2px 0 #e5397a;transform:translate(2px,0);clip-path:none}
-  72%,100%{text-shadow:none;transform:none;clip-path:none}}
-.gw2-free{position:absolute;inset:0;z-index:3;display:flex;flex-wrap:wrap;align-content:center;gap:0 .3em;pointer-events:none;opacity:0;font-weight:900;font-size:clamp(34px,6vw,110px);line-height:.95;letter-spacing:.02em;word-spacing:.24em;color:#25d366;text-shadow:3px 0 #e5397a,-3px 0 #00a3e0;mix-blend-mode:screen}
-.gw2-free b{font-weight:900}
-.gw2-held-vak[data-glitch="aan"] .gw2-free{animation:gw2-free .76s steps(1) both}
-@keyframes gw2-free{0%,8%{opacity:0}10%{opacity:1;transform:translate(-6px,0)}20%{opacity:0}30%{opacity:1;transform:translate(5px,2px)}38%{opacity:.2}46%{opacity:1;transform:none}58%,100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.gw2-held-vak :is(h1,h2){animation:none!important;filter:none!important}.gw2-free{display:none}}
+  0%{text-shadow:none}
+  25%{text-shadow:-1px 0 #00a3e0cc,1px 0 #e5397acc}
+  55%{text-shadow:1px 0 #00a3e099,-1px 0 #25d36699}
+  100%{text-shadow:none}}
+@media(prefers-reduced-motion:reduce){.gw2-held-vak :is(h1,h2){animation:none!important}}
 /* 27 november 2026 (Marinus): één grote knop FREE GROWTH PACKAGE!, daaronder klein Bekijk de showcase. Witte tekst. */
 html:root .sn-site .gw2-held-knoppen{flex-direction:column;align-items:flex-start;gap:14px}
 html:root .sn-site .gw2-held-knoppen .sn-pill.gw2-groot{min-height:72px;padding-left:34px;font-size:clamp(17px,1.5vw,21px)!important;letter-spacing:.06em;color:#fff;gap:22px;padding-right:8px}
@@ -262,5 +257,3 @@ html:root .sn-site .gw2 .gw2-spraak-tip{margin:6px 0 0;font-size:12.5px;color:#7
 /* 27 nov (Marinus, met pijl): "Probeer dit eens." Sticker op de linkerbovenhoek van de film. */
 .gw2-kop .sn-alg-wrap{position:relative;align-items:center}
 .gw2-kop .sn-alg-tekst{position:static;align-self:center}
-.gw2-kop .sn-gpd{position:absolute;z-index:6;margin:0;left:calc(50% - 150px);top:0;bottom:auto;right:auto;width:clamp(160px,18vw,230px);transform:rotate(-8deg)}
-@media(max-width:700px){.gw2-kop .sn-gpd{position:relative;left:auto;top:auto;width:150px;margin:0 0 12px;transform:rotate(6deg)}}

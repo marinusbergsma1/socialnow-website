@@ -1,5 +1,4 @@
 import SpraakKnop from "./SpraakKnop";
-import GrowthDealSticker from "./GrowthDealSticker";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
@@ -142,20 +141,21 @@ export default function GratisWebsite() {
     <section className="sn-alg gw2-kop" aria-labelledby="gw2-kop">
       <div className="sn-alg-wrap">
         <div className="sn-alg-tekst">
-          <GrowthDealSticker />
+          {/* 2 december 2026 (Marinus): de Growth Package Deal-sticker is weg, "anders staat ie dubbel bij de uiting". */}
           <p className="sn-alg-label"><i />Black Friday Deal</p>
           {/* 27 november 2026 (Marinus): "De COPY MOET VEEL BETER AANSLUITEN OP de video zelf, we doen namelijk veel meer dan alleen de
               websites." Kop en uitleg volgen nu de Black Friday-film. */}
           {/* 27 november 2026 (Marinus): kop zoals de film, in kapitalen met AI-muisjes (BlackFridayKop.tsx). */}
           <BlackFridayKop />
           {/* 4 november 2026 (avond, Marinus): "Vraag een veiligheidsrapport aan of krijg een gratis demo van een moderne website op maat." */}
-          <p className="sn-alg-uitleg"><strong>Heel december, alleen voor bedrijven die serieus zijn over groei.</strong> Bij SocialNow werken AI en menselijke experts samen aan de groei van jouw bedrijf. Naast onze gratis websitedemo krijg je deze maand ook rebranding en ad creatives gratis erbij.</p>
+          {/* 2 december 2026 (Marinus): doelgroep en woorden uit de nieuwe NL-video (BF-CASE-ELT-20261130, v40). Aanbod volgens regie B4. */}
+          <p className="sn-alg-uitleg"><strong>Voor bedrijfseigenaren met een aantoonbaar succesvol bedrijf.</strong> Wil je verder groeien met AI, of een nieuw AI-native bedrijf oprichten? Bij SocialNow werken AI en menselijke experts samen. Heel december start je gratis met een websitedemo, rebranding en ad creatives.</p>
           {/* 27 november 2026 (Marinus): "Verder Plan een Cal mag verder weg." Alleen de link naar de onboarding blijft; Plan een
               call staat nog in de zwevende balk rechtsonder. */}
           {/* 27 november 2026 (Marinus): "een bekijk Showcase knop ... of een Vraag jouw Gratis Demo Pakket aan. 2 knoppen." */}
           <div className="sn-alg-acties gw2-held-knoppen">
             {/* 27 nov (Marinus): "Graag hier gwn FREE GROWTH PACKAGE! Grote knop en daaronder klein BEKIJK DE SHOWCASE" */}
-            <a className="sn-pill gw2-groot" href="#onboarding" onClick={naarStart}><span translate="no">Free Growth Package!</span><ArrowUpRight size={22} aria-hidden="true" /></a>
+            <a className="sn-pill gw2-groot" href="#onboarding" onClick={naarStart}><span>Start gratis</span><ArrowUpRight size={22} aria-hidden="true" /></a>
             <a className="gw2-klein-link" href="#showcase" onClick={naarShowcase}>Bekijk de showcase<ArrowUpRight size={15} aria-hidden="true" /></a>
           </div>
         </div>
