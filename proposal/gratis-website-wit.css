@@ -142,11 +142,13 @@ html:root .sn-site .gw2-mens small{font-family:"TT Norms",system-ui,sans-serif!i
 
 /* 27 november 2026 (Marinus): kop zoals de film. Kapitalen en zwaar, regels faden na elkaar in, AI-muisjes selecteren af en toe een woord. */
 .gw2-held-vak{position:relative}
-html:root .sn-site .sn-alg h1.gw2-held{display:flex;flex-direction:column;gap:.06em;margin:0;max-width:100%;font-size:clamp(28px,3.2vw,52px);font-weight:700;line-height:1.1;white-space:normal;letter-spacing:0;word-spacing:.24em;text-transform:none;color:#fff}
+/* 2 dec 2026 (Marinus): zakelijk zoals de homepage-hero (TT Norms, regelafstand 1.04), iets bolder. */
+html:root .sn-site .sn-alg h1.gw2-held{display:flex;flex-direction:column;gap:0;margin:0;max-width:100%;font-size:clamp(30px,3.4vw,54px)!important;font-weight:700;line-height:1.06;white-space:normal;letter-spacing:0!important;word-spacing:.24em;text-transform:none;color:#fff}
 /* 2 december 2026 (Marinus): "iets zakelijker". Gewone hoofdletters en vet in plaats van zwaar. */
 .gw2-held-regel{display:block}
 /* Infaden zoals de koppen op de ELT-site: per woord vanuit blur en iets lager, met een kleine vertraging per woord. */
-.gw2-bw{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.12em);animation:gw2-kop-in .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 110ms + .15s)}
+.gw2-bw{display:inline-block;opacity:0;filter:blur(8px);transform:translateX(-.35em);animation:gw2-kop-links .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 90ms + .15s)}
+@keyframes gw2-kop-links{from{opacity:0;filter:blur(8px);transform:translateX(-.35em)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes gw2-kop-in{to{opacity:1;transform:none;filter:none}}
 html:root .sn-site .sn-alg h1.gw2-held :is(.gw2-held-regel,.gw2-held-woord){color:#fff}
 .gw2-held-woord{border-radius:6px;padding:0 .06em;margin:0 -.06em;background:linear-gradient(var(--selectie,#25d366),var(--selectie,#25d366)) no-repeat left center;background-size:0% 100%;transition:background-size .5s ease}
@@ -159,7 +161,7 @@ html:root .sn-site .sn-alg h1.gw2-held :is(.gw2-held-regel,.gw2-held-woord){colo
 .gw2-muis .gw2-ibeam{left:-8px;top:-13px;display:none}
 .gw2-muis[data-vorm="tekst"] .gw2-pijl{display:none}
 .gw2-muis[data-vorm="tekst"] .gw2-ibeam{display:block}
-@media(max-width:900px){html:root .sn-site .sn-alg h1.gw2-held{font-size:min(8.6vw,56px)}}
+@media(max-width:900px){html:root .sn-site .sn-alg h1.gw2-held{font-size:min(8.4vw,44px)!important}}
 @media(prefers-reduced-motion:reduce){.gw2-bw{animation:none;opacity:1;transform:none;filter:none}.gw2-muis{display:none}}
 
 /* 27 november 2026 (Marinus): "Deze tekst mag verder kleiner." De uitleg onder de Black Friday-kop. */
