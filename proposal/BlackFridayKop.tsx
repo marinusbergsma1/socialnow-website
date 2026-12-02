@@ -91,18 +91,38 @@ function useGlitch(vak: React.RefObject<HTMLDivElement | null>, actief = true) {
 }
 
 export default function BlackFridayKop() {
-  const vak = useRef<HTMLDivElement>(null);
-  useSelectie(vak);
-  useGlitch(vak);
-  // 2 december 2026 (Marinus): "nieuwe titel etc focus op: AI Implementatie en op Bedrijven oprichten", zoals de nieuwe NL-video
-  // ("die door AI willen verder groeien of een nieuw AI-native bedrijf willen oprichten"). Gewone hoofdletters, zakelijker.
-  return <div className="gw2-held-vak" ref={vak}>
-    <h1 id="gw2-kop" className="gw2-held">
-      <span className="gw2-held-regel"><W i={0}>Groeien met</W> <span className="gw2-held-woord"><W i={2}>AI-implementatie</W></span><W i={3}><span className="sn-alg-punt">.</span></W></span>
-      <span className="gw2-held-regel"><W i={4}>Of een</W> <span className="gw2-held-woord"><W i={6}>AI-native bedrijf</W></span></span>
-      <span className="gw2-held-regel"><W i={7}>oprichten</W><W i={8}><span className="sn-alg-punt">.</span></W></span>
+  // 2 december 2026 (Marinus): "De letters toch meer gewoon zakelijk zoals hier [homepage-hero] misschien iets meer bold of met die
+  // effecten en van links naar rechts infaden". Dus dezelfde letterstijl als de hero, iets bolder, en woord voor woord van links naar
+  // rechts infaden met een lichte blur (zoals de ondertitels in de video). Geen selectiecursor meer: dat gaf het roze vlak over
+  // "AI-native bedrijf". Ook geen glitch. Bij reduced motion staat de tekst er meteen.
+  // De zinsdelen blijven heel voor de vertalingen (andere talen hebben een andere woordvolgorde); in de browser worden ze in losse
+  // woorden gesplitst, die na elkaar van links naar rechts infaden.
+  const kop = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const h = kop.current;
+    if (!h || h.dataset.gesplitst) return;
+    h.dataset.gesplitst = "ja";
+    let i = 0;
+    h.querySelectorAll<HTMLElement>(".gw2-bw").forEach((deel) => {
+      const tekst = deel.textContent || "";
+      if (deel.querySelector(".sn-alg-punt") || !/\s/.test(tekst.trim())) { deel.style.setProperty("--i", String(i++)); return; }
+      deel.classList.remove("gw2-bw");
+      deel.textContent = "";
+      tekst.trim().split(/\s+/).forEach((w, n) => {
+        if (n) deel.append(" ");
+        const s = document.createElement("span");
+        s.className = "gw2-bw";
+        s.style.setProperty("--i", String(i++));
+        s.textContent = w;
+        deel.append(s);
+      });
+    });
+  }, []);
+  return <div className="gw2-held-vak">
+    <h1 id="gw2-kop" className="gw2-held" ref={kop}>
+      <span className="gw2-held-regel"><W i={0}>Groeien met</W> <W i={2}>AI-implementatie</W><W i={3}><span className="sn-alg-punt">.</span></W></span>
+      <span className="gw2-held-regel"><W i={4}>Of een</W> <W i={6}>AI-native bedrijf</W> <W i={8}>oprichten</W><W i={9}><span className="sn-alg-punt">.</span></W></span>
     </h1>
-    <span className="gw2-muis" data-vorm="pijl" aria-hidden="true"><Pijl /><IBeam /></span>
   </div>;
 }
 
