@@ -19,8 +19,8 @@
     },
     "tagline": "Human Connection. Powered by AI Technology.",
     "description": {
-      "nl": "SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI. SocialNow Connect verbindt klanten met zelfstandige experts en SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact.",
-      "en": "SocialNow is a company and partner network from Amsterdam for branding, content, marketing and software. We help entrepreneurs and businesses reach their goals, with real experts and AI. SocialNow Connect links clients with independent experts, and SocialNow OS is the AI-driven personal workspace, with real professionals and human contact."
+      "nl": "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen? Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy. Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek via socialnow.nl.",
+      "en": "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months. Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it? The goal is simple: less manual work, more revenue and room to grow. In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it. Next to your company, we build a new one from the ground up: brand, website, advertisements and its own operation and management system, AI native from day one. We do this with a small team of experts and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy. Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call via socialnow.nl."
     },
     "sourcePageIds": [
       "home",
@@ -28,26 +28,36 @@
       "contact"
     ],
     "shortDescription": {
-      "nl": "SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software.",
-      "en": "SocialNow is a company and partner network from Amsterdam for branding, content, marketing and software."
+      "nl": "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.",
+      "en": "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months."
     },
     "founder": "Marinus Bergsma",
-    "foundingDate": "2021-11"
+    "foundingDate": "2021-11",
+    "promise": {
+      "nl": "Winstgevend binnen drie maanden.",
+      "en": "Profitable within three months."
+    },
+    "partners": [
+      "ETHUX",
+      "Attesso",
+      "SignalFlow",
+      "Komen Consultancy"
+    ]
   },
   "product": {
     "id": "https://socialnow.nl/#software",
     "name": "SocialNow OS",
-    "category": "Operation & Management system",
+    "category": "Operation and Management System",
     "providedBy": "https://socialnow.nl/#organization",
     "description": {
-      "nl": "SocialNow OS brengt website, CRM, content en advertenties samen in één gebruiksvriendelijk systeem. Je begint met WEBSITE → CONTENT → STUDIO en kunt optionele koppelingen en een persoonlijke inrichting bespreken.",
-      "en": "SocialNow OS brings websites, CRM, content and advertising together in one easy-to-use system. Start with WEBSITE → CONTENT → STUDIO and discuss optional integrations and a setup tailored to your business."
+      "nl": "In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter.",
+      "en": "In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it."
     },
     "components": [
-      "website",
-      "CRM",
-      "content",
-      "advertising"
+      "operations",
+      "connections",
+      "advertising",
+      "sales"
     ],
     "startRoute": [
       "WEBSITE",
@@ -61,7 +71,8 @@
     "sourcePageIds": [
       "os",
       "pricing"
-    ]
+    ],
+    "fullName": "SocialNow Operation and Management System"
   },
   "partnerModel": {
     "partnerStatus": "independentEntrepreneurs",
@@ -252,10 +263,6 @@
         "nl": "Nieuwe website vanuit een gratis websitedemo, branding, contentstrategie en Odoo overzichtelijker gemaakt.",
         "en": "New website built from a free website demo, branding, content strategy and a clearer Odoo setup."
       },
-      "result": {
-        "nl": "De website leverde 100 leads in de eerste week op.",
-        "en": "The website generated 100 leads in the first week."
-      },
       "source": "https://socialnow.nl/nl/project/kwh-garant-website"
     },
     {
@@ -264,10 +271,6 @@
       "work": {
         "nl": "Website, huisstijl, animatie en fotografie, vanaf nul online zichtbaarheid.",
         "en": "Website, brand identity, animation and photography, starting from zero online visibility."
-      },
-      "result": {
-        "nl": "€ 100.000 omzet in één maand.",
-        "en": "€ 100,000 in revenue in one month."
       },
       "source": "https://socialnow.nl/nl/project/vdz-brigade-website"
     },
@@ -319,8 +322,8 @@
     "name": "SocialNow Connect",
     "providedBy": "https://socialnow.nl/#organization",
     "description": {
-      "nl": "SocialNow Connect verbindt klanten met zelfstandige ondernemers voor branding, content, marketing en software.",
-      "en": "SocialNow Connect brings customers and independent entrepreneurs together for branding, content, marketing and software."
+      "nl": "SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk. Samenwerken via Connect is altijd maatwerk, op aanvraag.",
+      "en": "SocialNow Connect links clients with independent experts from our network. Working together through Connect is always custom, on request."
     }
   }
 }

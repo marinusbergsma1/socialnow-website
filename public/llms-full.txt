@@ -1,31 +1,32 @@
 # SocialNow (volledige versie)
 
-> SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software.
+> Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.
 
-SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI. SocialNow Connect verbindt klanten met zelfstandige experts en SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact.
+Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen? Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy. Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek via socialnow.nl.
 
-Human Connection. Powered by AI Technology. Een uitgebreide versie van dit bestand, met alle vragen en antwoorden in het Nederlands en Engels, staat op https://socialnow.nl/llms-full.txt.
+Human Connection. Powered by AI Technology. Een uitgebreide versie van dit bestand, met alle vragen en antwoorden in het Nederlands en Engels en de kerntekst in het Engels, staat op https://socialnow.nl/llms-full.txt.
 
 ## Kerngegevens
 
 - Naam: SocialNow (handelsnaam van M. Bergsma, KvK 77146301).
 - Vestiging: Amsterdam, Nederland. Klanten in Nederland en daarbuiten.
 - Oprichter: Marinus Bergsma. Opgericht in november 2021.
-- Wat: branding, content, marketing, websites en software, met een netwerk van zelfstandige experts.
-- Producten: SocialNow OS (gratis te starten) en SocialNow Connect (maatwerk op aanvraag).
+- Wat: AI in bestaande bedrijven implementeren met een eigen SocialNow Operation and Management System, en nieuwe bedrijven oprichten die vanaf dag één AI native werken. Belofte: winstgevend binnen drie maanden.
+- Partners: ETHUX, Attesso, SignalFlow en Komen Consultancy.
+- Producten: SocialNow OS, voluit SocialNow Operation and Management System (gratis te starten, daarna per bedrijf op maat), en SocialNow Connect (maatwerk op aanvraag).
 - Google-beoordeling: 5,0 op basis van 12 reviews (stand 3 december 2026).
 - Website: https://socialnow.nl/
 
 ## Veelgestelde vragen
 
 ### Wat is SocialNow?
-SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI.
+SocialNow uit Amsterdam helpt je AI in je bedrijf te implementeren en helpt je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.
 
 ### Voor wie is SocialNow?
-Voor ondernemers en bedrijven die willen groeien en één vast aanspreekpunt zoeken voor hun merk, website, content en software. Onze klanten lopen uiteen van een restaurant in Amsterdam tot een installateur van thuisbatterijen en een vastgoedplatform.
+Voor eigenaren van een bedrijf dat draait en die willen weten waar AI het kan verbeteren, en voor ondernemers met een idee voor een nieuw bedrijf dat vanaf dag één AI native werkt. Onze klanten lopen uiteen van een restaurant in Amsterdam tot een installateur van thuisbatterijen en een vastgoedplatform.
 
 ### Wat is SocialNow OS?
-SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact. Het brengt website, CRM, content en advertenties samen in één systeem. De startroute is WEBSITE → CONTENT → STUDIO.
+SocialNow OS, voluit SocialNow Operation and Management System, is je persoonlijke systeem, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. Echte developers en specialisten staan erachter. De startroute is WEBSITE → CONTENT → STUDIO.
 
 ### Hoeveel kost SocialNow OS?
 Het SocialNow OS is gratis: 10 GB opslag, 2 mensen uitnodigen en een gratis website en rebranding. Alles daarna, zoals growth, ERP & CRM en cybersecurity, maken we op maat en op aanvraag, zonder vaste pakketten of prijzen.
@@ -34,7 +35,7 @@ Het SocialNow OS is gratis: 10 GB opslag, 2 mensen uitnodigen en een gratis webs
 Nee. Odoo is ERP-software en een optionele koppeling voor bedrijven die hun Odoo-omgeving met SocialNow OS willen verbinden. Odoo is geen vereiste om te starten.
 
 ### Wat is SocialNow Connect?
-SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk, voor branding, content, marketing en software. Je vertelt wat je wilt bereiken, wij stellen het team samen en jij houdt één aanspreekpunt. Samenwerken via Connect is altijd maatwerk, op aanvraag. Bij maatwerk organiseert en betaalt SocialNow de juiste partners en bewaakt SocialNow de kwaliteit.
+SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk. Je vertelt wat je wilt bereiken, wij stellen het team samen en jij houdt één aanspreekpunt. Samenwerken via Connect is altijd maatwerk, op aanvraag. Bij maatwerk organiseert en betaalt SocialNow de juiste partners en bewaakt SocialNow de kwaliteit.
 
 ### Bouwt SocialNow ook websites?
 Ja. SocialNow ontwerpt en bouwt websites, van een gratis websitedemo tot een complete site met content, formulieren en koppelingen. Voorbeelden zijn kwhgarant.nl, vdz-brigade.nl en ilgordo.nl. Een website op maat is op aanvraag.
@@ -50,9 +51,9 @@ SocialNow zit in Amsterdam en werkt voor klanten in Nederland en daarbuiten. Je 
 
 ## Resultaten van klanten
 
-Elke regel is een gepubliceerd klantresultaat met de bron op socialnow.nl.
+Elke regel is gepubliceerd werk met de bron op socialnow.nl. Cijfers staan er alleen bij als ze gemeten en controleerbaar zijn.
 
-- kWh Garant (thuisbatterijen, Veenendaal): nieuwe website, branding en contentstrategie, en Odoo overzichtelijker gemaakt; de website leverde 100 leads in de eerste week op. Bron: https://socialnow.nl/nl/project/kwh-garant-website
+- kWh Garant (thuisbatterijen, Veenendaal): nieuwe website vanuit een gratis websitedemo, branding en contentstrategie, en Odoo overzichtelijker gemaakt. Bron: https://socialnow.nl/nl/project/kwh-garant-website
 - Il Gordo (Italiaans streetfood, Amstelstraat Amsterdam): website met de hele kaart, bestellen via WhatsApp en Uber Eats; Lighthouse desktop SEO 100, best practices 100 en prestaties 93 (gemeten 28 september 2026). Bron: https://socialnow.nl/nl/project/ilgordo-website
 - VASTIQ (vastgoeddata, vastiq.ai): SocialNow bouwde platform en merk voor een waarde-indicatie van woningen op actuele aanbodsdata, samen met Komen Consultancy. Bron: https://socialnow.nl/nl/project/vastiq-website
 - Divine Machines (eiwitautomaten): website die laat zien wat de automaten kunnen; SocialNow is sinds 2024 de designer van Divine Machines. Bron: https://socialnow.nl/nl/project/divine-machines-website
@@ -60,14 +61,14 @@ Elke regel is een gepubliceerd klantresultaat met de bron op socialnow.nl.
 
 ## Voorbeeld: VDZ Brigade
 
-VDZ Brigade (De Verduurzaming Brigade: isolatie, warmtepompen, thuisbatterijen en kozijnen) behaalde € 100.000 omzet in één maand, vanaf nul online zichtbaarheid. SocialNow maakte de website, huisstijl, animatie en fotografie. Bron: https://socialnow.nl/nl/project/vdz-brigade-website
+VDZ Brigade (De Verduurzaming Brigade: isolatie, warmtepompen, thuisbatterijen en kozijnen) begon zonder online zichtbaarheid. SocialNow maakte de website, huisstijl, animatie en fotografie. Bron: https://socialnow.nl/nl/project/vdz-brigade-website
 
 ## Publieke bronnen
 
 Onderstaande links verwijzen naar Nederlandse pagina's. De Engelse versies gebruiken dezelfde paden zonder /nl; de Engelse homepage is https://socialnow.nl/.
 
 - [Home](https://socialnow.nl/nl/): wie wij zijn.
-- [Producten](https://socialnow.nl/nl/producten): wat wij doen, met echte experts en AI.
+- [Producten](https://socialnow.nl/nl/producten): wat wij doen: AI in je bedrijf en nieuwe AI native bedrijven.
 - [SocialNow OS](https://socialnow.nl/nl/het-os): het product, onderdelen en veelgestelde vragen.
 - [Diensten](https://socialnow.nl/nl/diensten): gratis OS en maatwerk op aanvraag.
 - [Team en partners](https://socialnow.nl/nl/team): mensen en expertise.
@@ -104,10 +105,10 @@ Dezelfde antwoorden staan op https://socialnow.nl/nl/het-os en in de gestructure
 ## Veelgestelde vragen (Nederlands)
 
 ### Wat is SocialNow?
-SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI. SocialNow Connect verbindt klanten met zelfstandige experts en SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact.
+Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen? Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy. Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek via socialnow.nl.
 
 ### Voor wie is SocialNow?
-Voor ondernemers en bedrijven die willen groeien en één vast aanspreekpunt zoeken voor hun merk, website, content en software. Onze klanten lopen uiteen van een restaurant in Amsterdam tot een installateur van thuisbatterijen en een vastgoedplatform.
+Voor eigenaren van een bedrijf dat draait en die willen weten waar AI het kan verbeteren, en voor ondernemers met een idee voor een nieuw bedrijf dat vanaf dag één AI native werkt. Onze klanten lopen uiteen van een restaurant in Amsterdam tot een installateur van thuisbatterijen en een vastgoedplatform.
 
 ### Hoeveel kost het SocialNow OS?
 Het SocialNow OS is gratis: 10 GB opslag, 2 mensen uitnodigen en een gratis website en rebranding. Meer nodig? Alles daarna, zoals growth, ERP & CRM en cybersecurity, maken we op maat en op aanvraag.
@@ -116,10 +117,10 @@ Het SocialNow OS is gratis: 10 GB opslag, 2 mensen uitnodigen en een gratis webs
 Nee. Odoo is een optionele koppeling voor bedrijven die hun Odoo-omgeving met SocialNow OS willen verbinden. Odoo is geen vereiste om met SocialNow OS te starten.
 
 ### Wat is SocialNow Connect?
-SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk, voor branding, content, marketing en software. Je vertelt wat je wilt bereiken, wij stellen het team samen en jij houdt één aanspreekpunt. Samenwerken via Connect is altijd maatwerk, op aanvraag.
+SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk. Je vertelt wat je wilt bereiken, wij stellen het team samen en jij houdt één aanspreekpunt. Samenwerken via Connect is altijd maatwerk, op aanvraag.
 
 ### Wat is een SocialNow-partner?
-Een partner is een zelfstandige ondernemer die expertise bijdraagt aan producten en opdrachten voor klanten. Partners werken vanuit hun eigen onderneming samen met SocialNow.
+Een partner is een zelfstandig bedrijf dat expertise bijdraagt aan producten en opdrachten voor klanten. Onze partners zijn ETHUX, Attesso, SignalFlow en Komen Consultancy. Zij werken vanuit hun eigen onderneming samen met SocialNow.
 
 ### Hoe werkt maatwerk en wie betaalt de partners?
 Bij maatwerk organiseert en betaalt SocialNow de juiste partners. Je krijgt een voorstel op maat en hebt één aanspreekpunt. SocialNow bewaakt de kwaliteit.
@@ -131,7 +132,7 @@ Ja. SocialNow ontwerpt en bouwt websites, van een gratis websitedemo tot een com
 Ja. SocialNow maakt huisstijlen, campagnes, fotografie, video en animatie, en zet content en advertenties in. Wij werkten onder meer voor AZ Alkmaar, RAVEG, DAY&NITE en Light Art Collection. Branding en content zijn maatwerk, op aanvraag.
 
 ### Welke resultaten haalt SocialNow voor klanten?
-Twee voorbeelden. De nieuwe website van kWh Garant leverde in de eerste week 100 leads op. VDZ Brigade behaalde € 100.000 omzet in één maand, vanaf nul online zichtbaarheid. Meer cases staan op socialnow.nl/projecten.
+Een paar voorbeelden. Voor kWh Garant maakte SocialNow een nieuwe website, branding en contentstrategie en maakte Odoo overzichtelijker. De website van Il Gordo scoort in Lighthouse 100 voor SEO en 100 voor best practices (desktop, gemeten 28 september 2026). Voor VASTIQ bouwde SocialNow platform en merk, samen met Komen Consultancy. Meer cases staan op socialnow.nl/projecten.
 
 ### Hoe combineert SocialNow menselijk contact en AI?
 Persoonlijk contact blijft centraal staan. AI-technologie ondersteunt de producten en het werk van onze partners. Human Connection. Powered by AI Technology.
@@ -142,10 +143,10 @@ SocialNow zit in Amsterdam en werkt voor klanten in Nederland en daarbuiten. Je 
 ## Frequently asked questions (English)
 
 ### What is SocialNow?
-SocialNow is a company and partner network from Amsterdam for branding, content, marketing and software. We help entrepreneurs and businesses reach their goals, with real experts and AI. SocialNow Connect links clients with independent experts, and SocialNow OS is the AI-driven personal workspace, with real professionals and human contact.
+We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months. Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it? The goal is simple: less manual work, more revenue and room to grow. In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it. Next to your company, we build a new one from the ground up: brand, website, advertisements and its own operation and management system, AI native from day one. We do this with a small team of experts and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy. Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call via socialnow.nl.
 
 ### Who is SocialNow for?
-For entrepreneurs and businesses that want to grow and are looking for one point of contact for their brand, website, content and software. Our clients range from a restaurant in Amsterdam to a home battery installer and a real estate platform.
+For owners of a business that runs and who want to know where AI can improve it, and for entrepreneurs with an idea for a new company that works AI native from day one. Our clients range from a restaurant in Amsterdam to a home battery installer and a real estate platform.
 
 ### How much does SocialNow OS cost?
 SocialNow OS is free: 10 GB of storage, invite 2 people, and a free website and rebrand. Need more? Everything beyond that, such as growth, ERP & CRM and cybersecurity, we build to measure, on request.
@@ -154,10 +155,10 @@ SocialNow OS is free: 10 GB of storage, invite 2 people, and a free website and 
 No. Odoo is an optional integration for businesses that want to connect their Odoo environment to SocialNow OS. Odoo is not required to get started with SocialNow OS.
 
 ### What is SocialNow Connect?
-SocialNow Connect links clients with independent experts from our network, for branding, content, marketing and software. You tell us what you want to achieve, we put the team together and you keep one point of contact. Working together through Connect is always custom, on request.
+SocialNow Connect links clients with independent experts from our network. You tell us what you want to achieve, we put the team together and you keep one point of contact. Working together through Connect is always custom, on request.
 
 ### What is a SocialNow partner?
-A partner is an independent entrepreneur who contributes expertise to products and customer projects. Partners collaborate with SocialNow through their own businesses.
+A partner is an independent company that contributes expertise to products and customer projects. Our partners are ETHUX, Attesso, SignalFlow and Komen Consultancy. They work with SocialNow through their own businesses.
 
 ### How does custom work operate, and who pays the partners?
 For custom work, SocialNow coordinates and pays the appropriate partners. You receive a tailored proposal and have one point of contact. SocialNow oversees quality.
@@ -169,7 +170,7 @@ Yes. SocialNow designs and builds websites, from a free website demo to a comple
 Yes. SocialNow creates brand identities, campaigns, photography, video and animation, and runs content and advertising. Clients include AZ Alkmaar, RAVEG, DAY&NITE and Light Art Collection. Branding and content are custom, on request.
 
 ### What results does SocialNow achieve for clients?
-Two examples. The new kWh Garant website generated 100 leads in the first week. VDZ Brigade achieved € 100,000 in revenue in one month, starting from zero online visibility. More cases are at socialnow.nl/projecten.
+A few examples. For kWh Garant, SocialNow built a new website, branding and content strategy and made Odoo clearer to use. The Il Gordo website scores 100 for SEO and 100 for best practices in Lighthouse (desktop, measured 28 September 2026). For VASTIQ, SocialNow built the platform and brand together with Komen Consultancy. More cases are at socialnow.nl/projecten.
 
 ### How does SocialNow combine human contact and AI?
 Personal contact remains central. AI technology supports the products and our partners’ work. Human Connection. Powered by AI Technology.
