@@ -1,0 +1,15 @@
+/* Homepage-hero onder de knoppen, op zwart (3 december 2026). Raster 4/8: foto 44, tussen foto's 8, foto's tot Google 16. */
+html:root .sn-site .sn-teamrij { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 32px 0 0; }
+html:root .sn-site .sn-teamrij-fotos { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sn-teamrij-fotos a { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #1a1f24; box-shadow: 0 0 0 1px rgba(255,255,255,.16); transition: transform .2s ease, box-shadow .2s ease; }
+.sn-teamrij-fotos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px rgba(255,255,255,.5); }
+.sn-teamrij-fotos a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sn-teamrij-fotos img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+html:root .sn-site .sn-teamrij-google { display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; line-height: 1.3; }
+.sn-teamrij-google svg { flex: none; }
+.sn-teamrij-google strong { font-weight: 600; }
+.sn-teamrij-sterren { color: #fbbc05; letter-spacing: 0.08em; }
+.sn-teamrij-aantal { color: rgba(255,255,255,.72); }
+.sn-teamrij-google:hover .sn-teamrij-aantal { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.sn-teamrij-google:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 760px) { html:root .sn-site .sn-teamrij { margin-top: 24px; } }

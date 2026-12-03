@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { boekingsPlannerUrl } from "./PlanCall";
-import { AtomiumFoto, TrustedBy, PartnerLogos } from "./HeaderAlgemeen";
+import { AtomiumFoto, TrustedBy } from "./HeaderAlgemeen";
+import TeamRij from "./TeamRij";
 import "./header-algemeen.css";
 import "./home-enthousiast.css";
 
@@ -55,7 +56,8 @@ export default function HomeEnthousiast() {
             <a className="sn-pill sn-pill-blauw" href={boekingsPlannerUrl}><span>Neem contact op</span><ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
           {/* 4 november 2026 (Marinus, bij de lege ruimte onder de knoppen): "Hier moeten weer de shopify logo's etc komen." */}
-          <PartnerLogos />
+          {/* 3 december 2026 (Marinus): op de plek van de logo's nu het team, klein en rond, met de Google-score. Zie TeamRij.tsx. */}
+          <TeamRij />
         </div>
         <AtomiumFoto />
       </div>

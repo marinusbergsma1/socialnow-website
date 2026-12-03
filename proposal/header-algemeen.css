@@ -21,6 +21,8 @@ html:root .sn-site .sn-alg .sn-alg-stappen{display:grid;grid-template-columns:re
 .sn-alg-acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .sn-alg a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 html:root .sn-site .sn-alg-acties .sn-pill{--sn-pill-height:46px;gap:12px;padding-left:20px;font-size:11px !important;letter-spacing:.1em !important}
+/* 3 december 2026 (Marinus): "Deze ook op mobiel naast elkaar". De twee knoppen delen de breedte, een tikje compacter. */
+@media(max-width:760px){.sn-alg-acties{flex-wrap:nowrap;gap:8px}html:root .sn-site .sn-alg-acties .sn-pill{--sn-pill-height:42px;flex:1 1 0;min-width:0;gap:6px;padding-left:12px;font-size:10px !important;letter-spacing:.04em !important}html:root .sn-site .sn-alg-acties .sn-pill>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 
 /* Rechts: de grote foto. */
 .sn-alg-beeld{position:relative;display:grid;gap:12px}
