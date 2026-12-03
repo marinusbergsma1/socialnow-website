@@ -63,24 +63,3 @@ html:root .sn-site .sn-blij .sn-alg-keur{margin-top:30px}
 .sn-cta-web:hover .sn-cta-web-beeld .is-een{transform:rotate(3deg) translateY(-6px)}
 .sn-cta-web:hover .sn-cta-web-beeld .is-twee{transform:rotate(-3deg) translateY(4px)}
 @media(prefers-reduced-motion:reduce){.sn-cta-web-beeld img{transition:none}}
-
-/* 3 december 2026 (Marinus): hero volgens de kerntekst, "zoals op LinkedIn" (uitgelichttegel u9, 1200 x 627: kopje 32 px,
-   kop 64 px, regelafstand 1,12, kopje #7cc8ec 700 met 0,1 em letterafstand en 0,24 em woordafstand, kopje tot kop 32 px).
-   Op het web dezelfde verhouding kopje : kop = 1 : 2, afstanden uit het 4/8-raster. De tekst neemt de volle breedte zodat
-   elke zin op 1440 px op één regel staat; de foto staat eronder. Kop wit, slotpunten groen. */
-.sn-blij{--kk:56px;--k1:24px;--k2:32px}
-@media(max-width:1279px){.sn-blij{--kk:48px;--k1:24px;--k2:24px}}
-@media(max-width:960px){.sn-blij{--kk:40px;--k1:16px;--k2:24px}}
-@media(max-width:700px){.sn-blij{--kk:28px;--k1:16px;--k2:16px}}
-html:root .sn-site .sn-blij .sn-alg-wrap{grid-template-columns:1fr}
-html:root .sn-site .sn-blij .sn-alg-label.sn-kern-kicker{display:block;margin:0;font-family:inherit;font-size:calc(var(--kk) / 2);font-weight:700;line-height:1.25;letter-spacing:.1em;word-spacing:.24em;text-transform:uppercase;color:#7cc8ec;text-wrap:balance}
-html:root .sn-site .sn-blij h1.sn-kern-kop{max-width:none;margin:var(--k1) 0 0;font-size:var(--kk)!important;font-weight:700;line-height:1.12;letter-spacing:0!important;word-spacing:.24em;color:#fff}
-html:root .sn-site .sn-blij h1.sn-kern-kop > .sn-kern-regel{display:block;color:#fff;word-spacing:.24em;text-wrap:balance}
-html:root .sn-site .sn-blij .sn-alg-uitleg.sn-kern-zin{max-width:56ch;margin:var(--k2) 0 0;color:#d5dcd8;text-wrap:pretty}
-/* Gecentreerd zoals de tegel: kopje, kop, zin, knoppen en partnerlogo's op één middenas. */
-html:root .sn-site .sn-blij .sn-alg-tekst{text-align:center}
-html:root .sn-site .sn-blij .sn-kern-kicker,html:root .sn-site .sn-blij h1.sn-kern-kop,html:root .sn-site .sn-blij .sn-alg-uitleg.sn-kern-zin{text-align:center;margin-inline:auto}
-html:root .sn-site .sn-blij .sn-alg-acties,html:root .sn-site .sn-blij .sn-alg-keur{justify-content:center}
-html:root .sn-site .sn-blij .sn-alg-acties{margin-top:var(--k2)}
-@media(min-width:761px){html:root .sn-site .sn-blij .sn-alg-keur-baan{justify-content:center}html:root .sn-site .sn-blij .sn-alg-keur-baan li{margin-inline:16px}}
-.sn-kern-deel{white-space:nowrap}

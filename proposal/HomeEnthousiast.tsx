@@ -41,15 +41,13 @@ export default function HomeEnthousiast() {
     <section className="sn-alg sn-blij" aria-labelledby="sn-blij-kop">
       <div className="sn-alg-wrap">
         <div className="sn-alg-tekst">
-          {/* 3 december 2026 (Marinus): kicker, kop en zin volgens de kerntekst, in de stijl van de LinkedIn-uitgelichttegel
-              (07_MARKETING/BIO-LINKEDIN-INSTAGRAM-20261202/banners-30/u9): blauw kopje in kapitalen, witte kop in twee regels,
-              groene slotpunten. Vervangt "End-to-end · Experts en AI" en "Een betrouwbare groeipartner." */}
-          <p className="sn-alg-label sn-kern-kicker"><span className="sn-kern-deel">AI IN JE BEDRIJF ·</span> <span className="sn-kern-deel">AI NATIVE VENTURES</span></p>
-          <h1 id="sn-blij-kop" className="sn-kern-kop">
-            <span className="sn-kern-regel">Van idee naar een gezond bedrijf<span className="sn-alg-punt">.</span></span>
-            <span className="sn-kern-regel">AI native, winstgevend binnen 3 maanden<span className="sn-alg-punt">.</span></span>
-          </h1>
-          <p className="sn-alg-uitleg sn-kern-zin">Wij helpen je AI te implementeren in je huidige bedrijf en een nieuw bedrijf gezond en schaalbaar op te zetten, vanaf dag één.</p>
+          {/* 3 december 2026 (Marinus): alleen de teksten volgens de kerntekst, in de opmaak van daarvoor. Vervangt
+              "End-to-end · Experts en AI", "Een betrouwbare groeipartner." en "Wij helpen je met management en operations."
+              De vaste spatie tussen de laatste twee woorden van elke zin voorkomt een weeswoord; de slotpunten
+              staan in de tekst, zodat de vertaling ze groen maakt (sn-title-dot). */}
+          <p className="sn-alg-label"><i />AI IN JE BEDRIJF · AI NATIVE VENTURES</p>
+          <h1 id="sn-blij-kop">Van idee naar een gezond bedrijf.<br />AI native, winstgevend binnen 3 maanden.</h1>
+          <p className="sn-alg-uitleg"><strong>Wij helpen je AI te implementeren in je huidige bedrijf en een nieuw bedrijf gezond en schaalbaar op te zetten, vanaf dag één.</strong></p>
           <div className="sn-alg-acties">
             {/* 4 november 2026 (avond, Marinus): "2e knop hier graag blauw maken ook en eerste knop mag zijn website actie". */}
             {/* 26 november 2026 (Black Friday campagne): de Website-actie heet nu Black Friday Deal. */}
