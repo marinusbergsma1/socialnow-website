@@ -29,11 +29,11 @@ if (!existsSync("dist/nl/index.html")) {
 const KAARTEN = {
   sn: { naam: "SocialNow × Komen", van: "rgb(16, 34, 25)", tot: "rgb(9, 20, 14)", rand: "rgb(55, 145, 91)" },
   attesso: { naam: "Attesso", van: "rgb(37, 26, 40)", tot: "rgb(16, 13, 20)", rand: "rgb(146, 87, 137)" },
-  fincer: { naam: "Fincer", van: "rgb(22, 33, 55)", tot: "rgb(12, 19, 32)", rand: "rgb(71, 118, 170)" },
+  // 3 december 2026 (kerntekst): de Fincer-tegel is van de site; partners zijn ETHUX, Attesso, SignalFlow en Komen Consultancy.
 };
 const PAGINAS = [
-  { route: "/nl/", houder: ".h-team-kern", tegel: ".h-duo", kop: ".h-duo-kop", soort: { sn: ".is-sn", attesso: ".is-attesso", fincer: ".is-fincer" } },
-  { route: "/nl/team/", houder: ".h-teams-duo", tegel: ".h-team-duo", kop: ".h-team-duo-label", soort: { sn: ".is-socialnow", attesso: ".is-attesso", fincer: ".is-fincer" } },
+  { route: "/nl/", houder: ".h-team-kern", tegel: ".h-duo", kop: ".h-duo-kop", soort: { sn: ".is-sn", attesso: ".is-attesso" } },
+  { route: "/nl/team/", houder: ".h-teams-duo", tegel: ".h-team-duo", kop: ".h-team-duo-label", soort: { sn: ".is-socialnow", attesso: ".is-attesso" } },
 ];
 const BREEDTES = [375, 1440];
 const eisen = [];

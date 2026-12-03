@@ -11,12 +11,12 @@ const eisen = [
   ["LinkedIn-link van Steven", team.includes("https://www.linkedin.com/in/steven-goudsblom-bb3ab0197/")],
   ["rol Founder · Wealth management", team.includes('rol="Founder · Wealth management"')],
   ["label New partner", /naam="Steven Goudsblom"[^>]*\bnieuw>/.test(team) && team.includes('<span className="h-bouwer-nieuw">New partner</span>') && css.includes(".h-bouwer-nieuw")],
-  // 5 oktober 2026 (Marinus): "Dus ABN AMRO dan FINCER."
-  ["eerst ABN AMRO, dan Fincer", /merken\/abn-amro\.svg[\s\S]*merken\/fincer\.png/.test(steven.slice(0, 1200))],
+  // 5 oktober 2026 (Marinus): "Dus ABN AMRO dan FINCER." Sinds 3 december 2026 (kerntekst) geen Fincer meer op de site.
+  ["geen Fincer in de teamtegels", !/fincer/i.test(team)],
   ["ABN AMRO linkt naar abnamro.nl", steven.slice(0, 1200).includes('href="https://www.abnamro.nl"')],
-  ["logo's en foto staan in public", ["merken/abn-amro.svg", "merken/fincer.png", "Steven-Goudsblom.webp", "klein/Steven-Goudsblom-96.webp", "klein/Steven-Goudsblom-160.webp"].every(f => existsSync(`public/images/${f}`))],
+  ["logo's en foto staan in public", ["merken/abn-amro.svg", "Steven-Goudsblom.webp", "klein/Steven-Goudsblom-96.webp", "klein/Steven-Goudsblom-160.webp"].every(f => existsSync(`public/images/${f}`))],
   // 5 oktober 2026 (Marinus): "HIJ MOET OOK BIJ HET TEAM EN BIJ NEW PARTNER."
-  ["Steven in het team als New partner", /name: "Steven Goudsblom", role: "New partner · Wealth management · Fincer", image: "Steven-Goudsblom\.webp"/.test(content)],
+  ["Steven in het team als New partner", /name: "Steven Goudsblom", role: "New partner · Wealth management", image: "Steven-Goudsblom\.webp"/.test(content) && !/Fincer/.test(content)],
   ["Steven in de teamstrook", team.includes('"Steven Goudsblom"]')],
   ["scherpe foto voor de teampagina", existsSync("public/images/klein/Steven-Goudsblom-320.webp") && statSync("public/images/Steven-Goudsblom.webp").size > 20000],
   // 5 oktober 2026 (Marinus): "Graag voor Antony deze foto." en "En voor Youri deze." (WhatsApp-foto's, vierkant bijgesneden)
