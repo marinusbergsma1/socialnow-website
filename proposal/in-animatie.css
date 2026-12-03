@@ -1,49 +1,19 @@
-/* 3 december 2026: in-animatie van content, versie "Onthullen" (proposal/InAnimatie.tsx).
-   Tekst: van links naar rechts in, met een kleine val naar beneden. Beeld: licht ademend.
-   Alleen opacity, transform, mask en filter: geen verschuiving van de opmaak. */
+/* 3 december 2026: in-animatie van content (proposal/InAnimatie.tsx), per sectie als geheel.
+   Elke sectie valt 12 px naar haar plek en fadet in, in 400 ms ("is nu iets te traag", Marinus).
+   Alleen opacity en transform: geen verschuiving van de opmaak. */
 .ia-wacht { opacity: 0; }
 .ia-in {
   animation-delay: var(--ia-vertraging, 0ms);
   animation-fill-mode: both;
 }
-
-[data-inanimatie="aan"] .ia-in.ia-tekst {
-  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-          mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
-  -webkit-mask-size: 300% 100%;
-          mask-size: 300% 100%;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  animation-name: ia-tekst;
-  animation-duration: 1000ms;
-  animation-timing-function: cubic-bezier(.33, 1, .68, 1);
+[data-inanimatie="aan"] .ia-in.ia-sectie {
+  animation-name: ia-sectie;
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
-[data-inanimatie="aan"] .ia-in.ia-beeld {
-  animation-name: ia-beeld;
-  animation-duration: 1800ms;
-  animation-timing-function: cubic-bezier(.37, 0, .25, 1);
-}
-@keyframes ia-tekst {
-  from { opacity: .2; transform: translate3d(0, -8px, 0); -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-  to   { opacity: 1;  transform: none;                   -webkit-mask-position: 0 0;    mask-position: 0 0; }
-}
-@keyframes ia-beeld {
-  0%   { opacity: 0; transform: scale(.97); }
-  55%  { opacity: 1; transform: scale(1.012); }
-  100% { opacity: 1; transform: none; }
-}
-
-/* Logo's in de trusted by-balk: vallen 18 px, worden scherp zichtbaar en veren 3 px terug. */
-[data-inanimatie="aan"] .ia-in.ia-logo {
-  animation-name: ia-logo;
-  animation-duration: 1100ms;
-  animation-timing-function: linear;
-}
-@keyframes ia-logo {
-  0%   { opacity: 0; transform: translate3d(0, -18px, 0); filter: blur(4px); animation-timing-function: cubic-bezier(.33, 0, .2, 1); }
-  58%  { opacity: 1; transform: translate3d(0, 3px, 0);   filter: none;      animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  80%  {             transform: translate3d(0, -1px, 0);                    animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
-  100% { opacity: 1; transform: none; }
+@keyframes ia-sectie {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); }
+  to   { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
