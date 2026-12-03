@@ -66,8 +66,8 @@ Bij "reclamebureau Amsterdam" en "bureau branding en software Amsterdam" haalt A
 
 ## Op de site zelf (niet in deze PR)
 
-- `socialnow.nl/connect` heeft nog titel en description "Coming November 15th" en staat open voor indexering. Bing toont die op plek 2 voor "SocialNow Connect". Eigenaar: chat seo-techniek.
-- Google AI-overzicht noemt nog "€20 per maand" uit een oude pagina "OS-prijzen". Oude URL's laten doorverwijzen of uit de index halen (seo-techniek).
+- `socialnow.nl/connect`: titel en description zijn aangepast in feat/seo-techniek-20261203. De pagina zelf zegt nog groot "Coming November 15th" (keuze van Marinus op 19 oktober, bewaakt door `scripts/check-aanbod.mjs`). Besluit nodig: na 15 november vervangen door de vaste uitleg van Connect.
+- Google AI-overzicht noemt nog "€20 per maand" uit de oude pagina "OS-prijzen". /prijzen geeft al een 308 naar /diensten#prijzen en valt vanzelf uit de index.
+- De link naar de LinkedIn-bedrijfspagina in de voettekst gaf een 404 (gemeld door seo-techniek). Na het samenvoegen van de twee LinkedIn-pagina's de juiste URL doorgeven, samen met de URL van het Google-profiel, zodat beide in `sameAs` komen.
 - /nl/diensten toont volgens de nulmeting weer pakketten van €3.000 tot €5.000 per maand, terwijl sinds 6 november alles op aanvraag is. Ook `scripts/check-prijzen-op-aanvraag.mjs` is op main rood. Besluit nodig van Marinus.
 - De AI-verklaring en de OS-pagina noemen AI-leveranciers bij naam; het Engelse Google AI-overzicht neemt die namen over. Besluit nodig: juridisch kan het nodig zijn ze in de AI-verklaring te noemen.
-- Sitemap mist de cases kwh-garant-website en light-art-collection (seo-techniek).
