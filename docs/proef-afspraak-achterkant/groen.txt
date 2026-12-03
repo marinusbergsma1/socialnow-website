@@ -1,0 +1,35 @@
+Runtime Cache unavailable in this environment. Falling back to in-memory cache.
+GROEN  tweede GET komt uit de gedeelde tussenopslag, niet uit Google
+GROEN  GET uit de tussenopslag is direct (0 ms, eis < 50 ms)
+GROEN  tijden van 100 s oud komen direct, zonder wachten op Google
+GROEN  en worden op de achtergrond precies één keer ververst
+GROEN  opslag ouder dan 4 minuten wordt opnieuw bij Google gehaald
+GROEN  vier gelijktijdige GET's geven één aanvraag naar Google
+GROEN  CDN-antwoord draagt het label afspraak-tijden
+GROEN  opslag + CDN + browser samen hooguit 6 minuten, zodat er altijd 9 minuten boektijd overblijft
+GROEN  na een boeking haalt de volgende GET verse tijden bij Google
+GROEN  na een boeking wordt het CDN-label afspraak-tijden gewist
+GROEN  na 'taken' haalt de volgende GET verse tijden
+GROEN  boeken geeft booked
+GROEN  boeken antwoordt zonder op de melding te wachten (301 ms bij Google 300 ms en melding 2800 ms)
+GROEN  melding gaat alsnog naar sales, na het antwoord
+GROEN  utm-velden komen mee in de melding
+GROEN  onbekende velden worden weggelaten
+GROEN  verwijzer zonder query (geen persoonsgegevens)
+GROEN  landingspagina houdt alleen utm en bron uit de query
+GROEN  geen HTML in herkomst
+GROEN  leesbare regel: "LinkedIn (advertentie), campagne black friday, landingspagina /nl/black-friday"
+GROEN  melding noemt bedrijf en naam
+GROEN  herkomst gaat niet naar Google Agenda
+GROEN  leesbareHerkomst is beschikbaar
+GROEN  Google zonder utm: "Google (zoeken)"
+GROEN  bron=mail: "Mail"
+GROEN  zonder herkomst: Direct of onbekend
+GROEN  interne verwijzer: "Website socialnow.nl, landingspagina /nl"
+GROEN  te grote of verkeerde herkomst: boeking gaat gewoon door
+GROEN  herkomst als tekst: boeking gaat gewoon door
+GROEN  zonder bedrijfsnaam: invalid, niets naar de agenda
+GROEN  api/afspraak.js draait in fra1
+GROEN  @vercel/functions staat in dependencies
+
+alles groen
