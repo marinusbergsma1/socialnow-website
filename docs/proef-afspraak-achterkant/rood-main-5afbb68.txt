@@ -1,0 +1,31 @@
+ROOD   tweede GET komt uit de gedeelde tussenopslag, niet uit Google
+ROOD   GET uit de tussenopslag is direct (302 ms, eis < 50 ms)
+ROOD   tijden van 100 s oud komen direct, zonder wachten op Google
+ROOD   en worden op de achtergrond precies één keer ververst
+GROEN  opslag ouder dan 4 minuten wordt opnieuw bij Google gehaald
+ROOD   vier gelijktijdige GET's geven één aanvraag naar Google
+ROOD   CDN-antwoord draagt het label afspraak-tijden
+ROOD   opslag + CDN + browser samen hooguit 6 minuten, zodat er altijd 9 minuten boektijd overblijft
+GROEN  na een boeking haalt de volgende GET verse tijden bij Google
+ROOD   na een boeking wordt het CDN-label afspraak-tijden gewist
+GROEN  na 'taken' haalt de volgende GET verse tijden
+GROEN  boeken geeft booked
+ROOD   boeken antwoordt zonder op de melding te wachten (3103 ms bij Google 300 ms en melding 2800 ms)
+GROEN  melding gaat alsnog naar sales, na het antwoord
+ROOD   utm-velden komen mee in de melding
+ROOD   onbekende velden worden weggelaten
+ROOD   verwijzer zonder query (geen persoonsgegevens)
+ROOD   landingspagina houdt alleen utm en bron uit de query
+ROOD   geen HTML in herkomst
+ROOD   leesbare regel: "undefined"
+ROOD   melding noemt bedrijf en naam
+ROOD   herkomst gaat niet naar Google Agenda
+ROOD   leesbareHerkomst is beschikbaar
+ROOD   schoneHerkomst is beschikbaar
+ROOD   te grote of verkeerde herkomst: boeking gaat gewoon door
+GROEN  herkomst als tekst: boeking gaat gewoon door
+GROEN  zonder bedrijfsnaam: invalid, niets naar de agenda
+GROEN  api/afspraak.js blijft in iad1, dicht bij Google Apps Script
+ROOD   @vercel/functions staat in dependencies
+
+21 rood
