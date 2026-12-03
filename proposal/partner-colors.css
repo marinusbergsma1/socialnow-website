@@ -1,5 +1,5 @@
 /* Partnerkleuren voor homepage en /team. 12 oktober 2026: geen zwarte buitenrand;
-   Attesso roze, Fincer blauw en Albert warm licht, met donkere leesbare tekst. */
+   Attesso roze en Albert warm licht, met donkere leesbare tekst. */
 :root .sn-site .h-team-kern,
 :root .sn-site .h-teams-duo {
   padding: 0;
@@ -22,8 +22,6 @@
 :root .sn-site .h-team-duo.is-socialnow { background: linear-gradient(160deg, #192c48, #101e33); border-color: #55769e; }
 :root .sn-site .h-duo.is-attesso,
 :root .sn-site .h-team-duo.is-attesso { background: linear-gradient(160deg, #251a28, #100d14); border-color: #925789; }
-:root .sn-site .h-duo.is-fincer,
-:root .sn-site .h-team-duo.is-fincer { background: linear-gradient(160deg, #162137, #0c1320); border-color: #4776aa; }
 
 /* Kop: alleen het logo, gecentreerd, zonder vlak erachter. */
 :root .sn-site .h-duo .h-duo-kop,
@@ -46,8 +44,6 @@
 :root .sn-site .h-team-duo .h-team-duo-label a { background: none; padding: 0; color: inherit; }
 :root .sn-site .h-duo .h-duo-kop img,
 :root .sn-site .h-team-duo .h-team-duo-label img { display: block; width: auto !important; height: 22px !important; max-width: 100%; object-fit: contain; background: none; padding: 0; border-radius: 0; filter: none; mix-blend-mode: normal; }
-:root .sn-site .h-duo.is-fincer .h-duo-kop img,
-:root .sn-site .h-team-duo.is-fincer .h-team-duo-label img { height: 30px !important; }
 :root .sn-site .h-duo .h-duo-kop code,
 :root .sn-site .h-team-duo .h-team-duo-label code {
   font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
@@ -92,11 +88,6 @@
 :root .sn-site .h-duo figcaption i { display: block; color: #cfd6e2; font-size: 12px; font-style: normal; font-weight: 400; opacity: 1; }
 :root .sn-site .h-duo figcaption .h-bouwer-in { vertical-align: -1px; }
 
-:root .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
-:root .sn-site .h-duo.is-fincer .h-fincer-toelichting { padding: 0 12px; color: #cfd6e2; text-align: left; overflow-wrap: normal; }
-:root .sn-site .h-duo.is-fincer .h-fincer-toelichting strong { display: block; margin-bottom: 8px; color: #fff; font-size: 17px; line-height: 1.25; overflow-wrap: normal; }
-:root .sn-site .h-hero .h-duo.is-fincer .h-fincer-toelichting p { margin: 0; color: #cfd6e2; font-size: 13px; line-height: 1.4; overflow-wrap: normal; }
-
 /* /team: naam en functie onder het portret, licht op de donkere kaart. */
 :root .sn-site .h-team-duo .h-portrait { border-color: #ffffff1a; background: #12151e; }
 :root .sn-site .h-team-duo .h-people-grid figcaption,
@@ -111,18 +102,12 @@
 :root .sn-site .h-team-duo .sn-reference-link img { height: 22px; filter: none; }
 /* Eenkleurige logo's wit op donker; ByteChat en ByteVision houden hun eigen kleur. */
 :root .sn-site .h-team-duo .sn-reference-link img:is([src*="komen-consultancy"], [src*="abn-amro"]) { filter: brightness(0) invert(1); }
-/* fincer.png heeft een eigen witte grond; in de kaart het witte logo uit het story-document. */
-:root .sn-site .h-team-duo .sn-reference-link img[src*="fincer.png"] { content: url("/images/merken/fincer-wit.png"); }
 :root .sn-site .h-team-duo .sn-reference-wordmark,
 :root .sn-site .h-team-duo .sn-reference-wordmark b { color: #f3c6e8; font-size: 13px; letter-spacing: 0.04em; overflow-wrap: normal; }
 
 @media (max-width: 640px) {
   :root .sn-site .h-team-kern, :root .sn-site .h-teams-duo { padding: 0; }
   :root .sn-site .h-duo, :root .sn-site .h-team-duo { padding: 14px; }
-  :root .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :root .sn-site .h-duo.is-fincer .h-fincer-toelichting { padding: 0 4px; }
-  :root .sn-site .h-duo.is-fincer .h-fincer-toelichting strong { font-size: 15px; }
-  :root .sn-site .h-hero .h-duo.is-fincer .h-fincer-toelichting p { font-size: 12px; }
   :root .sn-site .h-duo figcaption b { font-size: 14px; }
   :root .sn-site .h-duo figcaption i { font-size: 11px; }
 }
@@ -264,7 +249,6 @@
    "naam en functie vallen over de gezichten", "Steven Goudsblom afgesneden, Wealth management krap ernaast".
    - Laatste woord en icoon samen onbreekbaar (.h-naam-eind, NaamMetLinkedIn); namen breken nooit midden in een woord.
    - Naam en functie onder de foto op de donkere kaart, niet meer over het gezicht.
-   - Fincer op mobiel onder elkaar: portret zo breed als de andere, tekst eronder.
    Proef: scripts/proef-partnertegels.mjs (375 en 1440). */
 :root .sn-site .h-naam-eind, :root .sn-site figcaption .h-naam-eind { display: inline; margin: 0; color: inherit; font: inherit; line-height: inherit; white-space: nowrap; }
 .sn-site .h-naam-eind .h-linkedin-mark { vertical-align: -2px; }
@@ -284,12 +268,6 @@
   :root .sn-site .h-duo figcaption { padding: 9px 8px 10px; }
   :root .sn-site .h-duo figcaption b { font-size: 13px; }
   :root .sn-site .h-duo figcaption i { font-size: 12px; }
-  :root .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
-  :root .sn-site .h-duo.is-fincer .h-duo-rij > figure { width: calc(50% - 5px); }
-  :root .sn-site .h-duo.is-fincer .h-fincer-toelichting { padding: 0 2px; }
-  :root .sn-site .h-duo.is-fincer .h-fincer-toelichting strong { font-size: 16px; }
-  :root .sn-site .h-hero .h-duo.is-fincer .h-fincer-toelichting p,
-  :root .sn-site .h-duo.is-fincer .h-fincer-toelichting p { font-size: 13px; }
 }
 
 /* Albert Deltour: donker goud, zoals de partnerkaarten (vaste regel 11 oktober 2026). Kaart #2a2015→#110d08, rand 2 px
@@ -307,10 +285,8 @@
 /* Op mobiel per persoon één rij: foto links, naam (op één regel) en functie rechts. Gezichten blijven vrij en de naam breekt
    niet meer ("Marinus / Bergsma"). */
 @media (max-width: 640px) {
-  :root .sn-site .h-duo .h-duo-rij,
-  :root .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  :root .sn-site .h-duo figure,
-  :root .sn-site .h-duo.is-fincer .h-duo-rij > figure { flex-direction: row; align-items: center; width: 100%; }
+  :root .sn-site .h-duo .h-duo-rij { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  :root .sn-site .h-duo figure { flex-direction: row; align-items: center; width: 100%; }
   :root .sn-site .h-duo figure img { width: 76px; border-radius: 12px 0 0 12px; }
   :root .sn-site .h-duo figcaption { flex: 1; min-width: 0; padding: 8px 10px; }
   :root .sn-site .h-duo figcaption b { font-size: 14px; }
@@ -329,15 +305,6 @@
 :root .sn-site .h-duo .h-duo-tags span { font: inherit; letter-spacing: inherit; color: inherit; white-space: nowrap; }
 :root .sn-site .h-duo.is-sn .h-duo-tags { color: #a9c9f2; }
 :root .sn-site .h-duo.is-attesso .h-duo-tags { color: #f3c6e8; }
-:root .sn-site .h-duo.is-fincer .h-duo-tags { color: #8fb8ec; }
-/* Fincer op breed scherm: portret links, zin en labels ernaast; op mobiel onder elkaar. */
-@media (min-width: 641px) {
-  :root .sn-site .h-duo.is-fincer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: 24px; align-items: center; }
-  :root .sn-site .h-duo.is-fincer .h-duo-kop { grid-column: 1 / -1; }
-  :root .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: minmax(0, 1fr); }
-  :root .sn-site .h-duo.is-fincer .h-duo-tekst { margin-top: 0; }
-  :root .sn-site .h-duo.is-fincer .h-duo-tekst strong { font-size: 22px; }
-}
 @media (max-width: 640px) {
   :root .sn-site .h-duo .h-duo-tekst strong { font-size: 16px; }
   :root .sn-site .h-duo .h-duo-tags { font-size: 11px; }
@@ -353,22 +320,14 @@
 :root .sn-site :is(.h-duo.is-sn, .h-team-duo.is-socialnow) :is(figcaption, figcaption b, figcaption strong, figcaption a) { color: #222b36; }
 :root .sn-site :is(.h-duo.is-sn, .h-team-duo.is-socialnow) :is(figcaption i, figcaption > span, .h-persoon-tekst) { color: #495565; }
 :root .sn-site :is(.h-duo, .h-team-duo).is-attesso { background: linear-gradient(160deg, #fbeef8, #f0dff2); border-color: #d8b9d4; color: #342738; }
-:root .sn-site :is(.h-duo, .h-team-duo).is-fincer { background: linear-gradient(160deg, #eef5fc, #dfeafa); border-color: #b7cee8; color: #24364d; }
-:root .sn-site :is(.h-duo, .h-team-duo):is(.is-attesso, .is-fincer) :is(figure, .h-portrait) { background: #fff; border-color: #ffffff; }
-:root .sn-site :is(.h-duo, .h-team-duo):is(.is-attesso, .is-fincer) :is(figcaption, figcaption b, figcaption strong, figcaption a, .h-duo-tekst strong, .h-fincer-toelichting strong, .h-duo-kop, .h-team-duo-label) { color: #222b36; }
-:root .sn-site :is(.h-duo, .h-team-duo):is(.is-attesso, .is-fincer) :is(figcaption i, figcaption > span, .h-persoon-tekst, .h-fincer-toelichting, .h-fincer-toelichting p, .sn-reference-label) { color: #495565; }
+:root .sn-site :is(.h-duo,.h-team-duo):is(.is-attesso) :is(figure,.h-portrait) { background: #fff; border-color: #ffffff; }
+:root .sn-site :is(.h-duo,.h-team-duo):is(.is-attesso) :is(figcaption,figcaption b,figcaption strong,figcaption a,.h-duo-tekst strong,.h-duo-kop,.h-team-duo-label) { color: #222b36; }
+:root .sn-site :is(.h-duo,.h-team-duo):is(.is-attesso) :is(figcaption i,figcaption > span,.h-persoon-tekst,.sn-reference-label) { color: #495565; }
 :root .sn-site :is(.h-duo, .h-team-duo).is-attesso :is(.h-duo-kop code, .h-team-duo-label code, .h-duo-tags, .sn-reference-wordmark, .sn-reference-wordmark b) { color: #7d3f75; }
-:root .sn-site .h-duo.is-fincer .h-duo-tags { color: #285e98; }
-:root .sn-site :is(.h-team-duo.is-attesso, .h-team-duo.is-fincer) .sn-reference-link img { filter: none; }
-:root .sn-site .h-team-duo.is-fincer .sn-reference-link img[src*="fincer.png"] { content: normal; mix-blend-mode: multiply; }
-/* Blend the logo's white raster background into the light blue partner card. */
-:root .sn-site .h-duo.is-fincer .h-duo-kop img,
-:root .sn-site .h-team-duo.is-fincer .h-team-duo-label img { mix-blend-mode: multiply; }
+:root .sn-site :is(.h-team-duo.is-attesso) .sn-reference-link img { filter: none; }
 :root .sn-site .sn-advisory { background: linear-gradient(160deg, #fff6eb, #f6e8d7); border: 1px solid #e6c9a6; color: #39281c; }
 :root .sn-site .sn-advisory-copy > small { color: #82552e; }
 :root .sn-site .sn-advisory :is(h3, h3 a, .sn-advisory-copy > p, .sn-advisory-copy > strong) { color: #39281c; }
-
-:root .sn-site .h-hero .h-duo.is-fincer .h-fincer-toelichting p { color: #495565; }
 
 /* 13 oktober: partnerkleur loopt door, geen losse witte persoonsvlakken. */
 :root .sn-site .h-team-duo .h-people-grid figure,
@@ -391,12 +350,10 @@
 @font-face{font-family:AttessoMono;src:url('/fonts/attesso-geist-mono.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root .sn-site .h-team-duo .sn-reference-wordmark,
 :root .sn-site .h-team-duo .h-team-duo-label code{font-family:AttessoMono,monospace!important;font-weight:400!important;letter-spacing:0}
-:root .sn-site .h-team-duo.is-fincer .sn-reference-link img[src*="fincer.png"]{height:34px;margin-left:-11.333px}
 
 :root .sn-site .h-bouwer{background:transparent;border-color:#ffffff26;color:#fff}
 :root .sn-site .h-bouwer :is(strong,.h-bouwer-merk){color:#fff}
 :root .sn-site .h-bouwer i{color:#bcc8d3}
-:root .sn-site .h-bouwer img[src*="fincer.png"]{content:url('/images/merken/fincer-wit.png')}
 :root .sn-site .sn-advisory-profile,
 :root .sn-site .sn-advisory-caption{background:transparent!important;border:0;box-shadow:none}
 :root .sn-site .sn-advisory-photo{border-radius:12px}

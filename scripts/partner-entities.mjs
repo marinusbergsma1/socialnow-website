@@ -9,7 +9,6 @@ export const organizationIds = Object.freeze({
   socialnow: `${BASE}/#organisatie`,
   komen: `${BASE}/#organisatie-komen-consultancy`,
   attesso: `${BASE}/#organisatie-attesso`,
-  fincer: `${BASE}/#organisatie-fincer`,
   bruggn: `${BASE}/#organisatie-bruggn-design`,
   bos: `${BASE}/#organisatie-bos-design`,
 });
@@ -37,7 +36,7 @@ const personFacts = [
   ["Pieter Bergsma", "pieter-bergsma"],
   ["Pepijn Bos", "pepijn-bos", undefined, "bos"],
   ["Armando van Bruggen", "armando-van-bruggen", "https://www.linkedin.com/in/armando-van-bruggen-116ba820b/", "bruggn"],
-  ["Steven Goudsblom", "steven-goudsblom", "https://www.linkedin.com/in/steven-goudsblom-bb3ab0197/", "fincer", true],
+  ["Steven Goudsblom", "steven-goudsblom", "https://www.linkedin.com/in/steven-goudsblom-bb3ab0197/"],
 ];
 
 export const personIds = Object.freeze(Object.fromEntries(personFacts.map(([name, slug]) => [name, `${BASE}/team#persoon-${slug}`])));
@@ -46,7 +45,6 @@ const organizationFacts = [
   ["socialnow", "SocialNow", BASE, ["Marinus Bergsma"]],
   ["komen", "Komen Consultancy", "https://www.komenconsultancy.com/"],
   ["attesso", "Attesso", "https://www.attesso.com/", ["Douwe Kramer"]],
-  ["fincer", "Fincer", undefined, ["Steven Goudsblom"]],
   ["bruggn", "Bruggn Design", "https://www.bruggndesign.nl/"],
   // Bos Design is named in Pepijn's visible role; its website is unconfirmed.
   ["bos", "Bos Design"],
@@ -58,9 +56,7 @@ export const partnerSources = Object.freeze({
   people: "proposal/content.ts#people",
   references: "proposal/content.ts#partnerReferences",
   founder: "proposal/paginas.tsx#Founder",
-  fincerFounder: "proposal/TeamTrust.tsx#Bedrijfsreferenties",
   verifiedCompanyUrls: Object.freeze(organizationFacts.filter(([, , url]) => url).map(([, name, url]) => Object.freeze({ name, url }))),
-  fincerEvidence: "https://www.linkedin.com/in/steven-goudsblom-bb3ab0197/",
   attessoEvidence: "https://www.linkedin.com/company/attesso/",
   referenceOnly: Object.freeze(["ByteChat", "ByteVision", "KLM", "BearingPoint", "ABN AMRO"]),
   schema: Object.freeze(["https://schema.org/affiliation", "https://schema.org/worksFor", "https://schema.org/founder"]),

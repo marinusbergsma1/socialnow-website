@@ -83,10 +83,7 @@
 .sn-site .h-attesso-logos li { transition: transform .2s ease; }
 .sn-site .h-attesso-logos li:hover { transform: translateY(-1px); }
 .sn-site .h-integratie a:not(.h-aftermovie):focus-visible { outline: 2px solid #25d366; outline-offset: 3px; border-radius: 4px; }
-.sn-site .h-attesso a:hover code, .sn-site .h-fincer a:hover code { text-decoration: underline; text-underline-offset: 3px; }
-/* Fincer (Steven Goudsblom), wealth partner: zelfde vorm als ~/attesso, neutraal grijs label. */
-.sn-site .h-fincer { color: #c9d1cc; }
-.sn-site .h-fincer code { margin-left: 6px; font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 500; letter-spacing: 0; color: #fff; }
+.sn-site .h-attesso a:hover code { text-decoration: underline; text-underline-offset: 3px; }
 .sn-site .h-hero .h-hero-tekst > h1.h-taalwissel .h-kop-groen { color: #25d366; }
 .sn-site .h-milo-pillen { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; order: -1; flex: 1 1 100%; }
 .sn-site .h-milo-pil { display: inline-flex; align-items: center; gap: 10px; padding: 4px 16px 4px 4px; border: 1px solid #ffffff24; border-radius: 999px; background: #0a0c0c; }
@@ -311,15 +308,6 @@
 .sn-site .h-team-kern { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; color: inherit; text-decoration: none; }
 .sn-site .h-duo { position: relative; display: grid; gap: 10px; padding: 10px; border-radius: 22px; border: 2px solid; }
 .sn-site .h-duo.is-sn { border-color: #0cb457; background: linear-gradient(160deg, #0cb457, #086c36 90%); }
-.sn-site .h-duo.is-fincer { border-color: #4289e8; background: linear-gradient(160deg, #2564bb, #102b58 90%); }
-.sn-site .h-duo.is-fincer .h-duo-kop { color: #fff; }
-.sn-site .h-duo.is-fincer .h-duo-merk { font-size: 18px; letter-spacing: 0; text-transform: none; }
-.sn-site .h-duo.is-fincer { grid-column: 1 / -1; }
-.sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
-.sn-site .h-fincer-toelichting { padding: 8px 16px; color: #fff; }
-.sn-site .h-fincer-toelichting strong { display: block; font-size: 19px; line-height: 1.2; }
-.sn-site .h-hero .h-fincer-toelichting p { margin: 10px 0 0; color: #fff; font-size: 14px; line-height: 1.4; }
-@media(max-width:640px) { .sn-site .h-duo.is-fincer .h-duo-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sn-site .h-fincer-toelichting { padding: 6px; } .sn-site .h-fincer-toelichting strong { font-size: 16px; } }
 .sn-site .h-duo.is-attesso { border-color: #d77fc8; background: linear-gradient(160deg, #fbe9f7, #ecd6f3); }
 .sn-site .h-duo-kop { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 28px; padding: 0 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; line-height: 1.2; text-transform: uppercase; }
 .sn-site .h-duo-kop > span:last-child { min-width: 0; text-align: right; }
@@ -455,8 +443,6 @@
 @media (max-width: 900px) { .sn-site .h-lagen-muur { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .sn-site .h-lagen-muur { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sn-site .h-team-groei { margin-left: 0; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .sn-site .h-lagen-muur img { transition: none; } }
-
-.sn-site .h-duo.is-fincer .h-duo-merk img { width: auto; height: 20px; }
 
 /* Het ERP-blok volgt het persoonlijke verhaal, op dezelfde paginabreedte. */
 .sn-site .h-integraties-na-verhaal { padding-top: clamp(32px, 4vw, 56px); }

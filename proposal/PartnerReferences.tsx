@@ -16,7 +16,6 @@ const logoAssets: Record<string, string> = {
   SocialNow: "/images/SocialNow-Logo-2026.webp",
   MOJO: "/images/merken/MOJO-LOGO.webp",
   Universal: "/images/merken/UNDER-ARMOUR-LOGO-1.webp",
-  Fincer: "/images/merken/fincer.png",
 };
 const experience = new Set(["KLM", "BearingPoint", "ABN AMRO"]);
 const labels: Record<Language, { company: string; experience: string }> = {
@@ -58,7 +57,7 @@ export default function PartnerReferences({ personName }: { personName: string }
       <small className="sn-reference-label">{group.label}</small>
       <ul className="sn-reference-list" aria-label={group.label}>
         {group.references.map(reference => <li key={`${reference.name}-${reference.url}`}>
-          <a className="sn-reference-link" href={reference.url} target="_blank" rel="noopener noreferrer" aria-label={reference.name === "Fincer" ? "Fincer · Steven Goudsblom · LinkedIn" : reference.name}>
+          <a className="sn-reference-link" href={reference.url} target="_blank" rel="noopener noreferrer" aria-label={reference.name}>
             <ReferenceMark name={reference.name} />
           </a>
         </li>)}

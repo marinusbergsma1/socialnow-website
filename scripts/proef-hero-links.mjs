@@ -29,7 +29,8 @@ const eisen = [
   ...merken.map(([naam, url]) => [`hero linkt ${naam} naar ${url}`, hero.includes(`href="${url}"`) || (pages.includes(`["${naam}", "${url}"`) && hero.includes("TALKING_TO.map") && hero.includes("href={url}")) || (naam === "Salesforce" && hero.includes("INTEGRATIES.map") && team.includes('url: "https://www.salesforce.com"'))]),
   // Linkbuilding: de partner moet socialnow.nl als verwijzer zien, dus geen noreferrer en geen nofollow in de hero.
   ["hero-links zonder noreferrer of nofollow", !/noreferrer|nofollow/.test(hero) && hero.includes('rel="noopener"')],
-  ["Fincer van Steven staat in de hero", /WEALTH PARTNER[\s\S]{0,120}Fincer/.test(hero) && hero.includes("linkedin.com/in/steven-goudsblom-bb3ab0197")],
+  // 3 december 2026 (kerntekst): Fincer niet meer noemen; partners zijn ETHUX, Attesso, SignalFlow en Komen Consultancy.
+  ["geen Fincer in de hero", !/Fincer/i.test(hero)],
   // Daarna: "Graag ook bewegend en balk wit ... met dus groene line erboven en eronder."
   ["Talking to is een witte balk met groene lijn boven en onder", /\.h-talking \{[^}]*background: #fff;[^}]*border-top: 2px solid #25d366;[^}]*border-bottom: 2px solid #25d366;/.test(css)],
   ["Talking to beweegt (lus), stil bij reduced motion", /\.h-talking-lus \{[^}]*animation: h-talking-loop/.test(css) && /prefers-reduced-motion: reduce\) \{ \.sn-site \.h-talking-lus \{ animation: none;/.test(css)],

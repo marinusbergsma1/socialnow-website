@@ -166,14 +166,13 @@ function PartnerPortret({ naam }: { naam: string }) {
   </figure>;
 }
 
-export function PartnerKoppen({ soort }: { soort: "sn" | "attesso" | "fincer" }) {
+export function PartnerKoppen({ soort }: { soort: "sn" | "attesso" }) {
   if (soort === "sn") return <span className="h-co-merken" aria-label="SocialNow × Komen Consultancy Operation Systems">
     <Link to="/" aria-label="SocialNow"><img src="/images/klein/SocialNow-Logo-2026-400.webp" alt="SocialNow" width="200" height="31" loading="lazy" /></Link>
     <span className="h-keer" aria-hidden="true">×</span>
     <a href="https://www.komenconsultancy.com/" target="_blank" rel="noopener noreferrer"><img src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="600" height="95" loading="lazy" /></a>
   </span>;
-  if (soort === "attesso") return <a href="https://www.attesso.com/" target="_blank" rel="noopener noreferrer" aria-label="Attesso"><code>~/attesso</code></a>;
-  return <a href="https://www.linkedin.com/in/steven-goudsblom-bb3ab0197/" target="_blank" rel="noopener noreferrer" aria-label="Fincer, Steven Goudsblom on LinkedIn"><img src="/images/merken/fincer.png" alt="Fincer" width="600" height="144" loading="lazy" /></a>;
+  return <a href="https://www.attesso.com/" target="_blank" rel="noopener noreferrer" aria-label="Attesso"><code>~/attesso</code></a>;
 }
 
 // 11 oktober 2026 (Marinus): "Kunnen er ook teksten bij? Kijk naar wat er eerder al was geschreven in de video." Zin en labels
@@ -182,7 +181,6 @@ export function PartnerKoppen({ soort }: { soort: "sn" | "attesso" | "fincer" })
 const PARTNER_TEKST = {
   sn: { zin: "Mensen, creativiteit en technologie. Samen. Let's get SocialNow!", labels: ["Branding", "AI systems", "Consultancy"] },
   attesso: { zin: "De eerste veilige agentic betaling, wereldwijd.", labels: ["#1 agentic payment on SaaSHub"] },
-  fincer: { zin: "Vermogensbeheer, met persoonlijk contact.", labels: ["Wealth partner", "SocialNow & clients"] },
 };
 function PartnerTekst({ soort }: { soort: keyof typeof PARTNER_TEKST }) {
   const { t } = useLanguage();
@@ -206,11 +204,7 @@ export function TeamJoin() {
         <div className="h-duo-rij">{ATTESSO_DUO.map(naam => <PartnerPortret key={naam} naam={naam} />)}</div>
         <PartnerTekst soort="attesso" />
       </div>
-      <div className="h-duo is-fincer">
-        <div className="h-duo-kop"><PartnerKoppen soort="fincer" /></div>
-        <div className="h-duo-rij"><PartnerPortret naam="Steven Goudsblom" /></div>
-        <PartnerTekst soort="fincer" />
-      </div>
+      {/* 3 december 2026 (kerntekst): de tegel van Steven Goudsblom is weg; de partners zijn ETHUX, Attesso, SignalFlow en Komen Consultancy. */}
     </div>
     <div className="h-board">
       <div className="h-board-tekst"><b>Board</b><strong>Operations and wealth.</strong><span>Michelle and Steven</span></div>
