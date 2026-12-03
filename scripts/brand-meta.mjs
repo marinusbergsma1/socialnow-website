@@ -6,6 +6,8 @@
 // no dashes in the text, no amounts. Proof: scripts/proef-seo-techniek.mjs.
 // 3 December 2026 (Marinus, KERNTEKST-20261203.md): homepage and /het-os follow the core text: AI in your company and
 // new AI native companies, profitable within three months; the OS is called SocialNow Operation and Management System.
+// 3 December 2026 (Marinus): /team, /producten, /diensten (and so /prijzen) and /contact follow the core text too;
+// Google still showed the old partner network texts. Proof: scripts/proef-seo-subpaginas.mjs.
 // /prijzen is a 308 redirect to /diensten#prijzen and /gratis-website goes to /black-friday: no metadata here.
 // Values are plain text: the caller must escape them when writing HTML.
 // Keep route names unprefixed; language prefixes belong to the caller.
@@ -16,24 +18,24 @@ const metadata = {
       'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.',
     ],
     '/producten': [
-      'SocialNow OS and Connect: software with real experts | SocialNow',
-      'Two products, one whole. SocialNow OS brings website, CRM, content and ads together, and Connect links you to real experts. Free for you and 2 team members.',
+      'SocialNow Operation and Management System and Connect',
+      'Your personal SocialNow Operation and Management System, built around your business with local AI where possible, and Connect for the right specialists.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, built around your business',
       'Your personal SocialNow Operation and Management System brings operations, connections, advertising and sales together, custom where you need it and with local AI where possible.',
     ],
     '/team': [
-      'Find your expert: the people behind SocialNow',
-      'Meet the strategists, developers, designers, ads specialists and finance experts of SocialNow. Real people you know by name. Search, compare and choose your expert.',
+      'SocialNow team: experts in AI, operations and growth',
+      'Meet the small team of experts behind SocialNow and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy.',
     ],
     '/diensten': [
-      'Services and price indications | SocialNow',
-      'Management and operations, personal growth coaching with Marinus, marketing packages, websites and cybersecurity. See what you get and the price indication per service.',
+      'Services: AI in your company and new companies | SocialNow',
+      'Implement AI in your current company, or build a new AI native company with brand, website, advertisements and its own system. Price on request.',
     ],
     '/contact': [
-      'Contact SocialNow: book an introduction in Amsterdam',
-      'Pick your topic and reach the right person straight away: operations, finance, custom OS, growth, websites, cybersecurity or Odoo in Belgium. Amstelstraat 43G, Amsterdam.',
+      'Contact SocialNow: plan a short call about AI',
+      'Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Careers at SocialNow: open roles and partner roles',
@@ -70,24 +72,24 @@ const metadata = {
       'Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.',
     ],
     '/producten': [
-      'SocialNow OS en Connect: software met echte experts | SocialNow',
-      'Twee producten, één geheel. SocialNow OS brengt website, CRM, content en ads samen, en Connect koppelt je aan echte experts. Gratis voor jou en 2 teamleden.',
+      'SocialNow Operation and Management System en Connect',
+      'Je persoonlijke SocialNow Operation and Management System, op maat van je bedrijf met lokale AI waar mogelijk, en Connect voor de juiste specialisten.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, op maat van je bedrijf',
       'Je persoonlijke SocialNow Operation and Management System brengt operations, koppelingen, advertenties en sales samen, met maatwerk waar nodig en lokale AI waar mogelijk.',
     ],
     '/team': [
-      'Vind je expert: de mensen achter SocialNow',
-      'Maak kennis met de strategen, developers, designers, advertentiespecialisten en financiële experts van SocialNow. Echte mensen die je bij naam kent. Zoek en kies zelf.',
+      'Team SocialNow: experts in AI, operations en groei',
+      'Maak kennis met het kleine team van experts achter SocialNow en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.',
     ],
     '/diensten': [
-      'Diensten en prijsindicaties | SocialNow',
-      'Management en operations, persoonlijke groei met Marinus, marketingpakketten, websites en cybersecurity. Zie per dienst wat je krijgt en wat het ongeveer kost.',
+      'Diensten: AI in je bedrijf en nieuwe bedrijven | SocialNow',
+      'AI implementeren in je huidige bedrijf, of een nieuw AI native bedrijf bouwen met merk, website, advertenties en een eigen systeem. Prijs op aanvraag.',
     ],
     '/contact': [
-      'Contact met SocialNow: plan een kennismaking in Amsterdam',
-      'Kies je onderwerp en kom direct bij de juiste persoon: operations, finance, custom OS, groei, websites, cybersecurity of Odoo in België. Amstelstraat 43G, Amsterdam.',
+      'Contact SocialNow: plan een kort gesprek over AI',
+      'Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Werken bij SocialNow: vacatures en partnerrollen',
@@ -124,24 +126,24 @@ const metadata = {
       'Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten und innerhalb von drei Monaten profitabel sind.',
     ],
     '/producten': [
-      'SocialNow OS und Connect: Software mit echten Experten | SocialNow',
-      'Zwei Produkte, ein Ganzes. SocialNow OS vereint Website, CRM, Content und Anzeigen, Connect verbindet dich mit echten Experten. Kostenlos für dich und 2 Teammitglieder.',
+      'SocialNow Operation and Management System und Connect',
+      'Dein persönliches SocialNow Operation and Management System, mit lokaler KI wo möglich, und Connect für die richtigen Spezialisten.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, für dein Unternehmen gebaut',
       'Dein persönliches SocialNow Operation and Management System vereint Abläufe, Verbindungen, Werbung und Vertrieb, mit Maßarbeit wo nötig und lokaler KI wo möglich.',
     ],
     '/team': [
-      'Finde deinen Experten: die Menschen hinter SocialNow',
-      'Lerne die Strategen, Entwickler, Designer, Anzeigenspezialisten und Finanzexperten von SocialNow kennen. Echte Menschen mit Namen. Suche, vergleiche und wähle selbst.',
+      'Team SocialNow: Experten für KI, Betrieb und Wachstum',
+      'Lerne das kleine Expertenteam hinter SocialNow kennen und unsere Partner ETHUX, Attesso, SignalFlow und Komen Consultancy.',
     ],
     '/diensten': [
-      'Leistungen und Preisrichtwerte | SocialNow',
-      'Management und Betrieb, persönliches Wachstumscoaching mit Marinus, Marketingpakete, Websites und Cybersicherheit. Sieh pro Leistung, was du bekommst und was es kostet.',
+      'Leistungen: KI im Unternehmen und neue Firmen | SocialNow',
+      'KI in deinem Unternehmen einführen oder eine neue AI native Firma aufbauen, mit Marke, Website, Werbung und eigenem System. Preis auf Anfrage.',
     ],
     '/contact': [
-      'Kontakt zu SocialNow: Kennenlernen in Amsterdam planen',
-      'Wähle dein Thema und erreiche direkt die richtige Person: Betrieb, Finanzen, individuelles OS, Wachstum, Websites, Cybersicherheit oder Odoo in Belgien. Amstelstraat 43G, Amsterdam.',
+      'Kontakt zu SocialNow: kurzes Gespräch über KI planen',
+      'Hilfe bei KI in deinem Unternehmen oder eine Idee für ein neues? Schreib uns oder plane ein kurzes Gespräch. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Karriere bei SocialNow: offene Stellen und Partnerrollen',
@@ -149,7 +151,7 @@ const metadata = {
     ],
     '/projecten': [
       'Unsere Arbeit: Kundenprojekte und Stimmen | SocialNow',
-      'Websites, Branding, Video und Kampagnen für VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony und weitere. Entdecke die Projekte und lies, was Kunden sagen.',
+      'Websites, Branding, Video und Kampagnen für VASTIQ, kWh Garant, Il Gordo, AZ, Universal und Sony. Entdecke die Projekte und lies, was Kunden sagen.',
     ],
     '/black-friday': [
       'Black Friday Deal: kostenlose Website-Demo und Rebranding | SocialNow',
@@ -178,24 +180,24 @@ const metadata = {
       'Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native, rentables en trois mois.',
     ],
     '/producten': [
-      'SocialNow OS et Connect : logiciel et vrais experts | SocialNow',
-      'Deux produits, un tout. SocialNow OS réunit site web, CRM, contenu et publicité, et Connect vous relie à de vrais experts. Gratuit pour vous et 2 membres d’équipe.',
+      'SocialNow Operation and Management System et Connect',
+      'Votre SocialNow Operation and Management System, conçu pour votre entreprise avec une IA locale si possible, et Connect pour les bons spécialistes.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, conçu pour votre entreprise',
       'Votre SocialNow Operation and Management System personnel réunit opérations, connexions, publicité et ventes, sur mesure si nécessaire et avec une IA locale si possible.',
     ],
     '/team': [
-      'Trouvez votre expert : l’équipe de SocialNow',
-      'Découvrez les stratèges, développeurs, designers, spécialistes publicitaires et experts financiers de SocialNow. De vraies personnes. Cherchez, comparez et choisissez.',
+      'Équipe SocialNow : experts en IA, opérations et croissance',
+      'Découvrez la petite équipe d’experts de SocialNow et nos partenaires ETHUX, Attesso, SignalFlow et Komen Consultancy.',
     ],
     '/diensten': [
-      'Services et indications de prix | SocialNow',
-      'Gestion et opérations, accompagnement de croissance avec Marinus, offres marketing, sites web et cybersécurité. Voyez pour chaque service ce que vous obtenez et son coût.',
+      'Services IA et nouvelles entreprises | SocialNow',
+      'Intégrer l’IA dans votre entreprise, ou créer une entreprise AI native avec marque, site web, publicité et son propre système. Prix sur demande.',
     ],
     '/contact': [
-      'Contacter SocialNow : un premier échange à Amsterdam',
-      'Choisissez votre sujet et joignez directement la bonne personne : opérations, finance, OS sur mesure, croissance, sites web, cybersécurité ou Odoo en Belgique. Amstelstraat 43G, Amsterdam.',
+      'Contacter SocialNow : planifier un court appel sur l’IA',
+      'Besoin d’aide pour l’IA dans votre entreprise, ou une idée d’entreprise ? Écrivez-nous ou planifiez un court appel. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Carrières chez SocialNow : postes et rôles de partenaire',
@@ -203,7 +205,7 @@ const metadata = {
     ],
     '/projecten': [
       'Nos réalisations : projets clients et avis | SocialNow',
-      'Sites web, branding, vidéo et campagnes pour VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony et d’autres. Découvrez les projets et ce que disent les clients.',
+      'Sites web, branding, vidéo et campagnes pour VASTIQ, kWh Garant, Il Gordo, AZ, Universal et Sony. Découvrez les projets et ce que disent les clients.',
     ],
     '/black-friday': [
       'Offre Black Friday : démo de site et rebranding offerts | SocialNow',
@@ -232,24 +234,24 @@ const metadata = {
       'Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native, rentables en tres meses.',
     ],
     '/producten': [
-      'SocialNow OS y Connect: software con expertos reales | SocialNow',
-      'Dos productos, un conjunto. SocialNow OS une web, CRM, contenido y anuncios, y Connect te conecta con expertos reales. Gratis para ti y 2 miembros del equipo.',
+      'SocialNow Operation and Management System y Connect',
+      'Tu SocialNow Operation and Management System personal, hecho para tu empresa con IA local cuando es posible, y Connect para los especialistas adecuados.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, hecho para tu empresa',
       'Tu SocialNow Operation and Management System personal une operaciones, conexiones, publicidad y ventas, a medida donde haga falta y con IA local donde sea posible.',
     ],
     '/team': [
-      'Encuentra a tu experto: el equipo de SocialNow',
-      'Conoce a los estrategas, desarrolladores, diseñadores, especialistas en anuncios y expertos financieros de SocialNow. Personas reales. Busca, compara y elige.',
+      'Equipo SocialNow: expertos en IA, operaciones y crecimiento',
+      'Conoce al pequeño equipo de expertos de SocialNow y a nuestros socios ETHUX, Attesso, SignalFlow y Komen Consultancy.',
     ],
     '/diensten': [
-      'Servicios e indicaciones de precio | SocialNow',
-      'Gestión y operaciones, crecimiento personal con Marinus, paquetes de marketing, webs y ciberseguridad. Mira en cada servicio qué recibes y cuánto cuesta.',
+      'Servicios: IA en tu empresa y nuevas empresas | SocialNow',
+      'Implanta la IA en tu empresa actual o crea una nueva empresa AI native con marca, web, anuncios y su propio sistema. Precio bajo consulta.',
     ],
     '/contact': [
-      'Contacta con SocialNow: reunión inicial en Ámsterdam',
-      'Elige tu tema y habla directamente con la persona adecuada: operaciones, finanzas, OS a medida, crecimiento, webs, ciberseguridad u Odoo en Bélgica. Amstelstraat 43G, Ámsterdam.',
+      'Contacto con SocialNow: agenda una breve llamada sobre IA',
+      '¿Necesitas ayuda con la IA en tu empresa o tienes una idea para una nueva? Escríbenos o agenda una breve llamada. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Trabaja en SocialNow: vacantes y roles de socio',
@@ -286,24 +288,24 @@ const metadata = {
       'Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native, redditizie entro tre mesi.',
     ],
     '/producten': [
-      'SocialNow OS e Connect: software con veri esperti | SocialNow',
-      'Due prodotti, un unico insieme. SocialNow OS riunisce sito, CRM, contenuti e annunci, Connect ti collega a veri esperti. Gratis per te e 2 membri del team.',
+      'SocialNow Operation and Management System e Connect',
+      'Il tuo SocialNow Operation and Management System personale, fatto per la tua azienda con IA locale dove possibile, e Connect per gli specialisti giusti.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, costruito per la tua azienda',
       'Il tuo SocialNow Operation and Management System personale riunisce operazioni, collegamenti, pubblicità e vendite, su misura dove serve e con IA locale dove possibile.',
     ],
     '/team': [
-      'Trova il tuo esperto: le persone di SocialNow',
-      'Conosci strateghi, sviluppatori, designer, specialisti di annunci ed esperti finanziari di SocialNow. Persone vere. Cerca, confronta e scegli il tuo esperto.',
+      'Team SocialNow: esperti di IA, operazioni e crescita',
+      'Conosci il piccolo team di esperti di SocialNow e i nostri partner ETHUX, Attesso, SignalFlow e Komen Consultancy.',
     ],
     '/diensten': [
-      'Servizi e indicazioni di prezzo | SocialNow',
-      'Gestione e operazioni, crescita personale con Marinus, pacchetti marketing, siti web e cybersecurity. Scopri per ogni servizio cosa ottieni e quanto costa.',
+      'Servizi: IA in azienda e nuove aziende | SocialNow',
+      'Introdurre l’IA nella tua azienda attuale o creare una nuova azienda AI native con marchio, sito, pubblicità e un proprio sistema. Prezzo su richiesta.',
     ],
     '/contact': [
-      'Contatta SocialNow: fissa un incontro ad Amsterdam',
-      'Scegli l’argomento e parla subito con la persona giusta: operazioni, finanza, OS su misura, crescita, siti web, cybersecurity o Odoo in Belgio. Amstelstraat 43G, Amsterdam.',
+      'Contatta SocialNow: fissa una breve chiamata sull’IA',
+      'Ti serve aiuto con l’IA nella tua azienda o hai un’idea per una nuova? Scrivici o fissa una breve chiamata. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Lavora con SocialNow: posizioni aperte e ruoli partner',
@@ -340,24 +342,24 @@ const metadata = {
       'Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native, rentáveis em três meses.',
     ],
     '/producten': [
-      'SocialNow OS e Connect: software com especialistas | SocialNow',
-      'Dois produtos, um todo. O SocialNow OS junta website, CRM, conteúdos e anúncios, e o Connect liga-o a especialistas reais. Grátis para si e 2 membros da equipa.',
+      'SocialNow Operation and Management System e Connect',
+      'O seu SocialNow Operation and Management System pessoal, feito para a sua empresa com IA local quando possível, e o Connect para os especialistas certos.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, feito para a sua empresa',
       'O seu SocialNow Operation and Management System pessoal junta operações, ligações, publicidade e vendas, à medida onde precisa e com IA local sempre que possível.',
     ],
     '/team': [
-      'Encontre o seu especialista: a equipa SocialNow',
-      'Conheça os estrategas, programadores, designers, especialistas em anúncios e especialistas financeiros da SocialNow. Pessoas reais. Pesquise, compare e escolha.',
+      'Equipa SocialNow: especialistas em IA e crescimento',
+      'Conheça a pequena equipa de especialistas da SocialNow e os nossos parceiros ETHUX, Attesso, SignalFlow e Komen Consultancy.',
     ],
     '/diensten': [
-      'Serviços e indicações de preço | SocialNow',
-      'Gestão e operações, crescimento pessoal com o Marinus, pacotes de marketing, websites e cibersegurança. Veja por serviço o que recebe e quanto custa.',
+      'Serviços: IA na sua empresa e novas empresas | SocialNow',
+      'Implementar IA na sua empresa atual ou criar uma nova empresa AI native com marca, website, anúncios e sistema próprio. Preço sob consulta.',
     ],
     '/contact': [
-      'Contacte a SocialNow: marque uma reunião em Amesterdão',
-      'Escolha o tema e fale logo com a pessoa certa: operações, finanças, OS à medida, crescimento, websites, cibersegurança ou Odoo na Bélgica. Amstelstraat 43G, Amesterdão.',
+      'Contacte a SocialNow: marque uma breve chamada sobre IA',
+      'Precisa de ajuda com IA na sua empresa ou tem uma ideia para uma nova? Envie uma mensagem ou marque uma breve chamada. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Trabalhar na SocialNow: vagas e funções de parceiro',
@@ -394,24 +396,24 @@ const metadata = {
       'Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native i są rentowne w ciągu trzech miesięcy.',
     ],
     '/producten': [
-      'SocialNow OS i Connect: oprogramowanie z ekspertami | SocialNow',
-      'Dwa produkty, jedna całość. SocialNow OS łączy stronę, CRM, treści i reklamy, a Connect łączy Cię z prawdziwymi ekspertami. Za darmo dla Ciebie i 2 osób z zespołu.',
+      'SocialNow Operation and Management System i Connect',
+      'Twój osobisty SocialNow Operation and Management System, zbudowany dla Twojej firmy z lokalną AI tam, gdzie to możliwe, oraz Connect do specjalistów.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, zbudowany dla Twojej firmy',
       'Twój osobisty SocialNow Operation and Management System łączy operacje, integracje, reklamę i sprzedaż, na miarę tam, gdzie trzeba, i z lokalnym AI, gdzie to możliwe.',
     ],
     '/team': [
-      'Znajdź eksperta: ludzie stojący za SocialNow',
-      'Poznaj strategów, programistów, projektantów, specjalistów od reklam i ekspertów finansowych SocialNow. Prawdziwi ludzie. Szukaj, porównuj i wybieraj sam.',
+      'Zespół SocialNow: eksperci od AI, operacji i wzrostu',
+      'Poznaj mały zespół ekspertów SocialNow i naszych partnerów: ETHUX, Attesso, SignalFlow i Komen Consultancy.',
     ],
     '/diensten': [
-      'Usługi i orientacyjne ceny | SocialNow',
-      'Zarządzanie i operacje, rozwój osobisty z Marinusem, pakiety marketingowe, strony www i cyberbezpieczeństwo. Zobacz, co dostajesz w każdej usłudze i ile to kosztuje.',
+      'Usługi: AI w Twojej firmie i nowe firmy | SocialNow',
+      'Wdrożenie AI w obecnej firmie albo nowa firma AI native z marką, stroną, reklamami i własnym systemem. Cena na zapytanie.',
     ],
     '/contact': [
-      'Kontakt z SocialNow: umów spotkanie w Amsterdamie',
-      'Wybierz temat i od razu trafisz do właściwej osoby: operacje, finanse, OS na miarę, wzrost, strony www, cyberbezpieczeństwo lub Odoo w Belgii. Amstelstraat 43G, Amsterdam.',
+      'Kontakt z SocialNow: umów krótką rozmowę o AI',
+      'Potrzebujesz pomocy z AI w firmie albo masz pomysł na nową? Napisz do nas lub umów krótką rozmowę. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Praca w SocialNow: oferty i role partnerskie',
@@ -448,24 +450,24 @@ const metadata = {
       'Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native, lönsamma inom tre månader.',
     ],
     '/producten': [
-      'SocialNow OS och Connect: programvara med experter | SocialNow',
-      'Två produkter, en helhet. SocialNow OS samlar webbplats, CRM, innehåll och annonser, och Connect kopplar dig till riktiga experter. Gratis för dig och 2 teammedlemmar.',
+      'SocialNow Operation and Management System och Connect',
+      'Ditt personliga SocialNow Operation and Management System, byggt för ditt företag med lokal AI där det går, och Connect för rätt specialister.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, byggt för ditt företag',
       'Ditt personliga SocialNow Operation and Management System samlar verksamhet, kopplingar, annonsering och försäljning, skräddarsytt där det behövs och med lokal AI där det går.',
     ],
     '/team': [
-      'Hitta din expert: människorna bakom SocialNow',
-      'Möt strateger, utvecklare, designers, annonsspecialister och finansexperter på SocialNow. Riktiga människor. Sök, jämför och välj själv.',
+      'Team SocialNow: experter på AI, drift och tillväxt',
+      'Möt det lilla teamet av experter bakom SocialNow och våra partner ETHUX, Attesso, SignalFlow och Komen Consultancy.',
     ],
     '/diensten': [
-      'Tjänster och prisindikationer | SocialNow',
-      'Ledning och verksamhet, personlig tillväxt med Marinus, marknadsföringspaket, webbplatser och cybersäkerhet. Se per tjänst vad du får och vad det kostar.',
+      'Tjänster: AI i ditt företag och nya företag | SocialNow',
+      'Inför AI i ditt nuvarande företag eller bygg ett nytt AI native företag med varumärke, webbplats, annonser och eget system. Pris på förfrågan.',
     ],
     '/contact': [
-      'Kontakta SocialNow: boka ett möte i Amsterdam',
-      'Välj ämne och nå rätt person direkt: verksamhet, ekonomi, skräddarsytt OS, tillväxt, webbplatser, cybersäkerhet eller Odoo i Belgien. Amstelstraat 43G, Amsterdam.',
+      'Kontakta SocialNow: boka ett kort samtal om AI',
+      'Behöver du hjälp med AI i ditt företag eller har du en idé om ett nytt? Skriv till oss eller boka ett kort samtal. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Jobba på SocialNow: lediga tjänster och partnerroller',
@@ -502,24 +504,24 @@ const metadata = {
       'Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native, rentable inden for tre måneder.',
     ],
     '/producten': [
-      'SocialNow OS og Connect: software med eksperter | SocialNow',
-      'To produkter, én helhed. SocialNow OS samler hjemmeside, CRM, indhold og annoncer, og Connect forbinder dig med rigtige eksperter. Gratis for dig og 2 teammedlemmer.',
+      'SocialNow Operation and Management System og Connect',
+      'Dit personlige SocialNow Operation and Management System, bygget til din virksomhed med lokal AI hvor muligt, og Connect til de rette specialister.',
     ],
     '/het-os': [
       'SocialNow Operation and Management System, bygget til din virksomhed',
       'Dit personlige SocialNow Operation and Management System samler drift, forbindelser, annoncering og salg, skræddersyet hvor det er nødvendigt og med lokal AI hvor muligt.',
     ],
     '/team': [
-      'Find din ekspert: menneskene bag SocialNow',
-      'Mød strateger, udviklere, designere, annoncespecialister og økonomieksperter hos SocialNow. Rigtige mennesker. Søg, sammenlign og vælg selv.',
+      'Team SocialNow: eksperter i AI, drift og vækst',
+      'Mød det lille team af eksperter bag SocialNow og vores partnere ETHUX, Attesso, SignalFlow og Komen Consultancy.',
     ],
     '/diensten': [
-      'Ydelser og prisindikationer | SocialNow',
-      'Ledelse og drift, personlig vækst med Marinus, marketingpakker, hjemmesider og cybersikkerhed. Se for hver ydelse, hvad du får, og hvad det koster.',
+      'Ydelser: AI i din virksomhed og nye virksomheder | SocialNow',
+      'Indfør AI i din nuværende virksomhed, eller byg en ny AI native virksomhed med brand, hjemmeside, annoncer og eget system. Pris på forespørgsel.',
     ],
     '/contact': [
-      'Kontakt SocialNow: book et møde i Amsterdam',
-      'Vælg dit emne og kom direkte til den rette person: drift, økonomi, skræddersyet OS, vækst, hjemmesider, cybersikkerhed eller Odoo i Belgien. Amstelstraat 43G, Amsterdam.',
+      'Kontakt SocialNow: book en kort samtale om AI',
+      'Brug for hjælp til AI i din virksomhed, eller har du en idé til en ny? Skriv til os eller book en kort samtale. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
       'Arbejd hos SocialNow: ledige stillinger og partnerroller',
