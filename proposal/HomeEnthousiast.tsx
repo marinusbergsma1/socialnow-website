@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { boekingsPlannerUrl } from "./PlanCall";
 import { AtomiumFoto, TrustedBy, PartnerLogos } from "./HeaderAlgemeen";
+import GoogleScore from "./GoogleScore";
 import "./header-algemeen.css";
 import "./home-enthousiast.css";
 
@@ -56,6 +57,8 @@ export default function HomeEnthousiast() {
           </div>
           {/* 4 november 2026 (Marinus, bij de lege ruimte onder de knoppen): "Hier moeten weer de shopify logo's etc komen." */}
           <PartnerLogos />
+          {/* 3 december 2026 (Marinus): de Google-score onder de logo's, met link naar de reviews op deze pagina. Zie GoogleScore.tsx. */}
+          <GoogleScore />
         </div>
         <AtomiumFoto />
       </div>
