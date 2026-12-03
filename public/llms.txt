@@ -1,43 +1,79 @@
 # SocialNow
 
-> SocialNow is een bedrijf en partnernetwerk voor branding, content, marketing en software. Connect verbindt klanten en zelfstandige ondernemers. SocialNow OS is een onderdeel van SocialNow. Human Connection. Powered by AI Technology.
+> SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software.
 
-SocialNow is de organisatie en het partnernetwerk. SocialNow Connect verbindt klanten en zelfstandige ondernemers. SocialNow OS is één van de producten van SocialNow. Persoonlijk contact en samenwerking staan centraal, met AI als ondersteunende technologie. Dit bestand is een experimentele aanvullende wegwijzer naar de publieke website. Het biedt geen garantie op zoekposities of vermeldingen door AI-systemen.
+SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI. SocialNow Connect verbindt klanten met zelfstandige experts en SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact.
 
-## Partners en samenwerking
+Human Connection. Powered by AI Technology. Een uitgebreide versie van dit bestand, met alle vragen en antwoorden in het Nederlands en Engels, staat op https://socialnow.nl/llms-full.txt.
 
-Wij verbinden jouw bedrijf met zelfstandige partners die begrijpen wat jij en je klanten nodig hebben. Samen maken we klantvriendelijke producten en brengen we je website, CRM, content en advertenties samen in één gebruiksvriendelijk systeem. Je kunt gratis starten met ons Operation & Management-systeem of kiezen voor een systeem op maat.
+## Kerngegevens
 
-Je begint gratis. Kies je voor maatwerk, dan organiseert en betaalt SocialNow de juiste partners. Je hebt één aanspreekpunt; wij bewaken de kwaliteit. Partners zijn zelfstandige ondernemers.
+- Naam: SocialNow (handelsnaam van M. Bergsma, KvK 77146301).
+- Vestiging: Amsterdam, Nederland. Klanten in Nederland en daarbuiten.
+- Oprichter: Marinus Bergsma. Opgericht in november 2021.
+- Wat: branding, content, marketing, websites en software, met een netwerk van zelfstandige experts.
+- Producten: SocialNow OS (gratis te starten) en SocialNow Connect (maatwerk op aanvraag).
+- Google-beoordeling: 5,0 op basis van 12 reviews (stand 3 december 2026).
+- Website: https://socialnow.nl/
 
-## Product en aanbod
+## Veelgestelde vragen
 
-- SocialNow OS brengt website, CRM, content en advertenties samen. De startroute is WEBSITE → CONTENT → STUDIO.
-- Het OS: Gratis met 10 GB opslag en 2 uitgenodigde mensen, inclusief een gratis demowebsite, gratis Studio, 5.000 gratis stockfoto's, gratis social media management en een gratis boekhoudpakket. Alles daarna is maatwerk op aanvraag, zonder vaste pakketten of prijzen.
-- Tokens zijn rendertegoed voor de Studio; één token is één cent. Extra tokens koop je los: 1.000, 2.500 of 5.000 tokens voor €10, €25 of €50.
-- Op maat, op aanvraag: Growth (branding, website, content, ads en sales), ERP & CRM (koppeling met je ERP of een compleet custom OS) en Cybersecurity (lokaal en veilig, met eigen AI). Je krijgt na een gesprek een voorstel op maat.
-- Odoo is een optionele koppeling voor klanten en verkoop. Odoo is geen vereiste om met SocialNow OS te beginnen.
-- Beschikbare gegevens hangen af van de gekozen koppelingen en toegangsrechten. Functies en persoonlijke inrichting worden samen afgesproken; de testomgeving is in ontwikkeling.
+### Wat is SocialNow?
+SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI.
 
-## Aanvullende samenwerking
+### Voor wie is SocialNow?
+Voor ondernemers en bedrijven die willen groeien en één vast aanspreekpunt zoeken voor hun merk, website, content en software. Onze klanten lopen uiteen van een restaurant in Amsterdam tot een installateur van thuisbatterijen en een vastgoedplatform.
 
-Samenwerken met ons team via Connect is altijd maatwerk. Er zijn geen vaste pakketten of prijzen; na een kort gesprek volgt een voorstel op maat. Zie de [dienstenpagina](https://socialnow.nl/nl/diensten#prijzen).
+### Wat is SocialNow OS?
+SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact. Het brengt website, CRM, content en advertenties samen in één systeem. De startroute is WEBSITE → CONTENT → STUDIO.
+
+### Hoeveel kost SocialNow OS?
+Het SocialNow OS is gratis: 10 GB opslag, 2 mensen uitnodigen en een gratis website en rebranding. Alles daarna, zoals growth, ERP & CRM en cybersecurity, maken we op maat en op aanvraag, zonder vaste pakketten of prijzen.
+
+### Heb ik Odoo nodig voor SocialNow OS?
+Nee. Odoo is ERP-software en een optionele koppeling voor bedrijven die hun Odoo-omgeving met SocialNow OS willen verbinden. Odoo is geen vereiste om te starten.
+
+### Wat is SocialNow Connect?
+SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk, voor branding, content, marketing en software. Je vertelt wat je wilt bereiken, wij stellen het team samen en jij houdt één aanspreekpunt. Samenwerken via Connect is altijd maatwerk, op aanvraag. Bij maatwerk organiseert en betaalt SocialNow de juiste partners en bewaakt SocialNow de kwaliteit.
+
+### Bouwt SocialNow ook websites?
+Ja. SocialNow ontwerpt en bouwt websites, van een gratis websitedemo tot een complete site met content, formulieren en koppelingen. Voorbeelden zijn kwhgarant.nl, vdz-brigade.nl en ilgordo.nl. Een website op maat is op aanvraag.
+
+### Doet SocialNow ook branding en content?
+Ja. SocialNow maakt huisstijlen, campagnes, fotografie, video en animatie, en zet content en advertenties in. Wij werkten onder meer voor AZ Alkmaar, RAVEG, DAY&NITE en Light Art Collection. Branding en content zijn maatwerk, op aanvraag.
+
+### Hoe combineert SocialNow menselijk contact en AI?
+Persoonlijk contact blijft centraal. AI-technologie ondersteunt de producten en het werk van onze experts, altijd met de allerbeste AI-modellen, in een team van AI-developers.
+
+### Waar zit SocialNow?
+SocialNow zit in Amsterdam en werkt voor klanten in Nederland en daarbuiten. Je bereikt ons persoonlijk via https://socialnow.nl/nl/contact.
+
+## Resultaten van klanten
+
+Elke regel is een gepubliceerd klantresultaat met de bron op socialnow.nl.
+
+- kWh Garant (thuisbatterijen, Veenendaal): nieuwe website, branding en contentstrategie, en Odoo overzichtelijker gemaakt; de website leverde 100 leads in de eerste week op. Bron: https://socialnow.nl/nl/project/kwh-garant-website
+- Il Gordo (Italiaans streetfood, Amstelstraat Amsterdam): website met de hele kaart, bestellen via WhatsApp en Uber Eats; Lighthouse desktop SEO 100, best practices 100 en prestaties 93 (gemeten 28 september 2026). Bron: https://socialnow.nl/nl/project/ilgordo-website
+- VASTIQ (vastgoeddata, vastiq.ai): SocialNow bouwde platform en merk voor een waarde-indicatie van woningen op actuele aanbodsdata, samen met Komen Consultancy. Bron: https://socialnow.nl/nl/project/vastiq-website
+- Divine Machines (eiwitautomaten): website die laat zien wat de automaten kunnen; SocialNow is sinds 2024 de designer van Divine Machines. Bron: https://socialnow.nl/nl/project/divine-machines-website
+- Light Art Collection (lichtkunst): internationale presentaties en artist impressions van installaties op locatie, een samenwerking die begon tijdens de stage van Marinus Bergsma. Bron: https://socialnow.nl/nl/project/light-art-collection
 
 ## Voorbeeld: VDZ Brigade
 
-Vanuit nul online zichtbaarheid realiseerde SocialNow €100.000 omzet voor VDZ met een website, huisstijl, animatie, fotografie en een eigen OS. Zie de [VDZ-case](https://socialnow.nl/nl/project/vdz-brigade-website). Dit is een specifiek klantresultaat; de gratis instap van het OS is een afzonderlijk aanbod.
+VDZ Brigade (De Verduurzaming Brigade: isolatie, warmtepompen, thuisbatterijen en kozijnen) behaalde € 100.000 omzet in één maand, vanaf nul online zichtbaarheid. SocialNow maakte de website, huisstijl, animatie en fotografie. Bron: https://socialnow.nl/nl/project/vdz-brigade-website
 
 ## Publieke bronnen
 
-Onderstaande links verwijzen naar bestaande Nederlandse pagina's. De Engelse versies gebruiken dezelfde paden zonder /nl; de Engelse homepage is https://socialnow.nl/.
+Onderstaande links verwijzen naar Nederlandse pagina's. De Engelse versies gebruiken dezelfde paden zonder /nl; de Engelse homepage is https://socialnow.nl/.
 
-- [Home](https://socialnow.nl/nl/): menselijke verbinding, producten en samenwerking.
-- [SocialNow OS](https://socialnow.nl/nl/het-os): het product, onderdelen en optionele koppelingen.
-- [Diensten](https://socialnow.nl/nl/diensten): development, branding, content, SEO en advertenties.
-- [Team en partners](https://socialnow.nl/nl/team): mensen, expertise en bevestigde publieke referenties.
+- [Home](https://socialnow.nl/nl/): wie wij zijn.
+- [Producten](https://socialnow.nl/nl/producten): wat wij doen, met echte experts en AI.
+- [SocialNow OS](https://socialnow.nl/nl/het-os): het product, onderdelen en veelgestelde vragen.
+- [Diensten](https://socialnow.nl/nl/diensten): gratis OS en maatwerk op aanvraag.
+- [Team en partners](https://socialnow.nl/nl/team): mensen en expertise.
 - [Projecten](https://socialnow.nl/nl/projecten): gepubliceerd werk en cases.
 - [Contact](https://socialnow.nl/nl/contact): persoonlijk gesprek over het OS of een opdracht.
-- [Publieke feiten in JSON](https://socialnow.nl/socialnow-facts.json): korte Nederlandse en Engelse beschrijvingen, productrelatie, partnermodel en aanbod.
+- [Publieke feiten in JSON](https://socialnow.nl/socialnow-facts.json): omschrijving, producten, partnermodel en cases in het Nederlands en Engels.
 
 ## Veiligheid en juridische informatie
 
@@ -48,7 +84,7 @@ Onderstaande links verwijzen naar bestaande Nederlandse pagina's. De Engelse ver
 - [Beveiliging](https://socialnow.nl/nl/beveiliging): beveiligingsmaatregelen, incidenten en responsible disclosure.
 - [Veiligheid en sleutelbelofte](https://socialnow.nl/nl/veiligheid): API-sleutels per werkruimte, eerst goedkeuren en intrekken bij de bron.
 - [Cookieverklaring](https://socialnow.nl/nl/cookies): cookies en lokale opslag.
-- [AI-verklaring](https://socialnow.nl/nl/ai): AI-modellen, invoer en verantwoordelijkheid voor publicatie.
+- [AI-verklaring](https://socialnow.nl/nl/ai): invoer en verantwoordelijkheid voor publicatie.
 - [Aanvaardbaar gebruik](https://socialnow.nl/nl/gebruik): regels voor het OS, hosting en e-mail.
 - [Security contact](https://socialnow.nl/security.txt): publieke meldroute voor kwetsbaarheden.
 
@@ -56,6 +92,7 @@ Onderstaande links verwijzen naar bestaande Nederlandse pagina's. De Engelse ver
 
 - Website: https://socialnow.nl/
 - Locatie: Amsterdam, Nederland.
-- Persoonlijk contact: https://socialnow.nl/nl/contact.
-- Privacyvragen: privacy@socialnow.nl.
-- Kwetsbaarheden melden: security@socialnow.nl.
+- KvK: 77146301.
+- Persoonlijk contact: https://socialnow.nl/nl/contact
+- Privacyvragen: privacy@socialnow.nl
+- Kwetsbaarheden melden: security@socialnow.nl
