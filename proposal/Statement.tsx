@@ -30,7 +30,7 @@ export function Statement() {
             <div>
               <p className="sn-founder-kop">As founder, I&rsquo;d love to give you a free end to end demo.</p>
               <p className="sn-founder-tekst">The animations show my product. I present it live, anywhere in the world.</p>
-              <p className="sn-founder-naam"><strong>Marinus Bergsma</strong> Founder, SocialNow</p>
+              <p className="sn-founder-naam"><strong>Marinus Bergsma</strong> Founder &amp; CEO, SocialNow</p>
             </div>
           </div>
           <a className="sn-pill sn-founder-knop" href={mailLink("Free end to end demo with Marinus")}><span>Book your free live demo</span><span className="h-button-icon"><ArrowUpRight size={18} aria-hidden="true" /></span></a>

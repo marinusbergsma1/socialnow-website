@@ -15,7 +15,7 @@ const BASE = import.meta.env.BASE_URL;
 
 const founder = {
   name: 'Marinus Bergsma',
-  role: 'Founder & Creative Art Director',
+  role: 'Founder & CEO',
   tag: 'FOUNDER_OS',
   color: '#F7E644',
   image: `${BASE}images/marinus-profiel-blauw.webp`,
