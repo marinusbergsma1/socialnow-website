@@ -34,8 +34,9 @@ function Rij({ beelden, soort }: { beelden: { src: string; alt: string }[]; soor
 // 27 november 2026 (Marinus): "Die moet ook ipv de timer mijn video laten zien. Dus video en daaronder die slider." De countdown en het
 // losse logo zijn weg: de film met de thumbnail als startbeeld (die heeft het logo al). Klik speelt af met geluid, nog een klik pauzeert,
 // en na afloop staat de thumbnail er weer ("Eindig de Nederlandse versie weer gwn op de Thumbnail").
-const FILM = "/video/black-friday/socialnow-black-friday-5x4-nl.mp4";
-const POSTER = "/video/black-friday/socialnow-black-friday-thumbnail.jpg";
+// 3 december 2026 (Marinus): story v43, nieuwe bestandsnaam (geen oude cache).
+const FILM = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
+const POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
 
 export default function BlackFridayBlok() {
   const film = useRef<HTMLVideoElement>(null);
