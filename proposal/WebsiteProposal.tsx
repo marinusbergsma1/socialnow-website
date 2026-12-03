@@ -50,6 +50,7 @@ let projects: typeof import("./projecten").projects = [];
 let allPosts: typeof import("../data/posts").allPosts = [];
 let brandMeta: typeof import("../scripts/brand-meta.mjs").brandMeta | null = null;
 import { MotionProvider } from "./motion";
+import { InAnimatie } from "./InAnimatie";
 import LanguageSwitch from "./LanguageSwitch";
 import { DIENSTEN, DienstenMenu, NAV_LINKS, SecurityLink } from "./Producten";
 import { boekingsPlannerUrl, PlanCallHost } from "./PlanCall";
@@ -297,6 +298,7 @@ function ProposalShell() {
       </header>
       <PlanCallHost />
       <BelApp />
+      <InAnimatie />
       <main id="inhoud" ref={main} tabIndex={-1}>
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: "100vh" }} />}>
         <Routes>
