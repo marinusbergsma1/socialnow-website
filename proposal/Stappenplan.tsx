@@ -51,7 +51,8 @@ export function TeamSlider() {
     <div className="st-wrap st-team-kop">
       <div>
         <p className="st-label"><i />Ons team</p>
-        <h2 id="st-team-kop">De mensen die het werk doen.</h2>
+        {/* 3 december 2026 (Marinus): "The people behind your growth." */}
+        <h2 id="st-team-kop">De mensen achter je groei.</h2>
       </div>
       <Link className="st-link" to="/team">Ontmoet het hele team<ArrowUpRight size={15} aria-hidden="true" /></Link>
     </div>
