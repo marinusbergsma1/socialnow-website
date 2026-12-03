@@ -45,8 +45,8 @@ export default function HomeEnthousiast() {
               "End-to-end · Experts en AI", "Een betrouwbare groeipartner." en "Wij helpen je met management en operations."
               De vaste spatie tussen de laatste twee woorden van elke zin voorkomt een weeswoord; de slotpunten
               staan in de tekst, zodat de vertaling ze groen maakt (sn-title-dot). */}
-          <p className="sn-alg-label"><i />AI IN JE BEDRIJF · AI NATIVE VENTURES</p>
-          <h1 id="sn-blij-kop">Van idee naar een gezond bedrijf.<br />AI native, winstgevend binnen 3 maanden.</h1>
+          <p className="sn-alg-label sn-blij-label"><i />AI IN JE BEDRIJF · AI NATIVE VENTURES</p>
+          <h1 id="sn-blij-kop">Van idee naar een gezond bedrijf.<br />Winstgevend binnen 3 maanden.</h1>
           <p className="sn-alg-uitleg"><strong>Wij helpen je AI te implementeren in je huidige bedrijf en een nieuw bedrijf gezond en schaalbaar op te zetten, vanaf dag één.</strong></p>
           <div className="sn-alg-acties">
             {/* 4 november 2026 (avond, Marinus): "2e knop hier graag blauw maken ook en eerste knop mag zijn website actie". */}

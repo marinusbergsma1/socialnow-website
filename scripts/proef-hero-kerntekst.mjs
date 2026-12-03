@@ -20,13 +20,13 @@ const VERWACHT = {
   nl: {
     route: "/nl/", locale: "nl-NL",
     kicker: "AI IN JE BEDRIJF · AI NATIVE VENTURES",
-    kop: ["Van idee naar een gezond bedrijf.", "AI native, winstgevend binnen 3 maanden."],
+    kop: ["Van idee naar een gezond bedrijf.", "Winstgevend binnen 3 maanden."],
     zin: "Wij helpen je AI te implementeren in je huidige bedrijf en een nieuw bedrijf gezond en schaalbaar op te zetten, vanaf dag één.",
   },
   en: {
     route: "/", locale: "en-GB",
     kicker: "AI IN YOUR COMPANY · AI NATIVE VENTURES",
-    kop: ["From idea to a healthy company.", "AI native, profitable within 3 months."],
+    kop: ["From idea to a healthy company.", "Profitable within 3 months."],
     zin: "We help you implement AI in your current company and set up a new one that is healthy and scalable from day one.",
   },
 };
@@ -44,10 +44,10 @@ eis("BrandConnection noemt in alle tien talen AI native", (bc.match(/AI native/g
 eis("BrandConnection NL: AI in je bedrijf en nieuwe AI native bedrijven", bc.includes("SocialNow helpt je AI in je bedrijf te implementeren en nieuwe bedrijven op te richten die AI native werken."));
 
 // 2. Woordenboeken: kopje, kop en zin in alle negen vertaalde talen, zonder streepjes.
-const BRON = ["AI IN JE BEDRIJF · AI NATIVE VENTURES", "Van idee naar een gezond bedrijf.", "AI native, winstgevend binnen 3 maanden.", VERWACHT.nl.zin];
+const BRON = ["AI IN JE BEDRIJF · AI NATIVE VENTURES", "Van idee naar een gezond bedrijf.", "Winstgevend binnen 3\u00a0maanden.", VERWACHT.nl.zin];
 for (const taal of ["en", "de", "fr", "es", "it", "pt", "pl", "sv", "da"]) {
   const w = JSON.parse(readFileSync(`proposal/i18n/${taal}.json`, "utf8"));
-  eis(`${taal}: kopje, kop en zin vertaald, "AI native" blijft staan, geen streepjes`, BRON.every((k) => typeof w[k] === "string" && !/[—–]/.test(w[k])) && /AI native/.test(w["AI native, winstgevend binnen 3 maanden."] || ""));
+  eis(`${taal}: kopje, kop en zin vertaald, kop zonder "AI native", geen streepjes`, BRON.every((k) => typeof w[k] === "string" && !/[—–]/.test(w[k])) && !/AI native/.test(w["Winstgevend binnen 3\u00a0maanden."] || "AI native"));
 }
 
 if (!existsSync("dist/nl/index.html")) {
@@ -122,7 +122,7 @@ try {
       const ks = kicker && getComputedStyle(kicker), hs = kop && getComputedStyle(kop);
       const vak = (e) => e && e.getBoundingClientRect();
       return {
-        kicker: kicker?.textContent, kickerStip: !!kicker?.querySelector("i"), kickerKleur: ks?.color, kickerFont: ks?.fontFamily,
+        kicker: kicker?.textContent, kickerStip: !!kicker?.querySelector("i"), kickerKleur: ks?.color, kickerFont: ks?.fontFamily, kickerGewicht: ks && +ks.fontWeight,
         kop: kop?.textContent, kopBr: kop ? kop.querySelectorAll("br").length : 0, kopWs: hs && parseFloat(hs.wordSpacing) / parseFloat(hs.fontSize), kopKleur: hs?.color,
         punten: kop ? [...kop.querySelectorAll(".sn-title-dot,.sn-alg-punt")].map((p) => getComputedStyle(p).color) : [],
         sterk: uitleg?.querySelector("strong")?.textContent, uitleg: uitleg?.textContent,
@@ -136,7 +136,7 @@ try {
       };
     });
     const t = `${taal} ${breedte}px`;
-    eis(`${t}: kopje "${v.kicker}" in de oude stijl (grijs, mono, groene stip)`, schoon(r.kicker) === v.kicker && r.kickerStip && r.kickerKleur === "rgb(139, 150, 145)" && /mono/i.test(r.kickerFont || ""));
+    eis(`${t}: kopje "${v.kicker}" in de oude stijl (grijs, mono, groene stip)`, schoon(r.kicker) === v.kicker && r.kickerStip && r.kickerKleur === "rgb(195, 204, 200)" && r.kickerGewicht >= 700 && /mono/i.test(r.kickerFont || ""));
     eis(`${t}: kop "${v.kop.join(" ")}" in twee zinnen, wit, oude woordafstand (nu ${r.kopWs?.toFixed(2)} em)`, schoon(r.kop) === v.kop.join("") && r.kopBr === 1 && r.kopKleur === "rgb(255, 255, 255)" && r.kopWs < 0.1);
     eis(`${t}: slotpunten groen (#25D366)`, r.punten.length === 2 && r.punten.every((c) => c === "rgb(37, 211, 102)"));
     eis(`${t}: vetgedrukte regel is de nieuwe zin, geen "Doelgerichte totaaloplossingen" meer`, schoon(r.sterk) === v.zin && schoon(r.uitleg) === v.zin);

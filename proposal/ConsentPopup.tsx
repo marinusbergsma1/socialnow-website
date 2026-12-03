@@ -227,7 +227,7 @@ export default function ConsentPopup() {
   const s = TEKST[language] || TEKST.en;
   const a = ACTIE[language] || ACTIE.en;
   const kiesLand = (code: string) => {
-    const l = LANDEN.find(x => x.code === code) || LANDEN.find(x => x.code === "GB")!; setLand(l.code); zetCookies(l.code, l.taal); rememberLanguage(l.taal);
+    const l = LANDEN.find(x => x.code === code) || LANDEN.find(x => x.code === "GB")!; setLand(l.code); zetCookies(l.code, l.taal); /* 3 december 2026: landkeuze verandert de taal niet meer, Engels standaard */
     // De taal van de site hangt aan de route; een volledige herlading zet alles (kop, menu, popup) in de nieuwe taal.
     if (l.taal !== language) { const rest = location.pathname.replace(/^\/(nl|de|fr|es|it|pt|pl|sv|da)(?=\/|$)/, ""); window.location.assign(`${languagePrefix(l.taal)}${rest || "/"}${location.search}`); }
   };

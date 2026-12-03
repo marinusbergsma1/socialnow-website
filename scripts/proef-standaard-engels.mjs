@@ -2,7 +2,7 @@
 // Op de gebouwde site (dist/):
 //   1. een browser met locale nl-NL, zonder cookie, op / krijgt Engels en doet geen landopzoeking (geen trace-verzoek)
 //   2. /nl/ blijft Nederlands
-//   3. de taalknop naar Nederlands onthoudt de keuze: een volgend bezoek aan / gaat naar /nl/
+//   3. ook na een keuze voor Nederlands blijft / Engels; Nederlands alleen via /nl/ (Marinus, 3 dec: Engels standaard)
 //   4. een oude cookie sn-taal=nl (kon zonder echte keuze zijn gezet) telt niet: / blijft Engels
 // Gebruik: npm run build && node scripts/proef-standaard-engels.mjs
 //   (DIST=… voor een andere build, CHROMIUM=… voor een andere browser, PLAYWRIGHT_CORE=… voor playwright-core)
@@ -78,7 +78,7 @@ try {
     await Promise.all([page.waitForURL(/\/nl(\/|$)/, { timeout: 8000 }).catch(() => {}), page.locator('.h-language-menu a[lang="nl"]').first().click()]);
     await page.waitForTimeout(1000);
     const na = await bezoek(page, "/");
-    eis("taalknop Nederlands onthouden bij volgend bezoek aan /", na.pad.startsWith("/nl") && na.lang === "nl", `pad ${na.pad}, lang ${na.lang}`);
+    eis("na Nederlands kiezen blijft / gewoon Engels (Engels standaard)", na.pad === "/" && na.lang === "en", `pad ${na.pad}, lang ${na.lang}`);
     await ctx.close();
   }
   // 4. oude cookie sn-taal=nl telt niet als keuze

@@ -63,3 +63,6 @@ html:root .sn-site .sn-blij .sn-alg-keur{margin-top:30px}
 .sn-cta-web:hover .sn-cta-web-beeld .is-een{transform:rotate(3deg) translateY(-6px)}
 .sn-cta-web:hover .sn-cta-web-beeld .is-twee{transform:rotate(-3deg) translateY(4px)}
 @media(prefers-reduced-motion:reduce){.sn-cta-web-beeld img{transition:none}}
+
+/* 3 december 2026 (Marinus): kopje "AI IN JE BEDRIJF · AI NATIVE VENTURES" iets dikker en duidelijker. */
+html:root .sn-site .sn-alg .sn-alg-label.sn-blij-label{font-weight:700;color:#c3ccc8}
