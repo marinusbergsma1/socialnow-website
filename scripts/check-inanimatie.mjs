@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Proef: in-animatie van content. 3 december 2026 (Marinus koos versie "Onthullen"): tekst onthult van links naar
-// rechts met een kleine val, beelden ademen, logo's in de trusted by-balk vallen en veren terug.
+// Proef: in-animatie van content. 3 december 2026: eerst versie "Onthullen" per tekstregel; daarna (Marinus) korter en
+// per sectie als geheel: elke sectie valt 12 px en fadet in, in hoogstens 400 ms, met minimale vertraging.
 // Gebruik: node scripts/check-inanimatie.mjs [--url http://localhost:5191/nl/]   (rood op main vóór de wijziging, groen erna)
 // Met --url loopt een echte browser de homepage af: niets mag na het scrollen verborgen blijven.
 import fs from "node:fs";
@@ -12,11 +12,13 @@ const shell = lees("proposal/WebsiteProposal.tsx");
 const code = lees("proposal/InAnimatie.tsx");
 const css = lees("proposal/in-animatie.css");
 eis(/<InAnimatie \/>/.test(shell), "de site hangt de in-animatie aan de pagina");
-eis(/@keyframes ia-tekst[^}]*mask-position: 100% 0/.test(css), "tekst onthult met een masker van links naar rechts");
-eis(/@keyframes ia-tekst[^}]*translate3d\(0, -8px, 0\)/.test(css), "tekst valt 8 px naar zijn plek");
-eis(/@keyframes ia-beeld[\s\S]*scale\(1\.012\)/.test(css), "beelden ademen in en uit");
-eis(/@keyframes ia-logo[\s\S]*-18px[\s\S]*3px[\s\S]*-1px/.test(css), "logo's vallen, schieten door en veren terug");
-eis(/\.sn-alg-merken img/.test(code), "de trusted by-logo's krijgen de logo-animatie");
+// Daarna (Marinus, 3 december 2026): "is nu iets te traag", en per sectie als geheel in plaats van per tekstregel.
+eis(/@keyframes ia-sectie[^}]*opacity: 0[^}]*translate3d\(0, -12px, 0\)/.test(css), "een sectie valt 12 px en fadet in");
+const duur = +(css.match(/\.ia-sectie\s*\{[^}]*animation-duration:\s*(\d+)ms/) || [])[1];
+eis(duur > 0 && duur <= 400, `animatie kort: hoogstens 400 ms (nu ${duur || "geen"} ms)`);
+const stap = +(code.match(/const STAP = (\d+)/) || [])[1];
+eis(stap > 0 && stap <= 60, `minimale vertraging tussen secties: hoogstens 60 ms (nu ${stap || "geen"} ms)`);
+eis(/const SECTIE = "section,article"/.test(code) && !/ia-tekst|ia-beeld|ia-logo/.test(code + css), "per sectie: geen losse tekstregels, ademende beelden of losse logo's meer");
 eis(/prefers-reduced-motion: reduce/.test(css) && /reduced \|\| paused/.test(code), "minder beweging en pauze zetten alles uit");
 eis(!/ia-schakelaar|glijden/i.test(code + css), "geen proefschakelaar of versie A meer");
 
@@ -28,17 +30,13 @@ if (url) {
     const page = await browser.newPage({ viewport });
     await page.goto(url, { waitUntil: "load", timeout: 90000 });
     await page.waitForTimeout(1500);
-    const logoAnim = await page.evaluate(async () => {
-      window.scrollTo(0, 250);
-      await new Promise((r) => setTimeout(r, 400));
-      return document.querySelectorAll(".sn-alg-merken img.ia-logo").length;
-    });
+    const losse = await page.evaluate(() => document.querySelectorAll(".ia-tekst,.ia-beeld,.ia-logo").length);
     const rest = await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 350) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); }
       await new Promise((r) => setTimeout(r, 3200));
       return [...document.querySelectorAll(".ia-wacht,.ia-in")].filter((x) => x.checkVisibility()).map((x) => x.tagName + "." + x.className);
     });
-    eis(logoAnim > 0, `${naam}: logo's in de trusted by-balk animeren`);
+    eis(losse === 0, `${naam}: geen losse tekst-, beeld- of logo-animaties in de pagina`);
     eis(rest.length === 0, `${naam}: na scrollen blijft niets verborgen${rest.length ? ` (${rest.slice(0, 4).join(", ")})` : ""}`);
     await page.close();
   }

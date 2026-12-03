@@ -5,6 +5,7 @@
 // Daarna (Marinus, 3 december 2026): de opmaak NIET aanpassen. Dus de hero van vóór #303 (tekst links, film rechts,
 // grijs kopje met groene stip, oude kopstijl) en alleen de teksten vervangen; de grijze regel "Doelgerichte
 // totaaloplossingen..." is weg. Rood op main na #303 (gecentreerd), groen op feat/hero-oude-opmaak-20261203.
+// En de in-animatie: per sectie, kort, met de logostrook en de film binnen 1 s in beeld.
 // Daarnaast: geen Fincer meer in de gebouwde site, en het blok "Je vraag brengt ons samen" niet meer over
 // "branding, content, marketing en software" maar over AI in je bedrijf en nieuwe AI native bedrijven.
 // Leest de bouw in dist/, dus eerst npm run build. PLAYWRIGHT_CORE en BROWSER_CHANNEL=chrome zoals de andere proeven.
@@ -75,7 +76,31 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const { chromium } = await import(process.env.PLAYWRIGHT_CORE || "playwright");
 const browser = await chromium.launch({ headless: true, ...(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {}) });
 const schoon = (s) => (s || "").replace(/\s+/g, " ").trim();
+// Effectieve dekking: het element en al zijn ouders samen.
+const dekking = (sel) => { let el = document.querySelector(sel); if (!el) return 0; let o = 1; for (; el; el = el.parentElement) o *= +getComputedStyle(el).opacity; return o; };
+// Welke in-animatieklassen ooit op een element komen, vanaf het eerste moment.
+const volgKlassen = () => {
+  window.__ia = new Set();
+  new MutationObserver((ms) => { for (const m of ms) for (const c of m.target.classList || []) if (c.startsWith("ia-")) window.__ia.add(c); })
+    .observe(document, { attributes: true, attributeFilter: ["class"], subtree: true });
+};
 try {
+  // In-animatie (Marinus, 3 december 2026): "iets te traag", logostrook en film meteen bij het landen, per sectie.
+  for (const [taal, v] of Object.entries(VERWACHT)) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: v.locale });
+    await context.route("**/*", (route) => (new URL(route.request().url()).origin === base ? route.continue() : route.abort()));
+    await context.addInitScript(volgKlassen);
+    const page = await context.newPage();
+    await page.goto(`${base}${v.route}`, { waitUntil: "load" });
+    await page.waitForTimeout(1000);
+    const z = await page.evaluate(([f]) => { const d = eval(f); return { kop: d("#sn-blij-kop"), logos: d(".sn-blij .sn-alg-keur"), film: d(".sn-blij .sn-alg-wrap > :nth-child(2)") }; }, [dekking.toString()]);
+    eis(`${taal}: kop, logostrook en film zichtbaar binnen 1 s na laden (kop ${z.kop.toFixed(2)}, logo's ${z.logos.toFixed(2)}, film ${z.film.toFixed(2)})`, z.kop > 0.99 && z.logos > 0.99 && z.film > 0.99);
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } });
+    await page.waitForTimeout(800);
+    const klassen = await page.evaluate(() => [...window.__ia]);
+    eis(`${taal}: in-animatie per sectie, geen losse tekstregels, beelden of logo's (${klassen.join(", ") || "geen"})`, klassen.includes("ia-sectie") && !klassen.some((c) => /^ia-(tekst|beeld|logo)$/.test(c)));
+    await context.close();
+  }
   for (const [taal, v] of Object.entries(VERWACHT)) for (const breedte of [1440, 375]) {
     const context = await browser.newContext({ viewport: { width: breedte, height: 900 }, locale: v.locale });
     await context.route("**/*", (route) => (new URL(route.request().url()).origin === base ? route.continue() : route.abort()));

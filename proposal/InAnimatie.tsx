@@ -3,24 +3,32 @@ import { useLocation } from "react-router-dom";
 import { useMotion } from "./motion";
 import "./in-animatie.css";
 
-// 3 december 2026 (Marinus): in-animatie van content, gekozen versie "Onthullen". Tekst wordt met een zacht
-// verloopmasker van links naar rechts zichtbaar en zakt 8 px mee; beeld ademt in en uit (97 % → 101 % → 100 %).
-// Na afloop staat er geen transform meer op het element, zodat de glass-warp van tegels blijft werken
-// (zie .scroll-reveal in index.css). Uitzetten per bezoek kan met ?inanimatie=uit.
-const TEKST = "h1,h2,h3,h4,p,blockquote,figcaption,dt,dd,label,[class*='eyebrow'],[class*='kicker'],a[class*='action'],a[class*='button'],a[class*='knop'],button";
-const BEELD = "img,video,picture,canvas,.h-ambient-video";
-// De trusted by-balk scrolt horizontaal maar staat stil: die logo's vallen en veren apart binnen.
-const LOGO = ".sn-alg-merken img";
+// 3 december 2026 (Marinus): in-animatie van content. Eerst versie "Onthullen" per tekstregel en beeld; daarna
+// (Marinus, zelfde dag): "is nu iets te traag", en de logostrook en de film in de hero moeten bij het landen meteen
+// meekomen. Dus nu per SECTIE als geheel: elke sectie valt 12 px en fadet in, in 400 ms, zonder ademend beeld en
+// zonder losse teksten die later binnenkomen. Na afloop staat er geen transform meer op de sectie, zodat sticky
+// blokken en de glass-warp van tegels blijven werken. Uitzetten per bezoek kan met ?inanimatie=uit.
+const SECTIE = "section,article";
 const OVERSLAAN = "[data-geen-inanimatie],[aria-hidden='true'],header,nav,dialog,[role='dialog'],.h-skip";
+const DUUR = 400;     // ms, gelijk aan in-animatie.css
+const STAP = 40;      // ms tussen secties die tegelijk binnenkomen
+const MAX_STAPPEN = 2;
 
-// Lopende banden (teamloop, logobalk) en sliders bewegen al zelf; daar zou elk kaartje los binnen faden.
-function inBeweging(el: Element, main: Element) {
-  for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
-    const s = getComputedStyle(p);
-    if (s.animationName !== "none" && s.animationPlayState === "running" && s.animationIterationCount === "infinite") return true;
-    if (s.overflowX === "auto" || s.overflowX === "scroll") return true;
+// Secties: de buitenste <section>/<article> in main, plus losse blokken direct in main zonder eigen sectie.
+function secties(wortel: ParentNode, main: Element): Element[] {
+  const uit: Element[] = [];
+  const kandidaten = [
+    ...(wortel instanceof Element && wortel.matches(SECTIE) ? [wortel] : []),
+    ...wortel.querySelectorAll(SECTIE),
+    ...[...main.children].filter((c) => !c.matches(SECTIE) && !c.querySelector(SECTIE)),
+  ];
+  for (const el of kandidaten) {
+    if (!main.contains(el) || el === main || el.closest(OVERSLAAN)) continue;
+    const ouder = el.parentElement?.closest(SECTIE);
+    if (ouder && main.contains(ouder)) continue;
+    uit.push(el);
   }
-  return false;
+  return uit;
 }
 
 export function InAnimatie() {
@@ -38,32 +46,26 @@ export function InAnimatie() {
 
     const start = () => {
       wachtFrame = 0;
-      // Wat tegelijk binnenkomt, komt van linksboven naar rechtsonder binnen, 70 ms na elkaar (max. 9 stappen).
-      const rij = wachtrij.splice(0).sort((x, y) => {
-        const a = x.getBoundingClientRect(), b = y.getBoundingClientRect();
-        return Math.abs(a.top - b.top) > 8 ? a.top - b.top : a.left - b.left;
-      });
-      // Logo's tellen apart: na de rest van het scherm, 60 ms na elkaar van links naar rechts.
-      let logoNr = 0;
-      const voorLogo = Math.min(rij.filter((x) => !x.classList.contains("ia-logo")).length, 4) * 70;
+      const rij = wachtrij.splice(0).sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
       rij.forEach((el, i) => {
         const html = el as HTMLElement;
-        const stap = html.classList.contains("ia-logo") ? voorLogo + logoNr++ * 60 : Math.min(i, 9) * 70;
+        const stap = Math.min(i, MAX_STAPPEN) * STAP;
         html.style.setProperty("--ia-vertraging", `${stap}ms`);
         html.classList.remove("ia-wacht");
         html.classList.add("ia-in");
         const klaar = (e: AnimationEvent) => {
           if (e.target !== html) return;
-          html.classList.remove("ia-in", "ia-tekst", "ia-beeld", "ia-logo");
+          html.classList.remove("ia-in", "ia-sectie");
           html.style.removeProperty("--ia-vertraging");
           html.removeEventListener("animationend", klaar);
         };
         html.addEventListener("animationend", klaar);
         // Vangnet: als een eigen regel van het blok onze animatie overschrijft, blijft er niets achter.
-        window.setTimeout(() => klaar({ target: html } as unknown as AnimationEvent), 2600 + stap);
+        window.setTimeout(() => klaar({ target: html } as unknown as AnimationEvent), DUUR + stap + 200);
       });
     };
 
+    // Drempel 0: ook een sectie hoger dan het scherm komt binnen zodra haar bovenkant in beeld is.
     const kijker = new IntersectionObserver((items) => {
       for (const item of items) {
         if (!item.isIntersecting) continue;
@@ -71,33 +73,27 @@ export function InAnimatie() {
         wachtrij.push(item.target);
       }
       if (wachtrij.length && !wachtFrame) wachtFrame = window.setTimeout(start, 16);
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px -6% 0px" });
 
     const voegToe = (wortel: ParentNode) => {
-      wortel.querySelectorAll(`${TEKST},${BEELD}`).forEach((el) => {
-        if (gezien.has(el) || el.closest(OVERSLAAN)) return;
-        // Alleen het buitenste doel animeert: een link in een alinea of een logo in een knop gaat mee met zijn ouder.
-        const ouder = el.parentElement?.closest(`${TEKST},${BEELD}`);
-        if (ouder && main.contains(ouder) && !ouder.closest(OVERSLAAN)) return;
+      for (const el of secties(wortel, main)) {
+        if (gezien.has(el)) continue;
         const stijl = getComputedStyle(el);
-        if (stijl.position === "fixed" || stijl.display === "none") return;
-        const logo = el.matches(LOGO);
-        if (stijl.animationName !== "none" || (!logo && inBeweging(el, main))) return;
-        // Naast het scherm (sliders met een transform): die schuiven zelf binnen.
+        if (stijl.position === "fixed" || stijl.display === "none" || stijl.animationName !== "none") continue;
         const r = el.getBoundingClientRect();
-        if (r.right < 0 || r.left > window.innerWidth || r.width < 2 || r.height < 2) return;
+        if (r.width < 2 || r.height < 2) continue;
         gezien.add(el);
-        el.classList.add("ia-wacht", logo ? "ia-logo" : el.matches(BEELD) ? "ia-beeld" : "ia-tekst");
-        // Wat al in beeld staat start meteen: geen lege hero terwijl de pagina nog laadt.
+        el.classList.add("ia-wacht", "ia-sectie");
+        // Wat al in beeld staat start meteen: de hero met kop, knoppen, logostrook en film komt in één keer binnen.
         if (r.top < window.innerHeight * 0.94 && r.bottom > 0) wachtrij.push(el);
         else kijker.observe(el);
-      });
+      }
       if (wachtrij.length) { if (wachtFrame) window.clearTimeout(wachtFrame); start(); }
     };
     voegToe(main);
-    // De homepage laadt onder de vouw later bij (proposal/later.tsx); nieuwe blokken krijgen dezelfde behandeling.
+    // De homepage laadt onder de vouw later bij (proposal/later.tsx); nieuwe secties krijgen dezelfde behandeling.
     const wacht = new MutationObserver((wijzigingen) => {
-      for (const w of wijzigingen) w.addedNodes.forEach((n) => { if (n instanceof Element) voegToe(n.parentNode ?? n); });
+      for (const w of wijzigingen) w.addedNodes.forEach((n) => { if (n instanceof Element) voegToe(n); });
     });
     wacht.observe(main, { childList: true, subtree: true });
 
@@ -106,7 +102,7 @@ export function InAnimatie() {
       wacht.disconnect();
       if (wachtFrame) window.clearTimeout(wachtFrame);
       main.querySelectorAll(".ia-wacht,.ia-in").forEach((el) => {
-        el.classList.remove("ia-wacht", "ia-in", "ia-tekst", "ia-beeld", "ia-logo");
+        el.classList.remove("ia-wacht", "ia-in", "ia-sectie");
         (el as HTMLElement).style.removeProperty("--ia-vertraging");
       });
       delete document.documentElement.dataset.inanimatie;
