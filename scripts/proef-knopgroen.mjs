@@ -48,7 +48,7 @@ const meet = () => {
 
 for (const route of ROUTES) for (const breedte of BREEDTES) {
   const ctx = await browser.newContext({ viewport: { width: breedte, height: 900 } });
-  await ctx.addCookies([{ name: "sn-taal", value: route.startsWith("/de/") ? "de" : route === "/" ? "en" : "nl", url: base }]);
+  await ctx.addCookies([{ name: "sn-taal-keuze", value: route.startsWith("/de/") ? "de" : route === "/" ? "en" : "nl", url: base }]);
   const page = await ctx.newPage();
   await page.goto(base + route, { waitUntil: "load" }); await page.waitForTimeout(800);
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });

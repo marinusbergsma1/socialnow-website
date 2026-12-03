@@ -17,7 +17,7 @@ try {
     const prefix = language === "en" ? "" : `/${language}`;
     for (const width of [1440, 390]) {
       const context = await browser.newContext({ viewport: { width, height: 1000 }, reducedMotion: "reduce" });
-      await context.addCookies([{ name: "sn-taal", value: language, url: base }]);
+      await context.addCookies([{ name: "sn-taal-keuze", value: language, url: base }]);
       // Geen externe API's, accounts of klantgegevens tijdens deze UI-proef.
       await context.route("**/*", route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
       const page = await context.newPage();

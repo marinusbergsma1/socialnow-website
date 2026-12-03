@@ -74,7 +74,7 @@ def na_laden(pg):
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context()
-    ctx.add_cookies([{"name": "sn-taal", "value": "en", "url": BASE}])
+    ctx.add_cookies([{"name": "sn-taal-keuze", "value": "en", "url": BASE}])
     ctx.route(BUITEN, lambda r: r.abort())
     pg = ctx.new_page()
     for taal in TALEN:
@@ -91,9 +91,9 @@ with sync_playwright() as p:
             if not eigen and lc.rstrip("/") == sc.rstrip("/"):
                 fouten.append(f"{taal or '/en'}{route}: canonical blijft {lc}")
 
-    # Taal via cookie: /prijzen met sn-taal=nl wordt /nl/prijzen zonder herladen; de Engelse html-meta mag niet blijven.
+    # Taal via cookie: /prijzen met sn-taal-keuze=nl wordt /nl/prijzen zonder herladen; de Engelse html-meta mag niet blijven.
     ctx2 = b.new_context()
-    ctx2.add_cookies([{"name": "sn-taal", "value": "nl", "url": BASE}])
+    ctx2.add_cookies([{"name": "sn-taal-keuze", "value": "nl", "url": BASE}])
     ctx2.route(BUITEN, lambda r: r.abort())
     pg2 = ctx2.new_page()
     en_t, en_d, _ = statisch(BASE + "/prijzen")

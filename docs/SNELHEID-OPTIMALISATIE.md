@@ -22,7 +22,7 @@ proef `scripts/proef-bundel.mjs`). Regels voor wie eraan werkt:
 | Teksten | gewoon in `proposal/i18n/*.json`; `scripts/woordenboek-split.mjs` zet zinnen van het eerste script in de kern en de rest per taal in een later bestand |
 | Renderen in Node (controles, prerender) | eerst `await (await server.ssrLoadModule("/proposal/later.tsx")).allesVooraf()`, dan `renderToStaticMarkup`; `OnderDeVouw` rendert in Node meteen |
 | Lettertypes | TT Norms als woff2 zonder Cyrillisch, glyphs, kerning en morx gelijk aan de OTF (`python3 scripts/lettertypes-subset.py`); Bold laadt vooraf via `index.html` |
-| Taal bij eerste bezoek | `index.html` start de landvraag al tijdens het laden van het script (`window.__snLand`, `proposal/i18n/detect.ts`) |
+| Taal bij eerste bezoek | Sinds 3 december 2026 geen landvraag meer: standaard Engels, alleen pad of zelf gekozen taal (`proposal/i18n/detect.ts`) |
 | Na een publicatie | een ontbrekend later bestand herlaadt de pagina één keer; lukt het dan nog niet, dan blijft alleen dat blok leeg |
 
 ---
