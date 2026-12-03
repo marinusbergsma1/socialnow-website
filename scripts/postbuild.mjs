@@ -335,6 +335,9 @@ for (const post of posts) {
 }
 
 copyFileSync('dist/index.html', 'dist/404.html');
+// /book is dezelfde afspraakpagina als /afspraak (Vercel herschrijft, GitHub Pages heeft een eigen kopie nodig).
+mkdirSync('dist/book', { recursive: true });
+copyFileSync('dist/afspraak/index.html', 'dist/book/index.html');
 
 // Oude previewlinks blijven bereikbaar met dezelfde gekozen Signature-stijl.
 // De preview blijft noindex; de hoofdwebsite is nu Signature.

@@ -67,7 +67,7 @@ const kop = pagina.slice(0, pagina.indexOf("</head>"));
 eis(/<script>[^<]*fetch\('\/api\/afspraak'\)[^<]*<\/script>/.test(kop) && /ticket/.test(kop.match(/<script>[^<]*fetch\('\/api\/afspraak'\)[^<]*<\/script>/)?.[0] || ""),
   "pagina start het ophalen in de kop, behalve bij een persoonlijke uitnodiging");
 eis(/function loadSlots\(message = '', vers = false\)/.test(pagina), "loadSlots kent een verse variant");
-eis(/loadSlots\('Dit moment is niet meer beschikbaar[^']*', true\)/.test(pagina), "na bezet of verlopen haalt de pagina verse tijden op");
+eis(/loadSlots\('(Dit moment is niet meer beschikbaar[^']*|bezet)', true\)/.test(pagina), "na bezet of verlopen haalt de pagina verse tijden op");
 eis(/refresh\.addEventListener\('click', \(\) => loadSlots\('', true\)\)/.test(pagina), "knop Opnieuw proberen haalt verse tijden op");
 
 // 5. De site warmt de tijden op zodra iemand naar een afspraaklink beweegt.

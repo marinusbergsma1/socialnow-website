@@ -88,7 +88,7 @@
   ],
   "rewrites": [
     { "source": "/afspraak", "destination": "/afspraak/index.html" },
-    { "source": "/book", "destination": "/book/index.html" }
+    { "source": "/book", "destination": "/afspraak/index.html" }
   ],
   "functions": {
     "api/check-rapport.js": {

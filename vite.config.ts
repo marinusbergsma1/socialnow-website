@@ -9,7 +9,8 @@ function koppelAfspraak({ middlewares }: { middlewares: import("vite").Connect.S
   middlewares.use((req, _res, next) => {
     const url = req.url ?? "";
     const pagina = /^\/(afspraak|book)\/?(?=\?|$)/.exec(url);
-    if (pagina) req.url = url.replace(pagina[0], `/${pagina[1]}/index.html`);
+    // /book en /afspraak zijn dezelfde pagina (Engels standaard, Nederlands via ?lang=nl).
+    if (pagina) req.url = url.replace(pagina[0], "/afspraak/index.html");
     next();
   });
 }
