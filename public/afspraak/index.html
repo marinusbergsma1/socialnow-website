@@ -1,13 +1,35 @@
 <!doctype html>
-<html lang="nl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plan een kennismaking met Marinus | SocialNow</title>
-<meta name="referrer" content="no-referrer">
-<link rel="alternate" hreflang="nl" href="https://socialnow.nl/afspraak">
+<title>Book an introduction call with Marinus | SocialNow</title>
+<meta name="description" content="Pick a time that suits you for a 30-minute introduction call with Marinus Bergsma of SocialNow, on Google Meet.">
 <link rel="alternate" hreflang="en" href="https://socialnow.nl/book">
-<script>if(!/[?&]ticket=/.test(location.search))window.vroegeTijden=fetch('/api/afspraak').then(r=>r.ok?r.json():Promise.reject()).catch(()=>null)</script>
+<link rel="alternate" hreflang="nl" href="https://socialnow.nl/afspraak?lang=nl">
+<link rel="alternate" hreflang="x-default" href="https://socialnow.nl/book">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<script>
+// Zo vroeg mogelijk (3 dec 2026): taal kiezen, vastleggen hoe de bezoeker binnenkwam, en de vrije tijden al ophalen.
+// Engels is standaard; Nederlands alleen via ?lang=nl of de taalknop. Herkomst blijft alleen in het geheugen van de pagina.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var kort = function (waarde, max) { return String(waarde || '').slice(0, max); };
+  if (q.get('lang') === 'nl') document.documentElement.lang = 'nl';
+  var landing = new URL(location.href);
+  landing.searchParams.delete('ticket');
+  window.herkomst = {
+    referrer: kort(document.referrer, 500),
+    landingPage: kort(landing.href, 500),
+    utmSource: kort(q.get('utm_source'), 100),
+    utmMedium: kort(q.get('utm_medium'), 100),
+    utmCampaign: kort(q.get('utm_campaign'), 100),
+    bron: kort(q.get('bron'), 50),
+  };
+  if (!q.has('ticket')) window.vroegeTijden = fetch('/api/afspraak').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).catch(function () { return null; });
+})();
+</script>
 <style>
 :root{color-scheme:light;--ink:#172c40;--muted:#506278;--accent:#1760cc;--line:#dce4ed;--pale:#edf5ff}
 *{box-sizing:border-box}
@@ -29,6 +51,7 @@ h1{font-size:29px;line-height:1.15;letter-spacing:0;margin:7px 0 18px}
 .contact a{width:fit-content;color:var(--accent);text-underline-offset:3px}
 .intro{color:var(--muted);font-size:14px;margin:17px 0 0}
 .language{display:inline-block;margin:13px 0 0;color:var(--muted);font-size:13px;text-underline-offset:3px}
+.zone-note{margin:9px 0 0;color:var(--muted);font-size:12px;text-wrap:balance}
 .booking-panel{position:relative;padding:28px 26px;min-width:0}
 .booking-progress{display:none;position:absolute;inset:0 auto auto 0;width:66.6667%;height:1px;background:#168a42;pointer-events:none}
 .booking-panel:has(#booking:not([hidden]) #guest-step:not([hidden])) .booking-progress{display:block}
@@ -114,14 +137,10 @@ body:has(#done:not([hidden])) header .intro{display:none}
 
 .confetti{position:absolute;z-index:0;inset:0;pointer-events:none}
 .confetti i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--height);border-radius:var(--radius);background:var(--color);opacity:0}
+.options .waiting{min-height:41px;border-radius:5px;background:#edf2f7}
 .calendar .unavailable{text-decoration:line-through;text-decoration-color:#8493a5}
-.calendar-skeleton{margin-top:14px}
-.calendar-skeleton .calendar span{display:block;aspect-ratio:1;border-radius:50%;margin:5px;background:#edf2f7}
-.calendar-skeleton .option{border-color:transparent;background:#edf2f7}
-.calendar-skeleton .monthbar span{height:13px;width:45%;border-radius:6px;background:#edf2f7;margin:9px auto}
-.calendar-skeleton .options{margin-top:31px}
 @media(prefers-reduced-motion:no-preference){
-  .calendar button,.calendar-skeleton .calendar span{animation:slot-arrival .32s ease-out var(--enter,0ms) both}
+  .calendar button{animation:slot-arrival .32s ease-out var(--enter,0ms) both}
   .options .option{animation:slot-arrival .3s ease-out var(--enter,0ms) both}
   #guest-step > :is(.guest-welcome, h2, .step-summary, .details, .controls){
     animation:guest-arrival .52s cubic-bezier(.22,.7,.3,1) var(--guest-delay,0ms) backwards
@@ -170,103 +189,100 @@ body:has(#done:not([hidden])) header .intro{display:none}
 <div class="confetti" aria-hidden="true"></div>
 <main>
   <header>
-    <img class="portrait" src="/images/klein/marinus-profiel-blauw-320.webp" alt="Marinus Bergsma" width="116" height="116">
+    <img class="portrait" src="/images/klein/marinus-profiel-blauw-320.webp" alt="Marinus Bergsma" width="116" height="116" fetchpriority="high">
     <p class="kicker">Marinus Bergsma · SocialNow</p>
-    <h1>Kennismaking</h1>
+    <h1 data-t="kop">Introduction call</h1>
     <p class="meta">
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>30 minuten</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="duur">30 minutes</span></span>
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Google Meet</span>
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Nederlandse tijd</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="zone-label">Your local time</span></span>
     </p>
     <address class="contact">
       <a href="mailto:info@socialnow.nl">info@socialnow.nl</a>
-      <a href="tel:+31637404577">06 37 40 45 77</a>
+      <a href="tel:+31637404577" data-t="telefoon">+31 6 37 40 45 77</a>
     </address>
-    <p class="intro">U ontvangt de agenda-uitnodiging met Meet-link per e-mail.</p>
-    <a class="language" href="/book" hreflang="en" lang="en">English</a>
+    <p class="intro" data-t="intro">You'll get a calendar invite with the Google Meet link by email.</p>
+    <a class="language" href="?lang=nl" hreflang="nl" lang="nl">Nederlands</a>
   </header>
   <div class="booking-panel">
   <div class="booking-progress" aria-hidden="true"></div>
-  <form id="booking" autocomplete="on">
+  <form id="booking" autocomplete="on" aria-busy="true">
     <input type="hidden" name="token">
     <div id="date-step">
-    <h2 id="date-title" tabindex="-1">Datum en tijd</h2>
-    <div class="schedule calendar-skeleton" id="calendar-skeleton" aria-hidden="true">
-      <div><div class="monthbar"><span></span></div><div class="calendar"></div></div>
-      <div class="options"><div class="option"></div><div class="option"></div><div class="option"></div></div>
-    </div>
-    <fieldset id="schedule" hidden>
+    <h2 id="date-title" tabindex="-1" data-t="datumTijd">Date and time</h2>
+    <fieldset id="schedule">
       <div class="schedule">
         <div>
           <div class="monthbar">
-            <button id="previous" type="button" aria-label="Vorige maand">‹</button>
+            <button id="previous" type="button" aria-label="Previous month" data-t-aria="vorige">‹</button>
             <strong id="month-label"></strong>
-            <button id="next" type="button" aria-label="Volgende maand">›</button>
+            <button id="next" type="button" aria-label="Next month" data-t-aria="volgende">›</button>
           </div>
-          <div id="calendar" class="calendar" aria-label="Beschikbare datums"></div>
+          <div id="calendar" class="calendar" aria-label="Available dates" data-t-aria="beschikbaar"></div>
         </div>
         <div>
           <p id="selected-day" class="time-heading" aria-live="polite"></p>
           <div class="options" id="options" aria-labelledby="selected-day"></div>
+          <p class="zone-note" id="zone-note"></p>
         </div>
       </div>
     </fieldset>
     <div class="controls">
-      <button id="refresh" class="secondary" type="button" hidden>Opnieuw proberen</button>
+      <button id="refresh" class="secondary" type="button" hidden data-t="opnieuw">Try again</button>
     </div>
     </div>
     <fieldset id="guest-step" hidden disabled>
-      <p class="guest-welcome">Ik kijk ernaar uit!</p>
-      <h2 id="guest-title" tabindex="-1">Wat zijn uw gegevens?</h2>
+      <p class="guest-welcome" data-t="welkom">Looking forward to it!</p>
+      <h2 id="guest-title" tabindex="-1" data-t="gegevens">Your details</h2>
       <p id="step-summary" class="step-summary"></p>
       <div class="details">
-        <label>Voornaam <input name="firstName" required autocomplete="section-booking given-name" maxlength="100"></label>
-        <label>Achternaam <input name="lastName" required autocomplete="section-booking family-name" maxlength="100"></label>
-        <label class="wide">E-mailadres <input name="email" type="email" required autocomplete="section-booking email" maxlength="254"></label>
-        <label class="wide">Bedrijf <input name="company" required autocomplete="section-booking organization" maxlength="100"></label>
-        <label class="wide"><span>Opmerking of vraag <small>(optioneel)</small></span><textarea name="note" maxlength="500" rows="3"></textarea></label>
+        <label><span data-t="voornaam">First name</span> <input name="firstName" required autocomplete="section-booking given-name" maxlength="100"></label>
+        <label><span data-t="achternaam">Last name</span> <input name="lastName" required autocomplete="section-booking family-name" maxlength="100"></label>
+        <label class="wide"><span data-t="email">Email</span> <input name="email" type="email" required autocomplete="section-booking email" maxlength="254"></label>
+        <label class="wide"><span data-t="bedrijf">Company</span> <input name="company" required autocomplete="section-booking organization" maxlength="100"></label>
+        <label class="wide"><span><span data-t="opmerking">Anything you'd like to discuss?</span> <small data-t="optioneel">(optional)</small></span><textarea name="note" maxlength="500" rows="3"></textarea></label>
       </div>
       <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
       <div class="controls">
-        <button id="back" class="secondary" type="button">Terug</button>
-        <button id="submit" type="submit">Afspraak plannen</button>
+        <button id="back" class="secondary" type="button" data-t="terug">Back</button>
+        <button id="submit" type="submit" data-t="boek">Book the call</button>
       </div>
     </fieldset>
   </form>
   <p id="status" role="status" aria-live="polite"></p>
-  <section id="done" tabindex="-1" aria-label="Afspraakbevestiging" hidden>
-    <a class="website-shortcut" href="https://socialnow.nl/nl/" target="_blank" rel="noopener">Bezoek onze website <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></a>
+  <section id="done" tabindex="-1" aria-label="Booking confirmation" data-t-aria="bevestiging" hidden>
+    <a class="website-shortcut" href="https://socialnow.nl/" target="_blank" rel="noopener"><span data-t="website">Visit our website</span> <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></a>
     <div class="confirmation-body">
-      <img class="confirmation-logo" src="/images/socialnow-v6-zwart.webp" alt="SocialNow" width="720" height="132">
+      <img class="confirmation-logo" src="/images/socialnow-v6-zwart.webp" alt="SocialNow" width="720" height="132" loading="lazy">
       <div class="booking-card">
         <p id="booked-date"></p>
-        <dl class="booking-details" aria-label="Afspraakgegevens">
-          <div><dt>Tijd</dt><dd id="booked-time"></dd></div>
-          <div><dt>Gesprek</dt><dd>Kennismaking met Marinus Bergsma</dd></div>
-          <div><dt>Locatie</dt><dd><span id="location-label">Google Meet</span><a id="meeting" target="_blank" rel="noopener noreferrer" hidden>Google Meet openen</a></dd></div>
-          <div id="meeting-code-row" hidden><dt>Meet-code</dt><dd><code id="meeting-code"></code></dd></div>
+        <dl class="booking-details" aria-label="Booking details" data-t-aria="details">
+          <div><dt data-t="tijd">Time</dt><dd id="booked-time"></dd></div>
+          <div><dt data-t="gesprek">Call</dt><dd data-t="gesprekMet">Introduction call with Marinus Bergsma</dd></div>
+          <div><dt data-t="locatie">Where</dt><dd><span id="location-label">Google Meet</span><a id="meeting" target="_blank" rel="noopener noreferrer" hidden data-t="meetOpenen">Join Google Meet</a></dd></div>
+          <div id="meeting-code-row" hidden><dt data-t="meetCode">Meet code</dt><dd><code id="meeting-code"></code></dd></div>
         </dl>
       </div>
-      <p id="invite-status">We kijken ernaar uit!</p>
+      <p id="invite-status" data-t="uitnodiging">The invite is on its way to your inbox. Speak soon!</p>
             <div class="actions">
               <div class="calendar-action-group">
-                <a class="site" id="calendar-direct" hidden>Zet in je agenda</a>
+                <a class="site" id="calendar-direct" hidden data-t="agenda">Add to calendar</a>
                 <details class="calendar-action">
-                  <summary class="site"><span class="calendar-label">Zet in je agenda</span> <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></summary>
+                  <summary class="site"><span class="calendar-label" data-t="agenda">Add to calendar</span> <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg></summary>
                   <div class="calendar-drawer">
                     <div class="calendar-drawer-content">
                       <div class="calendar-services">
-                        <a id="calendar-google" target="_blank" rel="noopener">Google Agenda</a>
+                        <a id="calendar-google" target="_blank" rel="noopener" data-t="google">Google Calendar</a>
                         <a id="calendar-outlook" target="_blank" rel="noopener">Outlook</a>
-                        <a id="calendar-ics" download="socialnow-kennismaking.ics">Apple Agenda / .ics</a>
+                        <a id="calendar-ics" download="socialnow-introduction-call.ics" data-t="apple">Apple Calendar / .ics</a>
                       </div>
                     </div>
                   </div>
                 </details>
               </div>
-              <a class="site whatsapp" href="https://wa.me/31637404577" target="_blank" rel="noopener" aria-label="Even appen via WhatsApp">
+              <a class="site whatsapp" href="https://wa.me/31637404577" target="_blank" rel="noopener" aria-label="Message us on WhatsApp" data-t-aria="whatsappLabel">
                 <img class="whatsapp-icon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYwIiBoZWlnaHQ9IjM2MiIgdmlld0JveD0iMCAwIDM2MCAzNjIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzA3LjU0NiA1Mi41NjU1QzI3My43MDkgMTguNjg1IDIyOC43MDYgMC4wMTcxODk1IDE4MC43NTYgMEM4MS45NTEgMCAxLjUzODQ2IDgwLjQwNCAxLjUwNDA4IDE3OS4yMzVDMS40ODY4OSAyMTAuODI5IDkuNzQ2NDYgMjQxLjY2NyAyNS40MzE5IDI2OC44NDRMMCAzNjEuNzM2TDk1LjAyMzYgMzM2LjgxMUMxMjEuMjAzIDM1MS4wOTYgMTUwLjY4MyAzNTguNjE2IDE4MC42NzkgMzU4LjYyNUgxODAuNzU2QzI3OS41NDQgMzU4LjYyNSAzNTkuOTY2IDI3OC4yMTIgMzYwIDE3OS4zODFDMzYwLjAxNyAxMzEuNDgzIDM0MS4zOTIgODYuNDU0NyAzMDcuNTQ2IDUyLjU3NDFWNTIuNTY1NVpNMTgwLjc1NiAzMjguMzU0SDE4MC42OTZDMTUzLjk2NiAzMjguMzQ2IDEyNy43NDQgMzIxLjE2IDEwNC44NjUgMzA3LjU4OUw5OS40MjQyIDMwNC4zNThMNDMuMDM0IDMxOS4xNDlMNTguMDgzNCAyNjQuMTY4TDU0LjU0MjMgMjU4LjUzQzM5LjYzMDQgMjM0LjgwOSAzMS43NDkgMjA3LjM5MSAzMS43NjYyIDE3OS4yNDRDMzEuODAwNiA5Ny4xMDM2IDk4LjYzMzQgMzAuMjcwNyAxODAuODE3IDMwLjI3MDdDMjIwLjYxIDMwLjI4NzkgMjU4LjAxNSA0NS44MDE1IDI4Ni4xNDUgNzMuOTY2NUMzMTQuMjc2IDEwMi4xMjMgMzI5Ljc1NSAxMzkuNTYyIDMyOS43MzggMTc5LjM2NEMzMjkuNzAzIDI2MS41MTMgMjYyLjg3MSAzMjguMzQ2IDE4MC43NTYgMzI4LjM0NlYzMjguMzU0Wk0yNjIuNDc1IDIxNi43NzdDMjU3Ljk5NyAyMTQuNTM0IDIzNS45NzggMjAzLjcwNCAyMzEuODY5IDIwMi4yMDlDMjI3Ljc2MSAyMDAuNzEzIDIyNC43NzkgMTk5Ljk2NiAyMjEuNzk2IDIwNC40NTJDMjE4LjgxNCAyMDguOTM5IDIxMC4yMjggMjE5LjAyOSAyMDcuNjE1IDIyMi4wMTFDMjA1LjAwMiAyMjUuMDAyIDIwMi4zODkgMjI1LjM3MiAxOTcuOTExIDIyMy4xMjhDMTkzLjQzNCAyMjAuODg1IDE3OS4wMDMgMjE2LjE1OCAxNjEuODkxIDIwMC45MDJDMTQ4LjU3OCAxODkuMDI0IDEzOS41ODcgMTc0LjM2MiAxMzYuOTc1IDE2OS44NzVDMTM0LjM2MiAxNjUuMzg5IDEzNi43IDE2Mi45NjUgMTM4LjkzNCAxNjAuNzM5QzE0MC45NDUgMTU4LjcyOCAxNDMuNDEyIDE1NS41MDUgMTQ1LjY1NSAxNTIuODkyQzE0Ny44OTkgMTUwLjI3OSAxNDguNjM4IDE0OC40MDYgMTUwLjEzMyAxNDUuNDIzQzE1MS42MjkgMTQyLjQzMiAxNTAuODgxIDEzOS44MiAxNDkuNzY0IDEzNy41NzZDMTQ4LjY0NiAxMzUuMzMzIDEzOS42OTEgMTEzLjI4NyAxMzUuOTUyIDEwNC4zMjNDMTMyLjMxNiA5NS41OTA5IDEyOC42MjEgOTYuNzc3IDEyNS44NzkgOTYuNjMwOUMxMjMuMjY2IDk2LjUwMTkgMTIwLjI4NCA5Ni40NzYyIDExNy4yOTMgOTYuNDc2MkMxMTQuMzAyIDk2LjQ3NjIgMTA5LjQ1NCA5Ny41OTM1IDEwNS4zNDYgMTAyLjA4QzEwMS4yMzggMTA2LjU2NiA4OS42NjkxIDExNy40MDQgODkuNjY5MSAxMzkuNDQxQzg5LjY2OTEgMTYxLjQ3OCAxMDUuNzE2IDE4Mi43ODUgMTA3Ljk1OSAxODUuNzc2QzExMC4yMDIgMTg4Ljc2NyAxMzkuNTQ0IDIzNC4wMDEgMTg0LjQ2OSAyNTMuNDA4QzE5NS4xNTMgMjU4LjAyMyAyMDMuNDk4IDI2MC43ODIgMjEwLjAwNCAyNjIuODQ1QzIyMC43MzEgMjY2LjI1NyAyMzAuNDk0IDI2NS43NzYgMjM4LjIxMiAyNjQuNjI0QzI0Ni44MTYgMjYzLjMzNSAyNjQuNzEgMjUzLjc4NiAyNjguNDQgMjQzLjMyNkMyNzIuMTcgMjMyLjg2NiAyNzIuMTcgMjIzLjg5MyAyNzEuMDUzIDIyMi4wMjhDMjY5LjkzNiAyMjAuMTYzIDI2Ni45NDUgMjE5LjAzNyAyNjIuNDY3IDIxNi43OTRMMjYyLjQ3NSAyMTYuNzc3WiIgZmlsbD0iIzI1RDM2NiIvPgo8L3N2Zz4K" alt="" width="16" height="16">
-                Even appen?
+                <span data-t="whatsapp">Message on WhatsApp</span>
               </a>
             </div>
     </div>
@@ -277,10 +293,78 @@ body:has(#done:not([hidden])) header .intro{display:none}
 <footer class="credit">
   <a href="https://socialnow.nl/" target="_blank" rel="noopener noreferrer">
     <span lang="en">Made by</span>
-    <img src="https://storage.googleapis.com/socialnow_branding/SocialNow_Logo_Zwart_Horizontaal%20Site.png" alt="SocialNow">
+    <img src="/images/klein/socialnow-logo-zwart-horizontaal-48.webp" alt="SocialNow" width="88" height="14">
   </a>
 </footer>
 <script>
+// Eén pagina voor /afspraak en /book (3 dec 2026). Engels is standaard, Nederlands via ?lang=nl of de taalknop.
+const T = {
+  en: {
+    titel: 'Book an introduction call with Marinus | SocialNow',
+    omschrijving: 'Pick a time that suits you for a 30-minute introduction call with Marinus Bergsma of SocialNow, on Google Meet.',
+    kop: 'Introduction call', duur: '30 minutes', telefoon: '+31 6 37 40 45 77',
+    intro: "You'll get a calendar invite with the Google Meet link by email.",
+    andereTaal: 'Nederlands', andereCode: 'nl',
+    datumTijd: 'Date and time', vorige: 'Previous month', volgende: 'Next month', beschikbaar: 'Available dates',
+    opnieuw: 'Try again', welkom: 'Looking forward to it!', gegevens: 'Your details',
+    voornaam: 'First name', achternaam: 'Last name', email: 'Email', bedrijf: 'Company',
+    opmerking: "Anything you'd like to discuss?", optioneel: '(optional)', terug: 'Back', boek: 'Book the call',
+    bevestiging: 'Booking confirmation', website: 'Visit our website', websiteUrl: 'https://socialnow.nl/',
+    details: 'Booking details', tijd: 'Time', gesprek: 'Call', gesprekMet: 'Introduction call with Marinus Bergsma',
+    locatie: 'Where', meetOpenen: 'Join Google Meet', meetCode: 'Meet code',
+    uitnodiging: 'The invite is on its way to your inbox. Speak soon!',
+    agenda: 'Add to calendar', agendaAnders: 'Choose another calendar', google: 'Google Calendar', apple: 'Apple Calendar / .ics',
+    icsNaam: 'socialnow-introduction-call.ics', agendaTitel: 'Introduction call with Marinus Bergsma',
+    whatsappLabel: 'Message us on WhatsApp', whatsapp: 'Message on WhatsApp',
+    weekdagen: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    nietBeschikbaar: 'unavailable', geenDeze: 'No free times this month.', tijdenIn: 'Times in ',
+    plannerWeg: 'The scheduler is temporarily unavailable.', agendaWeg: 'The calendar is temporarily unavailable.',
+    verlopen: 'This invitation link is invalid or has expired. Please ask us for a new one.',
+    alGeboekt: 'A call has already been booked with this invitation. Please get in touch with us.',
+    gereserveerd: "Your time is reserved. We're still setting up the Google Meet link.",
+    geenTijden: 'There are no free times right now. Feel free to email info@socialnow.nl.',
+    agendaFout: 'The calendar is temporarily unavailable. Please try again in a moment.',
+    bezig: 'Booking your call…', bezet: 'That time has just been taken. Loading the latest available times.',
+    controleer: 'Please check your details.',
+    nogNiet: "Your time is reserved, but the Google Meet link isn't ready yet. Please try the same time again.",
+    straks: 'Something went wrong. Please try again in a moment.',
+    nietBevestigd: "We couldn't confirm your booking yet. Please try the same time again.",
+  },
+  nl: {
+    titel: 'Plan een kennismaking met Marinus | SocialNow',
+    omschrijving: 'Kies een moment voor een kennismaking van 30 minuten met Marinus Bergsma van SocialNow, via Google Meet.',
+    kop: 'Kennismaking', duur: '30 minuten', telefoon: '06 37 40 45 77',
+    intro: 'U ontvangt de agenda-uitnodiging met Meet-link per e-mail.',
+    andereTaal: 'English', andereCode: 'en',
+    datumTijd: 'Datum en tijd', vorige: 'Vorige maand', volgende: 'Volgende maand', beschikbaar: 'Beschikbare datums',
+    opnieuw: 'Opnieuw proberen', welkom: 'Ik kijk ernaar uit!', gegevens: 'Wat zijn uw gegevens?',
+    voornaam: 'Voornaam', achternaam: 'Achternaam', email: 'E-mailadres', bedrijf: 'Bedrijf',
+    opmerking: 'Opmerking of vraag', optioneel: '(optioneel)', terug: 'Terug', boek: 'Afspraak plannen',
+    bevestiging: 'Afspraakbevestiging', website: 'Bezoek onze website', websiteUrl: 'https://socialnow.nl/nl/',
+    details: 'Afspraakgegevens', tijd: 'Tijd', gesprek: 'Gesprek', gesprekMet: 'Kennismaking met Marinus Bergsma',
+    locatie: 'Locatie', meetOpenen: 'Google Meet openen', meetCode: 'Meet-code',
+    uitnodiging: 'We kijken ernaar uit!',
+    agenda: 'Zet in je agenda', agendaAnders: 'Andere agenda kiezen', google: 'Google Agenda', apple: 'Apple Agenda / .ics',
+    icsNaam: 'socialnow-kennismaking.ics', agendaTitel: 'Kennismaking met Marinus Bergsma',
+    whatsappLabel: 'Even appen via WhatsApp', whatsapp: 'Even appen?',
+    weekdagen: ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'],
+    nietBeschikbaar: 'niet beschikbaar', geenDeze: 'Geen vrije momenten in deze maand.', tijdenIn: '',
+    plannerWeg: 'De planner is tijdelijk onbereikbaar.', agendaWeg: 'De agenda is tijdelijk onbereikbaar.',
+    verlopen: 'Deze uitnodiging is ongeldig of verlopen. Vraag een nieuwe uitnodiging aan.',
+    alGeboekt: 'Er staat al een afspraak bij deze uitnodiging. Neem contact met ons op.',
+    gereserveerd: 'Uw tijd is gereserveerd. Google Meet wordt nog aangemaakt.',
+    geenTijden: 'Er zijn momenteel geen vrije momenten. Mail gerust naar info@socialnow.nl.',
+    agendaFout: 'De agenda is tijdelijk onbereikbaar. Probeer het zo opnieuw.',
+    bezig: 'Uw afspraak wordt ingepland…', bezet: 'Dit moment is niet meer beschikbaar. We halen nieuwe momenten op.',
+    controleer: 'Controleer uw gegevens.',
+    nogNiet: 'Uw tijd is gereserveerd. Google Meet wordt nog aangemaakt. Probeer hetzelfde moment opnieuw.',
+    straks: 'Probeer het over een ogenblik opnieuw.',
+    nietBevestigd: 'We konden de boeking nog niet bevestigen. Probeer hetzelfde moment opnieuw.',
+  },
+};
+let taal = document.documentElement.lang === 'nl' ? 'nl' : 'en';
+const t = sleutel => T[taal][sleutel];
+
 const form = document.querySelector('#booking');
 const options = document.querySelector('#options');
 const dateStep = document.querySelector('#date-step');
@@ -292,13 +376,46 @@ const submit = document.querySelector('#submit');
 const refresh = document.querySelector('#refresh');
 const done = document.querySelector('#done');
 const meeting = document.querySelector('#meeting');
-const timeZone = 'Europe/Amsterdam';
-const dateFormat = new Intl.DateTimeFormat('nl-NL', {weekday:'long', day:'numeric', month:'long', timeZone});
-const bookedDateFormat = new Intl.DateTimeFormat('nl-NL', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone});
-const timeFormat = new Intl.DateTimeFormat('nl-NL', {hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone});
+const zoneLabel = document.querySelector('#zone-label');
+const zoneNote = document.querySelector('#zone-note');
+const languageLink = document.querySelector('.language');
 
-function setStatus(text, error = false) {
-  status.textContent = text;
+// Engels: alles in de tijdzone van de bezoeker (India, VK, VS), in de Engelse datumvolgorde van de bezoeker.
+// Nederlands: Nederlandse tijd.
+function visitorZone() {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    new Intl.DateTimeFormat('en', { timeZone: zone });
+    return zone || 'UTC';
+  } catch { return 'UTC'; }
+}
+const englishLocale = (navigator.languages || [navigator.language]).find(tag => /^en(-|$)/i.test(tag || '')) || 'en-GB';
+let timeZone, dateFormat, dayLabelFormat, bookedDateFormat, timeFormat, monthFormat, dayKey;
+function setFormats() {
+  timeZone = taal === 'nl' ? 'Europe/Amsterdam' : visitorZone();
+  const locale = taal === 'nl' ? 'nl-NL' : englishLocale;
+  dateFormat = new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'long', timeZone});
+  dayLabelFormat = new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'});
+  bookedDateFormat = new Intl.DateTimeFormat(locale, {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone});
+  timeFormat = new Intl.DateTimeFormat(locale, taal === 'nl' ? {hour:'2-digit', minute:'2-digit', hourCycle:'h23', timeZone} : {hour:'numeric', minute:'2-digit', timeZone});
+  monthFormat = new Intl.DateTimeFormat(locale, {month:'long', year:'numeric', timeZone:'UTC'});
+  dayKey = new Intl.DateTimeFormat('sv-SE', {year:'numeric', month:'2-digit', day:'2-digit', timeZone});
+}
+function zoneName(date = new Date()) {
+  if (taal === 'nl') return 'Nederlandse tijd';
+  for (const style of ['long', 'shortOffset']) {
+    try {
+      const part = new Intl.DateTimeFormat('en-US', {timeZone, timeZoneName:style}).formatToParts(date).find(p => p.type === 'timeZoneName');
+      if (part?.value) return part.value;
+    } catch {}
+  }
+  return timeZone;
+}
+
+let statusKey = '';
+function setStatus(key, error = false) {
+  statusKey = key;
+  status.textContent = key ? t(key) : '';
   status.toggleAttribute('data-error', error);
 }
 
@@ -346,23 +463,19 @@ function labelTime(start, end) {
 }
 
 const calendar = document.querySelector('#calendar');
-const skeleton = document.querySelector('#calendar-skeleton');
-for (let index = 0; index < 35; index++) {
-  const cell = document.createElement('span');
-  cell.style.setProperty('--enter', (index % 7 + Math.floor(index / 7)) * 21 + 'ms');
-  skeleton.querySelector('.calendar').append(cell);
-}
 const schedule = document.querySelector('#schedule');
 const previous = document.querySelector('#previous');
 const next = document.querySelector('#next');
 const monthLabel = document.querySelector('#month-label');
 const selectedDay = document.querySelector('#selected-day');
-const monthFormat = new Intl.DateTimeFormat('nl-NL', {month:'long', year:'numeric', timeZone:'UTC'});
-const dayKey = new Intl.DateTimeFormat('sv-SE', {year:'numeric',month:'2-digit',day:'2-digit',timeZone});
 let days = new Map();
 let crossedDays = new Set();
 let months = [];
 let monthIndex = 0;
+let loading = true;
+let lastSlots = null;
+let chosenSlot = null;
+let bookedResult = null;
 
 function addSlot(slot, index) {
   const [,hours] = labelTime(slot.start, slot.end);
@@ -376,18 +489,37 @@ function addSlot(slot, index) {
     options.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-pressed', 'true');
     bookingToken.value = slot.token;
-    document.querySelector('#step-summary').textContent = selectedDay.textContent + ' · ' + hours;
+    chosenSlot = slot;
+    writeSummary();
     setStatus('');
     showBookingStep(true);
   });
   options.append(button);
 }
 
+function writeSummary() {
+  if (!chosenSlot) return;
+  const [day, hours] = labelTime(chosenSlot.start, chosenSlot.end);
+  document.querySelector('#step-summary').textContent = day + ' · ' + hours;
+}
+
 function showTimes(day) {
   options.replaceChildren();
-  bookingToken.value = '';
+  if (loading) {
+    // Nog geen beschikbaarheid: rustige plekhouders in de tijdenkolom, de kalender zelf staat er al.
+    selectedDay.textContent = '';
+    zoneNote.textContent = '';
+    for (let i = 0; i < 3; i++) {
+      const plek = document.createElement('div');
+      plek.className = 'waiting';
+      plek.setAttribute('aria-hidden', 'true');
+      options.append(plek);
+    }
+    return;
+  }
   const slots = days.get(day) || [];
-  selectedDay.textContent = slots.length ? dateFormat.format(new Date(slots[0].start)) : 'Geen vrije momenten in deze maand.';
+  selectedDay.textContent = slots.length ? dateFormat.format(new Date(slots[0].start)) : t('geenDeze');
+  zoneNote.textContent = slots.length && t('tijdenIn') ? t('tijdenIn') + zoneName(new Date(slots[0].start)) : '';
   slots.forEach(addSlot);
   for (const button of calendar.querySelectorAll('button[data-day]')) {
     button.setAttribute('aria-pressed', String(button.dataset.day === day));
@@ -398,10 +530,10 @@ function drawCalendar() {
   const month = months[monthIndex];
   const start = new Date(month + '-01T00:00:00Z');
   monthLabel.textContent = monthFormat.format(start);
-  previous.disabled = monthIndex === 0;
-  next.disabled = monthIndex === months.length - 1;
+  previous.disabled = loading || monthIndex === 0;
+  next.disabled = loading || monthIndex === months.length - 1;
   calendar.replaceChildren();
-  for (const weekday of ['ma','di','wo','do','vr','za','zo']) {
+  for (const weekday of t('weekdagen')) {
     const label = document.createElement('span');
     label.className = 'weekday';
     label.textContent = weekday;
@@ -419,7 +551,7 @@ function drawCalendar() {
     const gridIndex = padding + i - 1;
     button.style.setProperty('--enter', (gridIndex % 7 + Math.floor(gridIndex / 7)) * 24 + 'ms');
     if (button.disabled) {
-      button.setAttribute('aria-label', dateFormat.format(new Date(day + 'T12:00:00Z')) + ', niet beschikbaar');
+      button.setAttribute('aria-label', dayLabelFormat.format(new Date(day + 'T12:00:00Z')) + (loading ? '' : ', ' + t('nietBeschikbaar')));
       if (crossedDays.has(day)) button.classList.add('unavailable');
     }
     if (!button.disabled) {
@@ -435,7 +567,30 @@ function drawCalendar() {
 previous.addEventListener('click', () => { monthIndex--; drawCalendar(); });
 next.addEventListener('click', () => { monthIndex++; drawCalendar(); });
 
+function setMonths() {
+  const today = Date.parse(dayKey.format(new Date()) + 'T00:00:00Z');
+  const month = new Date(today);
+  const nextMonth = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));
+  months = [month.toISOString().slice(0, 7), nextMonth.toISOString().slice(0, 7)];
+  return today;
+}
+
+// Meteen bij binnenkomst: de kalender van deze maand, zonder te wachten op de beschikbaarheid.
+function showEmptyCalendar() {
+  loading = true;
+  days = new Map();
+  crossedDays = new Set();
+  setMonths();
+  monthIndex = 0;
+  schedule.hidden = false;
+  form.setAttribute('aria-busy', 'true');
+  drawCalendar();
+}
+
 function showSlots(slots) {
+  loading = false;
+  lastSlots = slots;
+  form.removeAttribute('aria-busy');
   days = new Map();
   for (const slot of slots) {
     const day = dayKey.format(new Date(slot.start));
@@ -443,9 +598,8 @@ function showSlots(slots) {
     days.get(day).push(slot);
   }
   crossedDays = new Set();
-  const today = Date.parse(dayKey.format(new Date()) + 'T00:00:00Z');
+  const today = setMonths();
   const month = new Date(today);
-  const nextMonth = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 1));
   const end = Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 2, 1);
   const unavailableWeeks = new Map();
   for (let time = today + 86400000; time < end; time += 86400000) {
@@ -464,7 +618,6 @@ function showSlots(slots) {
     const first = seed % unavailable.length;
     for (let i = 0; i < count; i++) crossedDays.add(unavailable[(first + i) % unavailable.length]);
   }
-  months = [month.toISOString().slice(0, 7), nextMonth.toISOString().slice(0, 7)];
   // Open op de eerste maand met vrije tijden (aan het eind van de maand is de huidige vaak al vol).
   monthIndex = Math.max(0, months.findIndex(m => [...days.keys()].some(day => day.startsWith(m))));
   schedule.hidden = false;
@@ -484,53 +637,58 @@ async function plannerRequest(operation, input) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ operation, ...input, ...(mailTicket ? { mailTicket } : {}) }),
   });
-  if (!response.ok) throw new Error('De planner is tijdelijk onbereikbaar.');
+  if (!response.ok) throw new Error(t('plannerWeg'));
   return response.json();
 }
 
-function loadSlots(message = '', vers = false) {
-  options.replaceChildren();
+function stopLoading() {
+  loading = false;
   schedule.hidden = true;
+  form.removeAttribute('aria-busy');
+}
+
+function loadSlots(message = '', vers = false) {
   bookingToken.value = '';
   refresh.hidden = true;
-  skeleton.hidden = false;
-  form.setAttribute('aria-busy', 'true');
+  showEmptyCalendar();
   setStatus(message);
   // Eerste keer: de tijden die de kop al ophaalde (CDN of browser). Lukt dat niet, of is vers nodig, dan rechtstreeks.
   const vroeg = !vers && !mailTicket && window.vroegeTijden;
   window.vroegeTijden = null;
   Promise.resolve(vroeg).then(tijden => Array.isArray(tijden) ? tijden : plannerRequest('slots'))
     .then(result => {
-      skeleton.hidden = true;
-      form.removeAttribute('aria-busy');
       if (mailTicket && result?.status === 'booked') {
+        stopLoading();
         toonBevestigdeAfspraak(result);
         return;
       }
       if (result?.status === 'expired') {
-        setStatus('Deze uitnodiging is ongeldig of verlopen. Vraag een nieuwe uitnodiging aan.', true);
+        stopLoading();
+        setStatus('verlopen', true);
         return;
       }
       if (mailTicket && result?.status === 'taken') {
-        setStatus('Er staat al een afspraak bij deze uitnodiging. Neem contact met ons op.', true);
+        stopLoading();
+        setStatus('alGeboekt', true);
         return;
       }
       if (mailTicket && result?.status === 'pending') {
+        stopLoading();
         refresh.hidden = false;
-        setStatus('Uw tijd is gereserveerd. Google Meet wordt nog aangemaakt.', true);
+        setStatus('gereserveerd', true);
         return;
       }
       const slots = mailTicket && result?.status === 'available' ? result.slots : result;
-      if (!Array.isArray(slots)) throw new Error('De agenda is tijdelijk onbereikbaar.');
+      if (!Array.isArray(slots)) throw new Error(t('agendaWeg'));
       showSlots(slots);
-      setStatus(slots.length ? '' : 'Er zijn momenteel geen vrije momenten. Mail gerust naar info@socialnow.nl.');
+      setStatus(slots.length ? '' : 'geenTijden');
     })
     .catch(() => {
-      skeleton.hidden = true;
-      form.removeAttribute('aria-busy');
+      stopLoading();
       refresh.hidden = false;
-      setStatus('De agenda is tijdelijk onbereikbaar. Probeer het zo opnieuw.', true);
-    });
+      setStatus('agendaFout', true);
+    })
+    .finally(startGlobes);
 }
 
 function showBookingStep(details) {
@@ -567,26 +725,27 @@ form.addEventListener('submit', event => {
   input.lastName = input.lastName.trim();
   input.viaMail = form.elements.company.disabled;
   if (!input.viaMail) input.company = input.company.trim();
+  input.lang = taal;
+  // Hoe de bezoeker binnenkwam (referrer, landingspagina, utm, ?bron=), vastgelegd in de kop bij binnenkomst.
+  input.herkomst = window.herkomst || {};
   form.elements.firstName.value = input.firstName;
   form.elements.lastName.value = input.lastName;
   if (!input.viaMail) form.elements.company.value = input.company;
   if (!form.reportValidity()) return;
   submit.disabled = true;
   guestStep.disabled = true;
-  setStatus('Uw afspraak wordt ingepland…');
+  setStatus('bezig');
   plannerRequest('book', input)
     .then(result => {
       submit.disabled = false;
       guestStep.disabled = false;
       if (result.status === 'taken' || result.status === 'expired') {
         showBookingStep(false);
-        loadSlots('Dit moment is niet meer beschikbaar. We halen nieuwe momenten op.', true);
+        loadSlots('bezet', true);
         return;
       }
       if (result.status !== 'booked') {
-        setStatus(result.status === 'invalid' ? 'Controleer uw gegevens.' :
-          result.status === 'pending' ? 'Uw tijd is gereserveerd. Google Meet wordt nog aangemaakt. Probeer hetzelfde moment opnieuw.' :
-          'Probeer het over een ogenblik opnieuw.', true);
+        setStatus(result.status === 'invalid' ? 'controleer' : result.status === 'pending' ? 'nogNiet' : 'straks', true);
         return;
       }
       toonBevestigdeAfspraak(result);
@@ -594,15 +753,20 @@ form.addEventListener('submit', event => {
     .catch(() => {
       submit.disabled = false;
       guestStep.disabled = false;
-      setStatus('We konden de boeking nog niet bevestigen. Probeer hetzelfde moment opnieuw.', true);
+      setStatus('nietBevestigd', true);
     });
 });
 
+function fillConfirmation(result) {
+  document.querySelector('#booked-date').textContent = bookedDateFormat.format(new Date(result.start));
+  document.querySelector('#booked-time').textContent = labelTime(result.start, result.end)[1] + ' · ' + zoneName(new Date(result.start));
+  setCalendarLinks(result);
+}
+
 function toonBevestigdeAfspraak(result) {
+  bookedResult = result;
   form.hidden = true;
   setStatus('');
-  document.querySelector('#booked-date').textContent = bookedDateFormat.format(new Date(result.start));
-  document.querySelector('#booked-time').textContent = labelTime(result.start, result.end)[1] + ' · Nederlandse tijd';
   const meet = /^https:\/\/meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})$/i.exec(result.meet || '');
   meeting.hidden = !meet;
   document.querySelector('#location-label').hidden = Boolean(meet);
@@ -610,7 +774,7 @@ function toonBevestigdeAfspraak(result) {
   if (meet) meeting.href = meet[0];
   else meeting.removeAttribute('href');
   document.querySelector('#meeting-code').textContent = meet?.[1] || '';
-  setCalendarLinks(result);
+  fillConfirmation(result);
   done.hidden = false;
   playConfirmation();
   done.focus();
@@ -619,7 +783,7 @@ function toonBevestigdeAfspraak(result) {
 function setCalendarLinks(result) {
   const start = new Date(result.start);
   const end = new Date(result.end || +start + 30 * 60 * 1000);
-  const title = 'Kennismaking met Marinus Bergsma';
+  const title = t('agendaTitel');
   const location = result.meet || 'Google Meet';
   const calendarDate = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
@@ -646,7 +810,7 @@ function setCalendarLinks(result) {
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//SocialNow//Afspraakbevestiging//NL',
+    'PRODID:-//SocialNow//Booking confirmation//EN',
     'BEGIN:VEVENT',
     'UID:' + (/^[\w.@-]+$/.test(result.uid || '') ? result.uid : 'socialnow-' + calendarDate(start) + '@socialnow.nl'),
     'DTSTAMP:' + calendarDate(new Date()),
@@ -659,7 +823,9 @@ function setCalendarLinks(result) {
     '',
   ].join('\r\n');
   const calendarFile = document.querySelector('#calendar-ics');
+  if (calendarFile.href.startsWith('blob:')) URL.revokeObjectURL(calendarFile.href);
   calendarFile.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  calendarFile.download = t('icsNaam');
 
   const isAndroid = /Android/i.test(navigator.userAgent);
   const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent)
@@ -677,8 +843,46 @@ function setCalendarLinks(result) {
   }
   direct.hidden = false;
   document.querySelector('.calendar-action-group').setAttribute('data-mobile', '');
-  document.querySelector('.calendar-label').textContent = 'Andere agenda kiezen';
+  const label = document.querySelector('.calendar-label');
+  label.dataset.t = 'agendaAnders';
+  label.textContent = t('agendaAnders');
 }
+
+// Taal zetten. Bij de taalknop: zonder herladen en zonder de tijden opnieuw op te halen.
+function languageUrl(code) {
+  const url = new URL(location.href);
+  if (code === 'nl') url.searchParams.set('lang', 'nl');
+  else url.searchParams.delete('lang');
+  return url;
+}
+function setLanguage(code, remember = false) {
+  taal = code;
+  document.documentElement.lang = code;
+  document.title = t('titel');
+  document.querySelector('meta[name=description]').content = t('omschrijving');
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll('[data-t-aria]')) el.setAttribute('aria-label', t(el.dataset.tAria));
+  document.querySelector('.website-shortcut').href = t('websiteUrl');
+  languageLink.textContent = t('andereTaal');
+  languageLink.lang = languageLink.hreflang = t('andereCode');
+  languageLink.href = languageUrl(t('andereCode')).pathname + languageUrl(t('andereCode')).search;
+  setFormats();
+  zoneLabel.textContent = zoneName();
+  if (remember) history.replaceState(history.state, '', languageUrl(code));
+  if (!schedule.hidden) {
+    if (loading) showEmptyCalendar();
+    else if (lastSlots) showSlots(lastSlots);
+  }
+  writeSummary();
+  if (bookedResult) fillConfirmation(bookedResult);
+  if (statusKey) status.textContent = t(statusKey);
+}
+languageLink.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+  event.preventDefault();
+  setLanguage(t('andereCode'), true);
+});
+setLanguage(taal);
 
 // Match the blue sphere and Fibonacci point layout of SocialNow's BrandGlobe.
 function drawBrandGlobes() {
@@ -742,7 +946,14 @@ function drawBrandGlobes() {
   syncMotion();
   reducedMotion.addEventListener('change', syncMotion);
 }
-requestAnimationFrame(drawBrandGlobes);
+// De bollen zijn decoratie: pas tekenen als de tijden er staan (of na 2,5 s), zodat ze de kalender niet ophouden.
+let globesStarted = false;
+function startGlobes() {
+  if (globesStarted) return;
+  globesStarted = true;
+  (window.requestIdleCallback || setTimeout)(() => requestAnimationFrame(drawBrandGlobes));
+}
+setTimeout(startGlobes, 2500);
 loadSlots();
 </script>
 </body>
