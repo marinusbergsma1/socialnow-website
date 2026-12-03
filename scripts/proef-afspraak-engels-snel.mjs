@@ -6,7 +6,7 @@
 //  2. Nederlands alleen via ?lang=nl of de taalknop. De taalknop wisselt zonder de tijden opnieuw op te halen.
 //  3. De kalender (maand en dagen) staat er voordat de beschikbaarheid binnen is (API hier 3 s traag).
 //  4. Geen verzoeken naar andere domeinen, bevestigingslogo pas na boeken.
-//  5. Boeken stuurt herkomst mee: referrer, landingspagina (zonder mailticket), utm_source/medium/campaign, bron.
+//  5. Boeken stuurt herkomst mee: verwijzer, landingspagina (zonder mailticket), utm_*, bron; lege velden weggelaten.
 //  6. Mailtickets werken nog: ?bron=mail&ticket=... vraagt tijden op met dat ticket.
 // Alle API-verkeer is nagebootst: er wordt nooit echt geboekt.
 //
@@ -143,8 +143,8 @@ try {
     await page.waitForSelector("#done:not([hidden])", { timeout: 5000 }).catch(() => {});
     const boeking = log.posts.find(p => p.operation === "book") || {};
     const h = boeking.herkomst || {};
-    eis(h.referrer === "https://www.linkedin.com/" && h.utmSource === "linkedin" && h.utmMedium === "social" && h.utmCampaign === "bf2026" && h.bron === "post" &&
-      /\/afspraak\?utm_source=linkedin/.test(h.landingPage || ""),
+    eis(h.verwijzer === "https://www.linkedin.com/" && h.utm_source === "linkedin" && h.utm_medium === "social" && h.utm_campaign === "bf2026" && h.bron === "post" &&
+      /\/afspraak\?utm_source=linkedin/.test(h.landingspagina || "") && !("utm_term" in h),
       `boeking stuurt herkomst mee (${JSON.stringify(h)})`);
     eis(boeking.lang === "en" && boeking.company === "Proef BV", `boeking stuurt taal en bedrijf mee (lang ${boeking.lang})`);
     eis(await page.locator("#done").isVisible(), "bevestiging verschijnt na boeken");
@@ -164,8 +164,8 @@ try {
     await page.click("#submit");
     await page.waitForSelector("#done:not([hidden])", { timeout: 5000 }).catch(() => {});
     const boeking = log.posts.find(p => p.operation === "book") || {};
-    eis(boeking.mailTicket === ticket && boeking.herkomst?.bron === "mail" && !(boeking.herkomst?.landingPage || ticket).includes(ticket),
-      `mailboeking met ticket, bron mail, zonder ticket in de landingspagina (${boeking.herkomst?.landingPage})`);
+    eis(boeking.mailTicket === ticket && boeking.herkomst?.bron === "mail" && !(boeking.herkomst?.landingspagina || ticket).includes(ticket),
+      `mailboeking met ticket, bron mail, zonder ticket in de landingspagina (${boeking.herkomst?.landingspagina})`);
     await context.close();
   }
 } finally {

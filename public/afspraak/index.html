@@ -19,14 +19,16 @@
   if (q.get('lang') === 'nl') document.documentElement.lang = 'nl';
   var landing = new URL(location.href);
   landing.searchParams.delete('ticket');
-  window.herkomst = {
-    referrer: kort(document.referrer, 500),
-    landingPage: kort(landing.href, 500),
-    utmSource: kort(q.get('utm_source'), 100),
-    utmMedium: kort(q.get('utm_medium'), 100),
-    utmCampaign: kort(q.get('utm_campaign'), 100),
-    bron: kort(q.get('bron'), 50),
+  // Veldcontract met api/afspraak.js (3 dec 2026): alleen gevulde velden, elk hooguit 300 tekens.
+  var herkomst = {
+    verwijzer: document.referrer,
+    utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'),
+    utm_content: q.get('utm_content'), utm_term: q.get('utm_term'),
+    bron: q.get('bron'),
+    landingspagina: landing.href,
   };
+  window.herkomst = {};
+  for (var sleutel in herkomst) if (herkomst[sleutel]) window.herkomst[sleutel] = kort(herkomst[sleutel], 300);
   if (!q.has('ticket')) window.vroegeTijden = fetch('/api/afspraak').then(function (r) { return r.ok ? r.json() : Promise.reject(); }).catch(function () { return null; });
 })();
 </script>
