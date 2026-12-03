@@ -93,9 +93,6 @@
   "functions": {
     "api/check-rapport.js": {
       "maxDuration": 60
-    },
-    "api/afspraak.js": {
-      "regions": ["fra1"]
     }
   }
 }

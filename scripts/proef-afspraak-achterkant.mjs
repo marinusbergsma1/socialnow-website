@@ -4,7 +4,7 @@
 // ophalen (POST) mediaan 2,1 s met dagen tot 3,5 s, waarvan de melding aan sales.socialnow.nl alleen al 2,8 s.
 // Eisen: tijden uit een gedeelde tussenopslag (Vercel Runtime Cache) die koude starts overleeft, één aanvraag
 // tegelijk naar Google, na een boeking direct vervallen, boeken antwoordt zonder op de melding te wachten,
-// herkomst (verwijzer, utm, bron, landingspagina) opgeschoond en leesbaar mee in de melding, functie in fra1.
+// herkomst (verwijzer, utm, bron, landingspagina) opgeschoond en leesbaar mee in de melding.
 // Rood op main 26aa90a, groen met de wijziging. Gebruik: node scripts/proef-afspraak-achterkant.mjs
 import { readFileSync } from "node:fs";
 
@@ -178,9 +178,10 @@ await reset();
 const zonder = await vraag({ method: "POST", headers: json, body: { ...boekBody, company: " ", herkomst } });
 eis(zonder.json?.status === "invalid" && naarGoogle() === 0, "zonder bedrijfsnaam: invalid, niets naar de agenda");
 
-// 13. Functie draait in Frankfurt, dicht bij Nederland (was iad1, Washington).
+// 13. Functie blijft in iad1, naast Google Apps Script. Gemeten op de preview (3 dec): vanuit fra1 duurde
+// vers ophalen 2,1 tot 7,0 s, vanuit iad1 (live) 1,7 tot 2,2 s. De gedeelde opslag geeft in iad1 0,1 tot 0,2 s.
 const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
-eis(JSON.stringify(vercel.functions?.["api/afspraak.js"]?.regions) === '["fra1"]', "api/afspraak.js draait in fra1");
+eis(!vercel.regions && !vercel.functions?.["api/afspraak.js"]?.regions, "api/afspraak.js blijft in iad1, dicht bij Google Apps Script");
 const pakket = JSON.parse(readFileSync("package.json", "utf8"));
 eis(Boolean(pakket.dependencies?.["@vercel/functions"]), "@vercel/functions staat in dependencies");
 

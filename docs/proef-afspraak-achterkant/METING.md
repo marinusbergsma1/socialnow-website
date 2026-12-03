@@ -28,4 +28,17 @@ Proef met nagebootste Google (300 ms) en melding (2.800 ms, live mediaan):
 | GET met opslag van 100 s oud | 301 ms | < 50 ms, verversen op de achtergrond |
 | 4 gelijktijdige GET's bij lege opslag | 4 aanvragen naar Google | 1 |
 
-Zie `rood-main-26aa90a.txt` en `groen.txt`. Preview-metingen staan in de PR.
+Zie `rood-main-5afbb68.txt` (21 rood) en `groen.txt` (alles groen).
+
+### Preview en live naast elkaar (3 dec, zelfde Chrome, alleen tijden ophalen, niets geboekt)
+
+| Wat | live (main) | preview (deze branch) |
+|---|---|---|
+| GET bij CDN-miss | 1.451 / 1.726 / 2.018 ms | 102 / 120 / 169 / 177 ms (uit gedeelde opslag) |
+| GET bij CDN-hit | 100 tot 210 ms | 118 ms |
+| Eerste GET na een koude start | n.v.t. | 536 ms |
+
+### Regio: fra1 geprobeerd en teruggedraaid
+Met de functie in fra1 duurde vers ophalen bij Google (POST slots) 2.072 / 2.597 / 2.939 / 3.369 / 4.038 / 6.991 ms,
+tegen 1.719 / 1.814 / 1.873 / 2.211 ms live in iad1. Google Apps Script draait in de VS, dus de functie blijft
+in iad1. De gedeelde opslag geeft in iad1 nog steeds 0,1 tot 0,2 s.
