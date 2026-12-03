@@ -67,7 +67,7 @@ const metadata = {
   nl: {
     '/': [
       'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven',
-      'Wij helpen je AI in je bedrijf te implementeren en gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.',
+      'Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.',
     ],
     '/producten': [
       'SocialNow OS en Connect: software met echte experts | SocialNow',
@@ -121,7 +121,7 @@ const metadata = {
   de: {
     '/': [
       'SocialNow Amsterdam: KI in deinem Unternehmen und neue KI native Firmen',
-      'Wir helfen dir, KI in deinem Unternehmen einzuführen, und gründen mit dir gesunde neue Unternehmen, die KI native arbeiten, profitabel innerhalb von drei Monaten.',
+      'Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten und innerhalb von drei Monaten profitabel sind.',
     ],
     '/producten': [
       'SocialNow OS und Connect: Software mit echten Experten | SocialNow',
@@ -175,7 +175,7 @@ const metadata = {
   fr: {
     '/': [
       'SocialNow Amsterdam : l’IA dans votre entreprise et de nouvelles entreprises IA',
-      'Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines, nativement IA, rentables en trois mois.',
+      'Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native, rentables en trois mois.',
     ],
     '/producten': [
       'SocialNow OS et Connect : logiciel et vrais experts | SocialNow',
@@ -229,7 +229,7 @@ const metadata = {
   es: {
     '/': [
       'SocialNow Ámsterdam: IA en tu empresa y nuevas empresas nativas de IA',
-      'Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que funcionan de forma nativa con IA, rentables en tres meses.',
+      'Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native, rentables en tres meses.',
     ],
     '/producten': [
       'SocialNow OS y Connect: software con expertos reales | SocialNow',
@@ -283,7 +283,7 @@ const metadata = {
   it: {
     '/': [
       'SocialNow Amsterdam: IA nella tua azienda e nuove aziende native IA',
-      'Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano in modo nativo con l’IA, redditizie entro tre mesi.',
+      'Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native, redditizie entro tre mesi.',
     ],
     '/producten': [
       'SocialNow OS e Connect: software con veri esperti | SocialNow',
@@ -337,7 +337,7 @@ const metadata = {
   pt: {
     '/': [
       'SocialNow Amesterdão: IA na sua empresa e novas empresas nativas de IA',
-      'Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que funcionam de forma nativa com IA, rentáveis em três meses.',
+      'Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native, rentáveis em três meses.',
     ],
     '/producten': [
       'SocialNow OS e Connect: software com especialistas | SocialNow',
@@ -391,7 +391,7 @@ const metadata = {
   pl: {
     '/': [
       'SocialNow Amsterdam: AI w Twojej firmie i nowe firmy natywne AI',
-      'Pomagamy wdrożyć AI w Twojej firmie i założyć zdrowe nowe firmy, które działają natywnie z AI i są rentowne w ciągu trzech miesięcy.',
+      'Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native i są rentowne w ciągu trzech miesięcy.',
     ],
     '/producten': [
       'SocialNow OS i Connect: oprogramowanie z ekspertami | SocialNow',
@@ -445,7 +445,7 @@ const metadata = {
   sv: {
     '/': [
       'SocialNow Amsterdam: AI i ditt företag och nya AI native företag',
-      'Vi hjälper dig att införa AI i ditt företag och att grunda sunda nya företag som arbetar AI native, lönsamma inom tre månader.',
+      'Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native, lönsamma inom tre månader.',
     ],
     '/producten': [
       'SocialNow OS och Connect: programvara med experter | SocialNow',

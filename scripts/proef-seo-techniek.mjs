@@ -190,7 +190,7 @@ for (const p of paginas) if (/^\/(voorstel|antwoord-aanvragen)(\/|$)/.test(p.rou
 
 // ---------- E. kerntekst ------------------------------------------------------------------------------------------
 const KERN_EN = 'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.';
-const KERN_NL = 'Wij helpen je AI in je bedrijf te implementeren en gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.';
+const KERN_NL = 'Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.';
 const KOP = { en: 'SocialNow Amsterdam: AI in your company and new AI native companies', nl: 'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven' };
 for (const [taal, zin] of [['en', KERN_EN], ['nl', KERN_NL]]) {
   const p = indexeerbaar.find((x) => x.taal === taal && x.route === '/');
