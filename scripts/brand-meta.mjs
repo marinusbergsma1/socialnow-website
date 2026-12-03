@@ -4,22 +4,24 @@
 // actually shows, in all ten languages. Google rewrote the old, generic descriptions into body text
 // ("SocialNow verbindt klanten en zelfstandige partners. Samen ..."). Rules: no model names, Odoo never "AI-based",
 // no dashes in the text, no amounts. Proof: scripts/proef-seo-techniek.mjs.
+// 3 December 2026 (Marinus, KERNTEKST-20261203.md): homepage and /het-os follow the core text: AI in your company and
+// new AI native companies, profitable within three months; the OS is called SocialNow Operation and Management System.
 // /prijzen is a 308 redirect to /diensten#prijzen and /gratis-website goes to /black-friday: no metadata here.
 // Values are plain text: the caller must escape them when writing HTML.
 // Keep route names unprefixed; language prefixes belong to the caller.
 const metadata = {
   en: {
     '/': [
-      'SocialNow Amsterdam: growth, websites and cybersecurity',
-      'SocialNow in Amsterdam helps companies grow with marketing, websites, cybersecurity and control over operations. Real experts and AI, all custom with a fixed price upfront.',
+      'SocialNow Amsterdam: AI in your company and new AI native companies',
+      'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.',
     ],
     '/producten': [
       'SocialNow OS and Connect: software with real experts | SocialNow',
       'Two products, one whole. SocialNow OS brings website, CRM, content and ads together, and Connect links you to real experts. Free for you and 2 team members.',
     ],
     '/het-os': [
-      'SocialNow OS: website, CRM, content and ads in one place',
-      'Manage your website, CRM, content and advertising in one place with SocialNow OS, with experts working alongside you. Free for you and 2 team members.',
+      'SocialNow Operation and Management System, built around your business',
+      'Your personal SocialNow Operation and Management System brings operations, connections, advertising and sales together, custom where you need it and with local AI where possible.',
     ],
     '/team': [
       'Find your expert: the people behind SocialNow',
@@ -64,16 +66,16 @@ const metadata = {
   },
   nl: {
     '/': [
-      'SocialNow Amsterdam: groei, websites en cybersecurity',
-      'SocialNow in Amsterdam helpt bedrijven groeien met marketing, websites, cybersecurity en grip op operations. Echte experts en AI, alles maatwerk met vooraf een vaste prijs.',
+      'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven',
+      'Wij helpen je AI in je bedrijf te implementeren en gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.',
     ],
     '/producten': [
       'SocialNow OS en Connect: software met echte experts | SocialNow',
       'Twee producten, één geheel. SocialNow OS brengt website, CRM, content en ads samen, en Connect koppelt je aan echte experts. Gratis voor jou en 2 teamleden.',
     ],
     '/het-os': [
-      'SocialNow OS: website, CRM, content en ads op één plek',
-      'Beheer website, CRM, content en advertenties op één plek in SocialNow OS, met experts die meewerken. Gratis voor jou en 2 teamleden, maatwerk op aanvraag.',
+      'SocialNow Operation and Management System, op maat van je bedrijf',
+      'Je persoonlijke SocialNow Operation and Management System brengt operations, koppelingen, advertenties en sales samen, met maatwerk waar nodig en lokale AI waar mogelijk.',
     ],
     '/team': [
       'Vind je expert: de mensen achter SocialNow',
@@ -118,16 +120,16 @@ const metadata = {
   },
   de: {
     '/': [
-      'SocialNow Amsterdam: Wachstum, Websites und Cybersicherheit',
-      'SocialNow in Amsterdam hilft Unternehmen beim Wachstum mit Marketing, Websites, Cybersicherheit und klaren Abläufen. Echte Experten und KI, alles individuell zum Festpreis.',
+      'SocialNow Amsterdam: KI in deinem Unternehmen und neue KI native Firmen',
+      'Wir helfen dir, KI in deinem Unternehmen einzuführen, und gründen mit dir gesunde neue Unternehmen, die KI native arbeiten, profitabel innerhalb von drei Monaten.',
     ],
     '/producten': [
       'SocialNow OS und Connect: Software mit echten Experten | SocialNow',
       'Zwei Produkte, ein Ganzes. SocialNow OS vereint Website, CRM, Content und Anzeigen, Connect verbindet dich mit echten Experten. Kostenlos für dich und 2 Teammitglieder.',
     ],
     '/het-os': [
-      'SocialNow OS: Website, CRM, Content und Anzeigen an einem Ort',
-      'Verwalte Website, CRM, Content und Werbung an einem Ort in SocialNow OS, mit Experten, die mitarbeiten. Kostenlos für dich und 2 Teammitglieder.',
+      'SocialNow Operation and Management System, für dein Unternehmen gebaut',
+      'Dein persönliches SocialNow Operation and Management System vereint Abläufe, Verbindungen, Werbung und Vertrieb, mit Maßarbeit wo nötig und lokaler KI wo möglich.',
     ],
     '/team': [
       'Finde deinen Experten: die Menschen hinter SocialNow',
@@ -172,16 +174,16 @@ const metadata = {
   },
   fr: {
     '/': [
-      'SocialNow Amsterdam : croissance, sites web et cybersécurité',
-      'SocialNow à Amsterdam aide les entreprises à grandir grâce au marketing, aux sites web, à la cybersécurité et à des opérations maîtrisées. Experts et IA, sur mesure à prix fixe.',
+      'SocialNow Amsterdam : l’IA dans votre entreprise et de nouvelles entreprises IA',
+      'Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines, nativement IA, rentables en trois mois.',
     ],
     '/producten': [
       'SocialNow OS et Connect : logiciel et vrais experts | SocialNow',
       'Deux produits, un tout. SocialNow OS réunit site web, CRM, contenu et publicité, et Connect vous relie à de vrais experts. Gratuit pour vous et 2 membres d’équipe.',
     ],
     '/het-os': [
-      'SocialNow OS : site, CRM, contenu et publicité réunis',
-      'Gérez votre site, votre CRM, vos contenus et vos publicités au même endroit avec SocialNow OS, avec des experts à vos côtés. Gratuit pour vous et 2 membres d’équipe.',
+      'SocialNow Operation and Management System, conçu pour votre entreprise',
+      'Votre SocialNow Operation and Management System personnel réunit opérations, connexions, publicité et ventes, sur mesure si nécessaire et avec une IA locale si possible.',
     ],
     '/team': [
       'Trouvez votre expert : l’équipe de SocialNow',
@@ -226,16 +228,16 @@ const metadata = {
   },
   es: {
     '/': [
-      'SocialNow Ámsterdam: crecimiento, webs y ciberseguridad',
-      'SocialNow en Ámsterdam ayuda a las empresas a crecer con marketing, webs, ciberseguridad y control de sus operaciones. Expertos reales e IA, todo a medida con precio fijo.',
+      'SocialNow Ámsterdam: IA en tu empresa y nuevas empresas nativas de IA',
+      'Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que funcionan de forma nativa con IA, rentables en tres meses.',
     ],
     '/producten': [
       'SocialNow OS y Connect: software con expertos reales | SocialNow',
       'Dos productos, un conjunto. SocialNow OS une web, CRM, contenido y anuncios, y Connect te conecta con expertos reales. Gratis para ti y 2 miembros del equipo.',
     ],
     '/het-os': [
-      'SocialNow OS: web, CRM, contenido y anuncios en un lugar',
-      'Gestiona tu web, CRM, contenido y publicidad en un solo lugar con SocialNow OS, con expertos que trabajan contigo. Gratis para ti y 2 miembros del equipo.',
+      'SocialNow Operation and Management System, hecho para tu empresa',
+      'Tu SocialNow Operation and Management System personal une operaciones, conexiones, publicidad y ventas, a medida donde haga falta y con IA local donde sea posible.',
     ],
     '/team': [
       'Encuentra a tu experto: el equipo de SocialNow',
@@ -280,16 +282,16 @@ const metadata = {
   },
   it: {
     '/': [
-      'SocialNow Amsterdam: crescita, siti web e cybersecurity',
-      'SocialNow ad Amsterdam aiuta le aziende a crescere con marketing, siti web, cybersecurity e operazioni sotto controllo. Esperti veri e IA, tutto su misura a prezzo fisso.',
+      'SocialNow Amsterdam: IA nella tua azienda e nuove aziende native IA',
+      'Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano in modo nativo con l’IA, redditizie entro tre mesi.',
     ],
     '/producten': [
       'SocialNow OS e Connect: software con veri esperti | SocialNow',
       'Due prodotti, un unico insieme. SocialNow OS riunisce sito, CRM, contenuti e annunci, Connect ti collega a veri esperti. Gratis per te e 2 membri del team.',
     ],
     '/het-os': [
-      'SocialNow OS: sito, CRM, contenuti e annunci in un posto',
-      'Gestisci sito, CRM, contenuti e pubblicità in un unico posto con SocialNow OS, con esperti che lavorano con te. Gratis per te e 2 membri del team.',
+      'SocialNow Operation and Management System, costruito per la tua azienda',
+      'Il tuo SocialNow Operation and Management System personale riunisce operazioni, collegamenti, pubblicità e vendite, su misura dove serve e con IA locale dove possibile.',
     ],
     '/team': [
       'Trova il tuo esperto: le persone di SocialNow',
@@ -334,16 +336,16 @@ const metadata = {
   },
   pt: {
     '/': [
-      'SocialNow Amesterdão: crescimento, websites e cibersegurança',
-      'A SocialNow em Amesterdão ajuda empresas a crescer com marketing, websites, cibersegurança e controlo das operações. Especialistas reais e IA, tudo à medida com preço fixo.',
+      'SocialNow Amesterdão: IA na sua empresa e novas empresas nativas de IA',
+      'Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que funcionam de forma nativa com IA, rentáveis em três meses.',
     ],
     '/producten': [
       'SocialNow OS e Connect: software com especialistas | SocialNow',
       'Dois produtos, um todo. O SocialNow OS junta website, CRM, conteúdos e anúncios, e o Connect liga-o a especialistas reais. Grátis para si e 2 membros da equipa.',
     ],
     '/het-os': [
-      'SocialNow OS: website, CRM, conteúdos e anúncios num só lugar',
-      'Gira website, CRM, conteúdos e publicidade num só lugar com o SocialNow OS, com especialistas a trabalhar consigo. Grátis para si e 2 membros da equipa.',
+      'SocialNow Operation and Management System, feito para a sua empresa',
+      'O seu SocialNow Operation and Management System pessoal junta operações, ligações, publicidade e vendas, à medida onde precisa e com IA local sempre que possível.',
     ],
     '/team': [
       'Encontre o seu especialista: a equipa SocialNow',
@@ -388,16 +390,16 @@ const metadata = {
   },
   pl: {
     '/': [
-      'SocialNow Amsterdam: wzrost, strony www i cyberbezpieczeństwo',
-      'SocialNow w Amsterdamie pomaga firmom rosnąć dzięki marketingowi, stronom www, cyberbezpieczeństwu i kontroli nad operacjami. Prawdziwi eksperci i AI, na miarę i za stałą cenę.',
+      'SocialNow Amsterdam: AI w Twojej firmie i nowe firmy natywne AI',
+      'Pomagamy wdrożyć AI w Twojej firmie i założyć zdrowe nowe firmy, które działają natywnie z AI i są rentowne w ciągu trzech miesięcy.',
     ],
     '/producten': [
       'SocialNow OS i Connect: oprogramowanie z ekspertami | SocialNow',
       'Dwa produkty, jedna całość. SocialNow OS łączy stronę, CRM, treści i reklamy, a Connect łączy Cię z prawdziwymi ekspertami. Za darmo dla Ciebie i 2 osób z zespołu.',
     ],
     '/het-os': [
-      'SocialNow OS: strona, CRM, treści i reklamy w jednym miejscu',
-      'Zarządzaj stroną, CRM, treściami i reklamami w jednym miejscu w SocialNow OS, razem z ekspertami. Za darmo dla Ciebie i 2 osób z zespołu.',
+      'SocialNow Operation and Management System, zbudowany dla Twojej firmy',
+      'Twój osobisty SocialNow Operation and Management System łączy operacje, integracje, reklamę i sprzedaż, na miarę tam, gdzie trzeba, i z lokalnym AI, gdzie to możliwe.',
     ],
     '/team': [
       'Znajdź eksperta: ludzie stojący za SocialNow',
@@ -442,16 +444,16 @@ const metadata = {
   },
   sv: {
     '/': [
-      'SocialNow Amsterdam: tillväxt, webbplatser och cybersäkerhet',
-      'SocialNow i Amsterdam hjälper företag att växa med marknadsföring, webbplatser, cybersäkerhet och kontroll över verksamheten. Riktiga experter och AI, skräddarsytt till fast pris.',
+      'SocialNow Amsterdam: AI i ditt företag och nya AI native företag',
+      'Vi hjälper dig att införa AI i ditt företag och att grunda sunda nya företag som arbetar AI native, lönsamma inom tre månader.',
     ],
     '/producten': [
       'SocialNow OS och Connect: programvara med experter | SocialNow',
       'Två produkter, en helhet. SocialNow OS samlar webbplats, CRM, innehåll och annonser, och Connect kopplar dig till riktiga experter. Gratis för dig och 2 teammedlemmar.',
     ],
     '/het-os': [
-      'SocialNow OS: webbplats, CRM, innehåll och annonser på ett ställe',
-      'Hantera webbplats, CRM, innehåll och annonser på ett ställe i SocialNow OS, med experter som arbetar med dig. Gratis för dig och 2 teammedlemmar.',
+      'SocialNow Operation and Management System, byggt för ditt företag',
+      'Ditt personliga SocialNow Operation and Management System samlar verksamhet, kopplingar, annonsering och försäljning, skräddarsytt där det behövs och med lokal AI där det går.',
     ],
     '/team': [
       'Hitta din expert: människorna bakom SocialNow',
@@ -496,16 +498,16 @@ const metadata = {
   },
   da: {
     '/': [
-      'SocialNow Amsterdam: vækst, hjemmesider og cybersikkerhed',
-      'SocialNow i Amsterdam hjælper virksomheder med at vokse med marketing, hjemmesider, cybersikkerhed og styr på driften. Rigtige eksperter og AI, skræddersyet til fast pris.',
+      'SocialNow Amsterdam: AI i din virksomhed og nye AI native virksomheder',
+      'Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native, rentable inden for tre måneder.',
     ],
     '/producten': [
       'SocialNow OS og Connect: software med eksperter | SocialNow',
       'To produkter, én helhed. SocialNow OS samler hjemmeside, CRM, indhold og annoncer, og Connect forbinder dig med rigtige eksperter. Gratis for dig og 2 teammedlemmer.',
     ],
     '/het-os': [
-      'SocialNow OS: hjemmeside, CRM, indhold og annoncer ét sted',
-      'Styr hjemmeside, CRM, indhold og annoncer ét sted i SocialNow OS, med eksperter der arbejder med dig. Gratis for dig og 2 teammedlemmer.',
+      'SocialNow Operation and Management System, bygget til din virksomhed',
+      'Dit personlige SocialNow Operation and Management System samler drift, forbindelser, annoncering og salg, skræddersyet hvor det er nødvendigt og med lokal AI hvor muligt.',
     ],
     '/team': [
       'Find din ekspert: menneskene bag SocialNow',

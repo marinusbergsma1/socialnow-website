@@ -38,4 +38,18 @@ ROOD  C. JSON-LD: 44 fouten
 ROOD  D. sitemap, robots, canonical, hreflang: 2 fouten
       vercel.json: /gratis-website verwijst niet door
       sitemap: /gratis-website is een doorverwijzing en hoort er niet in (10 keer)
-[proef-seo-techniek] 391 indexeerbare pagina's, 391 urls in de sitemap, 76 fouten
+ROOD  E. kerntekst: 19 fouten
+      en/: titel is "Branding, content, marketing and software | SocialNow", verwacht "SocialNow Amsterdam: AI in your company and new AI native companies"
+      en/: beschrijving is niet de openingszin van de kerntekst
+      en/: Organization-omschrijving begint niet met de kerntekst
+      nl/: titel is "Branding, content, marketing en software | SocialNow", verwacht "SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven"
+      nl/: beschrijving is niet de openingszin van de kerntekst
+      nl/: Organization-omschrijving begint niet met de kerntekst
+      da/het-os: titel zonder SocialNow Operation and Management System
+      de/het-os: titel zonder SocialNow Operation and Management System
+      de/: oude richting in titel of beschrijving
+      es/het-os: titel zonder SocialNow Operation and Management System
+      fr/het-os: titel zonder SocialNow Operation and Management System
+      en/het-os: titel zonder SocialNow Operation and Management System
+      … en nog 7
+[proef-seo-techniek] 391 indexeerbare pagina's, 391 urls in de sitemap, 95 fouten

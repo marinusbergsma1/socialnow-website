@@ -6,7 +6,9 @@
 //      geen modelnamen, Odoo nooit "AI-based";
 //   C. JSON-LD: Organization en ProfessionalService met adres in Amsterdam en sameAs, nergens eigen reviewsterren;
 //   D. sitemap, robots, canonical en hreflang: alleen indexeerbare, zelf-canonieke pagina's met tien talen plus
-//      x-default; doorverwijzingen (zoals /gratis-website) staan niet in de sitemap; concept- en klantroutes noindex.
+//      x-default; doorverwijzingen (zoals /gratis-website) staan niet in de sitemap; concept- en klantroutes noindex;
+//   E. kerntekst van Marinus (3 december 2026, KERNTEKST-20261203.md): homepage en Organization volgen de openingszin,
+//      het OS heet voluit SocialNow Operation and Management System, belofte drie maanden, geen Fincer, oude richting weg.
 // Gebruik: node scripts/proef-seo-techniek.mjs [dist] [vercel.json]
 // Exitcode 0 = groen, 1 = rood (elke fout op een eigen regel).
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -17,7 +19,7 @@ const dist = process.argv[2] || 'dist';
 const vercelPad = process.argv[3] || 'vercel.json';
 const BASE = 'https://socialnow.nl';
 const TALEN = ['en', 'nl', 'de', 'fr', 'es', 'it', 'pt', 'pl', 'sv', 'da'];
-const fouten = { A: [], B: [], C: [], D: [] };
+const fouten = { A: [], B: [], C: [], D: [], E: [] };
 const fout = (eis, tekst) => fouten[eis].push(tekst);
 const lees = (pad) => readFileSync(pad, 'utf8');
 const ontsnap = (t) => t.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -186,8 +188,31 @@ for (const url of inKaart) {
 }
 for (const p of paginas) if (/^\/(voorstel|antwoord-aanvragen)(\/|$)/.test(p.route) && !p.noindex) fout('D', `${p.rel}: concept- of klantroute zonder noindex`);
 
+// ---------- E. kerntekst ------------------------------------------------------------------------------------------
+const KERN_EN = 'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.';
+const KERN_NL = 'Wij helpen je AI in je bedrijf te implementeren en gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.';
+const KOP = { en: 'SocialNow Amsterdam: AI in your company and new AI native companies', nl: 'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven' };
+for (const [taal, zin] of [['en', KERN_EN], ['nl', KERN_NL]]) {
+  const p = indexeerbaar.find((x) => x.taal === taal && x.route === '/');
+  if (!p) { fout('E', `${taal}/: geen homepage`); continue; }
+  if (p.titel !== KOP[taal]) fout('E', `${taal}/: titel is "${p.titel}", verwacht "${KOP[taal]}"`);
+  if (p.beschrijving !== zin) fout('E', `${taal}/: beschrijving is niet de openingszin van de kerntekst`);
+  const org = knopen(p.html).find((x) => x['@type'] === 'Organization');
+  if (!org || !(org.description || '').startsWith(zin)) fout('E', `${taal}/: Organization-omschrijving begint niet met de kerntekst`);
+}
+for (const p of indexeerbaar.filter((x) => KERN.includes(x.route))) {
+  const tekst = `${p.titel} ${p.beschrijving}`;
+  // Fincer: titel, beschrijving en de Organization van SocialNow zelf. De partnertegel op /team (zichtbaar en als
+  // eigen Organization-knoop uit partner-entities.mjs) valt buiten deze PR en staat als open punt in de beschrijving.
+  const eigenOrg = knopen(p.html).find((x) => x['@id'] === 'https://socialnow.nl/#organization');
+  if (/Fincer/i.test(tekst + JSON.stringify(eigenOrg || {}))) fout('E', `${p.taal}${p.route}: noemt Fincer`);
+  if (/\b(one|a|één|een|ein|un|una|um|jeden|en|ét)\s+(month|maand|Monat|mois|mes|mese|mês|miesiąc|månad|måned)\b/i.test(tekst)) fout('E', `${p.taal}${p.route}: belofte van een maand in plaats van drie maanden`);
+  if (p.route === '/' && /growth, websites|groei, websites|branding, content, marketing/i.test(tekst)) fout('E', `${p.taal}/: oude richting in titel of beschrijving`);
+  if (p.route === '/het-os' && !p.titel.includes('SocialNow Operation and Management System')) fout('E', `${p.taal}/het-os: titel zonder SocialNow Operation and Management System`);
+}
+
 // ---------- uitslag -----------------------------------------------------------------------------------------------
-const namen = { A: 'favicon en app-iconen', B: 'titels en beschrijvingen', C: 'JSON-LD', D: 'sitemap, robots, canonical, hreflang' };
+const namen = { A: 'favicon en app-iconen', B: 'titels en beschrijvingen', C: 'JSON-LD', D: 'sitemap, robots, canonical, hreflang', E: 'kerntekst' };
 let totaal = 0;
 for (const eis of Object.keys(fouten)) {
   const lijst = fouten[eis]; totaal += lijst.length;
