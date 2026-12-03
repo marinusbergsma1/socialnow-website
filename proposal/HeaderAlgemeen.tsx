@@ -51,12 +51,13 @@ const FILM_DIEPTE = "/video/explainer/socialnow-explainer-5x4-thumb-diepte.webp"
 // 27 november 2026: de goedgekeurde NL-film 90-black-friday-5x4-NL-v4 (1350x1080, 5:4 liggend, 27,6 s), webversie 9 MB met faststart.
 // Hij past precies in het 5:4-kader. Er is nog geen 9:16 en nog geen EN-versie: alle talen tonen nu deze NL-film en mobiel valt
 // terug op de 5:4. Komt er een 9:16, vul DEAL_FILM_9X16 in; dan wordt het mobiele kader 9:16.
-const DEAL_FILM_5X4: string = "/video/black-friday/socialnow-black-friday-5x4-nl.mp4";
+// 3 december 2026 (Marinus): overal de nieuwe story v43 (ELT Live-case), nieuwe bestandsnaam zodat geen cache de oude film toont.
+const DEAL_FILM_5X4: string = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
 const DEAL_FILM_9X16: string = "";  // "/video/black-friday/socialnow-black-friday-9x16.mp4"
 // 27 november 2026, 11:45 (Marinus, bij de gekozen thumbnail): "Dit mag de Thumbnail zijn ook op het BLACK FRIDAY ONDERDEEL OP DE
 // WEBSITE." Dus dit beeld (logo, BLACK FRIDAY DEAL, Marinus en klantwerk; 07_MARKETING/.../thumbnail/gekozen-20261127) is het startbeeld
 // en de poster van de dealfilm. De loop hieronder staat daarom uit (DEAL_LOOP_AAN); terugzetten = true.
-const DEAL_POSTER = "/video/black-friday/socialnow-black-friday-thumbnail.jpg";
+const DEAL_POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
 const DEAL_LOOP_AAN: boolean = false;
 // 27 november 2026 (Marinus): "Graag de thumbnail video gebruiken die ik heb gestuurd. Kies hier een mooi stukje uit en maak er een loop
 // van." Daarna: "Vanaf 19 tot 22 en even color graden nog" en "misschien gwn opnieuw laten afspelen in een loop". Dus IMG_1671 (SDR-versie)
