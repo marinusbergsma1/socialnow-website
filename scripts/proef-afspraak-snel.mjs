@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 const fouten = [];
 const eis = (ok, tekst) => { console.log(`${ok ? "GROEN" : "ROOD "}  ${tekst}`); if (!ok) fouten.push(tekst); };
 
-const { default: handler } = await import("../api/afspraak.js");
+const { default: handler, __opslag } = await import("../api/afspraak.js");
 const tijden = [{ start: "2026-11-19T10:30:00.000Z", end: "2026-11-19T11:00:00.000Z", token: "t" }];
 
 async function vraag({ method = "GET", headers = {}, body, upstream = () => new Response(JSON.stringify(tijden)) }) {
@@ -41,6 +41,7 @@ eis(oudst <= 6 * 60, `bewaarde tijden zijn hooguit 6 minuten oud (nu ${oudst} s)
 eis(/\bprivate\b/.test(browser) && getal(browser, "max-age") >= 15, "browser bewaart de tijden kort, zodat vooraf ophalen iets oplevert");
 
 // 2. Fouten en vreemde herkomst komen nooit in de tussenopslag.
+await __opslag?.wis?.(); // 3 dec: tijden staan ook in de gedeelde tussenopslag; leeg die voor deze eis.
 const stuk = await vraag({ upstream: () => new Response("nee", { status: 500 }) });
 eis(stuk.status === 502 && stuk.kop["cache-control"] === "no-store" && !stuk.kop["vercel-cdn-cache-control"], "storing bij Google wordt niet bewaard");
 const vreemd = await vraag({ headers: { "sec-fetch-site": "cross-site" } });
@@ -50,7 +51,7 @@ eis(vreemd.status === 403 && vreemd.verstuurd.length === 0 && vreemd.kop["cache-
 const json = { "content-type": "application/json" };
 const vers = await vraag({ method: "POST", headers: json, body: { operation: "slots" } });
 eis(vers.status === 200 && vers.kop["cache-control"] === "no-store" && !vers.kop["vercel-cdn-cache-control"], "POST slots blijft vers (no-store)");
-const boek = await vraag({ method: "POST", headers: json, body: { operation: "book", token: "t", firstName: "A", lastName: "B", viaMail: false },
+const boek = await vraag({ method: "POST", headers: json, body: { operation: "book", token: "t", firstName: "A", lastName: "B", company: "Voorbeeld BV", viaMail: false },
   upstream: () => new Response(JSON.stringify({ status: "taken" })) });
 eis(boek.status === 200 && boek.json.status === "taken" && boek.kop["cache-control"] === "no-store" &&
   boek.verstuurd[0].body.operation === "website-book", "boeken gaat ongewijzigd en vers naar de agenda");
