@@ -15,7 +15,7 @@ type ConnectionCopy = {
 const copy: Record<Language, ConnectionCopy> = {
   nl: {
     heading: "Mens, systeem en maatwerk.",
-    intro: "SocialNow verbindt klanten en zelfstandige partners. Samen maken we klantvriendelijke producten in één gebruiksvriendelijk systeem.",
+    intro: "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.",
     links: {
       "/het-os": "Het Operation & Management-systeem",
       "/team": "Zelfstandige partners en ons team",
@@ -25,7 +25,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   en: {
     heading: "People, systems and custom solutions.",
-    intro: "SocialNow connects customers and independent partners. Together, we create customer-friendly products in one easy-to-use system.",
+    intro: "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.",
     links: {
       "/het-os": "The Operation & Management system",
       "/team": "Independent partners and our team",
@@ -35,7 +35,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   de: {
     heading: "Menschen, System und individuelle Lösungen.",
-    intro: "SocialNow verbindet Kunden und selbstständige Partner. Gemeinsam entwickeln wir kundenfreundliche Produkte in einem benutzerfreundlichen System.",
+    intro: "Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten und innerhalb von drei Monaten profitabel sind.",
     links: {
       "/het-os": "Das Operation & Management-System",
       "/team": "Selbstständige Partner und unser Team",
@@ -45,7 +45,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   fr: {
     heading: "Des personnes, un système et du sur-mesure.",
-    intro: "SocialNow met en relation les clients et les partenaires indépendants. Ensemble, nous créons des produits pensés pour les clients dans un système simple à utiliser.",
+    intro: "Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native, rentables en trois mois.",
     links: {
       "/het-os": "Le système Operation & Management",
       "/team": "Les partenaires indépendants et notre équipe",
@@ -55,7 +55,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   es: {
     heading: "Personas, sistema y soluciones a medida.",
-    intro: "SocialNow conecta a clientes y socios independientes. Juntos creamos productos pensados para los clientes en un único sistema fácil de usar.",
+    intro: "Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native, rentables en tres meses.",
     links: {
       "/het-os": "El sistema Operation & Management",
       "/team": "Socios independientes y nuestro equipo",
@@ -65,7 +65,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   it: {
     heading: "Persone, sistema e soluzioni su misura.",
-    intro: "SocialNow mette in contatto clienti e partner indipendenti. Insieme creiamo prodotti pensati per i clienti in un unico sistema facile da usare.",
+    intro: "Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native, redditizie entro tre mesi.",
     links: {
       "/het-os": "Il sistema Operation & Management",
       "/team": "Partner indipendenti e il nostro team",
@@ -75,7 +75,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   pt: {
     heading: "Pessoas, sistema e soluções à medida.",
-    intro: "A SocialNow liga clientes e parceiros independentes. Juntos criamos produtos pensados para os clientes num único sistema fácil de usar.",
+    intro: "Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native, rentáveis em três meses.",
     links: {
       "/het-os": "O sistema Operation & Management",
       "/team": "Parceiros independentes e a nossa equipa",
@@ -85,7 +85,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   pl: {
     heading: "Ludzie, system i rozwiązania na miarę.",
-    intro: "SocialNow łączy klientów i niezależnych partnerów. Wspólnie tworzymy produkty przyjazne klientom w jednym łatwym w obsłudze systemie.",
+    intro: "Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native i są rentowne w ciągu trzech miesięcy.",
     links: {
       "/het-os": "System Operation & Management",
       "/team": "Niezależni partnerzy i nasz zespół",
@@ -95,7 +95,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   sv: {
     heading: "Människor, system och skräddarsydda lösningar.",
-    intro: "SocialNow sammanför kunder och självständiga partner. Tillsammans skapar vi kundvänliga produkter i ett enda användarvänligt system.",
+    intro: "Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native, lönsamma inom tre månader.",
     links: {
       "/het-os": "Operation & Management-systemet",
       "/team": "Självständiga partner och vårt team",
@@ -105,7 +105,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   da: {
     heading: "Mennesker, system og skræddersyede løsninger.",
-    intro: "SocialNow forbinder kunder og selvstændige partnere. Sammen skaber vi kundevenlige produkter i ét brugervenligt system.",
+    intro: "Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native, rentable inden for tre måneder.",
     links: {
       "/het-os": "Operation & Management-systemet",
       "/team": "Selvstændige partnere og vores team",
