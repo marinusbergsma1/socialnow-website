@@ -79,12 +79,12 @@ const andere = ["de", "fr", "es", "it", "pt", "pl", "sv", "da"].flatMap((taal) =
 eis(andere.length === 0, `ook vertaald in DE, FR, ES, IT, PT, PL, SV en DA${andere.length ? ` (mist ${andere.length}, bijv. ${andere.slice(0, 2).join(" | ")})` : ""}`);
 eis(!/\{t\(stap\)\}/.test(tsx), "stappen niet dubbel vertaald (anders faalt de prerender)");
 
-// Taal: eerder gekozen taal, dan browsertaal, dan land, anders Engels; keuze onthouden met try/catch.
+// Taal (3 december 2026, standaard Engels): pad, dan een zelf gekozen taal (sn-taal-keuze), anders Engels.
+// Geen browsertaal en geen landopzoeking; keuze onthouden met try/catch.
 const det = lees("proposal/i18n/detect.ts");
-const detStart = det.indexOf("export async function detectVisitorLanguage");
-eis(detStart > 0 && det.indexOf("const uitBrowser = saved ? null : browserTaal();", detStart) > detStart && det.indexOf("const uitBrowser", detStart) < det.indexOf("TRACE_URL", detStart)
-  && /try \{ document\.cookie = /.test(det) && /rememberLanguage\(code\)/.test(lees("proposal/LanguageSwitch.tsx")) && /if \(\/\^\\\/\(nl\|de/.test(det),
-  "taal: eerder gekozen taal wint, dan browsertaal, dan land, anders Engels; geen lus op /nl/check; taalkiezer onthoudt");
+eis(/export function applyChosenLanguage/.test(det) && /sn-taal-keuze/.test(det) && !/navigator\.language/.test(det) && !/cdn-cgi\/trace/.test(det)
+  && /try \{ document\.cookie = /.test(det) && /rememberLanguage\(code\)/.test(lees("proposal/LanguageSwitch.tsx")) && /TAALPAD = \/\^\\\/\(nl\|de/.test(det),
+  "taal: pad wint, dan zelf gekozen taal, anders Engels; geen browsertaal of land; geen lus op /nl/check; taalkiezer onthoudt");
 
 // 3. Stijl: zwart, geen ligaturen, gevulde knop #0b7a37 met wit, groen #25d366 alleen als accent
 eis(/\.pc \{[^}]*background: #000/.test(css), "zwarte grond");

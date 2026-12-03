@@ -77,7 +77,7 @@ else {
       const verwacht = vertaal("Het OS", taal);
       // a. alleen het eerste script (plus de Duitse of Franse kern)
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      await ctx.addCookies([{ name: "sn-taal", value: taal, url: basis }]);
+      await ctx.addCookies([{ name: "sn-taal-keuze", value: taal, url: basis }]);
       await ctx.route(/\/assets\/.*\.js$/, (route) => {
         const bestand = new URL(route.request().url()).pathname.slice(1);
         return statisch.has(bestand) || /_sn-woordenboek-kern-/.test(bestand) ? route.continue() : new Promise(() => {});
@@ -91,7 +91,7 @@ else {
       await ctx.close();
       // b. alles open: de secties onder de vouw laden, in dezelfde taal
       const vrij = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-      await vrij.addCookies([{ name: "sn-taal", value: taal, url: basis }]);
+      await vrij.addCookies([{ name: "sn-taal-keuze", value: taal, url: basis }]);
       await vrij.route(/workers\.dev|googleapis|behold/, (route) => route.abort());
       const volledig = await vrij.newPage();
       const fouten = [];

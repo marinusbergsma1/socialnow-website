@@ -65,7 +65,7 @@ if (distMap || url) {
   const nieuweContext = async (viewport, taal) => {
     // De taal van de proefbrowser mag niet meetellen: anders stuurt de taaldetectie / door naar /nl.
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: taal === "nl" ? "nl-NL" : "en-GB" });
-    await ctx.addCookies([{ name: "sn-taal", value: taal, url: basis }]);
+    await ctx.addCookies([{ name: "sn-taal-keuze", value: taal, url: basis }]);
     // Geen cookiemelding en geen intro in de proef; die staan los van het menu.
     await ctx.addInitScript(() => { try { sessionStorage.setItem("sn-preview-logo-v5", "seen"); localStorage.setItem("sn-koekje", "1"); } catch {} });
     if (distMap) await ctx.route("https://menu.proef/**", async (route) => {

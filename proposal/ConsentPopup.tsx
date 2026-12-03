@@ -6,6 +6,7 @@ import { LEGAL_VERSION } from "../components/legal";
 import { aanvraagWhatsApp } from "./aanvragen";
 import { people } from "./content";
 import { klein } from "./licht";
+import { rememberLanguage } from "./i18n/detect";
 
 // 16 september 2026 (Marinus): de landingspopup. Eén keer bij binnenkomst: kom je voor de demo of
 // wil je de website bekijken, kies je land, en met die keuze ga je akkoord met de voorwaarden en het
@@ -112,9 +113,11 @@ const TEKST: Record<Language, Tekst> = {
 };
 
 function bewaard(): boolean { try { return localStorage.getItem(SLEUTEL) === LEGAL_VERSION; } catch { return false; } }
-function landUitBrowser(): string {
-  try { const m = document.cookie.match(/(?:^|;\s*)sn-land=([A-Z]{2})/); if (m && LANDEN.some(l => l.code === m[1])) return m[1]; } catch {}
-  return "GB";
+// 3 december 2026 (Marinus: standaard Engels): het land in het venster volgt de taal van de pagina, niet een geraden land.
+// Een eerder bewaard land telt alleen als het bij die taal hoort (bijvoorbeeld België op /nl/).
+function landVoorTaal(taal: Language): string {
+  try { const m = document.cookie.match(/(?:^|;\s*)sn-land=([A-Z]{2})/); const l = m && LANDEN.find(x => x.code === m[1]); if (l && l.taal === taal) return l.code; } catch {}
+  return taal === "en" ? "GB" : (LANDEN.find(x => x.taal === taal)?.code || "GB");
 }
 // Cookies voor het hele domein, zodat app.socialnow.nl dezelfde taal en hetzelfde land ziet.
 function zetCookies(land: string, taal: Language) {
@@ -206,7 +209,7 @@ export default function ConsentPopup() {
   const [fout, setFout] = useState("");
   const naamVeld = useRef<HTMLInputElement>(null);
   useEffect(() => { if (stap === "gegevens") naamVeld.current?.focus({ preventScroll: true }); }, [stap]);
-  useEffect(() => { setOpen(!bewaard()); setLand(landUitBrowser()); }, []);
+  useEffect(() => { setOpen(!bewaard()); setLand(landVoorTaal(language)); }, [language]);
   // 19 september 2026: de juridische laag is van twee naar zeven documenten gegaan. Op al die
   // pagina's blijft de pop-up weg. Niet alleen om te lezen: artikel 12 AVG vraagt dat een
   // privacyverklaring makkelijk toegankelijk is, en een scherm dat eerst om akkoord vraagt
@@ -224,7 +227,7 @@ export default function ConsentPopup() {
   const s = TEKST[language] || TEKST.en;
   const a = ACTIE[language] || ACTIE.en;
   const kiesLand = (code: string) => {
-    const l = LANDEN.find(x => x.code === code) || LANDEN.find(x => x.code === "GB")!; setLand(l.code); zetCookies(l.code, l.taal);
+    const l = LANDEN.find(x => x.code === code) || LANDEN.find(x => x.code === "GB")!; setLand(l.code); zetCookies(l.code, l.taal); rememberLanguage(l.taal);
     // De taal van de site hangt aan de route; een volledige herlading zet alles (kop, menu, popup) in de nieuwe taal.
     if (l.taal !== language) { const rest = location.pathname.replace(/^\/(nl|de|fr|es|it|pt|pl|sv|da)(?=\/|$)/, ""); window.location.assign(`${languagePrefix(l.taal)}${rest || "/"}${location.search}`); }
   };
