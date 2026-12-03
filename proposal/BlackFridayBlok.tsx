@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Play } from "lucide-react";
+import { useLanguage } from "./i18n/context";
 import { MediaRail, mengen, portfolioImages, klantwerkFilms } from "./MediaSliders";
 
 // 27 november 2026 (Marinus): "Ik wil graag ook hier de contentsliders etc BLACK FRIDAY LOGO met een countdown timer." Einde gekozen door
@@ -37,10 +38,15 @@ function Rij({ beelden, soort }: { beelden: { src: string; alt: string }[]; soor
 // 3 december 2026 (Marinus): story v43, nieuwe bestandsnaam (geen oude cache).
 const FILM = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
 const POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
+// 3 december 2026 (Marinus): andere talen de Engelse v45.
+const FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45.mp4";
+const POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45-poster.jpg";
 
 export default function BlackFridayBlok() {
   const film = useRef<HTMLVideoElement>(null);
   const [speelt, zetSpeelt] = useState(false);
+  const { language } = useLanguage();
+  const nl = language === "nl";
   const wissel = () => {
     const v = film.current;
     if (!v) return;
@@ -48,7 +54,7 @@ export default function BlackFridayBlok() {
   };
   return <div className="gw2-bf">
     <div className="gw2-bf-film" data-speelt={speelt}>
-      <video ref={film} src={FILM} poster={POSTER} playsInline preload="metadata" aria-label="Black Friday Deal: de film" onClick={wissel}
+      <video ref={film} key={nl ? "nl" : "en"} src={nl ? FILM : FILM_EN} poster={nl ? POSTER : POSTER_EN} playsInline preload="metadata" aria-label="Black Friday Deal: de film" onClick={wissel}
         onPlay={() => zetSpeelt(true)} onPause={() => zetSpeelt(false)} onEnded={() => { zetSpeelt(false); film.current?.load(); }} />
       {!speelt && <button type="button" className="gw2-bf-speel" onClick={wissel} aria-label="Speel de Black Friday-film af">
         <Play size={22} aria-hidden="true" /><span>Bekijk de film</span></button>}

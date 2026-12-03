@@ -150,19 +150,7 @@ html:root .sn-site .sn-alg h1.gw2-held{display:flex;flex-direction:column;gap:0;
 .gw2-bw{display:inline-block;opacity:0;filter:blur(8px);transform:translateX(-.35em);animation:gw2-kop-links .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * 90ms + .15s)}
 @keyframes gw2-kop-links{from{opacity:0;filter:blur(8px);transform:translateX(-.35em)}to{opacity:1;filter:blur(0);transform:none}}
 @keyframes gw2-kop-in{to{opacity:1;transform:none;filter:none}}
-html:root .sn-site .sn-alg h1.gw2-held :is(.gw2-held-regel,.gw2-held-woord){color:#fff}
-.gw2-held-woord{border-radius:6px;padding:0 .06em;margin:0 -.06em;background:linear-gradient(var(--selectie,#25d366),var(--selectie,#25d366)) no-repeat left center;background-size:0% 100%;transition:background-size .5s ease}
-.gw2-held-woord{-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.gw2-held-woord.gekozen{background-size:100% 100%;color:#fff;transition:background-size .75s linear}
-.gw2-muis{position:absolute;left:0;top:0;z-index:2;display:block;pointer-events:none;opacity:0;transform:translate(40%,120%)}
-.gw2-muis[data-zichtbaar="true"]{opacity:1}
-.gw2-muis svg{position:absolute;display:block;filter:drop-shadow(0 1px 3px #0009)}
-.gw2-muis .gw2-pijl{left:0;top:0}
-.gw2-muis .gw2-ibeam{left:-8px;top:-13px;display:none}
-.gw2-muis[data-vorm="tekst"] .gw2-pijl{display:none}
-.gw2-muis[data-vorm="tekst"] .gw2-ibeam{display:block}
 @media(max-width:900px){html:root .sn-site .sn-alg h1.gw2-held{font-size:min(8.4vw,44px)!important}}
-@media(prefers-reduced-motion:reduce){.gw2-bw{animation:none;opacity:1;transform:none;filter:none}.gw2-muis{display:none}}
 
 /* 27 november 2026 (Marinus): "Deze tekst mag verder kleiner." De uitleg onder de Black Friday-kop. */
 html:root .sn-site .sn-alg.gw2-kop .sn-alg-uitleg{font-size:15px;line-height:1.55;max-width:48ch}
@@ -205,7 +193,6 @@ html:root .sn-site .gw2-showcase .gw2-showcase-open{color:#fff;text-decoration-c
 html:root .sn-site .gw2-showcase{z-index:1}
 .gw2-showcase-vak{margin:12px 0 14px}
 html:root .sn-site .gw2-showcase h2#gw2-showcase-kop{display:flex;flex-direction:column;gap:.04em;margin:0;font-weight:700;white-space:nowrap}
-html:root .sn-site .gw2-showcase h2#gw2-showcase-kop :is(.gw2-held-regel,.gw2-held-woord){color:#fff}
 .gw2-showcase:not(.in-beeld) .gw2-bw{animation-play-state:paused}
 .gw2-showcase :is(.gw2-showcase-label,.gw2-showcase-sub,.gw2-showcase-venster,.gw2-showcase-open){opacity:0;filter:blur(10px);transform:translateY(24px);transition:opacity .8s ease,filter .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .gw2-showcase.in-beeld :is(.gw2-showcase-label,.gw2-showcase-sub,.gw2-showcase-venster,.gw2-showcase-open){opacity:1;filter:none;transform:none}
@@ -218,12 +205,6 @@ html:root .sn-site .gw2-showcase h2#gw2-showcase-kop :is(.gw2-held-regel,.gw2-he
 /* 2 december 2026 (Marinus): "glitches graag ook minder goedkoop maken". Eén korte, fijne kleurscheiding van een pixel; geen pixelation,
    stroken of FREE-flits meer. */
 .gw2-held-vak :is(h1,h2){position:relative}
-.gw2-held-vak[data-glitch="aan"] :is(h1,h2){animation:gw2-glitch .42s ease-out both}
-@keyframes gw2-glitch{
-  0%{text-shadow:none}
-  25%{text-shadow:-1px 0 #00a3e0cc,1px 0 #e5397acc}
-  55%{text-shadow:1px 0 #00a3e099,-1px 0 #25d36699}
-  100%{text-shadow:none}}
 @media(prefers-reduced-motion:reduce){.gw2-held-vak :is(h1,h2){animation:none!important}}
 /* 27 november 2026 (Marinus): één grote knop FREE GROWTH PACKAGE!, daaronder klein Bekijk de showcase. Witte tekst. */
 html:root .sn-site .gw2-held-knoppen{flex-direction:column;align-items:flex-start;gap:14px}

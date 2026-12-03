@@ -58,6 +58,9 @@ const DEAL_FILM_9X16: string = "";  // "/video/black-friday/socialnow-black-frid
 // WEBSITE." Dus dit beeld (logo, BLACK FRIDAY DEAL, Marinus en klantwerk; 07_MARKETING/.../thumbnail/gekozen-20261127) is het startbeeld
 // en de poster van de dealfilm. De loop hieronder staat daarom uit (DEAL_LOOP_AAN); terugzetten = true.
 const DEAL_POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
+// 3 december 2026 (Marinus): "zet ook de nieuwe Engelse video overal live". Nederlands v43, alle andere talen de Engelse v45.
+const DEAL_FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45.mp4";
+const DEAL_POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45-poster.jpg";
 const DEAL_LOOP_AAN: boolean = false;
 // 27 november 2026 (Marinus): "Graag de thumbnail video gebruiken die ik heb gestuurd. Kies hier een mooi stukje uit en maak er een loop
 // van." Daarna: "Vanaf 19 tot 22 en even color graden nog" en "misschien gwn opnieuw laten afspelen in een loop". Dus IMG_1671 (SDR-versie)
@@ -129,7 +132,9 @@ export function AtomiumFoto() {
     m.addEventListener("change", bij);
     return () => { m.removeEventListener("change", bij); window.removeEventListener("hashchange", naarDeal); };
   }, []);
-  const dealFilm = mobiel ? DEAL_FILM_9X16 || DEAL_FILM_5X4 : DEAL_FILM_5X4 || DEAL_FILM_9X16;
+  const nlFilm = language === "nl";
+  const dealFilm = !nlFilm ? DEAL_FILM_EN : mobiel ? DEAL_FILM_9X16 || DEAL_FILM_5X4 : DEAL_FILM_5X4 || DEAL_FILM_9X16;
+  const dealPoster = nlFilm ? DEAL_POSTER : DEAL_POSTER_EN;
   const kies = (nieuw: Modus) => {
     if (nieuw === modus) return;
     film.current?.pause();
@@ -212,7 +217,7 @@ export function AtomiumFoto() {
       {modus === "deal" && DEAL_LOOP_AAN && dealFilm && !dealGestart && <video className="sn-alg-dealloop" src={draait ? DEAL_LOOP : undefined} poster={DEAL_LOOP_POSTER}
         autoPlay={draait} muted loop playsInline preload={draait ? "auto" : "none"} aria-hidden="true" onClick={startDeal} />}
       {modus === "deal" && (dealFilm
-        ? <video ref={deal} key={dealFilm} className="sn-alg-dealfilm" src={dealFilm} poster={DEAL_POSTER || undefined} playsInline preload="metadata"
+        ? <video ref={deal} key={dealFilm} className="sn-alg-dealfilm" src={dealFilm} poster={dealPoster || undefined} playsInline preload="metadata"
             aria-label="Black Friday Deal: dit is de deal" onClick={dealWissel} onPlay={() => zetSpeelt(true)} onPause={() => zetSpeelt(false)}
             onEnded={() => { zetSpeelt(false); deal.current?.load(); /* 27 nov (Marinus): "Eindig de Nederlandse versie weer gwn op de Thumbnail." */ }} />
         : <div className="sn-alg-deal-wacht">
