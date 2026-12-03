@@ -1,6 +1,6 @@
 {
   "formatVersion": "1.0",
-  "updatedOn": "2026-10-08",
+  "updatedOn": "2026-12-03",
   "url": "https://socialnow.nl/socialnow-facts.json",
   "languages": [
     "nl",
@@ -19,29 +19,45 @@
     },
     "tagline": "Human Connection. Powered by AI Technology.",
     "description": {
-      "nl": "SocialNow is een bedrijf en partnernetwerk voor branding, content, marketing en software. Connect verbindt klanten en zelfstandige ondernemers. SocialNow OS is een onderdeel van SocialNow.",
-      "en": "SocialNow is a company and partner network for branding, content, marketing and software. Connect brings customers and independent entrepreneurs together. SocialNow OS is part of SocialNow."
+      "nl": "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen? Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy. Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek via socialnow.nl.",
+      "en": "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months. Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it? The goal is simple: less manual work, more revenue and room to grow. In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it. Next to your company, we build a new one from the ground up: brand, website, advertisements and its own operation and management system, AI native from day one. We do this with a small team of experts and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy. Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call via socialnow.nl."
     },
     "sourcePageIds": [
       "home",
       "team",
       "contact"
+    ],
+    "shortDescription": {
+      "nl": "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.",
+      "en": "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months."
+    },
+    "founder": "Marinus Bergsma",
+    "foundingDate": "2021-11",
+    "promise": {
+      "nl": "Winstgevend binnen drie maanden.",
+      "en": "Profitable within three months."
+    },
+    "partners": [
+      "ETHUX",
+      "Attesso",
+      "SignalFlow",
+      "Komen Consultancy"
     ]
   },
   "product": {
     "id": "https://socialnow.nl/#software",
     "name": "SocialNow OS",
-    "category": "Operation & Management system",
+    "category": "Operation and Management System",
     "providedBy": "https://socialnow.nl/#organization",
     "description": {
-      "nl": "SocialNow OS brengt website, CRM, content en advertenties samen in één gebruiksvriendelijk systeem. Je begint met WEBSITE → CONTENT → STUDIO en kunt optionele koppelingen en een persoonlijke inrichting bespreken.",
-      "en": "SocialNow OS brings websites, CRM, content and advertising together in one easy-to-use system. Start with WEBSITE → CONTENT → STUDIO and discuss optional integrations and a setup tailored to your business."
+      "nl": "In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter.",
+      "en": "In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it."
     },
     "components": [
-      "website",
-      "CRM",
-      "content",
-      "advertising"
+      "operations",
+      "connections",
+      "advertising",
+      "sales"
     ],
     "startRoute": [
       "WEBSITE",
@@ -55,7 +71,8 @@
     "sourcePageIds": [
       "os",
       "pricing"
-    ]
+    ],
+    "fullName": "SocialNow Operation and Management System"
   },
   "partnerModel": {
     "partnerStatus": "independentEntrepreneurs",
@@ -84,17 +101,17 @@
         "en": "FREE up to 10 GB of storage. When you sign up, you link your account with a SEPA mandate; as long as you stay under 10 GB, nothing is debited."
       }
     },
-    "monthly": {
-      "billingPeriod": "month",
-      "description": {
-        "nl": "Alles verder is maandelijks: tokens voor de Studio en hulppakketten met een custom OS en een gratis website. Prijzen zie je na het aanmaken van je account.",
-        "en": "Everything else is monthly: tokens for the Studio and support packages with a custom OS and a free website. You see prices after creating your account."
-      }
-    },
     "sourcePageIds": [
       "pricing",
       "terms"
-    ]
+    ],
+    "custom": {
+      "onRequest": true,
+      "description": {
+        "nl": "Alles na het gratis OS, zoals growth, ERP & CRM, cybersecurity en samenwerken via Connect, is maatwerk op aanvraag, zonder vaste pakketten of prijzen.",
+        "en": "Everything beyond the free OS, such as growth, ERP & CRM, cybersecurity and working together through Connect, is custom work on request, without fixed packages or prices."
+      }
+    }
   },
   "integrations": [
     {
@@ -240,24 +257,73 @@
   },
   "cases": [
     {
-      "name": "VDZ Brigade",
-      "url": "https://socialnow.nl/nl/project/vdz-brigade-website",
-      "result": {
-        "currency": "EUR",
-        "revenue": 100000
+      "client": "kWh Garant",
+      "sector": "thuisbatterijen",
+      "work": {
+        "nl": "Nieuwe website vanuit een gratis websitedemo, branding, contentstrategie en Odoo overzichtelijker gemaakt.",
+        "en": "New website built from a free website demo, branding, content strategy and a clearer Odoo setup."
       },
-      "description": {
-        "nl": "Vanuit nul online zichtbaarheid realiseerde SocialNow €100.000 omzet voor VDZ met een website, huisstijl, animatie, fotografie en een eigen OS.",
-        "en": "Starting from zero online visibility, SocialNow generated €100,000 in revenue for VDZ with a website, visual identity, animation, photography and its own OS."
-      }
+      "source": "https://socialnow.nl/nl/project/kwh-garant-website"
+    },
+    {
+      "client": "VDZ Brigade",
+      "sector": "verduurzaming",
+      "work": {
+        "nl": "Website, huisstijl, animatie en fotografie, vanaf nul online zichtbaarheid.",
+        "en": "Website, brand identity, animation and photography, starting from zero online visibility."
+      },
+      "source": "https://socialnow.nl/nl/project/vdz-brigade-website"
+    },
+    {
+      "client": "Il Gordo",
+      "sector": "horeca, Amsterdam",
+      "work": {
+        "nl": "Website met de hele kaart, bestellen via WhatsApp en Uber Eats.",
+        "en": "Website with the full menu, ordering via WhatsApp and Uber Eats."
+      },
+      "result": {
+        "nl": "Lighthouse desktop: SEO 100, best practices 100, prestaties 93 (gemeten 28 september 2026).",
+        "en": "Lighthouse desktop: SEO 100, best practices 100, performance 93 (measured 28 September 2026)."
+      },
+      "source": "https://socialnow.nl/nl/project/ilgordo-website"
+    },
+    {
+      "client": "VASTIQ",
+      "sector": "vastgoeddata",
+      "work": {
+        "nl": "Platform en merk voor een waarde-indicatie van woningen, samen met Komen Consultancy.",
+        "en": "Platform and brand for a home value indication, together with Komen Consultancy."
+      },
+      "result": null,
+      "source": "https://socialnow.nl/nl/project/vastiq-website"
+    },
+    {
+      "client": "Divine Machines",
+      "sector": "eiwitautomaten",
+      "work": {
+        "nl": "Website die laat zien wat de automaten kunnen; designer sinds 2024.",
+        "en": "Website showing what the machines can do; designer since 2024."
+      },
+      "result": null,
+      "source": "https://socialnow.nl/nl/project/divine-machines-website"
+    },
+    {
+      "client": "Light Art Collection",
+      "sector": "lichtkunst",
+      "work": {
+        "nl": "Internationale presentaties en artist impressions van installaties op locatie.",
+        "en": "International presentations and artist impressions of installations on location."
+      },
+      "result": null,
+      "source": "https://socialnow.nl/nl/project/light-art-collection"
     }
   ],
   "connect": {
     "name": "SocialNow Connect",
     "providedBy": "https://socialnow.nl/#organization",
     "description": {
-      "nl": "SocialNow Connect verbindt klanten met zelfstandige ondernemers voor branding, content, marketing en software.",
-      "en": "SocialNow Connect brings customers and independent entrepreneurs together for branding, content, marketing and software."
+      "nl": "SocialNow Connect verbindt klanten met zelfstandige experts uit ons netwerk. Samenwerken via Connect is altijd maatwerk, op aanvraag.",
+      "en": "SocialNow Connect links clients with independent experts from our network. Working together through Connect is always custom, on request."
     }
   }
 }

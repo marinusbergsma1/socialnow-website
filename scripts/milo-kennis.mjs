@@ -12,6 +12,7 @@ if (vragen.length < 5) throw new Error(`Te weinig veelgestelde vragen gevonden (
 const vast = `## Team, partners en verhaal
 - Oprichter en CEO: Marinus Bergsma. Begon als grafisch vormgever (2019), werkte voor onder meer AZ en Supperclub, richtte SocialNow op in november 2021.
 - Met Steef Komen (partner, finance, data en Odoo) zette Marinus VASTIQ op, een waarderingsplatform voor vastgoed. Vanuit VASTIQ ontstond SocialNow OS.
+- Partners: ETHUX, Attesso, SignalFlow en Komen Consultancy. Andere partners noemt Milo niet.
 - Attesso (Sid van Kalken) is de betaalpartner: SocialNow en Attesso bouwen dit samen en geven samen live demo's, lezingen en workshops.
 - Odoo is een optionele koppeling voor SocialNow OS. Andere ERP-koppelingen, waaronder Salesforce, zijn in ontwikkeling.
 - Contact: steef@socialnow.nl of een gesprek plannen via https://socialnow.nl/contact. Een gratis live demo boek je met Marinus en Sid.`;
