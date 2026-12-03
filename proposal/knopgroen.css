@@ -59,9 +59,7 @@ html:root .h-skip {
   html:root .h-skip { animation: none; background-image: none; }
 }
 
-/* Verbindingslinks op het witte vlak (connection-links.css had #176b38) */
-html:root .sn-site .sn-connections-list a { color: var(--c-knopgroen); }
-html:root .sn-site .sn-connections-list a:focus-visible { outline-color: var(--c-knopgroen); }
+/* Verbindingslinks op het witte vlak: sinds 3 december 2026 blauw (blauwe details op wit, groen op zwart), zie connection-links.css. */
 html:root .sn-site .h-team-duo .h-partner-referenties a { color: var(--c-knopgroen); }
 
 /* 13 oktober: lichtere opvulling in de eigen kleur, witte tekst en donkere rand. */

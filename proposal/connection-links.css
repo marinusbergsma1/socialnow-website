@@ -9,16 +9,16 @@
   align-items: start;
   gap: clamp(28px, 5vw, 72px);
   padding: clamp(24px, 3.5vw, 48px);
-  border: 1px solid #1a8f4533;
+  border: 1px solid #00739e33;
   border-radius: var(--c-radius-kaart, 14px);
-  background: #f2f8f4;
+  background: #f2f7fa;
   color: #2b3330;
 }
 
 :root .sn-site .sn-connections-intro > h2 {
   margin: 0 0 16px;
   max-width: 24ch;
-  color: #176b38;
+  color: #00739e;
   font-size: clamp(26px, 2.8vw, 36px);
   font-weight: 500;
   line-height: 1.15;
@@ -40,11 +40,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid #176b3826;
+  border-top: 1px solid #00739e26;
 }
 
 :root .sn-site .sn-connections-list > li {
-  border-bottom: 1px solid #176b3826;
+  border-bottom: 1px solid #00739e26;
 }
 
 :root .sn-site .sn-connections-list a {
@@ -54,7 +54,7 @@
   gap: 16px;
   min-height: 48px;
   padding-block: 14px;
-  color: #176b38;
+  color: #00739e;
   font-size: clamp(16px, 1.35vw, 19px);
   font-weight: 500;
   line-height: 1.4;
@@ -75,12 +75,12 @@
 
 :root .sn-site .sn-connections-list a:hover,
 :root .sn-site .sn-connections-list a:focus-visible {
-  color: #104b27;
+  color: #005273;
   text-decoration: underline;
 }
 
 :root .sn-site .sn-connections-list a:focus-visible {
-  outline: 2px solid #176b38;
+  outline: 2px solid #00739e;
   outline-offset: 4px;
   border-radius: 2px;
 }
@@ -97,3 +97,6 @@
     padding: 20px;
   }
 }
+
+/* 3 december 2026: licht vlak, dus ook de slotpunt blauw (blauwe details op wit, groen op zwart). */
+html:root .sn-site .sn-connections .sn-title-dot { color: #00739e !important; }
