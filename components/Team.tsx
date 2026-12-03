@@ -21,7 +21,7 @@ const team: TeamItem[] = [
     id: 1, 
     type: 'member',
     name: "Marinus Bergsma", 
-    role: "Founder & Creative Art Director", 
+    role: "Founder & CEO", 
     specialRole: true,
     image: `${import.meta.env.BASE_URL}images/marinus-profiel-blauw.webp` 
   },
