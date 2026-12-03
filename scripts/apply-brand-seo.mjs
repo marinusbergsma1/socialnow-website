@@ -37,7 +37,7 @@ for (const file of files('dist')) {
     const page = graph['@graph'].find(node => node['@type'] === 'WebPage');
     page.url = canonical;
     page['@id'] = `${canonical}#webpage`;
-    page.name = meta.title;
+    if (meta) page.name = meta.title;
   }
   if (graph && route === '/team') {
     const nodes = normalizeIds(partnerEntities(language));
@@ -51,7 +51,7 @@ for (const file of files('dist')) {
     if (script.includes('data-socialnow-brand')) {
       const oldOrganization = (data['@graph'] ?? [data]).find(node => node['@id'] === organization['@id']);
       if (oldOrganization) {
-        Object.assign(organization, { ...(oldOrganization.email ? { email: oldOrganization.email } : {}), ...(oldOrganization.address ? { address: oldOrganization.address } : {}) });
+        Object.assign(organization, { ...(oldOrganization.email ? { email: oldOrganization.email } : {}) });
         if (graph) Object.assign(graph['@graph'][0], organization);
       }
       return '';
@@ -66,7 +66,8 @@ for (const file of files('dist')) {
       return data['@graph'].length ? `<script type="application/ld+json">${JSON.stringify(data)}</script>` : '';
     }
     if (superseded(data)) {
-      Object.assign(organization, { ...(data.email ? { email: data.email } : {}), ...(data.address ? { address: data.address } : {}) });
+      // 3 december 2026: het adres komt alleen uit brand-schema.mjs; localize-build vertaalde 'Amsterdam' in es en pt.
+      Object.assign(organization, { ...(data.email ? { email: data.email } : {}) });
       if (graph) Object.assign(graph['@graph'][0], organization);
       return '';
     }

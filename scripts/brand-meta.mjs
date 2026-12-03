@@ -1,353 +1,560 @@
 // Route metadata for the confirmed SocialNow brand and offer.
 // 18 October 2026 (Marinus): no amounts in metadata. Prices come after creating an account; /prijzen shows the offer.
+// 3 December 2026 (seo-techniek): every indexable page gets its own title and description that match what the page
+// actually shows, in all ten languages. Google rewrote the old, generic descriptions into body text
+// ("SocialNow verbindt klanten en zelfstandige partners. Samen ..."). Rules: no model names, Odoo never "AI-based",
+// no dashes in the text, no amounts. Proof: scripts/proef-seo-techniek.mjs.
+// /prijzen is a 308 redirect to /diensten#prijzen and /gratis-website goes to /black-friday: no metadata here.
 // Values are plain text: the caller must escape them when writing HTML.
 // Keep route names unprefixed; language prefixes belong to the caller.
 const metadata = {
   en: {
     '/': [
-      'Branding, content, marketing and software | SocialNow',
-      'SocialNow is a company and partner network for branding, content, marketing and software. Connect brings customers and independent entrepreneurs together. SocialNow OS is part of SocialNow.',
+      'SocialNow Amsterdam: growth, websites and cybersecurity',
+      'SocialNow in Amsterdam helps companies grow with marketing, websites, cybersecurity and control over operations. Real experts and AI, all custom with a fixed price upfront.',
     ],
     '/producten': [
-      'Products: SocialNow OS and Connect | SocialNow',
-      'How SocialNow OS and Connect work, who builds them and which technology is behind them. Odoo, ERP, websites and secure, local AI.',
+      'SocialNow OS and Connect: software with real experts | SocialNow',
+      'Two products, one whole. SocialNow OS brings website, CRM, content and ads together, and Connect links you to real experts. Free for you and 2 team members.',
     ],
     '/het-os': [
-      'Operation & Management system | SocialNow',
-      'Bring your website, CRM, content and ads together in SocialNow OS, with personal support. Free up to 10 GB storage. Support packages include a custom OS and a free website.',
+      'SocialNow OS: website, CRM, content and ads in one place',
+      'Manage your website, CRM, content and advertising in one place with SocialNow OS, with experts working alongside you. Free for you and 2 team members.',
     ],
     '/team': [
-      'Meet our people and independent partners | SocialNow',
-      'Meet the people and independent business partners behind SocialNow. SocialNow coordinates and pays partners for custom projects, with one point of contact.',
+      'Find your expert: the people behind SocialNow',
+      'Meet the strategists, developers, designers, ads specialists and finance experts of SocialNow. Real people you know by name. Search, compare and choose your expert.',
     ],
     '/diensten': [
-      'Growth, cybersecurity, websites and operations | SocialNow',
-      'Explore growth advice, marketing packages, cybersecurity, website projects and hands-on operations support from SocialNow.',
-    ],
-    '/prijzen': [
-      'OS pricing: free start and custom projects | SocialNow',
-      'SocialNow OS is free up to 10 GB storage. Studio tokens and support packages with a custom OS and a free website are monthly, through SocialNow',
+      'Services and price indications | SocialNow',
+      'Management and operations, personal growth coaching with Marinus, marketing packages, websites and cybersecurity. See what you get and the price indication per service.',
     ],
     '/contact': [
-      'Contact us about the OS or a custom project | SocialNow',
-      'Talk to SocialNow about your business, the OS or a custom project. One point of contact connects you with independent partners and personal support.',
+      'Contact SocialNow: book an introduction in Amsterdam',
+      'Pick your topic and reach the right person straight away: operations, finance, custom OS, growth, websites, cybersecurity or Odoo in Belgium. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Open roles and partner opportunities | SocialNow',
-      'Explore roles and partner opportunities at SocialNow in AI, development, content and customer support. Read the terms for each role and contact us directly.',
+      'Careers at SocialNow: open roles and partner roles',
+      'Help build better companies, with personal contact and AI. See the open roles and partner roles at SocialNow in Amsterdam and apply directly with Steef.',
+    ],
+    '/projecten': [
+      'Our work: client cases and reviews | SocialNow',
+      'Websites, branding, video and campaigns for VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony and more. Explore the cases and read what clients say.',
+    ],
+    '/black-friday': [
+      'Black Friday deal: free website demo and rebrand | SocialNow',
+      'All of December: a free website demo, rebranding and ad creatives for business owners who want to grow with AI or start an AI native company.',
+    ],
+    '/gratis-os-demo': [
+      'Request a free SocialNow OS demo | SocialNow',
+      'Request a free demo of SocialNow OS. Leave your name and email address via WhatsApp and we will schedule the demo with you.',
+    ],
+    '/security': [
+      'Free website security scan and website demo | SocialNow',
+      'Scan your website for free for php2shell and five other checks, from https to email security. Passive, nothing stored, results in seconds.',
+    ],
+    '/blog': [
+      'Blog on websites, AI and findability | SocialNow',
+      'Stories from practice by SocialNow about websites, AI, content and how to be found in Google and in AI answers.',
+    ],
+    '/veiligheid': [
+      'Security and our key promise | SocialNow',
+      'What SocialNow promises about your API keys and data, with the security film and the key promise as a PDF.',
     ],
   },
   nl: {
     '/': [
-      'Branding, content, marketing en software | SocialNow',
-      'SocialNow is een bedrijf en partnernetwerk voor branding, content, marketing en software. Connect verbindt klanten en zelfstandige ondernemers. SocialNow OS is een onderdeel van SocialNow.',
+      'SocialNow Amsterdam: groei, websites en cybersecurity',
+      'SocialNow in Amsterdam helpt bedrijven groeien met marketing, websites, cybersecurity en grip op operations. Echte experts en AI, alles maatwerk met vooraf een vaste prijs.',
     ],
     '/producten': [
-      'Producten: SocialNow OS en Connect | SocialNow',
-      'Hoe SocialNow OS en Connect werken, wie ze bouwt en welke techniek erachter zit. Odoo, ERP, websites en veilige, lokale AI.',
+      'SocialNow OS en Connect: software met echte experts | SocialNow',
+      'Twee producten, één geheel. SocialNow OS brengt website, CRM, content en ads samen, en Connect koppelt je aan echte experts. Gratis voor jou en 2 teamleden.',
     ],
     '/het-os': [
-      'Operation & Management-systeem | SocialNow',
-      'Breng website, CRM, content en advertenties samen in SocialNow OS, met persoonlijk contact. Gratis tot 10 GB opslag. Hulppakketten met custom OS en gratis website.',
+      'SocialNow OS: website, CRM, content en ads op één plek',
+      'Beheer website, CRM, content en advertenties op één plek in SocialNow OS, met experts die meewerken. Gratis voor jou en 2 teamleden, maatwerk op aanvraag.',
     ],
     '/team': [
-      'Onze mensen en zelfstandige partners | SocialNow',
-      'Maak kennis met de mensen en zelfstandige ondernemers achter SocialNow. SocialNow organiseert en betaalt partners voor maatwerk, met één aanspreekpunt.',
+      'Vind je expert: de mensen achter SocialNow',
+      'Maak kennis met de strategen, developers, designers, advertentiespecialisten en financiële experts van SocialNow. Echte mensen die je bij naam kent. Zoek en kies zelf.',
     ],
     '/diensten': [
-      'Groei, cybersecurity, websites en operations | SocialNow',
-      'Bekijk persoonlijk groeiadvies, marketingpakketten, cybersecurity, websiteprojecten en begeleiding bij management en operations.',
-    ],
-    '/prijzen': [
-      'OS-prijzen: gratis starten en maatwerk | SocialNow',
-      'SocialNow OS is gratis tot 10 GB opslag. Tokens voor de Studio en hulppakketten met custom OS en gratis website zijn maandelijks, via SocialNow',
+      'Diensten en prijsindicaties | SocialNow',
+      'Management en operations, persoonlijke groei met Marinus, marketingpakketten, websites en cybersecurity. Zie per dienst wat je krijgt en wat het ongeveer kost.',
     ],
     '/contact': [
-      'Contact over het OS of jouw maatwerkproject | SocialNow',
-      'Bespreek je bedrijf, het OS of een maatwerkproject met SocialNow. Eén aanspreekpunt verbindt je met zelfstandige partners en persoonlijke begeleiding.',
+      'Contact met SocialNow: plan een kennismaking in Amsterdam',
+      'Kies je onderwerp en kom direct bij de juiste persoon: operations, finance, custom OS, groei, websites, cybersecurity of Odoo in België. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Vacatures en kansen voor partners | SocialNow',
-      'Bekijk vacatures en partnerkansen bij SocialNow in AI, development, content en klantbegeleiding. Lees de voorwaarden per functie en neem direct contact op.',
+      'Werken bij SocialNow: vacatures en partnerrollen',
+      'Bouw mee aan betere bedrijven, met persoonlijk contact en AI. Bekijk de open functies en partnerrollen bij SocialNow in Amsterdam en solliciteer direct bij Steef.',
+    ],
+    '/projecten': [
+      'Ons werk: klantcases en ervaringen | SocialNow',
+      'Websites, branding, video en campagnes voor onder meer VASTIQ, kWh Garant, Il Gordo, AZ, Universal en Sony. Bekijk de cases en lees wat klanten zeggen.',
+    ],
+    '/black-friday': [
+      'Black Friday deal: gratis websitedemo en rebranding | SocialNow',
+      'Heel december gratis een websitedemo, rebranding en ad creatives voor bedrijfseigenaren die willen groeien met AI of een AI-native bedrijf willen oprichten.',
+    ],
+    '/gratis-os-demo': [
+      'Gratis demo van SocialNow OS aanvragen | SocialNow',
+      'Vraag een gratis demo van SocialNow OS aan. Laat via WhatsApp je naam en e-mailadres achter en we plannen de demo samen met je in.',
+    ],
+    '/security': [
+      'Gratis securityscan en websitedemo | SocialNow',
+      'Scan je website gratis op php2shell en vijf andere punten, van https tot e-mailbeveiliging. Passief, niets opgeslagen, uitslag in seconden.',
+    ],
+    '/blog': [
+      'Blog over websites, AI en vindbaarheid | SocialNow',
+      'Praktijkverhalen van SocialNow over websites, AI, content en hoe je gevonden wordt in Google en in AI-antwoorden.',
+    ],
+    '/veiligheid': [
+      'Veiligheid en sleutelbelofte | SocialNow',
+      'Wat SocialNow belooft over je API-sleutels en gegevens, met de veiligheidsfilm en de sleutelbelofte als pdf.',
     ],
   },
   de: {
     '/': [
-      'Branding, Content, Marketing und Software | SocialNow',
-      'SocialNow ist ein Unternehmen und Partnernetzwerk für Branding, Content, Marketing und Software. Connect verbindet Kunden und selbstständige Unternehmer. SocialNow OS ist ein Teil von SocialNow.',
+      'SocialNow Amsterdam: Wachstum, Websites und Cybersicherheit',
+      'SocialNow in Amsterdam hilft Unternehmen beim Wachstum mit Marketing, Websites, Cybersicherheit und klaren Abläufen. Echte Experten und KI, alles individuell zum Festpreis.',
     ],
     '/producten': [
-      'Produkte: SocialNow OS und Connect | SocialNow',
-      'Wie SocialNow OS und Connect funktionieren, wer sie baut und welche Technik dahintersteht. Odoo, ERP, Websites und sichere, lokale KI.',
+      'SocialNow OS und Connect: Software mit echten Experten | SocialNow',
+      'Zwei Produkte, ein Ganzes. SocialNow OS vereint Website, CRM, Content und Anzeigen, Connect verbindet dich mit echten Experten. Kostenlos für dich und 2 Teammitglieder.',
     ],
     '/het-os': [
-      'Operation & Management-System | SocialNow',
-      'Website, CRM, Inhalte und Werbung in SocialNow OS verbinden, mit persönlicher Begleitung. Kostenlos bis 10 GB Speicher. Hilfspakete mit individuellem OS und kostenloser Website.',
+      'SocialNow OS: Website, CRM, Content und Anzeigen an einem Ort',
+      'Verwalte Website, CRM, Content und Werbung an einem Ort in SocialNow OS, mit Experten, die mitarbeiten. Kostenlos für dich und 2 Teammitglieder.',
     ],
     '/team': [
-      'Unsere Menschen und selbstständigen Partner | SocialNow',
-      'Lernen Sie die Menschen und selbstständigen Unternehmer hinter SocialNow kennen. SocialNow koordiniert und bezahlt Partner für individuelle Projekte.',
+      'Finde deinen Experten: die Menschen hinter SocialNow',
+      'Lerne die Strategen, Entwickler, Designer, Anzeigenspezialisten und Finanzexperten von SocialNow kennen. Echte Menschen mit Namen. Suche, vergleiche und wähle selbst.',
     ],
     '/diensten': [
-      'Individuelle Software, Inhalte und Marketing | SocialNow',
-      'Kundenfreundliche Produkte mit selbstständigen SocialNow-Partnern: Software, Websites, Inhalte und Marketing. Persönlicher Kontakt und Maßarbeit über SocialNow',
-    ],
-    '/prijzen': [
-      'OS-Preise: kostenloser Einstieg und Maßarbeit | SocialNow',
-      'SocialNow OS ist bis 10 GB Speicher kostenlos. Tokens für das Studio und Hilfspakete mit individuellem OS und kostenloser Website sind monatlich, über SocialNow',
+      'Leistungen und Preisrichtwerte | SocialNow',
+      'Management und Betrieb, persönliches Wachstumscoaching mit Marinus, Marketingpakete, Websites und Cybersicherheit. Sieh pro Leistung, was du bekommst und was es kostet.',
     ],
     '/contact': [
-      'Kontakt zum OS und zu individuellen Projekten | SocialNow',
-      'Sprechen Sie mit SocialNow über Ihr Unternehmen, das OS oder ein individuelles Projekt. Ein Ansprechpartner verbindet Sie mit selbstständigen Partnern.',
+      'Kontakt zu SocialNow: Kennenlernen in Amsterdam planen',
+      'Wähle dein Thema und erreiche direkt die richtige Person: Betrieb, Finanzen, individuelles OS, Wachstum, Websites, Cybersicherheit oder Odoo in Belgien. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Offene Stellen und Möglichkeiten für Partner | SocialNow',
-      'Entdecken Sie Stellen und Partnermöglichkeiten bei SocialNow in KI, Entwicklung, Content und Kundenbetreuung. Lesen Sie die Bedingungen und kontaktieren Sie uns.',
+      'Karriere bei SocialNow: offene Stellen und Partnerrollen',
+      'Baue mit an besseren Unternehmen, mit persönlichem Kontakt und KI. Sieh dir die offenen Stellen und Partnerrollen bei SocialNow in Amsterdam an und bewirb dich direkt bei Steef.',
+    ],
+    '/projecten': [
+      'Unsere Arbeit: Kundenprojekte und Stimmen | SocialNow',
+      'Websites, Branding, Video und Kampagnen für VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony und weitere. Entdecke die Projekte und lies, was Kunden sagen.',
+    ],
+    '/black-friday': [
+      'Black Friday Deal: kostenlose Website-Demo und Rebranding | SocialNow',
+      'Den ganzen Dezember: kostenlose Website-Demo, Rebranding und Ad Creatives für Unternehmer, die mit KI wachsen oder ein KI-natives Unternehmen gründen wollen.',
+    ],
+    '/gratis-os-demo': [
+      'Kostenlose Demo von SocialNow OS anfragen | SocialNow',
+      'Fordere eine kostenlose Demo von SocialNow OS an. Hinterlasse per WhatsApp deinen Namen und deine E-Mail-Adresse, dann planen wir die Demo mit dir.',
+    ],
+    '/security': [
+      'Kostenloser Sicherheitsscan und Website-Demo | SocialNow',
+      'Scanne deine Website kostenlos auf php2shell und fünf weitere Punkte, von https bis E-Mail-Sicherheit. Passiv, nichts gespeichert, Ergebnis in Sekunden.',
+    ],
+    '/blog': [
+      'Blog über Websites, KI und Auffindbarkeit | SocialNow',
+      'Praxisberichte von SocialNow über Websites, KI, Content und wie man in Google und in KI-Antworten gefunden wird.',
+    ],
+    '/veiligheid': [
+      'Sicherheit und Schlüsselversprechen | SocialNow',
+      'Was SocialNow über deine API-Schlüssel und Daten verspricht, mit dem Sicherheitsfilm und dem Schlüsselversprechen als PDF.',
     ],
   },
   fr: {
     '/': [
-      'Branding, contenu, marketing et logiciels | SocialNow',
-      'SocialNow est une entreprise et un réseau de partenaires en branding, contenu, marketing et logiciels. Connect relie clients et entrepreneurs indépendants. SocialNow OS fait partie de SocialNow.',
+      'SocialNow Amsterdam : croissance, sites web et cybersécurité',
+      'SocialNow à Amsterdam aide les entreprises à grandir grâce au marketing, aux sites web, à la cybersécurité et à des opérations maîtrisées. Experts et IA, sur mesure à prix fixe.',
     ],
     '/producten': [
-      'Produits : SocialNow OS et Connect | SocialNow',
-      'Comment fonctionnent SocialNow OS et Connect, qui les construit et quelle technologie se cache derrière. Odoo, ERP, sites web et IA locale sécurisée.',
+      'SocialNow OS et Connect : logiciel et vrais experts | SocialNow',
+      'Deux produits, un tout. SocialNow OS réunit site web, CRM, contenu et publicité, et Connect vous relie à de vrais experts. Gratuit pour vous et 2 membres d’équipe.',
     ],
     '/het-os': [
-      'Système Operation & Management | SocialNow',
-      'Réunissez site web, CRM, contenu et publicité dans SocialNow OS, avec un accompagnement humain. Gratuit jusqu’à 10 Go. Forfaits avec OS sur mesure et site web gratuit.',
+      'SocialNow OS : site, CRM, contenu et publicité réunis',
+      'Gérez votre site, votre CRM, vos contenus et vos publicités au même endroit avec SocialNow OS, avec des experts à vos côtés. Gratuit pour vous et 2 membres d’équipe.',
     ],
     '/team': [
-      'Notre équipe et nos partenaires indépendants | SocialNow',
-      'Découvrez les personnes et entrepreneurs indépendants derrière SocialNow. SocialNow coordonne et rémunère les partenaires pour les projets sur mesure.',
+      'Trouvez votre expert : l’équipe de SocialNow',
+      'Découvrez les stratèges, développeurs, designers, spécialistes publicitaires et experts financiers de SocialNow. De vraies personnes. Cherchez, comparez et choisissez.',
     ],
     '/diensten': [
-      'Logiciels sur mesure, contenu et marketing | SocialNow',
-      'Créez des produits pensés pour vos clients avec des partenaires indépendants : logiciels, sites, contenu et marketing. Un interlocuteur chez SocialNow',
-    ],
-    '/prijzen': [
-      'Tarifs OS : accès gratuit et sur mesure | SocialNow',
-      'SocialNow OS est gratuit jusqu’à 10 Go de stockage. Les tokens du Studio et les forfaits avec OS sur mesure et site web gratuit sont mensuels, via SocialNow',
+      'Services et indications de prix | SocialNow',
+      'Gestion et opérations, accompagnement de croissance avec Marinus, offres marketing, sites web et cybersécurité. Voyez pour chaque service ce que vous obtenez et son coût.',
     ],
     '/contact': [
-      'Contact pour l’OS ou votre projet sur mesure | SocialNow',
-      'Parlez à SocialNow de votre entreprise, de l’OS ou d’un projet sur mesure. Un interlocuteur vous relie aux partenaires indépendants et vous accompagne.',
+      'Contacter SocialNow : un premier échange à Amsterdam',
+      'Choisissez votre sujet et joignez directement la bonne personne : opérations, finance, OS sur mesure, croissance, sites web, cybersécurité ou Odoo en Belgique. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Postes ouverts et opportunités de partenariat | SocialNow',
-      'Découvrez les postes et partenariats chez SocialNow en IA, développement, contenu et accompagnement client. Consultez les conditions et contactez-nous.',
+      'Carrières chez SocialNow : postes et rôles de partenaire',
+      'Construisez de meilleures entreprises, avec un contact personnel et l’IA. Découvrez les postes ouverts et les rôles de partenaire chez SocialNow à Amsterdam et postulez auprès de Steef.',
+    ],
+    '/projecten': [
+      'Nos réalisations : projets clients et avis | SocialNow',
+      'Sites web, branding, vidéo et campagnes pour VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony et d’autres. Découvrez les projets et ce que disent les clients.',
+    ],
+    '/black-friday': [
+      'Offre Black Friday : démo de site et rebranding offerts | SocialNow',
+      'Tout le mois de décembre : démo de site web, rebranding et créations publicitaires offerts aux dirigeants qui veulent grandir avec l’IA ou créer une entreprise native IA.',
+    ],
+    '/gratis-os-demo': [
+      'Demander une démo gratuite de SocialNow OS | SocialNow',
+      'Demandez une démo gratuite de SocialNow OS. Laissez votre nom et votre adresse e-mail via WhatsApp et nous planifions la démo avec vous.',
+    ],
+    '/security': [
+      'Scan de sécurité et démo de site gratuits | SocialNow',
+      'Analysez gratuitement votre site pour php2shell et cinq autres points, du https à la sécurité des e-mails. Passif, rien n’est stocké, résultat en quelques secondes.',
+    ],
+    '/blog': [
+      'Blog sur les sites web, l’IA et la visibilité | SocialNow',
+      'Retours d’expérience de SocialNow sur les sites web, l’IA, le contenu et la façon d’être trouvé dans Google et dans les réponses des IA.',
+    ],
+    '/veiligheid': [
+      'Sécurité et promesse sur vos clés | SocialNow',
+      'Ce que SocialNow promet pour vos clés API et vos données, avec le film sur la sécurité et la promesse en PDF.',
     ],
   },
   es: {
     '/': [
-      'Branding, contenido, marketing y software | SocialNow',
-      'SocialNow es una empresa y una red de socios de branding, contenido, marketing y software. Connect une a clientes y emprendedores independientes. SocialNow OS forma parte de SocialNow.',
+      'SocialNow Ámsterdam: crecimiento, webs y ciberseguridad',
+      'SocialNow en Ámsterdam ayuda a las empresas a crecer con marketing, webs, ciberseguridad y control de sus operaciones. Expertos reales e IA, todo a medida con precio fijo.',
     ],
     '/producten': [
-      'Productos: SocialNow OS y Connect | SocialNow',
-      'Cómo funcionan SocialNow OS y Connect, quién los construye y qué tecnología hay detrás. Odoo, ERP, webs e IA local y segura.',
+      'SocialNow OS y Connect: software con expertos reales | SocialNow',
+      'Dos productos, un conjunto. SocialNow OS une web, CRM, contenido y anuncios, y Connect te conecta con expertos reales. Gratis para ti y 2 miembros del equipo.',
     ],
     '/het-os': [
-      'Sistema Operation & Management | SocialNow',
-      'Reúne web, CRM, contenido y anuncios en SocialNow OS, con atención personal. Gratis hasta 10 GB de almacenamiento. Paquetes de ayuda con OS a medida y web gratuita.',
+      'SocialNow OS: web, CRM, contenido y anuncios en un lugar',
+      'Gestiona tu web, CRM, contenido y publicidad en un solo lugar con SocialNow OS, con expertos que trabajan contigo. Gratis para ti y 2 miembros del equipo.',
     ],
     '/team': [
-      'Nuestro equipo y socios independientes | SocialNow',
-      'Conoce a las personas y emprendedores independientes detrás de SocialNow. SocialNow coordina y paga a los socios para proyectos a medida.',
+      'Encuentra a tu experto: el equipo de SocialNow',
+      'Conoce a los estrategas, desarrolladores, diseñadores, especialistas en anuncios y expertos financieros de SocialNow. Personas reales. Busca, compara y elige.',
     ],
     '/diensten': [
-      'Software a medida, contenido y marketing | SocialNow',
-      'Crea productos pensados para tus clientes con socios independientes: software, webs, contenido y marketing. Atención personal a través de SocialNow',
-    ],
-    '/prijzen': [
-      'Precios del OS: acceso gratuito y a medida | SocialNow',
-      'SocialNow OS es gratis hasta 10 GB de almacenamiento. Los tokens del Studio y los paquetes de ayuda con OS a medida y web gratuita son mensuales, vía SocialNow',
+      'Servicios e indicaciones de precio | SocialNow',
+      'Gestión y operaciones, crecimiento personal con Marinus, paquetes de marketing, webs y ciberseguridad. Mira en cada servicio qué recibes y cuánto cuesta.',
     ],
     '/contact': [
-      'Contacto para el OS o tu proyecto a medida | SocialNow',
-      'Habla con SocialNow sobre tu empresa, el OS o un proyecto a medida. Un único contacto te conecta con socios independientes y atención personal.',
+      'Contacta con SocialNow: reunión inicial en Ámsterdam',
+      'Elige tu tema y habla directamente con la persona adecuada: operaciones, finanzas, OS a medida, crecimiento, webs, ciberseguridad u Odoo en Bélgica. Amstelstraat 43G, Ámsterdam.',
     ],
     '/vacatures': [
-      'Vacantes y oportunidades para socios | SocialNow',
-      'Consulta vacantes y oportunidades para socios en SocialNow en IA, desarrollo, contenido y atención al cliente. Lee las condiciones de cada puesto y contáctanos.',
+      'Trabaja en SocialNow: vacantes y roles de socio',
+      'Ayuda a construir mejores empresas, con contacto personal e IA. Consulta las vacantes y los roles de socio en SocialNow en Ámsterdam y postúlate directamente con Steef.',
+    ],
+    '/projecten': [
+      'Nuestro trabajo: casos de clientes y opiniones | SocialNow',
+      'Webs, branding, vídeo y campañas para VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony y más. Descubre los casos y lee lo que dicen los clientes.',
+    ],
+    '/black-friday': [
+      'Oferta Black Friday: demo web y rebranding gratis | SocialNow',
+      'Todo diciembre: demo web, rebranding y creatividades publicitarias gratis para empresarios que quieren crecer con IA o fundar una empresa nativa de IA.',
+    ],
+    '/gratis-os-demo': [
+      'Solicita una demo gratis de SocialNow OS | SocialNow',
+      'Solicita una demo gratuita de SocialNow OS. Deja tu nombre y tu correo por WhatsApp y programamos la demo contigo.',
+    ],
+    '/security': [
+      'Escaneo de seguridad y demo web gratis | SocialNow',
+      'Analiza gratis tu web en busca de php2shell y otros cinco puntos, desde https hasta la seguridad del correo. Pasivo, sin guardar nada, resultado en segundos.',
+    ],
+    '/blog': [
+      'Blog sobre webs, IA y visibilidad | SocialNow',
+      'Historias prácticas de SocialNow sobre webs, IA, contenido y cómo aparecer en Google y en las respuestas de la IA.',
+    ],
+    '/veiligheid': [
+      'Seguridad y nuestra promesa sobre tus claves | SocialNow',
+      'Lo que SocialNow promete sobre tus claves API y tus datos, con el vídeo de seguridad y la promesa en PDF.',
     ],
   },
   it: {
     '/': [
-      'Branding, contenuti, marketing e software | SocialNow',
-      'SocialNow è un’azienda e una rete di partner per branding, contenuti, marketing e software. Connect unisce clienti e imprenditori indipendenti. SocialNow OS è parte di SocialNow.',
+      'SocialNow Amsterdam: crescita, siti web e cybersecurity',
+      'SocialNow ad Amsterdam aiuta le aziende a crescere con marketing, siti web, cybersecurity e operazioni sotto controllo. Esperti veri e IA, tutto su misura a prezzo fisso.',
     ],
     '/producten': [
-      'Prodotti: SocialNow OS e Connect | SocialNow',
-      'Come funzionano SocialNow OS e Connect, chi li costruisce e quale tecnologia c\'è dietro. Odoo, ERP, siti web e IA locale e sicura.',
+      'SocialNow OS e Connect: software con veri esperti | SocialNow',
+      'Due prodotti, un unico insieme. SocialNow OS riunisce sito, CRM, contenuti e annunci, Connect ti collega a veri esperti. Gratis per te e 2 membri del team.',
     ],
     '/het-os': [
-      'Sistema Operation & Management | SocialNow',
-      'Riunisci sito, CRM, contenuti e pubblicità in SocialNow OS, con assistenza personale. Gratuito fino a 10 GB. Pacchetti con OS su misura e sito web gratuito.',
+      'SocialNow OS: sito, CRM, contenuti e annunci in un posto',
+      'Gestisci sito, CRM, contenuti e pubblicità in un unico posto con SocialNow OS, con esperti che lavorano con te. Gratis per te e 2 membri del team.',
     ],
     '/team': [
-      'Il nostro team e i partner indipendenti | SocialNow',
-      'Scopri le persone e gli imprenditori indipendenti dietro SocialNow. SocialNow coordina e remunera i partner per progetti su misura.',
+      'Trova il tuo esperto: le persone di SocialNow',
+      'Conosci strateghi, sviluppatori, designer, specialisti di annunci ed esperti finanziari di SocialNow. Persone vere. Cerca, confronta e scegli il tuo esperto.',
     ],
     '/diensten': [
-      'Software su misura, contenuti e marketing | SocialNow',
-      'Crea prodotti pensati per i clienti con partner indipendenti: software, siti, contenuti e marketing. Un contatto personale tramite SocialNow',
-    ],
-    '/prijzen': [
-      'Prezzi OS: accesso gratuito e su misura | SocialNow',
-      'SocialNow OS è gratuito fino a 10 GB di spazio. I token per lo Studio e i pacchetti con OS su misura e sito web gratuito sono mensili, tramite SocialNow',
+      'Servizi e indicazioni di prezzo | SocialNow',
+      'Gestione e operazioni, crescita personale con Marinus, pacchetti marketing, siti web e cybersecurity. Scopri per ogni servizio cosa ottieni e quanto costa.',
     ],
     '/contact': [
-      'Contatti per l’OS o un progetto su misura | SocialNow',
-      'Parla con SocialNow della tua attività, dell’OS o di un progetto su misura. Un unico referente ti collega a partner indipendenti e assistenza personale.',
+      'Contatta SocialNow: fissa un incontro ad Amsterdam',
+      'Scegli l’argomento e parla subito con la persona giusta: operazioni, finanza, OS su misura, crescita, siti web, cybersecurity o Odoo in Belgio. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Posizioni aperte e opportunità per partner | SocialNow',
-      'Scopri posizioni e opportunità per partner in SocialNow: IA, sviluppo, contenuti e assistenza clienti. Leggi le condizioni per ogni ruolo e contattaci.',
+      'Lavora con SocialNow: posizioni aperte e ruoli partner',
+      'Costruisci aziende migliori, con contatto personale e IA. Guarda le posizioni aperte e i ruoli partner di SocialNow ad Amsterdam e candidati direttamente con Steef.',
+    ],
+    '/projecten': [
+      'Il nostro lavoro: casi clienti e recensioni | SocialNow',
+      'Siti web, branding, video e campagne per VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony e altri. Scopri i casi e leggi cosa dicono i clienti.',
+    ],
+    '/black-friday': [
+      'Offerta Black Friday: demo del sito e rebranding gratis | SocialNow',
+      'Per tutto dicembre: demo del sito, rebranding e creatività pubblicitarie gratis per imprenditori che vogliono crescere con l’IA o fondare un’azienda nativa IA.',
+    ],
+    '/gratis-os-demo': [
+      'Richiedi una demo gratuita di SocialNow OS | SocialNow',
+      'Richiedi una demo gratuita di SocialNow OS. Lascia nome e indirizzo email via WhatsApp e pianifichiamo la demo insieme.',
+    ],
+    '/security': [
+      'Scansione di sicurezza e demo del sito gratis | SocialNow',
+      'Controlla gratis il tuo sito per php2shell e altri cinque punti, da https alla sicurezza email. Passiva, nulla salvato, risultato in pochi secondi.',
+    ],
+    '/blog': [
+      'Blog su siti web, IA e visibilità | SocialNow',
+      'Storie dalla pratica di SocialNow su siti web, IA, contenuti e su come farsi trovare in Google e nelle risposte delle IA.',
+    ],
+    '/veiligheid': [
+      'Sicurezza e promessa sulle chiavi | SocialNow',
+      'Cosa promette SocialNow sulle tue chiavi API e sui tuoi dati, con il video sulla sicurezza e la promessa in PDF.',
     ],
   },
   pt: {
     '/': [
-      'Branding, conteúdos, marketing e software | SocialNow',
-      'A SocialNow é uma empresa e uma rede de parceiros de branding, conteúdos, marketing e software. Connect liga clientes e empresários independentes. SocialNow OS faz parte da SocialNow.',
+      'SocialNow Amesterdão: crescimento, websites e cibersegurança',
+      'A SocialNow em Amesterdão ajuda empresas a crescer com marketing, websites, cibersegurança e controlo das operações. Especialistas reais e IA, tudo à medida com preço fixo.',
     ],
     '/producten': [
-      'Produtos: SocialNow OS e Connect | SocialNow',
-      'Como funcionam o SocialNow OS e o Connect, quem os constrói e que tecnologia está por trás. Odoo, ERP, websites e IA local e segura.',
+      'SocialNow OS e Connect: software com especialistas | SocialNow',
+      'Dois produtos, um todo. O SocialNow OS junta website, CRM, conteúdos e anúncios, e o Connect liga-o a especialistas reais. Grátis para si e 2 membros da equipa.',
     ],
     '/het-os': [
-      'Sistema Operation & Management | SocialNow',
-      'Junte site, CRM, conteúdos e anúncios no SocialNow OS, com apoio pessoal. Gratuito até 10 GB. Pacotes de apoio com OS à medida e website gratuito.',
+      'SocialNow OS: website, CRM, conteúdos e anúncios num só lugar',
+      'Gira website, CRM, conteúdos e publicidade num só lugar com o SocialNow OS, com especialistas a trabalhar consigo. Grátis para si e 2 membros da equipa.',
     ],
     '/team': [
-      'A nossa equipa e os parceiros independentes | SocialNow',
-      'Conheça as pessoas e os empresários independentes por trás da SocialNow. A SocialNow coordena e paga aos parceiros em projetos à medida.',
+      'Encontre o seu especialista: a equipa SocialNow',
+      'Conheça os estrategas, programadores, designers, especialistas em anúncios e especialistas financeiros da SocialNow. Pessoas reais. Pesquise, compare e escolha.',
     ],
     '/diensten': [
-      'Software à medida, conteúdos e marketing | SocialNow',
-      'Crie produtos pensados para os clientes com parceiros independentes: software, sites, conteúdos e marketing. Contacto pessoal através da SocialNow',
-    ],
-    '/prijzen': [
-      'Preços do OS: acesso gratuito e à medida | SocialNow',
-      'O SocialNow OS é gratuito até 10 GB de armazenamento. Os tokens do Studio e os pacotes com OS à medida e website gratuito são mensais, via SocialNow',
+      'Serviços e indicações de preço | SocialNow',
+      'Gestão e operações, crescimento pessoal com o Marinus, pacotes de marketing, websites e cibersegurança. Veja por serviço o que recebe e quanto custa.',
     ],
     '/contact': [
-      'Contacto sobre o OS ou um projeto à medida | SocialNow',
-      'Fale com a SocialNow sobre a sua empresa, o OS ou um projeto à medida. Um único contacto liga-o a parceiros independentes e apoio pessoal.',
+      'Contacte a SocialNow: marque uma reunião em Amesterdão',
+      'Escolha o tema e fale logo com a pessoa certa: operações, finanças, OS à medida, crescimento, websites, cibersegurança ou Odoo na Bélgica. Amstelstraat 43G, Amesterdão.',
     ],
     '/vacatures': [
-      'Vagas e oportunidades para parceiros | SocialNow',
-      'Veja vagas e oportunidades para parceiros na SocialNow em IA, desenvolvimento, conteúdos e apoio ao cliente. Leia as condições de cada função e contacte-nos.',
+      'Trabalhar na SocialNow: vagas e funções de parceiro',
+      'Ajude a construir empresas melhores, com contacto pessoal e IA. Veja as vagas e as funções de parceiro na SocialNow em Amesterdão e candidate-se diretamente ao Steef.',
+    ],
+    '/projecten': [
+      'O nosso trabalho: casos de clientes e opiniões | SocialNow',
+      'Websites, branding, vídeo e campanhas para VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony e outros. Explore os casos e leia o que dizem os clientes.',
+    ],
+    '/black-friday': [
+      'Oferta Black Friday: demo de website e rebranding grátis | SocialNow',
+      'Durante todo dezembro: demo de website, rebranding e criativos de anúncios grátis para empresários que querem crescer com IA ou fundar uma empresa nativa de IA.',
+    ],
+    '/gratis-os-demo': [
+      'Peça uma demo grátis do SocialNow OS | SocialNow',
+      'Peça uma demo gratuita do SocialNow OS. Deixe o seu nome e email por WhatsApp e marcamos a demo consigo.',
+    ],
+    '/security': [
+      'Análise de segurança e demo de website grátis | SocialNow',
+      'Analise o seu website grátis para php2shell e mais cinco pontos, do https à segurança do email. Passiva, nada guardado, resultado em segundos.',
+    ],
+    '/blog': [
+      'Blog sobre websites, IA e visibilidade | SocialNow',
+      'Histórias práticas da SocialNow sobre websites, IA, conteúdos e como ser encontrado no Google e nas respostas de IA.',
+    ],
+    '/veiligheid': [
+      'Segurança e a nossa promessa sobre chaves | SocialNow',
+      'O que a SocialNow promete sobre as suas chaves API e dados, com o filme de segurança e a promessa em PDF.',
     ],
   },
   pl: {
     '/': [
-      'Branding, treści, marketing i oprogramowanie | SocialNow',
-      'SocialNow to firma i sieć partnerów zajmujących się brandingiem, treściami, marketingiem i oprogramowaniem. Connect łączy klientów i niezależnych przedsiębiorców. SocialNow OS jest częścią SocialNow.',
+      'SocialNow Amsterdam: wzrost, strony www i cyberbezpieczeństwo',
+      'SocialNow w Amsterdamie pomaga firmom rosnąć dzięki marketingowi, stronom www, cyberbezpieczeństwu i kontroli nad operacjami. Prawdziwi eksperci i AI, na miarę i za stałą cenę.',
     ],
     '/producten': [
-      'Produkty: SocialNow OS i Connect | SocialNow',
-      'Jak działają SocialNow OS i Connect, kto je buduje i jaka technologia za nimi stoi. Odoo, ERP, strony i bezpieczna, lokalna AI.',
+      'SocialNow OS i Connect: oprogramowanie z ekspertami | SocialNow',
+      'Dwa produkty, jedna całość. SocialNow OS łączy stronę, CRM, treści i reklamy, a Connect łączy Cię z prawdziwymi ekspertami. Za darmo dla Ciebie i 2 osób z zespołu.',
     ],
     '/het-os': [
-      'System Operation & Management | SocialNow',
-      'Połącz stronę, CRM, treści i reklamy w SocialNow OS z osobistym wsparciem. Bezpłatnie do 10 GB pamięci. Pakiety wsparcia z OS na miarę i darmową stroną.',
+      'SocialNow OS: strona, CRM, treści i reklamy w jednym miejscu',
+      'Zarządzaj stroną, CRM, treściami i reklamami w jednym miejscu w SocialNow OS, razem z ekspertami. Za darmo dla Ciebie i 2 osób z zespołu.',
     ],
     '/team': [
-      'Nasz zespół i niezależni partnerzy | SocialNow',
-      'Poznaj ludzi i niezależnych przedsiębiorców stojących za SocialNow. SocialNow koordynuje i opłaca partnerów przy projektach na miarę.',
+      'Znajdź eksperta: ludzie stojący za SocialNow',
+      'Poznaj strategów, programistów, projektantów, specjalistów od reklam i ekspertów finansowych SocialNow. Prawdziwi ludzie. Szukaj, porównuj i wybieraj sam.',
     ],
     '/diensten': [
-      'Oprogramowanie na miarę, treści i marketing | SocialNow',
-      'Twórz przyjazne klientom produkty z niezależnymi partnerami: oprogramowanie, strony, treści i marketing. Osobisty kontakt przez SocialNow',
-    ],
-    '/prijzen': [
-      'Cennik OS: bezpłatny start i system na miarę | SocialNow',
-      'SocialNow OS jest bezpłatny do 10 GB pamięci. Tokeny do Studio i pakiety wsparcia z OS na miarę i darmową stroną są miesięczne, przez SocialNow',
+      'Usługi i orientacyjne ceny | SocialNow',
+      'Zarządzanie i operacje, rozwój osobisty z Marinusem, pakiety marketingowe, strony www i cyberbezpieczeństwo. Zobacz, co dostajesz w każdej usłudze i ile to kosztuje.',
     ],
     '/contact': [
-      'Kontakt w sprawie OS lub projektu na miarę | SocialNow',
-      'Porozmawiaj z SocialNow o firmie, OS lub projekcie na miarę. Jedna osoba do kontaktu połączy Cię z niezależnymi partnerami i zapewni osobiste wsparcie.',
+      'Kontakt z SocialNow: umów spotkanie w Amsterdamie',
+      'Wybierz temat i od razu trafisz do właściwej osoby: operacje, finanse, OS na miarę, wzrost, strony www, cyberbezpieczeństwo lub Odoo w Belgii. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Oferty pracy i możliwości dla partnerów | SocialNow',
-      'Sprawdź oferty pracy i współpracy z SocialNow w AI, programowaniu, treściach i obsłudze klienta. Przeczytaj warunki każdej roli i skontaktuj się z nami.',
+      'Praca w SocialNow: oferty i role partnerskie',
+      'Buduj lepsze firmy dzięki osobistemu kontaktowi i AI. Zobacz otwarte stanowiska i role partnerskie w SocialNow w Amsterdamie i aplikuj bezpośrednio do Steefa.',
+    ],
+    '/projecten': [
+      'Nasze realizacje: projekty i opinie klientów | SocialNow',
+      'Strony www, branding, wideo i kampanie dla VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony i innych. Poznaj projekty i przeczytaj opinie klientów.',
+    ],
+    '/black-friday': [
+      'Black Friday: darmowe demo strony i rebranding | SocialNow',
+      'Przez cały grudzień: darmowe demo strony, rebranding i kreacje reklamowe dla właścicieli firm, którzy chcą rosnąć z AI lub założyć firmę opartą na AI.',
+    ],
+    '/gratis-os-demo': [
+      'Zamów darmowe demo SocialNow OS | SocialNow',
+      'Zamów darmowe demo SocialNow OS. Zostaw imię i adres e-mail przez WhatsApp, a zaplanujemy z Tobą demo.',
+    ],
+    '/security': [
+      'Darmowy skan bezpieczeństwa i demo strony | SocialNow',
+      'Sprawdź za darmo swoją stronę pod kątem php2shell i pięciu innych punktów, od https po bezpieczeństwo poczty. Pasywnie, nic nie zapisujemy, wynik w kilka sekund.',
+    ],
+    '/blog': [
+      'Blog o stronach www, AI i widoczności | SocialNow',
+      'Historie z praktyki SocialNow o stronach www, AI, treściach i o tym, jak być widocznym w Google i w odpowiedziach AI.',
+    ],
+    '/veiligheid': [
+      'Bezpieczeństwo i obietnica dotycząca kluczy | SocialNow',
+      'Co SocialNow obiecuje w sprawie Twoich kluczy API i danych, z filmem o bezpieczeństwie i obietnicą w PDF.',
     ],
   },
   sv: {
     '/': [
-      'Varumärke, innehåll, marknadsföring och programvara | SocialNow',
-      'SocialNow är ett företag och partnernätverk för varumärke, innehåll, marknadsföring och programvara. Connect förbinder kunder och självständiga företagare. SocialNow OS är en del av SocialNow.',
+      'SocialNow Amsterdam: tillväxt, webbplatser och cybersäkerhet',
+      'SocialNow i Amsterdam hjälper företag att växa med marknadsföring, webbplatser, cybersäkerhet och kontroll över verksamheten. Riktiga experter och AI, skräddarsytt till fast pris.',
     ],
     '/producten': [
-      'Produkter: SocialNow OS och Connect | SocialNow',
-      'Hur SocialNow OS och Connect fungerar, vem som bygger dem och vilken teknik som ligger bakom. Odoo, ERP, webbplatser och säker, lokal AI.',
+      'SocialNow OS och Connect: programvara med experter | SocialNow',
+      'Två produkter, en helhet. SocialNow OS samlar webbplats, CRM, innehåll och annonser, och Connect kopplar dig till riktiga experter. Gratis för dig och 2 teammedlemmar.',
     ],
     '/het-os': [
-      'Operation & Management-system | SocialNow',
-      'Samla webbplats, CRM, innehåll och annonser i SocialNow OS med personlig hjälp. Gratis upp till 10 GB lagring. Hjälppaket med skräddarsytt OS och gratis webbplats.',
+      'SocialNow OS: webbplats, CRM, innehåll och annonser på ett ställe',
+      'Hantera webbplats, CRM, innehåll och annonser på ett ställe i SocialNow OS, med experter som arbetar med dig. Gratis för dig och 2 teammedlemmar.',
     ],
     '/team': [
-      'Våra människor och självständiga partner | SocialNow',
-      'Möt människorna och de självständiga företagarna bakom SocialNow. SocialNow samordnar och betalar partner för anpassade projekt.',
+      'Hitta din expert: människorna bakom SocialNow',
+      'Möt strateger, utvecklare, designers, annonsspecialister och finansexperter på SocialNow. Riktiga människor. Sök, jämför och välj själv.',
     ],
     '/diensten': [
-      'Anpassad programvara, innehåll och marknadsföring | SocialNow',
-      'Skapa kundvänliga produkter med självständiga partner: programvara, webbplatser, innehåll och marknadsföring. Personlig kontakt genom SocialNow',
-    ],
-    '/prijzen': [
-      'OS-priser: gratis start och anpassade system | SocialNow',
-      'SocialNow OS är gratis upp till 10 GB lagring. Tokens för Studio och hjälppaket med skräddarsytt OS och gratis webbplats är månadsvisa, via SocialNow',
+      'Tjänster och prisindikationer | SocialNow',
+      'Ledning och verksamhet, personlig tillväxt med Marinus, marknadsföringspaket, webbplatser och cybersäkerhet. Se per tjänst vad du får och vad det kostar.',
     ],
     '/contact': [
-      'Kontakt om OS eller ditt anpassade projekt | SocialNow',
-      'Prata med SocialNow om ditt företag, OS eller ett anpassat projekt. En kontaktperson förbinder dig med självständiga partner och personlig hjälp.',
+      'Kontakta SocialNow: boka ett möte i Amsterdam',
+      'Välj ämne och nå rätt person direkt: verksamhet, ekonomi, skräddarsytt OS, tillväxt, webbplatser, cybersäkerhet eller Odoo i Belgien. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Lediga roller och möjligheter för partner | SocialNow',
-      'Se lediga roller och partnermöjligheter hos SocialNow inom AI, utveckling, innehåll och kundstöd. Läs villkoren för varje roll och kontakta oss direkt.',
+      'Jobba på SocialNow: lediga tjänster och partnerroller',
+      'Bygg bättre företag med personlig kontakt och AI. Se lediga tjänster och partnerroller på SocialNow i Amsterdam och sök direkt hos Steef.',
+    ],
+    '/projecten': [
+      'Vårt arbete: kundcase och omdömen | SocialNow',
+      'Webbplatser, varumärke, video och kampanjer för VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony med flera. Utforska casen och läs vad kunderna säger.',
+    ],
+    '/black-friday': [
+      'Black Friday: gratis webbdemo och rebranding | SocialNow',
+      'Hela december: gratis webbdemo, rebranding och annonsmaterial för företagare som vill växa med AI eller starta ett AI-baserat företag.',
+    ],
+    '/gratis-os-demo': [
+      'Begär en gratis demo av SocialNow OS | SocialNow',
+      'Begär en gratis demo av SocialNow OS. Lämna ditt namn och din e-postadress via WhatsApp så bokar vi demon med dig.',
+    ],
+    '/security': [
+      'Gratis säkerhetsskanning och webbdemo | SocialNow',
+      'Skanna din webbplats gratis för php2shell och fem andra punkter, från https till e-postsäkerhet. Passivt, inget sparas, resultat på sekunder.',
+    ],
+    '/blog': [
+      'Blogg om webbplatser, AI och synlighet | SocialNow',
+      'Berättelser från praktiken av SocialNow om webbplatser, AI, innehåll och hur du hittas i Google och i AI-svar.',
+    ],
+    '/veiligheid': [
+      'Säkerhet och vårt nyckellöfte | SocialNow',
+      'Vad SocialNow lovar om dina API-nycklar och data, med säkerhetsfilmen och nyckellöftet som PDF.',
     ],
   },
   da: {
     '/': [
-      'Branding, indhold, marketing og software | SocialNow',
-      'SocialNow er en virksomhed og et partnernetværk for branding, indhold, marketing og software. Connect forbinder kunder og selvstændige iværksættere. SocialNow OS er en del af SocialNow.',
+      'SocialNow Amsterdam: vækst, hjemmesider og cybersikkerhed',
+      'SocialNow i Amsterdam hjælper virksomheder med at vokse med marketing, hjemmesider, cybersikkerhed og styr på driften. Rigtige eksperter og AI, skræddersyet til fast pris.',
     ],
     '/producten': [
-      'Produkter: SocialNow OS og Connect | SocialNow',
-      'Hvordan SocialNow OS og Connect virker, hvem der bygger dem, og hvilken teknik der ligger bag. Odoo, ERP, websites og sikker, lokal AI.',
+      'SocialNow OS og Connect: software med eksperter | SocialNow',
+      'To produkter, én helhed. SocialNow OS samler hjemmeside, CRM, indhold og annoncer, og Connect forbinder dig med rigtige eksperter. Gratis for dig og 2 teammedlemmer.',
     ],
     '/het-os': [
-      'Operation & Management-system | SocialNow',
-      'Saml hjemmeside, CRM, indhold og annoncer i SocialNow OS med personlig hjælp. Gratis op til 10 GB lagerplads. Hjælpepakker med skræddersyet OS og gratis hjemmeside.',
+      'SocialNow OS: hjemmeside, CRM, indhold og annoncer ét sted',
+      'Styr hjemmeside, CRM, indhold og annoncer ét sted i SocialNow OS, med eksperter der arbejder med dig. Gratis for dig og 2 teammedlemmer.',
     ],
     '/team': [
-      'Vores mennesker og selvstændige partnere | SocialNow',
-      'Mød menneskene og de selvstændige erhvervsdrivende bag SocialNow. SocialNow koordinerer og betaler partnere til skræddersyede projekter.',
+      'Find din ekspert: menneskene bag SocialNow',
+      'Mød strateger, udviklere, designere, annoncespecialister og økonomieksperter hos SocialNow. Rigtige mennesker. Søg, sammenlign og vælg selv.',
     ],
     '/diensten': [
-      'Skræddersyet software, indhold og marketing | SocialNow',
-      'Skab kundevenlige produkter med selvstændige partnere: software, hjemmesider, indhold og marketing. Personlig kontakt gennem SocialNow',
-    ],
-    '/prijzen': [
-      'OS-priser: gratis start og tilpassede systemer | SocialNow',
-      'SocialNow OS er gratis op til 10 GB lagerplads. Tokens til Studio og hjælpepakker med skræddersyet OS og gratis hjemmeside er månedlige, via SocialNow',
+      'Ydelser og prisindikationer | SocialNow',
+      'Ledelse og drift, personlig vækst med Marinus, marketingpakker, hjemmesider og cybersikkerhed. Se for hver ydelse, hvad du får, og hvad det koster.',
     ],
     '/contact': [
-      'Kontakt om OS eller dit tilpassede projekt | SocialNow',
-      'Tal med SocialNow om din virksomhed, OS eller et tilpasset projekt. Én kontaktperson forbinder dig med selvstændige partnere og personlig hjælp.',
+      'Kontakt SocialNow: book et møde i Amsterdam',
+      'Vælg dit emne og kom direkte til den rette person: drift, økonomi, skræddersyet OS, vækst, hjemmesider, cybersikkerhed eller Odoo i Belgien. Amstelstraat 43G, Amsterdam.',
     ],
     '/vacatures': [
-      'Ledige stillinger og muligheder for partnere | SocialNow',
-      'Se stillinger og partnermuligheder hos SocialNow inden for AI, udvikling, indhold og kundesupport. Læs vilkårene for hver rolle og kontakt os direkte.',
+      'Arbejd hos SocialNow: ledige stillinger og partnerroller',
+      'Byg bedre virksomheder med personlig kontakt og AI. Se ledige stillinger og partnerroller hos SocialNow i Amsterdam, og søg direkte hos Steef.',
+    ],
+    '/projecten': [
+      'Vores arbejde: kundecases og anmeldelser | SocialNow',
+      'Hjemmesider, branding, video og kampagner for VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony og flere. Se casene, og læs hvad kunderne siger.',
+    ],
+    '/black-friday': [
+      'Black Friday: gratis webdemo og rebranding | SocialNow',
+      'Hele december: gratis webdemo, rebranding og annoncemateriale til virksomhedsejere, der vil vokse med AI eller starte en AI-baseret virksomhed.',
+    ],
+    '/gratis-os-demo': [
+      'Bestil en gratis demo af SocialNow OS | SocialNow',
+      'Bestil en gratis demo af SocialNow OS. Efterlad dit navn og din e-mail via WhatsApp, så planlægger vi demoen med dig.',
+    ],
+    '/security': [
+      'Gratis sikkerhedsscanning og webdemo | SocialNow',
+      'Scan din hjemmeside gratis for php2shell og fem andre punkter, fra https til e-mailsikkerhed. Passivt, intet gemmes, resultat på sekunder.',
+    ],
+    '/blog': [
+      'Blog om hjemmesider, AI og synlighed | SocialNow',
+      'Historier fra praksis hos SocialNow om hjemmesider, AI, indhold og hvordan du bliver fundet i Google og i AI-svar.',
+    ],
+    '/veiligheid': [
+      'Sikkerhed og vores nøgleløfte | SocialNow',
+      'Hvad SocialNow lover om dine API-nøgler og data, med sikkerhedsfilmen og nøgleløftet som PDF.',
     ],
   },
 };
 
+export const BRAND_META_ROUTES = Object.keys(metadata.en);
+
 /**
  * Return plain-text metadata for an exact, unprefixed route and language.
- * @param {string} route One of /, /het-os, /team, /diensten, /prijzen, /contact, /vacatures.
+ * @param {string} route One of the keys of metadata.en.
  * @param {string} language One of en, nl, de, fr, es, it, pt, pl, sv, da.
  * @returns {{ title: string, description: string } | null}
  */

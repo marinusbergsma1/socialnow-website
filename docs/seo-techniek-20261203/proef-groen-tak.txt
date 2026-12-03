@@ -1,0 +1,5 @@
+GROEN A. favicon en app-iconen: 0 fouten
+GROEN B. titels en beschrijvingen: 0 fouten
+GROEN C. JSON-LD: 0 fouten
+GROEN D. sitemap, robots, canonical, hreflang: 0 fouten
+[proef-seo-techniek] 381 indexeerbare pagina's, 381 urls in de sitemap, 0 fouten

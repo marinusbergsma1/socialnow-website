@@ -1,18 +1,23 @@
 // Pure JSON-LD factory. Integration belongs to postbuild/localize-build.
 // English uses unprefixed paths; the other nine languages use /<language>.
 const BASE = 'https://socialnow.nl';
+// Organization-omschrijving NL en EN: vaste omschrijving van geo-content (docs/VASTE-OMSCHRIJVING.md, 3 december 2026).
+// Vestigingsadres zoals in de voettekst en het Google-bedrijfsprofiel. sameAs: alleen profielen die de site zelf
+// linkt en die bestaan (LinkedIn-bedrijfspagina gaf op 3 december 2026 een 404 en staat er daarom niet in).
+const ADDRESS = { '@type': 'PostalAddress', streetAddress: 'Amstelstraat 43G', postalCode: '1017 DA', addressLocality: 'Amsterdam', addressRegion: 'Noord-Holland', addressCountry: 'NL' };
+const SAME_AS = ['https://www.instagram.com/socialnow.nl/'];
 const ROUTES = ['/', '/het-os', '/team', '/diensten', '/prijzen', '/contact', '/vacatures'];
 const COPY = {
   en: {
     pages: ['SocialNow', 'SocialNow OS', 'People and partners', 'Services', 'Pricing', 'Contact', 'Work with SocialNow'],
-    organization: 'SocialNow is a company and partner network for branding, content, marketing and software. Connect brings customers and independent entrepreneurs together. SocialNow OS is part of SocialNow.',
+    organization: 'SocialNow is a company and partner network from Amsterdam for branding, content, marketing and software. We help entrepreneurs and businesses reach their goals, with real experts and AI. SocialNow Connect links clients with independent experts, and SocialNow OS is the AI-driven personal workspace, with real professionals and human contact.',
     software: 'SocialNow OS brings customer-friendly products together in one easy-to-use Operation & Management system, with personal contact and independent partners.',
     serviceName: 'Custom OS',
     service: 'A custom Operation & Management system for your business. SocialNow organizes and pays independent partners, with one point of contact, attention to quality and personal contact. Price on request.',
   },
   nl: {
     pages: ['SocialNow', 'SocialNow OS', 'Mensen en partners', 'Diensten', 'Prijzen', 'Contact', 'Werken met SocialNow'],
-    organization: 'SocialNow is een bedrijf en partnernetwerk voor branding, content, marketing en software. Connect verbindt klanten en zelfstandige ondernemers. SocialNow OS is een onderdeel van SocialNow.',
+    organization: 'SocialNow is een bedrijf en partnernetwerk uit Amsterdam voor branding, content, marketing en software. Wij helpen ondernemers en bedrijven hun doelen halen, met echte experts en AI. SocialNow Connect verbindt klanten met zelfstandige experts en SocialNow OS is de AI-gestuurde persoonlijke werkplek, met echte professionals en menselijk contact.',
     software: 'SocialNow OS brengt klantvriendelijke producten samen in één gebruiksvriendelijk Operation & Management-systeem, met persoonlijk contact en zelfstandige partners.',
     serviceName: 'OS op maat',
     service: 'Een Operation & Management-systeem op maat voor je bedrijf. SocialNow organiseert en betaalt zelfstandige partners, met één aanspreekpunt, aandacht voor kwaliteit en persoonlijk contact. Prijs op aanvraag.',
@@ -121,9 +126,28 @@ export function brandGraph(route, language = 'en') {
         legalName: 'M. Bergsma h.o.d.n. SocialNow',
         identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '77146301' },
         url: `${BASE}/`,
-        logo: `${BASE}/images/SocialNow-Logo-2026.webp`,
+        logo: { '@type': 'ImageObject', url: `${BASE}/icon-512.png`, width: 512, height: 512 },
+        image: `${BASE}/images/og-socialnow.jpg`,
         description: copy.organization,
         slogan: 'Human Connection. Powered by AI Technology.',
+        address: { ...ADDRESS },
+        sameAs: [...SAME_AS],
+      },
+      // 3 december 2026 (seo-techniek): het bedrijfsprofiel in Google ("Socialnow", Reclamebureau in Amsterdam) als
+      // ProfessionalService met hetzelfde adres. Bewust GEEN aggregateRating of review: sterren op je eigen bedrijf
+      // zijn self-serving reviews volgens de richtlijnen van Google en geven geen rich result.
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${BASE}/#localbusiness`,
+        name: 'SocialNow',
+        url: `${BASE}/`,
+        logo: `${BASE}/icon-512.png`,
+        image: `${BASE}/images/og-socialnow.jpg`,
+        description: copy.organization,
+        address: { ...ADDRESS },
+        areaServed: 'NL',
+        parentOrganization: { ...organization },
+        sameAs: [...SAME_AS],
       },
       {
         '@type': 'WebSite',

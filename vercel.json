@@ -66,6 +66,16 @@
       "permanent": true
     },
     {
+      "source": "/gratis-website",
+      "destination": "/black-friday",
+      "permanent": true
+    },
+    {
+      "source": "/:taal(nl|de|fr|es|it|pt|pl|sv|da)/gratis-website",
+      "destination": "/:taal/black-friday",
+      "permanent": true
+    },
+    {
       "source": "/check",
       "destination": "/security",
       "permanent": true

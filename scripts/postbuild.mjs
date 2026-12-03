@@ -406,6 +406,13 @@ await import("./localize-build.mjs");
 await import("./prerender.mjs");
 await import("./apply-brand-seo.mjs");
 
+// 3 december 2026 (seo-techniek): /gratis-website is alleen een doorverwijzing naar /black-friday (vercel.json, 308).
+// Een doorverwijzing hoort niet in de sitemap; de pagina's zelf blijven bestaan voor oude links buiten Vercel.
+{
+  const kaart = readFileSync('dist/sitemap.xml', 'utf8');
+  writeFileSync('dist/sitemap.xml', kaart.replace(/\s*<url>\s*<loc>https:\/\/socialnow\.nl(?:\/[a-z]{2})?\/gratis-website<\/loc>[\s\S]*?<\/url>/g, ''));
+}
+
 // 6 november 2026 (Indexworld M10): /connect is een losse pagina in public/connect, buiten de app. Pas hier in de sitemap,
 // ná prerender en localize-build, want die lezen de sitemap en verwachten bij elke url een app-pagina met een lege root.
 {
