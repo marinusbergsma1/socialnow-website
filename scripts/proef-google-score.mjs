@@ -1,13 +1,13 @@
-// Proef teamrij en knoppen in de homepage-hero (3 december 2026, Marinus):
-//   "Mag rond zonder functies en op de plek waar nu die logo staan bij de landingspagina", "NIET OP EEN WITTE ACHTERgrond",
-//   "Misschien met daaronder nog client reviews en 5 sterren met Google logo." en "Deze ook op mobiel naast elkaar".
+// Proef Google-score in de homepage-hero (3 december 2026, Marinus): eerst kleine teamfoto's met daaronder "client reviews en
+// 5 sterren met Google logo", daarna "Alleen deze graag.", "Plus de link brengt je naar de reviews op de pagina", "Verder houden hoe
+// die was" en "NIET OP EEN WITTE ACHTERgrond". En voor de knoppen: "Deze ook op mobiel naast elkaar".
 // Eisen op de gebouwde site (dist/), desktop 1440 en mobiel 375:
-//   1. onder de knoppen zes kleine ronde teamfoto's (rond, max 48 px), zonder functietekst
-//   2. de partnerlogo's staan daar niet meer
-//   3. Google-logo, vijf sterren en de reviewtekst, met link naar de Google-reviews
+//   1. onder de knoppen een regel met Google-logo, 5.0, vijf sterren en "12 client reviews on Google"
+//   2. de link gaat naar de reviews op dezelfde pagina (#ervaring), en dat blok bestaat op de homepage
+//   3. geen teamfoto's in de hero; de partnerlogo's staan er nog (rest zoals het was)
 //   4. op een donkere achtergrond (niet wit)
 //   5. mobiel: Black Friday Deal en Neem contact op naast elkaar, tekst niet afgekapt, geen horizontale scroll
-// Gebruik: npm run build && node scripts/proef-team-rij.mjs
+// Gebruik: npm run build && node scripts/proef-google-score.mjs
 import { existsSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import os from "node:os";
@@ -49,20 +49,16 @@ async function open(breed) {
 }
 const meet = (page) => page.evaluate(() => {
   const hero = document.querySelector(".sn-alg-acties")?.parentElement;
-  const rij = hero?.querySelector(".sn-teamrij");
-  const fotos = [...(rij?.querySelectorAll(".sn-teamrij-fotos img") ?? [])].map((i) => {
-    const a = i.closest("a"); const r = a.getBoundingClientRect();
-    return { b: Math.round(r.width), h: Math.round(r.height), rond: getComputedStyle(a).borderRadius };
-  });
-  const tekstInFotos = (rij?.querySelector(".sn-teamrij-fotos")?.textContent ?? "").trim();
-  const g = rij?.querySelector("a.sn-teamrij-google");
-  let el = rij, achter = "";
+  const g = hero?.querySelector(".sn-teamrij-google");
+  let el = g, achter = "";
   while (el) { const c = getComputedStyle(el).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)" && c !== "transparent") { achter = c; break; } el = el.parentElement; }
   if (!achter) achter = getComputedStyle(document.body).backgroundColor;
   const knoppen = [...document.querySelectorAll(".sn-alg-acties .sn-pill")].map((k) => { const r = k.getBoundingClientRect(); const s = k.querySelector("span"); return { top: Math.round(r.top), rechts: r.right, af: s ? s.scrollWidth > s.clientWidth + 1 : false }; });
   return {
-    fotos, tekstInFotos, logos: hero?.querySelectorAll(".sn-alg-keur").length ?? -1,
-    google: g ? { href: g.href, svg: !!g.querySelector("svg"), sterren: g.querySelector(".sn-teamrij-sterren")?.textContent, tekst: g.textContent } : null,
+    google: g ? { href: g.getAttribute("href"), svg: !!g.querySelector("svg"), sterren: g.querySelector(".sn-teamrij-sterren")?.textContent, tekst: g.textContent } : null,
+    doel: !!document.getElementById("ervaring"),
+    fotos: hero?.querySelectorAll("img[src*='/images/klein/']").length ?? -1,
+    logos: hero?.querySelectorAll(".sn-alg-keur img").length ?? -1,
     achter, knoppen, overloop: document.documentElement.scrollWidth > innerWidth,
   };
 });
@@ -72,11 +68,10 @@ try {
   for (const breed of [1440, 375]) {
     const m = await meet(await open(breed));
     const z = `${breed}: `;
-    eis(z + "zes ronde teamfoto's van max 48 px", m.fotos.length === 6 && m.fotos.every((f) => f.b <= 48 && f.b === f.h && f.rond === "50%"), JSON.stringify(m.fotos.slice(0, 2)) + ` (${m.fotos.length})`);
-    eis(z + "geen functietekst bij de foto's", m.fotos.length === 6 && m.tekstInFotos === "", JSON.stringify(m.tekstInFotos.slice(0, 40)));
-    eis(z + "partnerlogo's niet meer onder de knoppen", m.logos === 0, `${m.logos} logobalk(en)`);
-    eis(z + "Google-logo, vijf sterren en reviewtekst met link", !!m.google && m.google.svg && m.google.sterren === "★★★★★" && /maps\.google\.com/.test(m.google.href) && /reviews on Google/.test(m.google.tekst), JSON.stringify(m.google));
-    eis(z + "op een donkere achtergrond", m.fotos.length === 6 && donker(m.achter), m.achter);
+    eis(z + "Google-logo, 5.0, vijf sterren en reviewtekst", !!m.google && m.google.svg && m.google.sterren === "★★★★★" && /5\.0/.test(m.google.tekst) && /12 client reviews on Google/.test(m.google.tekst), JSON.stringify(m.google));
+    eis(z + "link naar de reviews op de pagina", m.google?.href === "#ervaring" && m.doel, `${m.google?.href}, blok ${m.doel ? "aanwezig" : "ontbreekt"}`);
+    eis(z + "geen teamfoto's, partnerlogo's nog wel", m.fotos === 0 && m.logos > 0, `${m.fotos} foto's, ${m.logos} logo's`);
+    eis(z + "op een donkere achtergrond", !!m.google && donker(m.achter), m.achter);
     eis(z + "geen horizontale scroll", !m.overloop);
     if (breed === 375) eis("375: twee knoppen naast elkaar, tekst niet afgekapt", m.knoppen.length === 2 && m.knoppen[0].top === m.knoppen[1].top && m.knoppen.every((k) => !k.af && k.rechts <= 375), JSON.stringify(m.knoppen));
   }
