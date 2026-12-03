@@ -107,12 +107,13 @@ export const people: { name: string; role: string; image: string; linkedin?: str
 ];
 // De vakgebieden van Connect met hun mensen, in de volgorde van de homepage en /team.
 export const expertGroepen = [
-  { name: "Strategy & guidance", members: ["Albert Deltour", "Hossam Hassan"] },
+  // 3 december 2026 (Marinus, bij het losse blok Strategy & guidance met alleen Hossam): "Deze ook graag weg zo appart." en "Verwerk
+  // gewoon bij de rest." Albert staat in de Directie; Hossam (Brand and Marketing Consultant) staat nu bij Ads & search.
   { name: "AI development", members: ["Gijsbert Westeneng", "Tristan Slobben", "Douwe Kramer", "Thomas Huijsmans"] },
   { name: "Web development", members: ["Sid van Kalken", "Antony Soosaipillaj"] },
   // 6 november 2026 (Marinus): "Finance & operations Moet Wealth Management zijn en zet onder erp en Cybersecurity".
   { name: "Wealth Management", members: ["Steef Komen", "Michelle Yang", "Steven Goudsblom"] },
-  { name: "Ads & search", members: ["Jos Hollenberg", "Nick van Keulen", "Sergio Jovovic"] },
+  { name: "Ads & search", members: ["Jos Hollenberg", "Nick van Keulen", "Sergio Jovovic", "Hossam Hassan"] },
   { name: "Video, photo & design", members: ["Carmel Boon", "Jelle Ursem", "Sam van der Sluis", "Emma Peperkamp", "Femke Oostendorp", "Pepijn Bos", "Armando van Bruggen"] },
   { name: "UGC & social media", members: ["Isa Zoer", "Daniel Schotman"] },
   // 6 november 2026 (Marinus): onderscheid tussen sales en partnerships, en een eigen groep voor Signal Flow.

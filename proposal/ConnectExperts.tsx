@@ -46,7 +46,8 @@ type Deel = { kop?: string; leden: string[]; bedrijven?: { naam: string; href: s
 const TAKKEN: { naam: string; delen: Deel[] }[] = [
   { naam: "Cybersecurity", delen: [{ leden: ["Douwe Kramer", "Gijsbert Westeneng"] }] },
   { naam: "ERP & CRM", delen: [
-    { leden: ["Steef Komen", "Douwe Kramer", "Gijsbert Westeneng"], bedrijven: [{ naam: "Indexworld", href: "https://indexworld.net", logo: "/images/home-header/indexworld.png" }] },
+    // 3 december 2026 (Marinus, bij het Indexworld-logo hier): weg. Proef: scripts/proef-home-board.mjs.
+    { leden: ["Steef Komen", "Douwe Kramer", "Gijsbert Westeneng"] },
     { kop: "Lead Flow optimisation", leden: leden("Lead Flow optimisation") },
   ] },
   { naam: "Growth", delen: GROWTH.map((g) => ({ kop: g, leden: leden(g) })) },
