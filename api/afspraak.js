@@ -92,11 +92,17 @@ function schoonAdres(waarde, landing) {
   return schoon((eigen ? '' : url.origin) + url.pathname + (query ? '?' + query : ''));
 }
 
+// De voorkant (3 dec) stuurt camelCase; beide schrijfwijzen worden aangenomen.
+const ANDERE_NAMEN = { referrer: 'verwijzer', landingPage: 'landingspagina', utmSource: 'utm_source', utmMedium: 'utm_medium',
+  utmCampaign: 'utm_campaign', utmContent: 'utm_content', utmTerm: 'utm_term' };
+
 export function schoneHerkomst(ruw) {
   if (!ruw || typeof ruw !== 'object' || Array.isArray(ruw)) return undefined;
+  ruw = { ...ruw };
+  for (const [ander, veld] of Object.entries(ANDERE_NAMEN)) if (!ruw[veld] && typeof ruw[ander] === 'string') ruw[veld] = ruw[ander];
   const uit = {};
   for (const veld of HERKOMST) {
-    if (typeof ruw[veld] !== 'string' || ruw[veld].length > 2000) continue;
+    if (typeof ruw[veld] !== 'string' || !ruw[veld].trim() || ruw[veld].length > 2000) continue;
     const waarde = veld === 'verwijzer' || veld === 'landingspagina' ? schoonAdres(ruw[veld], veld === 'landingspagina') : schoon(ruw[veld]);
     if (waarde) uit[veld] = waarde;
   }

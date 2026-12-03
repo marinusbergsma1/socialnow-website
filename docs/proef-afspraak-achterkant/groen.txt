@@ -26,6 +26,8 @@ GROEN  Google zonder utm: "Google (zoeken)"
 GROEN  bron=mail: "Mail"
 GROEN  zonder herkomst: Direct of onbekend
 GROEN  interne verwijzer: "Website socialnow.nl, landingspagina /nl"
+GROEN  voorkant-velden worden omgezet: {"utm_source":"google","utm_medium":"cpc","landingspagina":"/afspraak?utm_source=google"}
+GROEN  leesbaar: "Google (advertentie), landingspagina /afspraak"
 GROEN  te grote of verkeerde herkomst: boeking gaat gewoon door
 GROEN  herkomst als tekst: boeking gaat gewoon door
 GROEN  zonder bedrijfsnaam: invalid, niets naar de agenda

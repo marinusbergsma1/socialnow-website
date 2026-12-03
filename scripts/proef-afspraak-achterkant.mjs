@@ -155,6 +155,15 @@ if (typeof lees === "function") {
     `interne verwijzer: "${lees({ verwijzer: "https://socialnow.nl/nl/diensten", landingspagina: "/nl" })}"`);
 }
 
+// 10b. Schrijfwijze van de voorkant (camelCase, lege strings) wordt ook begrepen.
+if (typeof module.schoneHerkomst === "function") {
+  const voorkant = module.schoneHerkomst({ referrer: "", landingPage: "https://socialnow.nl/afspraak?utm_source=google&lang=en",
+    utmSource: "google", utmMedium: "cpc", utmCampaign: "", bron: "" });
+  eis(JSON.stringify(voorkant) === '{"utm_source":"google","utm_medium":"cpc","landingspagina":"/afspraak?utm_source=google"}',
+    `voorkant-velden worden omgezet: ${JSON.stringify(voorkant)}`);
+  eis(module.leesbareHerkomst(voorkant) === "Google (advertentie), landingspagina /afspraak", `leesbaar: "${module.leesbareHerkomst(voorkant)}"`);
+} else eis(false, "schoneHerkomst is beschikbaar");
+
 // 11. Grote of kapotte herkomst breekt een boeking nooit.
 await reset();
 melding = async () => new Response(null, { status: 204 });
