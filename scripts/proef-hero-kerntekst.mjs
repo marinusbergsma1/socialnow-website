@@ -2,6 +2,9 @@
 // Marinus keurde de LinkedIn-uitgelichttegel goed: blauw kopje in kapitalen "AI IN YOUR COMPANY · AI NATIVE VENTURES",
 // witte kop in twee regels "From idea to a healthy company." / "AI native, profitable within 3 months." met groene slotpunten,
 // en daaronder: "We help you implement AI in your current company and set up a new one that is healthy and scalable from day one."
+// Daarna (Marinus, 3 december 2026): de opmaak NIET aanpassen. Dus de hero van vóór #303 (tekst links, film rechts,
+// grijs kopje met groene stip, oude kopstijl) en alleen de teksten vervangen; de grijze regel "Doelgerichte
+// totaaloplossingen..." is weg. Rood op main na #303 (gecentreerd), groen op feat/hero-oude-opmaak-20261203.
 // Daarnaast: geen Fincer meer in de gebouwde site, en het blok "Je vraag brengt ons samen" niet meer over
 // "branding, content, marketing en software" maar over AI in je bedrijf en nieuwe AI native bedrijven.
 // Leest de bouw in dist/, dus eerst npm run build. PLAYWRIGHT_CORE en BROWSER_CHANNEL=chrome zoals de andere proeven.
@@ -40,10 +43,10 @@ eis("BrandConnection noemt in alle tien talen AI native", (bc.match(/AI native/g
 eis("BrandConnection NL: AI in je bedrijf en nieuwe AI native bedrijven", bc.includes("SocialNow helpt je AI in je bedrijf te implementeren en nieuwe bedrijven op te richten die AI native werken."));
 
 // 2. Woordenboeken: kopje, kop en zin in alle negen vertaalde talen, zonder streepjes.
-const BRON = ["AI IN JE BEDRIJF ·", "Van idee naar een gezond bedrijf", "AI native, winstgevend binnen 3 maanden", VERWACHT.nl.zin];
+const BRON = ["AI IN JE BEDRIJF · AI NATIVE VENTURES", "Van idee naar een gezond bedrijf.", "AI native, winstgevend binnen 3 maanden.", VERWACHT.nl.zin];
 for (const taal of ["en", "de", "fr", "es", "it", "pt", "pl", "sv", "da"]) {
   const w = JSON.parse(readFileSync(`proposal/i18n/${taal}.json`, "utf8"));
-  eis(`${taal}: kopje, kop en zin vertaald, "AI native" blijft staan, geen streepjes`, BRON.every((k) => typeof w[k] === "string" && !/[—–]/.test(w[k])) && /AI native/.test(w["AI native, winstgevend binnen 3 maanden"] || ""));
+  eis(`${taal}: kopje, kop en zin vertaald, "AI native" blijft staan, geen streepjes`, BRON.every((k) => typeof w[k] === "string" && !/[—–]/.test(w[k])) && /AI native/.test(w["AI native, winstgevend binnen 3 maanden."] || ""));
 }
 
 if (!existsSync("dist/nl/index.html")) {
@@ -86,33 +89,37 @@ try {
       const lijnen = (el) => {
         if (!el) return [];
         const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const ws = []; let n;
-        while ((n = w.nextNode())) { const re = /\S+/g; let m; while ((m = re.exec(n.data))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const b = rg.getClientRects()[0]; if (b && b.width) ws.push([Math.round(b.top), m[0]]); } }
+        while ((n = w.nextNode())) { const re = /[^\s\u00a0]+(\u00a0[^\s\u00a0]+)*/g; let m; while ((m = re.exec(n.data))) { const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const b = rg.getClientRects()[0]; if (b && b.width) ws.push([Math.round(b.top), m[0]]); } }
         const L = []; for (const [t, x] of ws) { const l = L.find((l) => Math.abs(l.t - t) < 6); l ? l.w.push(x) : L.push({ t, w: [x] }); }
         return L.map((l) => l.w.join(" "));
       };
-      const kop = q("#sn-blij-kop"), kicker = q(".sn-kern-kicker"), zin = q(".sn-kern-zin");
-      const regels = kop ? [...kop.querySelectorAll(".sn-kern-regel")] : [];
-      const punten = kop ? [...kop.querySelectorAll(".sn-alg-punt")].map((p) => getComputedStyle(p).color) : [];
-      const ks = kicker ? getComputedStyle(kicker) : null;
+      const kop = q("#sn-blij-kop"), kicker = q(".sn-blij .sn-alg-label"), uitleg = q(".sn-blij .sn-alg-uitleg"), film = q(".sn-blij .sn-alg-wrap > :nth-child(2)");
+      const ks = kicker && getComputedStyle(kicker), hs = kop && getComputedStyle(kop);
+      const vak = (e) => e && e.getBoundingClientRect();
       return {
-        kicker: kicker?.textContent, regels: regels.map((e) => e.textContent), zin: zin?.textContent,
-        kopKleur: kop && getComputedStyle(kop).color, regelKleur: regels.map((e) => getComputedStyle(e).color), punten,
-        kickerKleur: ks?.color, kickerLs: ks && parseFloat(ks.letterSpacing) / parseFloat(ks.fontSize), kickerWs: ks && parseFloat(ks.wordSpacing) / parseFloat(ks.fontSize), kickerTt: ks?.textTransform,
-        zicht: kop && kicker && zin ? Math.min(...[kop, kicker, zin].map((e) => +getComputedStyle(e).opacity)) : 0,
-        lijnen: { kicker: lijnen(kicker), regel1: lijnen(regels[0]), regel2: lijnen(regels[1]), zin: lijnen(zin) },
+        kicker: kicker?.textContent, kickerStip: !!kicker?.querySelector("i"), kickerKleur: ks?.color, kickerFont: ks?.fontFamily,
+        kop: kop?.textContent, kopBr: kop ? kop.querySelectorAll("br").length : 0, kopWs: hs && parseFloat(hs.wordSpacing) / parseFloat(hs.fontSize), kopKleur: hs?.color,
+        punten: kop ? [...kop.querySelectorAll(".sn-title-dot,.sn-alg-punt")].map((p) => getComputedStyle(p).color) : [],
+        sterk: uitleg?.querySelector("strong")?.textContent, uitleg: uitleg?.textContent,
+        kolommen: (getComputedStyle(q(".sn-blij .sn-alg-wrap")).gridTemplateColumns || "").split(" ").length,
+        uitlijning: [kicker, kop, uitleg].map((e) => e && getComputedStyle(e).textAlign),
+        links: [kicker, kop, uitleg, q(".sn-blij .sn-alg-acties")].map((e) => e && Math.round(vak(e).left)),
+        tekstRechts: Math.round(vak(q(".sn-blij .sn-alg-tekst"))?.right ?? 9999), film: film && { left: Math.round(vak(film).left), bottom: Math.round(vak(film).bottom) }, kopTop: kop && Math.round(vak(kop).top),
+        zicht: kop && kicker && uitleg ? Math.min(...[kop, kicker, uitleg].map((e) => +getComputedStyle(e).opacity)) : 0,
+        lijnen: { kicker: lijnen(kicker), kop: lijnen(kop), zin: lijnen(uitleg) },
         sw: document.documentElement.scrollWidth, iw: innerWidth,
       };
     });
     const t = `${taal} ${breedte}px`;
-    eis(`${t}: kopje "${v.kicker}"`, schoon(r.kicker) === v.kicker);
-    eis(`${t}: kop in twee regels "${v.kop.join(" / ")}"`, r.regels.length === 2 && r.regels.every((x, i) => schoon(x) === v.kop[i]));
-    eis(`${t}: zin onder de kop`, schoon(r.zin) === v.zin);
-    eis(`${t}: kop wit, slotpunten groen (#25D366)`, r.kopKleur === "rgb(255, 255, 255)" && r.regelKleur.every((c) => c === "rgb(255, 255, 255)") && r.punten.length === 2 && r.punten.every((c) => c === "rgb(37, 211, 102)"));
-    eis(`${t}: kopje blauw #7cc8ec in kapitalen, letterafstand 0,08 tot 0,12 em, woordafstand 0,24 em`, r.kickerKleur === "rgb(124, 200, 236)" && r.kickerTt === "uppercase" && r.kickerLs >= 0.08 && r.kickerLs <= 0.12 && Math.abs(r.kickerWs - 0.24) < 0.005);
-    eis(`${t}: hero zichtbaar na de in-animatie`, r.zicht === 1);
-    if (breedte === 1440) eis(`${t}: elke zin van de kop op één regel`, r.lijnen.regel1.length === 1 && r.lijnen.regel2.length === 1);
+    eis(`${t}: kopje "${v.kicker}" in de oude stijl (grijs, mono, groene stip)`, schoon(r.kicker) === v.kicker && r.kickerStip && r.kickerKleur === "rgb(139, 150, 145)" && /mono/i.test(r.kickerFont || ""));
+    eis(`${t}: kop "${v.kop.join(" ")}" in twee zinnen, wit, oude woordafstand (nu ${r.kopWs?.toFixed(2)} em)`, schoon(r.kop) === v.kop.join("") && r.kopBr === 1 && r.kopKleur === "rgb(255, 255, 255)" && r.kopWs < 0.1);
+    eis(`${t}: slotpunten groen (#25D366)`, r.punten.length === 2 && r.punten.every((c) => c === "rgb(37, 211, 102)"));
+    eis(`${t}: vetgedrukte regel is de nieuwe zin, geen "Doelgerichte totaaloplossingen" meer`, schoon(r.sterk) === v.zin && schoon(r.uitleg) === v.zin);
+    eis(`${t}: hero zichtbaar`, r.zicht === 1);
+    eis(`${t}: links uitgelijnd op één linkerlijn (${r.links.join(", ")})`, r.uitlijning.every((a) => a === "left" || a === "start") && r.links.every((x) => x !== null && Math.abs(x - r.links[0]) <= 1));
+    if (breedte === 1440) eis(`${t}: twee kolommen, tekst links en film rechts (tekst tot ${r.tekstRechts}, film vanaf ${r.film?.left})`, r.kolommen === 2 && r.film && r.tekstRechts <= r.film.left && r.film.left > r.iw * 0.4 && r.kopTop < r.film.bottom);
     const wees = Object.entries(r.lijnen).filter(([, l]) => l.length > 1 && l.at(-1).replace(/[.]/g, " ").trim().split(/\s+/).length < 2).map(([k]) => k);
-    eis(`${t}: geen weeswoord${wees.length ? ` (${wees.join(", ")})` : ""}`, r.regels.length && !wees.length);
+    eis(`${t}: geen weeswoord${wees.length ? ` (${wees.join(", ")})` : ""}`, r.lijnen.kop.length && !wees.length);
     eis(`${t}: geen zijwaarts scrollen (${r.sw} op ${r.iw})`, r.sw <= r.iw);
     await context.close();
   }
