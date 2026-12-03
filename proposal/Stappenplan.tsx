@@ -36,8 +36,16 @@ const naar = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
 // 25 november 2026 (Marinus, bij de foto van Femke Oostendorp): "Kan deze weg van de slider?" Alleen uit de slider; /team blijft gelijk.
 const NIET_IN_SLIDER = ["Femke Oostendorp"];
 
+// 3 december 2026 (Marinus, bij deze slider en de Board-tegels op /team): "Hier moet verder komen board met de tiles zoals hier en dan
+// de rest als slider eronder kleiner." Dus eerst de Board (zelfde zes en volgorde als DIRECTIE in ConnectExperts.tsx) als grote
+// vierkante tegels, daaronder iedereen anders in een kleinere doorlopende rij. Op zwart, zoals de rest van de homepage.
+// Proef: scripts/proef-home-board.mjs.
+export const BOARD = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
+const ROL_BOARD: Record<string, string> = { "Albert Deltour": "Extern Adviseur" };
+
 export function TeamSlider() {
-  const mensen = people.filter((p) => !NIET_IN_SLIDER.includes(p.name));
+  const board = BOARD.map((n) => people.find((p) => p.name === n)).filter((p): p is NonNullable<typeof p> => !!p);
+  const mensen = people.filter((p) => !NIET_IN_SLIDER.includes(p.name) && !BOARD.includes(p.name));
   const rij = [...mensen, ...mensen];
   return <section className="st-team" aria-labelledby="st-team-kop">
     <div className="st-wrap st-team-kop">
@@ -47,10 +55,22 @@ export function TeamSlider() {
       </div>
       <Link className="st-link" to="/team">Ontmoet het hele team<ArrowUpRight size={15} aria-hidden="true" /></Link>
     </div>
+    <div className="st-wrap">
+      <p className="st-board-kop">Directie</p>
+      <ul className="st-board">
+        {board.map((p) => <li key={p.name}>
+          <a href={p.linkedin ?? "/team"} target={p.linkedin ? "_blank" : undefined} rel={p.linkedin ? "noopener noreferrer" : undefined}>
+            <span className="st-board-foto"><img {...klein(p.image, "(max-width: 760px) 45vw, 200px", [320, 480])} alt="" width="200" height="200" loading="lazy" /></span>
+            <strong translate="no">{p.name}</strong>
+            <span>{ROL_BOARD[p.name] ?? p.role}</span>
+          </a>
+        </li>)}
+      </ul>
+    </div>
     <div className="st-team-baan">
       <ul className="st-team-rij">
         {rij.map((p, i) => <li key={`${p.name}-${i}`} aria-hidden={i >= mensen.length}>
-          <img {...klein(p.image, "180px", [160, 320])} alt="" width="180" height="225" loading="lazy" />
+          <img {...klein(p.image, "120px", [160, 320])} alt="" width="120" height="150" loading="lazy" />
           <strong translate="no">{p.name}</strong>
           <span>{p.role}</span>
         </li>)}
