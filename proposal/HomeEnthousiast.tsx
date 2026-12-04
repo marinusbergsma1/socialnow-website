@@ -45,9 +45,11 @@ export default function HomeEnthousiast() {
           {/* 3 december 2026 (Marinus): alleen de teksten volgens de kerntekst, in de opmaak van daarvoor. Vervangt
               "End-to-end · Experts en AI", "Een betrouwbare groeipartner." en "Wij helpen je met management en operations."
               De vaste spatie tussen de laatste twee woorden van elke zin voorkomt een weeswoord; de slotpunten
-              staan in de tekst, zodat de vertaling ze groen maakt (sn-title-dot). */}
+              staan in de tekst, zodat de vertaling ze groen maakt (sn-title-dot).
+              4 december 2026 (Marinus): "From first talk, to a healthy company within 3 months." vervangt "From idea to a
+              healthy company. Profitable within 3 months.", omdat de kop leidt naar een gesprek inplannen. */}
           <p className="sn-alg-label sn-blij-label"><i />AI IN JE BEDRIJF · AI NATIVE VENTURES</p>
-          <h1 id="sn-blij-kop">Van idee naar een gezond bedrijf.<br />Winstgevend binnen 3 maanden.</h1>
+          <h1 id="sn-blij-kop">Van eerste gesprek naar een gezond bedrijf.<br />Binnen 3 maanden.</h1>
           <p className="sn-alg-uitleg"><strong>Wij helpen je AI te implementeren in je huidige bedrijf en een nieuw bedrijf gezond en schaalbaar op te zetten, vanaf dag één.</strong></p>
           <div className="sn-alg-acties">
             {/* 4 november 2026 (avond, Marinus): "2e knop hier graag blauw maken ook en eerste knop mag zijn website actie". */}
