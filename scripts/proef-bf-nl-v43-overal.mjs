@@ -14,7 +14,7 @@ for (const f of ["proposal/HeaderAlgemeen.tsx", "proposal/BlackFridayBlok.tsx"])
 eis(fs.existsSync("public" + NL) && fs.existsSync("public" + NLP), "NL v43-bestanden staan in public/");
 if (process.argv.includes("--online")) {
   const r = await fetch("https://socialnow.nl/black-friday"); const h = await r.text();
-  const js = [...h.matchAll(/src="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+  const js = [...h.matchAll(/(?:src|href)="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
   let alles = "";
   for (const j of js) alles += await (await fetch("https://socialnow.nl" + j)).text();
   eis(r.status === 200, `online: /black-friday 200 (nu: ${r.status})`);

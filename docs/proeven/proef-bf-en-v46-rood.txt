@@ -1,0 +1,8 @@
+ROOD   BlackFridayBlok: Engels speelt EN v46 + poster
+ROOD   HeaderAlgemeen: Engels speelt EN v46 + poster
+GROEN  Nederlands blijft NL v43
+GROEN  nergens meer EN v45 (oude locatie)
+ROOD   elt-case-en.html speelt EN v46
+ROOD   EN v46-bestand staat erin en is < 12 MB (nu 0.0 MB)
+
+4 eis(en) rood
