@@ -61,8 +61,9 @@ const DEAL_POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster
 // 3 december 2026 (Marinus): "zet ook de nieuwe Engelse video overal live". Nederlands v43, alle andere talen de Engelse v45.
 // 7 december 2026 (Marinus): "zet voor nu alvast die Nederlandse versie online". EN v45 is op de oude locatie opgenomen;
 // tot EN v46 klaar is speelt elke taal de Nederlandse v43.
-const DEAL_FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
-const DEAL_POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
+// 7 december 2026 (Marinus): "Ja, zet live". EN v46: nieuwe locatie, begin gelijk aan NL v43. Proef: scripts/proef-bf-en-v46.mjs.
+const DEAL_FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v46.mp4";
+const DEAL_POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v46-poster.jpg";
 const DEAL_LOOP_AAN: boolean = false;
 // 27 november 2026 (Marinus): "Graag de thumbnail video gebruiken die ik heb gestuurd. Kies hier een mooi stukje uit en maak er een loop
 // van." Daarna: "Vanaf 19 tot 22 en even color graden nog" en "misschien gwn opnieuw laten afspelen in een loop". Dus IMG_1671 (SDR-versie)
