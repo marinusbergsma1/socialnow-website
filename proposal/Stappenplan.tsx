@@ -16,13 +16,14 @@ import "./stappenplan.css";
 // krijgen alleen een stapkop. Volgorde staat in Home() in pages.tsx.
 
 export const STAPPEN = [
-  // 25 november 2026 (Marinus): "Kennismaken moet op 1." Eerst het gesprek, daarna de vier vakgebieden.
-  { nr: "01", id: "stap-contact", titel: "Kennismaken", regel: "Een gesprek over jouw situatie. Alles is maatwerk." },
-  { nr: "02", id: "stap-website", titel: "Website en branding", regel: "We beginnen bij je website en je merk. Altijd eerst een gratis websitedemo." },
-  // 2 december 2026 (Marinus, bij de tegels 03 Marketing en 04 Management): "Gewoon 3 en 4 omwisselen." Management is nu 03, Marketing 04.
-  { nr: "03", id: "stap-operations", titel: "Management en operations", regel: "CRM, processen en cijfers op een stevige basis." },
-  { nr: "04", id: "stap-marketing", titel: "Marketing en advertenties", regel: "Content en advertenties die werken. Wat rendeert, schalen we op." },
-  { nr: "05", id: "stap-os", titel: "Groei en opschalen", regel: "Je hele bedrijf in één systeem met Connect, zodat je kunt opschalen met de juiste experts erbij." },
+  // 7 december 2026 (Marinus): "het stappenplan uit de presentatie graag ook op de website ipv de stappen die er nu staan." Titels en
+  // regels komen letterlijk uit de slide "Onze aanpak" in 07_MARKETING/BUSINESSPLAN-6-STAPPEN-20261204/bouw.py. De ids blijven, zodat
+  // elke tegel naar dezelfde sectie springt: Basis naar de websites, Scope en plan naar de gesprekskaart. Proef: scripts/proef-stappenplan-presentatie.mjs.
+  { nr: "01", id: "stap-website", titel: "Basis", regel: "Merk, design, ad creatives en website in één stijl." },
+  { nr: "02", id: "stap-contact", titel: "Scope en plan op maat", regel: "Met ons team vastleggen wat we bouwen." },
+  { nr: "03", id: "stap-operations", titel: "Realisatie", regel: "Alle onderdelen verbonden, met AI in het midden." },
+  { nr: "04", id: "stap-marketing", titel: "Marketing", regel: "Advertenties en opvolging die klanten opleveren." },
+  { nr: "05", id: "stap-os", titel: "Opschalen", regel: "Meten, leren en opschalen tot winstgevend." },
 ] as const;
 
 const naar = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -110,7 +111,7 @@ function Mini({ id }: { id: string }) {
       <circle className={`st-a-vink st-r${i}`} cx="140" cy="6" r="4" fill={groen} />
     </g>)}
   </svg>;
-  // 27 nov (Marinus): stap 05 heet "Groei en opschalen"; de animatie toont groei: staven die om de beurt oplopen; alleen de laatste is groen en schiet écht omhoog.
+  // 27 nov (Marinus): stap 05 gaat over groei (sinds 7 dec "Opschalen"); de animatie toont groei: staven die om de beurt oplopen; alleen de laatste is groen en schiet écht omhoog.
   if (id === "stap-os") return <svg viewBox="0 0 160 100" className="st-mini st-mini-groei" aria-hidden="true">
     <line x1="22" y1="84" x2="138" y2="84" stroke={lijn} />
     {[14, 22, 32, 76].map((h, i) => <rect key={i} className={`st-a-staaf st-s${i}`} x={38 + i * 22} y={84 - h} width="14" height={h} rx="3"
@@ -127,15 +128,16 @@ function Mini({ id }: { id: string }) {
 
 export function StappenOverzicht() {
   return <section className="st-wrap st-overzicht" aria-labelledby="st-overzicht-kop">
-    <p className="st-label"><i />Zo werken we</p>
-    <h2 id="st-overzicht-kop">Van je website tot één systeem voor je hele bedrijf.</h2>
-    <p className="st-intro">Vijf stappen, één team dat verantwoordelijk is voor het geheel.</p>
+    <p className="st-label"><i />Onze aanpak</p>
+    <h2 id="st-overzicht-kop">In 5 bewezen stappen naar een gezond bedrijf.</h2>
+    <p className="st-intro">Eén team dat verantwoordelijk is voor het geheel. Binnen 3 maanden winstgevend.</p>
     <ol className="st-lijst">
       {STAPPEN.map((s) => <li key={s.id}>
-        <a href={`#${s.id}`} onClick={naar(s.id)} title={s.regel}>
+        <a href={`#${s.id}`} onClick={naar(s.id)}>
           <Mini id={s.id} />
           <span className="st-nr">{s.nr}</span>
           <b>{s.titel}</b>
+          <span>{s.regel}</span>
         </a>
       </li>)}
     </ol>
@@ -190,11 +192,11 @@ export function StappenSlot() {
     if (v.paused) void v.play().catch(() => {});
     else v.pause();
   };
-  return <section className="st-wrap st-geheel" aria-label="Management, het OS met Connect en kennismaken">
+  return <section className="st-wrap st-geheel" aria-label="Realisatie, opschalen en scope en plan op maat">
     <article className="st-kaart" id="stap-operations">
       <Fotowissel />
       <div className="st-kaart-tekst">
-        <p className="st-label"><i />Stap 03 · Management en operations</p>
+        <p className="st-label"><i />Stap 03 · Realisatie</p>
         <h3>Grip op je processen, systemen en cijfers.</h3>
         <p>Je CRM, sales en finance komen samen op een stevige basis, zoals Odoo, AFAS, Exact of HubSpot. Wij richten het in rond hoe jouw bedrijf werkt en blijven verantwoordelijk tot het loopt.</p>
         <Punten items={["Doorlichting van processen, rollen en knelpunten", "Werkafspraken en een overzicht van de cijfers", "Invoering en begeleiding van je team"]} />
@@ -209,7 +211,7 @@ export function StappenSlot() {
         {!speelt && <button type="button" className="sn-alg-knop-video st-film-knop" onClick={wissel}><Play size={15} aria-hidden="true" /><span>Bekijk de uitleg</span></button>}
       </figure>
       <div className="st-kaart-tekst">
-        <p className="st-label"><i />Stap 05 · Groei en opschalen</p>
+        <p className="st-label"><i />Stap 05 · Opschalen</p>
         <h3>Je hele bedrijf in één systeem.</h3>
         <p>Website, marketing, CRM en finance komen samen in één eigen, lokaal AI-systeem op maat. Met SocialNow Connect schakel je daarin echte experts in, en jij bepaalt tot welke informatie zij toegang krijgen.</p>
         <Punten items={["Custom OS rond jouw bedrijf, veilig en in eigen beheer", "Je team en AI-agents werken op één plek", "Connect: experts uit ons netwerk, met toegang die jij kiest"]} />
@@ -222,7 +224,7 @@ export function StappenSlot() {
         <img src="/images/verhaal/team-atomium.webp" alt="Ons team bij het Atomium in Brussel" width="900" height="1200" loading="lazy" />
       </div>
       <div className="st-kaart-tekst">
-        <p className="st-label"><i />Stap 01 · Kennismaken</p>
+        <p className="st-label"><i />Stap 02 · Scope en plan op maat</p>
         <h3>Benieuwd wat dit voor jou betekent?</h3>
         <p>Plan een gesprek en we bespreken samen alle details. Alles is maatwerk: je krijgt vooraf een voorstel met een vaste prijs.</p>
         <div className="st-knoppen">
