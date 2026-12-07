@@ -39,8 +39,10 @@ function Rij({ beelden, soort }: { beelden: { src: string; alt: string }[]; soor
 const FILM = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
 const POSTER = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
 // 3 december 2026 (Marinus): andere talen de Engelse v45.
-const FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45.mp4";
-const POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-en-v45-poster.jpg";
+// 7 december 2026 (Marinus): "zet voor nu alvast die Nederlandse versie online". EN v45 is op de oude locatie opgenomen;
+// tot EN v46 klaar is speelt elke taal de Nederlandse v43.
+const FILM_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43.mp4";
+const POSTER_EN = "/video/black-friday/socialnow-bf-elt-case-5x4-nl-v43-poster.jpg";
 
 export default function BlackFridayBlok() {
   const film = useRef<HTMLVideoElement>(null);
