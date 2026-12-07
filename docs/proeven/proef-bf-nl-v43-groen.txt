@@ -1,0 +1,7 @@
+GROEN  proposal/HeaderAlgemeen.tsx: speelt nergens meer EN v45 (oude locatie)
+GROEN  proposal/HeaderAlgemeen.tsx: NL v43 en poster staan erin
+GROEN  proposal/BlackFridayBlok.tsx: speelt nergens meer EN v45 (oude locatie)
+GROEN  proposal/BlackFridayBlok.tsx: NL v43 en poster staan erin
+GROEN  NL v43-bestanden staan in public/
+
+alles groen
