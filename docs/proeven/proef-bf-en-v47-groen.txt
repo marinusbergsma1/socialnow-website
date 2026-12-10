@@ -1,0 +1,8 @@
+GROEN  BlackFridayBlok: Engels speelt EN v47 + poster
+GROEN  HeaderAlgemeen: Engels speelt EN v47 + poster
+GROEN  Nederlands blijft NL v43
+GROEN  nergens meer EN v45 of v46 (v46 had dubbele zin en oud shot)
+GROEN  elt-case-en.html speelt EN v47
+GROEN  EN v47-bestand staat erin en is < 12 MB (nu 9.9 MB)
+
+alles groen
