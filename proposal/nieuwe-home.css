@@ -1,0 +1,305 @@
+/* 11 december 2026: nieuwe homepage, /projecten en de vereenvoudigde voettekst, naar het goedgekeurde ontwerp
+   ("Local AI and Growth Consultancy, team rechts", 1440 breed). Maatvoering: afstanden uit 4/8/12/16/24/32/48/64/96/128,
+   kopjes in kapitalen .1em letterafstand en .24em woordafstand, geen negatieve letterafstand, groene punt in koppen.
+   Alles hangt onder html:root .sn-site, zodat het wint van de oudere globale regels (concept-tech.css zet koppen met
+   !important klein; daarom staan de kopmaten hier ook met !important). */
+
+html:root .sn-site { --nh-zij: max(64px, calc((100% - 1312px) / 2)); --nh-groen: #25D366; --nh-inkt: #0b0e0d; }
+@media (max-width: 1100px) { html:root .sn-site { --nh-zij: 32px; } }
+@media (max-width: 700px) { html:root .sn-site { --nh-zij: 16px; } }
+
+html:root .sn-site .nh, html:root .sn-site .np { color: #fff; overflow-x: clip; }
+/* Basis met lage specificiteit (:where), zodat de klassen hieronder altijd winnen, maar hoger dan de globale :root .sn-site p. */
+html:root body .sn-site :where(.nh, .np, .nh-footer) :where(h1, h2, h3, p, figure, blockquote, ol, ul) { margin: 0; max-width: none; }
+html:root body .sn-site :where(.nh, .np, .nh-footer) :where(h1, h2, h3) { color: #fff; font-weight: 700; letter-spacing: 0; text-wrap: balance; text-transform: none; }
+html:root body .sn-site :where(.nh, .np, .nh-footer) :where(img) { max-width: none; }
+/* concept-tech.css zet figcaption en small in mono met !important; in dit ontwerp is alles TT Norms. */
+html:root .sn-site :is(.nh, .np, .nh-footer) :is(figcaption, figcaption *, small) { font-family: inherit !important; letter-spacing: 0; }
+html:root .sn-site :is(.nh, .np) .sn-title-dot { color: var(--nh-groen) !important; }
+
+/* Kopje (eyebrow): 13 px kapitalen, .1em letters, .24em woorden. */
+html:root .sn-site .nh-ey { font-size: 13px !important; font-weight: 700; letter-spacing: .1em !important; word-spacing: .24em; text-transform: uppercase; line-height: 1; color: #ffffffb3; }
+html:root .sn-site .nh-ey-stip { display: flex; align-items: center; gap: 12px; }
+html:root .sn-site .nh-ey-stip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nh-groen); flex: none; }
+html:root .sn-site :is(.nh, .np) h2 { margin-top: 16px; font-size: 48px !important; line-height: 1.1; }
+
+/* Pil */
+html:root .sn-site .nh-pil { display: inline-flex; align-items: center; gap: 16px; height: 48px; padding: 4px 4px 4px 24px; box-sizing: border-box; border: 2px solid var(--nh-groen); border-radius: 999px; background: var(--nh-inkt); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; white-space: nowrap; transition: background .2s, color .2s; }
+html:root .sn-site .nh-pil-rond { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--nh-groen); color: var(--nh-inkt); flex: none; }
+html:root .sn-site .nh-pil-wit { border-color: #fff; }
+html:root .sn-site .nh-pil-wit .nh-pil-rond { background: #fff; }
+html:root .sn-site .nh-pil:hover { background: var(--nh-groen); color: var(--nh-inkt); }
+html:root .sn-site .nh-pil:hover .nh-pil-rond { background: #fff; }
+html:root .sn-site .nh-pil-wit:hover { background: #fff; }
+html:root .sn-site .nh-pil-wit:hover .nh-pil-rond { background: var(--nh-groen); }
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-hero { min-height: 614px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 64px; padding: 0 var(--nh-zij) 64px; }
+html:root .sn-site .nh-hero-tekst { display: flex; flex-direction: column; width: 640px; min-width: 0; }
+html:root .sn-site .nh-hero h1 { margin-top: 32px; font-size: 72px !important; line-height: 1.05; }
+html:root .sn-site .nh-hero-sub { margin-top: 32px; max-width: 52ch; font-size: 20px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
+html:root .sn-site .nh-hero-knoppen { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
+html:root .sn-site .nh-hero-partners { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
+html:root .sn-site .nh-hero-partners img { height: 18px; width: auto; display: block; }
+html:root .sn-site .nh-google { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 24px; color: #fff; text-decoration: none; }
+html:root .sn-site .nh-google strong { font-size: 14px; font-weight: 700; line-height: 1; }
+html:root .sn-site .nh-sterren { font-size: 15px; line-height: 1; color: #F5B300; letter-spacing: 0; margin-right: 4px; }
+html:root .sn-site .nh-google-aantal { font-size: 13px; font-weight: 500; line-height: 1; color: #ffffffb3; }
+html:root .sn-site .nh-google:hover .nh-google-aantal { color: #fff; }
+html:root .sn-site .nh-hero-team { width: 600px; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+html:root .sn-site .nh-hero-team figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+html:root .sn-site .nh-hero-team img { width: 100%; height: 184px; object-fit: cover; object-position: 50% 20%; border-radius: 24px; border: 1px solid #ffffff1f; background: var(--nh-inkt); box-sizing: border-box; display: block; }
+html:root .sn-site .nh-hero-team figcaption { display: flex; flex-direction: column; gap: 4px; }
+html:root .sn-site .nh-hero-naam { font-size: 20px; font-weight: 700; line-height: 1.2; color: #fff; }
+html:root .sn-site .nh-hero-rol { font-size: 14px; font-weight: 500; line-height: 1.4; color: #ffffffb3; }
+
+/* ── Trusted by ───────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-trusted { width: 770px; max-width: 100%; box-sizing: border-box; padding: 24px 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+html:root .sn-site .nh-trusted-kop { font-family: inherit; font-size: 11px !important; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1.5; color: #ffffff99; text-align: center; text-wrap: balance; }
+html:root .sn-site .nh-trusted-rij { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 24px; }
+html:root .sn-site .nh-trusted-rij img { width: auto; display: block; flex: none; }
+html:root .sn-site .nh-trusted-rij i { width: 1px; height: 48px; background: #ffffff33; flex: none; }
+
+/* ── Teamstrook ───────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-strook { padding-top: 96px; overflow: hidden; }
+html:root .sn-site .nh-strook ul { list-style: none; padding: 0; display: flex; gap: 24px; margin: 0 0 0 -88px; }
+html:root .sn-site .nh-strook li { width: 128px; flex: none; display: flex; flex-direction: column; }
+html:root .sn-site .nh-strook img { width: 128px; height: 160px; object-fit: cover; object-position: 50% 25%; border-radius: 16px; border: 1px solid #ffffff1f; background: var(--nh-inkt); box-sizing: border-box; display: block; margin-bottom: 12px; }
+html:root .sn-site .nh-strook b { font-size: 16px; font-weight: 700; line-height: 1.25; color: #fff; }
+html:root .sn-site .nh-strook span { margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: #ffffffb3; }
+
+/* ── Witte secties ────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-wit { background: #fff; color: var(--nh-inkt); padding: 96px var(--nh-zij); }
+html:root .sn-site .nh-wit :is(h2, h3) { color: var(--nh-inkt); }
+html:root .sn-site .nh-wit .nh-ey { color: #0b0e0db3; }
+html:root .sn-site .nh-intro { margin-top: 16px; font-size: 20px !important; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
+html:root .sn-site .nh-aanpak { margin-top: 96px; }
+html:root .sn-site .nh-stappen { list-style: none; margin-top: 48px !important; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+html:root .sn-site .nh-stappen li { display: flex; flex-direction: column; gap: 8px; padding: 32px 24px; border-radius: 24px; background: #f3f5f4; border: 1px solid #0b0e0d14; }
+html:root .sn-site .nh-stappen li.is-laatste { border: 2px solid var(--nh-groen); }
+html:root .sn-site .nh-stappen svg { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; background: #fff; border: 1px solid #0b0e0d14; box-sizing: border-box; display: block; margin-bottom: 16px; }
+html:root .sn-site .nh-stap-nr { font-size: 20px; font-weight: 700; line-height: 1; color: #1760CC; font-variant-numeric: tabular-nums; }
+html:root .sn-site .nh-stappen b { margin-top: 8px; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
+html:root .sn-site .nh-stap-tekst { font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
+
+/* ── In de praktijk en cases ──────────────────────────────────────────────── */
+html:root .sn-site .nh-praktijk { padding: 96px var(--nh-zij) 0; }
+html:root .sn-site .nh-kopregel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+html:root .sn-site .nh-google-groot { margin-top: 0; padding-bottom: 8px; }
+html:root .sn-site .nh-google-groot strong { font-size: 16px; }
+html:root .sn-site .nh-google-groot .nh-sterren { font-size: 16px; margin-right: 0; }
+html:root .sn-site .nh-google-groot .nh-google-aantal { font-size: 14px; }
+html:root .sn-site .nh-google-lees { margin-left: 8px; font-size: 14px; font-weight: 700; line-height: 1; border-bottom: 1px solid #fff; padding-bottom: 4px; }
+html:root .sn-site .nh-pager { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; }
+html:root .sn-site .nh-pager-stippen { display: flex; align-items: center; gap: 8px; }
+html:root .sn-site .nh-pager-stippen i { width: 8px; height: 8px; border-radius: 999px; background: #ffffff33; }
+html:root .sn-site .nh-pager-stippen i.is-actief { width: 32px; background: var(--nh-groen); }
+html:root .sn-site .nh-pager-stippen span { margin-left: 16px; font-size: 14px; font-weight: 700; line-height: 1; color: #ffffffb3; font-variant-numeric: tabular-nums; }
+html:root .sn-site .nh-pager-knoppen { display: flex; gap: 12px; }
+html:root .sn-site .nh-pager-knop { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--nh-groen); color: #fff; }
+html:root .sn-site .nh-pager-knop.is-uit { border-color: #ffffff33; color: #ffffff66; }
+html:root .sn-site a.nh-pager-knop:hover { background: var(--nh-groen); color: var(--nh-inkt); }
+
+html:root .sn-site .nh-cases { margin-top: 96px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+html:root .sn-site .nh-case { display: grid; grid-template-columns: minmax(0, 1fr) 296px; gap: 24px; padding: 32px; border-radius: 24px; background: var(--nh-inkt); border: 1px solid #ffffff1f; }
+html:root .sn-site .nh-case-tekst { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; min-width: 0; }
+html:root .sn-site .nh-case-ey { display: flex; align-items: center; gap: 12px; color: var(--case); }
+html:root .sn-site .nh-case-ey i { width: 8px; height: 8px; border-radius: 50%; background: var(--case); flex: none; }
+html:root .sn-site .nh-case h3 { font-size: 28px !important; line-height: 1.15; }
+html:root .sn-site .nh-case-p { font-size: 15px !important; font-weight: 500; line-height: 1.55; color: #ffffffb3; }
+html:root .sn-site .nh-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+html:root .sn-site .nh-tags li { padding: 8px 12px; border-radius: 8px; border: 1px solid #ffffff26; font-size: 12px; font-weight: 500; line-height: 1; color: #ffffffcc; }
+html:root .sn-site .nh-case-ruimte { flex: 1; min-height: 16px; }
+html:root .sn-site .nh-case .nh-pil { align-self: flex-start; }
+html:root .sn-site .nh-case-beeld { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 16px; background: #ffffff0a; border: 1px solid #ffffff14; color: inherit; text-decoration: none; }
+html:root .sn-site .nh-case-groot { width: 100%; height: 160px; object-fit: cover; border-radius: 12px; display: block; }
+html:root .sn-site .nh-case-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html:root .sn-site .nh-case-rij img { width: 100%; height: 176px; object-fit: cover; border-radius: 12px; display: block; }
+html:root .sn-site .nh-case-onder { margin-top: 4px; font-size: 12px; font-weight: 500; line-height: 1.2; color: #ffffff80; text-align: center; }
+html:root .sn-site .nh-cases-einde { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+html:root .sn-site .nh-cases-einde p { font-size: 18px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
+
+/* ── Reviews ──────────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-reviews { padding: 128px var(--nh-zij) 0; }
+html:root .sn-site .nh-score { display: flex; align-items: center; gap: 16px; }
+html:root .sn-site .nh-score strong { font-size: 48px; font-weight: 700; line-height: 1; }
+html:root .sn-site .nh-score-rechts { display: flex; flex-direction: column; gap: 8px; }
+html:root .sn-site .nh-score-sterren, html:root .sn-site .nh-review-sterren { display: flex; gap: 4px; }
+html:root .sn-site .nh-score a { font-size: 14px; font-weight: 700; line-height: 1; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 4px; }
+html:root .sn-site .nh-review-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+html:root .sn-site .nh-review { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; background: var(--nh-inkt); border: 1px solid #ffffff1f; }
+html:root .sn-site .nh-review-boven { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; line-height: 1; color: #ffffff80; }
+html:root .sn-site .nh-review blockquote { font-size: 18px; font-weight: 500; line-height: 1.5; color: #fff; }
+html:root .sn-site .nh-review figcaption { margin-top: auto; padding-top: 24px; border-top: 1px solid #ffffff14; display: flex; align-items: center; gap: 16px; }
+html:root .sn-site .nh-review figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; display: block; }
+html:root .sn-site .nh-review figcaption img.is-logo { object-fit: contain; background: #fff; padding: 8px; box-sizing: border-box; }
+html:root .sn-site .nh-review figcaption > span { display: flex; flex-direction: column; gap: 4px; }
+html:root .sn-site .nh-review figcaption b { font-size: 16px; font-weight: 700; line-height: 1.2; }
+html:root .sn-site .nh-review figcaption b + span { font-size: 14px; font-weight: 500; line-height: 1.2; color: #ffffffb3; }
+
+/* ── Contact ──────────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-contact { margin-top: 128px; padding-block: 128px; text-align: center; }
+html:root .sn-site .nh-contact > .nh-ey { justify-content: center; }
+html:root .sn-site .nh-contact-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
+html:root .sn-site .nh-contact-kaart { display: flex; flex-direction: column; gap: 24px; padding: 24px; border-radius: 24px; background: #f3f5f4; border: 1px solid #0b0e0d14; }
+html:root .sn-site .nh-contact-wie { display: flex; align-items: center; gap: 16px; }
+html:root .sn-site .nh-contact-wie img { width: 64px; height: 64px; flex: none; object-fit: cover; object-position: 50% 20%; border-radius: 16px; display: block; }
+html:root .sn-site :is(.nh-contact-wie, .nh-kennis-persoon) > span { display: flex; flex-direction: column; gap: 4px; }
+html:root .sn-site .nh-contact-wie b { font-size: 18px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
+html:root .sn-site :is(.nh-contact-wie, .nh-kennis-persoon) b + span { font-size: 14px; font-weight: 500; line-height: 1.4; color: #0b0e0db3; }
+html:root .sn-site .nh-contact-hoe { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #0b0e0d14; }
+html:root .sn-site .nh-contact-hoe a { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); text-decoration: none; overflow-wrap: anywhere; }
+html:root .sn-site .nh-contact-hoe svg { color: #1FA855; flex: none; }
+html:root .sn-site .nh-contact-hoe a:hover { color: #1FA855; }
+html:root .sn-site .nh-kennis { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 64px; padding: 48px; border-radius: 24px; background: #f3f5f4; border: 2px solid var(--nh-groen); text-align: left; }
+html:root .sn-site .nh-kennis-tekst { display: flex; flex-direction: column; max-width: 560px; }
+html:root .sn-site .nh-kennis-ey { display: flex; align-items: center; gap: 12px; color: #1FA855 !important; }
+html:root .sn-site .nh-kennis h3 { margin-top: 16px; font-size: 40px !important; line-height: 1.1; }
+html:root .sn-site .nh-kennis-tekst > p:not(.nh-ey) { margin-top: 16px; font-size: 18px !important; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
+html:root .sn-site .nh-kennis-team { margin-top: 32px; display: flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 700; line-height: 1; color: var(--nh-inkt); text-decoration: none; border-bottom: 1px solid var(--nh-inkt); padding-bottom: 4px; }
+html:root .sn-site .nh-kennis-kaart { width: 400px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 16px; background: #fff; border: 1px solid #0b0e0d14; }
+html:root .sn-site .nh-keuze { position: relative; display: block; }
+html:root .sn-site .nh-keuze select { width: 100%; height: 48px; padding: 0 48px 0 16px; border-radius: 12px; border: 1px solid #0b0e0d26; background: #fff; color: var(--nh-inkt); font-size: 16px; font-weight: 500; appearance: none; -webkit-appearance: none; cursor: pointer; }
+html:root .sn-site .nh-keuze svg { position: absolute; right: 16px; top: 15px; pointer-events: none; color: var(--nh-inkt); }
+html:root .sn-site .nh-kennis-persoon { display: flex; align-items: center; gap: 16px; }
+html:root .sn-site .nh-kennis-persoon img { width: 56px; height: 56px; flex: none; object-fit: cover; object-position: 50% 20%; border-radius: 12px; display: block; }
+html:root .sn-site .nh-kennis-persoon b { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
+html:root .sn-site .nh-kennis-knop { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 20px; border-radius: 999px; background: #1760cc; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; transition: background .2s; }
+html:root .sn-site .nh-kennis-knop > span { display: flex; align-items: center; gap: 12px; }
+html:root .sn-site .nh-kennis-knop:hover { background: #0f4ea8; color: #fff; }
+html:root .sn-site .nh-kennis-status { font-size: 13px !important; font-weight: 500; line-height: 1.2; color: #0b0e0d99; text-align: center; }
+
+/* ── Voettekst ────────────────────────────────────────────────────────────── */
+html:root .sn-site .nh-footer { padding: 0 var(--nh-zij) 48px; color: #fff; }
+html:root .sn-site .nh-footer-midden { padding-top: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+html:root .sn-site .nh-footer .nh-ey { color: #ffffff99; }
+html:root .sn-site .nh-footer-logos { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; }
+html:root .sn-site .nh-footer-logos img { height: 28px; width: auto; display: block; }
+html:root .sn-site .nh-footer-midden p:not(.nh-ey) { font-size: 14px !important; font-weight: 500; line-height: 1.6; color: #ffffffb3; }
+html:root .sn-site .nh-footer-bedrijf { margin-top: 32px !important; }
+html:root .sn-site .nh-footer-btw { margin-top: 8px !important; max-width: 64ch !important; text-wrap: balance; }
+html:root .sn-site .nh-footer-btw a { color: inherit; text-decoration: none; border-bottom: 1px solid #ffffff66; }
+html:root .sn-site .nh-footer-btw a:hover { color: #fff; border-color: #fff; }
+html:root .sn-site .nh-footer-eind { margin-top: 48px; padding-top: 24px; border-top: 1px solid #ffffff1f; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; font-size: 13px; font-weight: 500; line-height: 1; color: #ffffff99; }
+html:root .sn-site .nh-footer-eind a { color: inherit; text-decoration: none; }
+html:root .sn-site .nh-footer-eind a:hover { color: #fff; }
+
+/* ── /projecten ───────────────────────────────────────────────────────────── */
+html:root .sn-site .np-sectie { padding-top: 128px; }
+html:root .sn-site .np-kop { padding: 0 var(--nh-zij); display: flex; align-items: flex-end; justify-content: space-between; gap: 64px; }
+html:root .sn-site .np-kop h2 { max-width: 560px; }
+html:root .sn-site .np-kop > p { max-width: 440px; font-size: 18px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
+html:root .sn-site .np-ey-groen { color: var(--nh-groen) !important; }
+html:root .sn-site .np-sites { margin-top: 48px; display: flex; gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 calc(50% - 456px) 96px; margin-bottom: -96px; overscroll-behavior-x: contain; }
+html:root .sn-site .np-sites::-webkit-scrollbar { display: none; }
+html:root .sn-site .np-site { flex: none; width: 912px; scroll-snap-align: center; border-radius: 16px; overflow: hidden; border: 1px solid #ffffff1f; background: var(--nh-inkt); opacity: .35; transition: opacity .3s, box-shadow .3s; }
+html:root .sn-site .np-site.is-actief { opacity: 1; box-shadow: 0 32px 96px #000000b3; }
+html:root .sn-site .np-balk { height: 40px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #ffffff14; }
+html:root .sn-site .np-balk > span { display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 500; line-height: 1; color: #ffffffb3; }
+html:root .sn-site .np-balk i { width: 8px; height: 8px; border-radius: 50%; background: #ffffff33; }
+html:root .sn-site .np-balk > span > span { display: flex; gap: 8px; }
+html:root .sn-site .np-balk a { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; line-height: 1; color: #fff; text-decoration: none; }
+html:root .sn-site .np-balk a:hover { color: var(--nh-groen); }
+html:root .sn-site .np-site img { width: 912px; height: 570px; max-width: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+html:root .sn-site .np-stand { margin-top: 32px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+html:root .sn-site .np-stippen { display: flex; align-items: center; gap: 8px; }
+html:root .sn-site .np-stippen button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: #ffffff33; cursor: pointer; transition: width .2s, background .2s; }
+html:root .sn-site .np-stippen button[aria-current="true"] { width: 24px; background: var(--nh-groen); }
+html:root .sn-site .np-stand .nh-ey { font-size: 12px !important; color: #ffffff99; }
+html:root .sn-site .np-werk-kop { padding: 0 var(--nh-zij); }
+html:root .sn-site .np-werk-kop h2 > span { color: #ffffffb3; }
+html:root .sn-site .np-werk-kop > p:not(.nh-ey) { margin-top: 16px; max-width: 52ch; font-size: 18px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
+html:root .sn-site .np-rijen { margin-top: 48px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+html:root .sn-site .np-rij { list-style: none; padding: 0; display: flex; gap: 16px; margin: 0 0 0 -96px !important; }
+html:root .sn-site .np-rij + .np-rij { margin-left: -16px !important; }
+html:root .sn-site .np-rij li { flex: none; }
+html:root .sn-site .np-rij img { width: 384px; height: 240px; object-fit: cover; border-radius: 16px; border: 1px solid #ffffff1f; box-sizing: border-box; display: block; }
+html:root .sn-site .np-cases { padding: 0 var(--nh-zij); }
+html:root .sn-site .np-cases .nh-cases { margin-top: 0; }
+html:root .sn-site .np .h-motion-showcase { margin-top: 64px; }
+
+/* Menu: het actieve menu-item met een groene lijn eronder, zoals in het ontwerp. */
+html:root .sn-site .h-desktop-nav a.active { color: #fff; box-shadow: inset 0 -2px 0 var(--nh-groen); padding-bottom: 4px; }
+
+/* ── Tablet ───────────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  html:root .sn-site .nh-hero h1 { font-size: 56px !important; }
+  html:root .sn-site .nh-hero-team { width: 480px; }
+  html:root .sn-site .nh-hero-team img { height: 148px; }
+  html:root .sn-site .nh-stappen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html:root .sn-site .nh-cases { grid-template-columns: minmax(0, 1fr); }
+  html:root .sn-site .nh-review-rij, html:root .sn-site .nh-contact-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  html:root .sn-site .nh-hero { flex-direction: column; align-items: stretch; padding-top: 32px; }
+  html:root .sn-site .nh-hero-tekst, html:root .sn-site .nh-hero-team { width: 100%; }
+  html:root .sn-site .nh-kennis { flex-direction: column; align-items: stretch; }
+  html:root .sn-site .nh-kennis-kaart { width: 100%; }
+  html:root .sn-site .np-site { width: min(912px, calc(100vw - 96px)); }
+  html:root .sn-site .np-site img { height: auto; aspect-ratio: 912 / 570; }
+  html:root .sn-site .np-sites { padding-inline: 48px; }
+}
+
+/* ── Mobiel (390): alles onder elkaar, kaarten in één kolom, strooks horizontaal met scroll-snap. ── */
+@media (max-width: 700px) {
+  html:root .sn-site :is(.nh, .np) h2 { font-size: 32px !important; }
+  html:root .sn-site .nh-hero { min-height: 0; gap: 48px; padding-bottom: 48px; padding-top: 16px; }
+  html:root .sn-site .nh-hero h1 { margin-top: 16px; font-size: 40px !important; }
+  html:root .sn-site .nh-hero-sub { margin-top: 24px; font-size: 18px !important; }
+  html:root .sn-site .nh-hero-knoppen { margin-top: 32px; flex-direction: column; align-items: stretch; }
+  html:root .sn-site .nh-hero-knoppen .nh-pil { justify-content: space-between; }
+  html:root .sn-site .nh-hero-partners { gap: 16px 24px; flex-wrap: wrap; }
+  html:root .sn-site .nh-google { flex-wrap: wrap; }
+  html:root .sn-site .nh-hero-team { gap: 24px 12px; }
+  html:root .sn-site .nh-hero-team img { height: auto; aspect-ratio: 1; border-radius: 16px; }
+  html:root .sn-site .nh-hero-naam { font-size: 16px; }
+  html:root .sn-site .nh-hero-rol { font-size: 12px; }
+  html:root .sn-site .nh-trusted { width: 100%; padding-inline: 16px; }
+  html:root .sn-site .nh-trusted-rij { flex-wrap: wrap; justify-content: center; gap: 16px 24px; }
+  html:root .sn-site .nh-trusted-rij img { max-height: 32px; }
+  html:root .sn-site .nh-trusted-rij i { display: none; }
+  html:root .sn-site .nh-strook { padding-top: 64px; }
+  html:root .sn-site .nh-strook ul { margin: 0; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+  html:root .sn-site .nh-strook li { scroll-snap-align: start; }
+  html:root .sn-site .nh-wit { padding-block: 64px; }
+  html:root .sn-site .nh-aanpak { margin-top: 64px; }
+  html:root .sn-site .nh-intro { font-size: 18px !important; }
+  html:root .sn-site .nh-stappen { grid-template-columns: minmax(0, 1fr); margin-top: 32px !important; }
+  html:root .sn-site .nh-praktijk { padding-top: 64px; }
+  html:root .sn-site .nh-kopregel { flex-direction: column; align-items: flex-start; gap: 24px; }
+  html:root .sn-site .nh-google-groot { flex-wrap: wrap; }
+  html:root .sn-site .nh-google-lees { margin-left: 0; }
+  html:root .sn-site .nh-pager { display: none; }
+  html:root .sn-site .nh-cases { margin-top: 48px; gap: 16px; }
+  html:root .sn-site .nh-case { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  html:root .sn-site .nh-case-tekst { padding-top: 0; }
+  html:root .sn-site .nh-case h3 { font-size: 24px !important; }
+  html:root .sn-site .nh-case-beeld { order: -1; }
+  html:root .sn-site .nh-cases-einde { flex-direction: column; align-items: flex-start; }
+  html:root .sn-site .nh-reviews { padding-top: 96px; }
+  html:root .sn-site .nh-review-rij, html:root .sn-site .nh-contact-rij { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
+  html:root .sn-site .nh-review { padding: 24px; }
+  html:root .sn-site .nh-contact { margin-top: 96px; padding-block: 64px; }
+  html:root .sn-site .nh-kennis { padding: 24px; gap: 32px; }
+  html:root .sn-site .nh-kennis h3 { font-size: 28px !important; }
+  html:root .sn-site .nh-kennis-kaart { padding: 16px; }
+  html:root .sn-site .nh-footer-logos { gap: 24px 32px; }
+  html:root .sn-site .nh-footer-logos img { height: 24px; }
+  html:root .sn-site .nh-footer-eind { justify-content: flex-start; }
+  html:root .sn-site .nh-footer-eind > span:first-child { flex-basis: 100%; }
+  html:root .sn-site .np-sectie { padding-top: 64px; }
+  html:root .sn-site .np-kop { flex-direction: column; align-items: flex-start; gap: 16px; }
+  html:root .sn-site .np-kop > p { font-size: 16px !important; }
+  html:root .sn-site .np-sites { margin-top: 32px; gap: 16px; padding: 0 16px 48px; margin-bottom: -48px; scroll-padding-inline: 16px; }
+  html:root .sn-site .np-site { width: calc(100vw - 48px); scroll-snap-align: center; opacity: 1; }
+  html:root .sn-site .np-site.is-actief { box-shadow: 0 16px 48px #000000b3; }
+  html:root .sn-site .np-rijen { margin-top: 32px; overflow: visible; }
+  html:root .sn-site .np-rij, html:root .sn-site .np-rij + .np-rij { margin: 0 !important; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; gap: 12px; }
+  html:root .sn-site .np-rij li { scroll-snap-align: start; }
+  html:root .sn-site .np-rij img { width: 280px; height: 176px; }
+  html:root .sn-site .np .h-motion-showcase { margin-top: 32px; }
+}
+
+/* Voettekst: ruimte boven op gewone pagina's; op de homepage sluit hij direct aan op de witte contactsectie. */
+html:root .sn-site .nh-footer { margin-top: 64px; }
+html:root .sn-site:has(main .nh) .nh-footer { margin-top: 0; }
