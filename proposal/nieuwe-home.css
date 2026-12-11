@@ -164,9 +164,9 @@ html:root .sn-site .nh-keuze svg { position: absolute; right: 16px; top: 15px; p
 html:root .sn-site .nh-kennis-persoon { display: flex; align-items: center; gap: 16px; }
 html:root .sn-site .nh-kennis-persoon img { width: 56px; height: 56px; flex: none; object-fit: cover; object-position: 50% 20%; border-radius: 12px; display: block; }
 html:root .sn-site .nh-kennis-persoon b { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
-html:root .sn-site .nh-kennis-knop { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 20px; border-radius: 999px; background: #1760cc; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; transition: background .2s; }
+html:root .sn-site .nh-kennis-knop { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 20px; border-radius: 999px; background: #25D366; color: #0b0e0d; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; transition: background .2s; }
 html:root .sn-site .nh-kennis-knop > span { display: flex; align-items: center; gap: 12px; }
-html:root .sn-site .nh-kennis-knop:hover { background: #0f4ea8; color: #fff; }
+html:root .sn-site .nh-kennis-knop:hover { background: #1fb558; color: #0b0e0d; }
 html:root .sn-site .nh-kennis-status { font-size: 13px !important; font-weight: 500; line-height: 1.2; color: #0b0e0d99; text-align: center; }
 
 /* ── Voettekst ────────────────────────────────────────────────────────────── */
