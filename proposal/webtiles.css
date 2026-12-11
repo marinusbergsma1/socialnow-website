@@ -1,0 +1,67 @@
+/* 12 december 2026: websitecarrousel, Recent werk en teamstrook die weer doorlopen (Webtiles.tsx). Bouwt voort op de opmaak in
+   nieuwe-home.css (np-sites, np-rij, nh-strook); hier alleen wat de beweging en de bediening nodig hebben. Afstanden uit 4/8. */
+
+/* ── Websitecarrousel ── */
+html:root .sn-site .wt-sites { scroll-margin-top: 96px; }
+html:root .sn-site .wt-sites .np-sites { outline: none; }
+html:root .sn-site .wt-sites .np-sites:focus-visible .np-site.is-actief { outline: 2px solid var(--nh-groen); outline-offset: 4px; }
+html:root .sn-site .wt-scherm { position: relative; display: block; aspect-ratio: 912 / 570; overflow: hidden; background: #efebe2; color: inherit; }
+html:root .sn-site .np-site:not(.is-actief) .wt-scherm { cursor: pointer; }
+html:root .sn-site .np-site .wt-scherm img { width: 100%; height: 100%; max-width: none; }
+/* De schermopname van VASTIQ (2160 bij 1172) vult de tegel; bovenkant en menu blijven staan. */
+html:root .sn-site .wt-scherm .wt-film { position: absolute; inset: 0; }
+html:root .sn-site .wt-scherm .wt-film > :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+html:root .sn-site .np-site { transition: opacity .4s, box-shadow .4s; }
+
+html:root .sn-site .wt-bediening { display: flex; align-items: center; gap: 24px; }
+html:root .sn-site .wt-pijl { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; box-sizing: border-box; border: 2px solid #ffffff33; background: transparent; color: #fff; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+html:root .sn-site .wt-pijl:hover { border-color: var(--nh-groen); background: var(--nh-groen); color: var(--nh-inkt); }
+html:root .sn-site .wt-pijl:focus-visible, html:root .sn-site .np-stippen button:focus-visible { outline: 2px solid var(--nh-groen); outline-offset: 4px; }
+/* Stippen: een groter klikvlak dan de stip zelf. */
+html:root .sn-site .wt-sites .np-stippen { gap: 0; }
+/* Op aanraakschermen geeft de globale regel a, button { min-height: 44px; min-width: 44px } elke stip een cirkel van 44 px; het
+   klikvlak komt hier van ::after, de stip zelf blijft 8 px. */
+html:root .sn-site .wt-sites .np-stippen button { position: relative; margin: 0 4px; min-width: 0; min-height: 0; }
+html:root .sn-site .wt-sites .np-stippen button::after { content: ""; position: absolute; inset: -16px -4px; }
+
+/* ── Doorlopende strook ── */
+html:root .sn-site .wt-doorloop > ul { list-style: none; margin: 0; padding: 0; display: flex; }
+html:root .sn-site .wt-doorloop.is-loop { overflow: hidden; }
+html:root .sn-site .wt-doorloop.is-loop > ul { width: max-content; animation: wt-loop var(--wt-duur, 60s) linear infinite; animation-play-state: paused; will-change: transform; }
+html:root .sn-site .wt-doorloop.is-loop.is-terug > ul { animation-direction: reverse; }
+html:root .sn-site .wt-doorloop.is-loop.is-aan > ul { animation-play-state: running; }
+html:root .sn-site .wt-doorloop.is-loop.is-aan:hover > ul, html:root .sn-site .wt-doorloop.is-loop:focus-within > ul { animation-play-state: paused; }
+/* Elke set is even breed als de afstand tot de volgende set (padding rechts = tussenruimte), dus één set opschuiven sluit naadloos aan. */
+@keyframes wt-loop { from { transform: translateX(0); } to { transform: translateX(calc(-100% / var(--wt-kopie, 3))); } }
+
+/* Recent werk: twee rijen, de onderste de andere kant op. */
+html:root .sn-site .np-rijen .np-rij { display: block; margin: 0 !important; }
+html:root .sn-site .np-rij > ul { gap: 16px; }
+html:root .sn-site .np-rij.is-loop > ul { padding-right: 16px; margin-left: -96px; }
+html:root .sn-site .np-rij.is-loop + .np-rij.is-loop > ul { margin-left: -16px; }
+html:root .sn-site .np-rij:not(.is-loop) { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding: 0 var(--nh-zij); scroll-padding-inline: var(--nh-zij); }
+html:root .sn-site .np-rij:not(.is-loop)::-webkit-scrollbar { display: none; }
+html:root .sn-site .np-rij:not(.is-loop) li { scroll-snap-align: start; }
+html:root .sn-site .np-rij button { display: block; padding: 0; border: 0; background: none; border-radius: 16px; cursor: zoom-in; }
+html:root .sn-site .np-rij button:focus-visible { outline: 2px solid var(--nh-groen); outline-offset: -2px; }
+html:root .sn-site .np-rij img { transition: border-color .2s; }
+html:root .sn-site .np-rij button:hover img { border-color: #ffffff66; }
+
+/* Teamstrook */
+html:root .sn-site .nh-strook .wt-doorloop > ul { gap: 24px; margin: 0; }
+html:root .sn-site .nh-strook .wt-doorloop.is-loop > ul { padding: 0 24px 0 0; margin-left: -88px; overflow: visible; }
+html:root .sn-site .nh-strook .wt-doorloop:not(.is-loop) { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding: 0 var(--nh-zij); scroll-padding-inline: var(--nh-zij); }
+html:root .sn-site .nh-strook .wt-doorloop:not(.is-loop)::-webkit-scrollbar { display: none; }
+html:root .sn-site .nh-strook .wt-doorloop:not(.is-loop) li { scroll-snap-align: start; }
+
+@media (max-width: 700px) {
+  html:root .sn-site .wt-bediening { gap: 16px; }
+  html:root .sn-site .np-rij > ul { gap: 12px; }
+  html:root .sn-site .np-rij.is-loop > ul, html:root .sn-site .np-rij.is-loop + .np-rij.is-loop > ul { padding-right: 12px; margin-left: 0; }
+  html:root .sn-site .np-rijen .np-rij, html:root .sn-site .np-rijen .np-rij + .np-rij { padding-block: 0; }
+  html:root .sn-site .nh-strook .wt-doorloop.is-loop > ul { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:root .sn-site .wt-doorloop.is-loop > ul { animation: none; }
+  html:root .sn-site .np-site { transition: none; }
+}

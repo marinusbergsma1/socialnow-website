@@ -1,11 +1,16 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { projects } from "./projecten";
+import React, { useState } from "react";
 import { Pil } from "./NieuweHome";
+import { AmbientVideo } from "./motion";
+import { MediaDialog, type MediaItem } from "./MediaSliders";
+import { caseTegels } from "./FeaturedWork";
+import "./cases-video.css";
 
 // 11 december 2026: de vier case-kaarten uit het nieuwe ontwerp (homepage "In de praktijk" en /projecten). Zelfde cases,
 // teksten en kleuren als FeaturedWork.tsx; alleen de opmaak volgt het ontwerp: tekst links, rechts één breed beeld met
-// drie staande beelden eronder. Elke kaart opent de bestaande casepagina /project/:slug.
+// drie staande beelden eronder.
+// 12 december 2026 (Marinus: "de video's en slides gewoon werken zoals ze deden"): de tegels komen uit caseTegels() van
+// FeaturedWork. Bij RAVEG spelen de drie motionfilms in de collage (pas in beeld, niet bij reduced motion of pauze), elke
+// tegel opent het vergrootvenster met de volledige film of het grote beeld, en "Ontdek het verhaal" gaat naar /project/:slug.
 type Case = { slug: string; kleur: string; kop: [string, string]; tekst: string; groot: string; klein: [string, string, string]; onder: string };
 
 const CASES: Case[] = [
@@ -13,7 +18,7 @@ const CASES: Case[] = [
     slug: "raveg-branding", kleur: "#F5940D", kop: ["Een merk.", "Vol beweging."],
     tekst: "Van identiteit en website tot video en motion design. Voor RAVEG brachten we één herkenbare merkstijl tot leven in alle uitingen.",
     groot: "/images/klein/RAVEG-Hyperpower-640.webp",
-    // Stilstaande beelden uit de drie motionfilms; de films zelf staan op de casepagina.
+    // Stilstaande beelden uit de drie motionfilms: de poster tot de film in beeld komt en speelt.
     klein: ["/images/cases/raveg/raveg-dyadium-still.webp", "/images/cases/raveg/raveg-hyperpower-2-still.webp", "/images/cases/raveg/raveg-hyperpower-4-still.webp"],
     onder: "Motion design · Tik voor de volledige video",
   },
@@ -41,9 +46,13 @@ const CASES: Case[] = [
 ];
 
 export default function PraktijkCases() {
-  return <div className="nh-cases">
+  const [open, zetOpen] = useState<MediaItem | null>(null);
+  return <>
+    <div className="nh-cases">
     {CASES.map((c) => {
-      const project = projects.find((p) => p.slug === c.slug)!;
+      const { project, motion, tegels, omslag } = caseTegels(c.slug);
+      const groot = omslag ?? tegels[0];
+      const klein = omslag ? tegels : tegels.slice(1);
       return <article key={c.slug} className="nh-case" style={{ "--case": c.kleur } as React.CSSProperties}>
         <div className="nh-case-tekst">
           <p className="nh-ey nh-case-ey"><i aria-hidden="true" />{project.category}</p>
@@ -55,16 +64,25 @@ export default function PraktijkCases() {
           <span className="nh-case-ruimte" aria-hidden="true" />
           <Pil naar={`/project/${c.slug}`}>Ontdek het verhaal</Pil>
         </div>
-        <Link className="nh-case-beeld" to={`/project/${c.slug}`} aria-hidden="true" tabIndex={-1}>
-          <img className="nh-case-groot" src={c.groot} alt="" width="272" height="160" loading="lazy" decoding="async" />
+        <div className="nh-case-beeld">
+          <button type="button" className="nh-case-tegel nh-case-groot" onClick={() => zetOpen(groot)} aria-label={`Vergroot beeld: ${groot.title}`}>
+            <img src={c.groot} alt="" width="272" height="160" loading="lazy" decoding="async" draggable={false} />
+          </button>
           <span className="nh-case-rij">
-            {c.klein.map((src) => <img key={src} src={src} alt="" width="85" height="176" loading="lazy" decoding="async" />)}
+            {klein.map((item, i) => <button key={item.src} type="button" className="nh-case-tegel" onClick={() => zetOpen(item)}
+              aria-label={`${motion ? "Speel video af" : "Vergroot beeld"}: ${item.title}`}>
+              {motion
+                ? <AmbientVideo src={item.src} poster={c.klein[i]} label={item.title} suspended={!!open} hoverSound />
+                : <img src={c.klein[i]} alt="" width="85" height="176" loading="lazy" decoding="async" draggable={false} />}
+            </button>)}
           </span>
           <span className="nh-case-onder">{c.onder}</span>
-        </Link>
+        </div>
       </article>;
     })}
-  </div>;
+    </div>
+    <MediaDialog item={open} close={() => zetOpen(null)} />
+  </>;
 }
 
 export function CasesEinde({ naar = "/projecten" }: { naar?: string }) {

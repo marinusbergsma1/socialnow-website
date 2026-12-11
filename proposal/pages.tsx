@@ -30,6 +30,8 @@ import "./connect-experts.css";
 import "./pixel-infrastructure.css";
 import "./home-simple.css";
 import "./nieuwe-home.css";
+import "./cases-video.css";
+import "./webtiles.css";
 import React from "react";
 import { useLanguage } from "./i18n/context";
 import { OnderDeVouw, later } from "./later";

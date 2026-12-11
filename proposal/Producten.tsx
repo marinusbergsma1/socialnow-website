@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useMatch } from "react-router-dom";
+import { Link, useLocation, useMatch } from "react-router-dom";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "./i18n/context";
 import "./hoofdmenu.css";
@@ -14,7 +14,10 @@ import "./hoofdmenu.css";
 // mooie hover en duidelijk de verschillende onderdelen maar zowel in de footer als header kom je bij contact". Het menu is nu
 // Client Cases, Diensten (uitklapmenu), Website-actie, Team en Contact. Het team staat ook groot op /contact.
 // Later die dag (Marinus, bij het menu): "Ik mis hier team." Team staat weer tussen Website-actie en Contact.
+// 12 december 2026 (Marinus, na de nieuwe homepage): rustige balk met Projecten, Diensten, Team en Contact. Black Friday is voorbij en
+// staat niet meer in het menu; de pagina /black-friday blijft bestaan.
 export const NAV_LINKS: Array<[string, string]> = [
+  ["/projecten", "Projecten"],
   ["/diensten", "Diensten"],
   ["/team", "Team"],
   ["/contact", "Contact"],
@@ -93,18 +96,5 @@ export function DienstenMenu() {
   </Uitklapmenu>;
 }
 
-// 22 oktober 2026 (Marinus, via de regie): Security wordt een hoofdpunt in het menu, rustig: een klein groen schildje,
-// geen pil. In elke taal "Security". De pagina /security bouwt de sessie check-fix; /check gaat er met 308 naartoe.
-// 27 oktober 2026 (Marinus): het menu-item heet "Demo & Scan": websitedemo en securityscan staan samen op /security.
-export const SECURITY_PAD = "/security";
-// 4 november 2026 (Marinus): "producten diensten en website actie", "meer focus op die websites" en "Nadruk op veiligheidsscan kan
-// misschien wel veel kleiner." Het menu-item heet Website-actie en gaat naar de gratis website (/gratis-website), zonder schildje;
-// /security blijft bereikbaar via de footer en de pagina zelf.
-// 26 november 2026 (Black Friday campagne, BRIEF.md): het menu-item Website-actie heet nu Black Friday Deal, zelfde pagina.
-export const WEBSITE_ACTIE_PAD = "/black-friday";   // 27 nov (Marinus): het adres heet nu /black-friday
-export function SecurityLink({ mobiel = false, onClick }: { mobiel?: boolean; onClick?: () => void }) {
-  return <NavLink to={WEBSITE_ACTIE_PAD} className={mobiel ? "h-security h-security-mobiel" : "h-security"} onClick={onClick}>
-    <span>Black Friday Deal</span>{mobiel && <ArrowUpRight size={17} aria-hidden="true" />}
-  </NavLink>;
-}
-
+// 22 oktober 2026 tot 11 december 2026 stond hier SecurityLink: eerst Security, toen Website-actie en daarna Black Friday Deal.
+// 12 december 2026 (Marinus): weg uit het menu. /security en /black-friday blijven bestaan en zijn bereikbaar via directe links.

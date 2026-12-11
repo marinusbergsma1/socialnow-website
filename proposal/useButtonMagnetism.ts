@@ -14,7 +14,7 @@ export function useButtonMagnetism() {
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || motion.matches) return;
       const button = event.target instanceof Element
-        ? event.target.closest<HTMLElement>('.sn-site .sn-pill:not(:disabled)')
+        ? event.target.closest<HTMLElement>('.sn-site :is(.sn-pill, .nh-pil):not(:disabled)')
         : null;
       if (button !== active) reset();
       if (!button) return;
