@@ -9,6 +9,7 @@ import { REVIEWS_URL } from "./os-entry";
 import { useLanguage } from "./i18n/context";
 import { GoogleG } from "./NieuweHome";
 import PraktijkCases, { CasesEinde } from "./PraktijkCases";
+import { Doorloop, WebsiteCarrousel } from "./Webtiles";
 
 // 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
 // Laadt via later() in pages.tsx, dus niet in het eerste script. Volgorde: Trusted by, teamstrook, aanpak in vijf stappen
@@ -61,15 +62,16 @@ const STROOK: Array<{ naam: string; beeld: string; rol: string; vertaal?: boolea
   { naam: "Isa Zoer", beeld: "Isa-Zoer.jpg", rol: "UGC & Content Creation · Social Media" },
 ];
 
+// 12 december 2026: de strook loopt weer door, zoals de teamslider op de vorige homepage (Stappenplan.tsx, st-team-loop): stil bij
+// aanwijzen of aanraken, stil bij minder beweging (dan met de hand te scrollen).
+type Lid = (typeof STROOK)[number];
 function TeamStrook() {
   return <section className="nh-strook" aria-label="Ons team">
-    <ul>
-      {STROOK.map((lid) => <li key={lid.naam}>
-        <img {...klein(lid.beeld, "128px", [160, 320])} width="128" height="160" alt="" loading="lazy" decoding="async" />
-        <b translate="no">{lid.naam}</b>
-        {lid.vertaal ? <span>{lid.rol}</span> : <span translate="no">{lid.rol}</span>}
-      </li>)}
-    </ul>
+    <Doorloop items={STROOK} sleutel={(lid: Lid) => lid.naam} duur={55} className="nh-strook-baan" kaart={(lid: Lid) => <>
+      <img {...klein(lid.beeld, "128px", [160, 320])} width="128" height="160" alt="" loading="lazy" decoding="async" draggable={false} />
+      <b translate="no">{lid.naam}</b>
+      {lid.vertaal ? <span>{lid.rol}</span> : <span translate="no">{lid.rol}</span>}
+    </>} />
   </section>;
 }
 
@@ -272,6 +274,8 @@ export default function NieuweHomeOnder() {
     <TrustedBy />
     <TeamStrook />
     <Aanpak />
+    {/* Stap 01 van de aanpak (fundament) direct onder de stappen, zoals de websites op de vorige homepage stap 01 waren. */}
+    <WebsiteCarrousel />
     <Praktijk />
     <Reviews />
     <Contact />
