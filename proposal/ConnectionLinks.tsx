@@ -9,7 +9,8 @@ import "./connection-links.css";
 // winstgevend." Dus alleen links naar die vijf pagina's, en de kop noemt het doel. De intro is de kerntekst (KERNTEKST-20261203).
 // Licht vlak, dus blauwe details ("Bij witte achtergronden wil ik verder graag blauwe details en bij zwart groen.").
 // Proef: scripts/proef-links-kop.mjs.
-const routes = ["/projecten", "/diensten", "/black-friday", "/team", "/contact"] as const;
+// 12 december 2026 (Marinus): Black Friday is voorbij en verdwijnt uit nav, menu's en balken; /black-friday blijft bestaan.
+const routes = ["/projecten", "/diensten", "/team", "/contact"] as const;
 type ConnectionRoute = (typeof routes)[number];
 type ConnectionCopy = {
   heading: string;
@@ -25,7 +26,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: ons werk en resultaten",
       "/diensten": "Services: wat we voor je doen",
-      "/black-friday": "Black Friday Deal",
       "/team": "Ons team",
       "/contact": "Contact: plan een gesprek",
     },
@@ -36,7 +36,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: our work and results",
       "/diensten": "Services: what we do for you",
-      "/black-friday": "Black Friday Deal",
       "/team": "Our team",
       "/contact": "Contact: book a call",
     },
@@ -47,7 +46,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: unsere Arbeit und Ergebnisse",
       "/diensten": "Services: was wir für dich tun",
-      "/black-friday": "Black Friday Deal",
       "/team": "Unser Team",
       "/contact": "Kontakt: Gespräch vereinbaren",
     },
@@ -58,7 +56,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases : nos réalisations et résultats",
       "/diensten": "Services : ce que nous faisons pour vous",
-      "/black-friday": "Black Friday Deal",
       "/team": "Notre équipe",
       "/contact": "Contact : planifier un échange",
     },
@@ -69,7 +66,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: nuestro trabajo y resultados",
       "/diensten": "Services: lo que hacemos por ti",
-      "/black-friday": "Black Friday Deal",
       "/team": "Nuestro equipo",
       "/contact": "Contacto: agenda una llamada",
     },
@@ -80,7 +76,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: il nostro lavoro e i risultati",
       "/diensten": "Services: cosa facciamo per te",
-      "/black-friday": "Black Friday Deal",
       "/team": "Il nostro team",
       "/contact": "Contatto: fissa una call",
     },
@@ -91,7 +86,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: o nosso trabalho e resultados",
       "/diensten": "Services: o que fazemos por si",
-      "/black-friday": "Black Friday Deal",
       "/team": "A nossa equipa",
       "/contact": "Contacto: marque uma chamada",
     },
@@ -102,7 +96,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: nasza praca i wyniki",
       "/diensten": "Services: co dla Ciebie robimy",
-      "/black-friday": "Black Friday Deal",
       "/team": "Nasz zespół",
       "/contact": "Kontakt: umów rozmowę",
     },
@@ -113,7 +106,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: vårt arbete och resultat",
       "/diensten": "Services: vad vi gör för dig",
-      "/black-friday": "Black Friday Deal",
       "/team": "Vårt team",
       "/contact": "Kontakt: boka ett samtal",
     },
@@ -124,7 +116,6 @@ const copy: Record<Language, ConnectionCopy> = {
     links: {
       "/projecten": "Client Cases: vores arbejde og resultater",
       "/diensten": "Services: hvad vi gør for dig",
-      "/black-friday": "Black Friday Deal",
       "/team": "Vores team",
       "/contact": "Kontakt: book et opkald",
     },

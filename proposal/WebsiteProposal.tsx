@@ -53,7 +53,8 @@ let brandMeta: typeof import("../scripts/brand-meta.mjs").brandMeta | null = nul
 import { MotionProvider } from "./motion";
 import { InAnimatie } from "./InAnimatie";
 import LanguageSwitch from "./LanguageSwitch";
-import { DIENSTEN, DienstenMenu, NAV_LINKS, SecurityLink } from "./Producten";
+import { DIENSTEN, DienstenMenu, NAV_LINKS } from "./Producten";
+import "./nav-hero.css";
 import { boekingsPlannerUrl, PlanCallHost } from "./PlanCall";
 import { BelApp } from "./BelApp";
 import { LanguageProvider, LANGUAGES, languagePrefix, type Language, useLanguage } from "./i18n/context";
@@ -229,7 +230,10 @@ function ProposalShell() {
       <a className="h-skip" href="#inhoud">
         Ga naar inhoud
       </a>
-      <header className="h-header">
+      {/* 12 december 2026 (Marinus): rustige menubalk. Logo links; rechts Projecten, Diensten, Team en Contact in de gewone
+          letter (geen mono), daarna de taalkeuze klein en de groene pil Plan een call. Geen Black Friday meer. Mobiel: logo en
+          hamburger, met dezelfde links in het menu. Opmaak: nav-hero.css. */}
+      <header className="h-header nh-balk">
         <div className="h-wrap h-nav">
           <Link
             className="h-brand"
@@ -239,15 +243,14 @@ function ProposalShell() {
             <img src="/images/SocialNow-Logo-2026.webp" alt="SocialNow" width="200" height="31" />
           </Link>
           <nav className="h-desktop-nav" aria-label="Hoofdnavigatie">
-            <NavLink to="/projecten">Projecten</NavLink>
-            {nav.map(([path, title]) => path === "/diensten" ? <React.Fragment key={path}><DienstenMenu /><SecurityLink /></React.Fragment> : (
+            {nav.map(([path, title]) => path === "/diensten" ? <DienstenMenu key={path} /> : (
               <NavLink key={path} to={path}>
                 {title}
               </NavLink>
             ))}
           </nav>
-          <LanguageSwitch />
-          <a className="sn-pill sn-pill-blauw h-header-claim" href={boekingsPlannerUrl}>
+          <div className="nh-balk-taal"><LanguageSwitch /></div>
+          <a className="sn-pill h-header-claim nh-balk-call" href={boekingsPlannerUrl}>
             <span>Plan een call</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
@@ -260,7 +263,7 @@ function ProposalShell() {
             aria-label={menuOpen ? "Menu sluiten" : "Menu openen"}
             onClick={() => setMenuOpen((value) => !value)}
           >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
+            {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
         <nav
@@ -270,7 +273,6 @@ function ProposalShell() {
           hidden={!menuOpen}
         >
           <NavLink end to="/" onClick={() => setMenuOpen(false)}>Home<ArrowUpRight size={17} /></NavLink>
-          <NavLink className="h-mobile-groep" to="/projecten" onClick={() => setMenuOpen(false)}>Projecten</NavLink>
           {nav.map(([path, title]) => path === "/diensten" ? (
             <React.Fragment key={path}>
               <p className="h-mobile-groep">{title}</p>
@@ -279,7 +281,6 @@ function ProposalShell() {
                   <b>{d.titel}</b><span>{d.regel}</span><ArrowUpRight size={17} aria-hidden="true" />
                 </Link>)}
               </div>
-              <SecurityLink mobiel onClick={() => setMenuOpen(false)} />
             </React.Fragment>
           ) : (
             <NavLink
@@ -291,10 +292,13 @@ function ProposalShell() {
               <ArrowUpRight size={17} />
             </NavLink>
           ))}
-          <a className="h-mobile-call" href={boekingsPlannerUrl} onClick={() => setMenuOpen(false)}>
-            Plan een call
-            <ArrowUpRight size={17} />
-          </a>
+          <div className="nh-balk-onder">
+            <LanguageSwitch />
+            <a className="h-mobile-call" href={boekingsPlannerUrl} onClick={() => setMenuOpen(false)}>
+              Plan een call
+              <ArrowUpRight size={17} />
+            </a>
+          </div>
         </nav>
       </header>
       <PlanCallHost />

@@ -17,29 +17,32 @@ import PraktijkCases, { CasesEinde } from "./PraktijkCases";
 // Trusted by: dezelfde route en logobestanden als het startbeeld van de OS-film (ExplainerPlayer.tsx): AZ en Supperclub
 // direct, daarna Crafture en via Crafture Universal, Warner Bros., MOJO, IMAX en Marvel. Optisch even groot via --maat.
 const DIRECT = [
-  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, maat: 1.15 },
-  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, maat: 1.55 },
+  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, maat: 1.5 },
+  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, maat: 2.4 },
 ];
-const CRAFTURE = { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, maat: 2.1 };
+const CRAFTURE = { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, maat: 2.65 };
 const VIA_CRAFTURE = [
-  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, maat: 1.55 },
-  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, maat: 1.3 },
-  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, maat: 0.8 },
-  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, maat: 0.7 },
-  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, maat: 0.85 },
+  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, maat: 2.15 },
+  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, maat: 1.85 },
+  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, maat: 1 },
+  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, maat: 0.85 },
+  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, maat: 1.25 },
 ];
 type Merk = typeof CRAFTURE;
-const merk = (m: Merk) => <img key={m.naam} src={m.src} alt={m.naam} translate="no" width={Math.round(m.w * 24 * m.maat / m.h)} height={Math.round(24 * m.maat)} loading="lazy" style={{ height: Math.round(24 * m.maat) }} decoding="async" />;
+const merk = (m: Merk, kopie = false) => <img key={m.naam} src={m.src} alt={kopie ? "" : m.naam} translate="no" width={Math.round(m.w * 24 * m.maat / m.h)} height={Math.round(24 * m.maat)} loading="lazy" style={{ height: Math.round(24 * m.maat) }} decoding="async" />;
 
+// 12 december 2026 (Marinus): kop gecentreerd, de logo's eronder als rustige doorlopende rij over de volle breedte met een zachte
+// fade aan beide randen (zoals de oude h-merken-lus), zonder scheidingsstreepjes. De rij staat er twee keer in voor een naadloze lus;
+// de tweede is voor schermlezers verborgen. Opmaak en pauze bij reduced motion: nav-hero.css.
+const ALLE = [...DIRECT, CRAFTURE, ...VIA_CRAFTURE];
 function TrustedBy() {
   return <div className="nh-trusted">
     <p className="nh-trusted-kop">Ons merkwerk en onze advertenties worden vertrouwd door</p>
-    <div className="nh-trusted-rij">
-      {DIRECT.map(merk)}
-      <i aria-hidden="true" />
-      {merk(CRAFTURE)}
-      <i aria-hidden="true" />
-      {VIA_CRAFTURE.map(merk)}
+    <div className="nh-trusted-band">
+      <div className="nh-trusted-lus">
+        <div className="nh-trusted-rij">{ALLE.map((m) => merk(m))}</div>
+        <div className="nh-trusted-rij" aria-hidden="true">{ALLE.map((m) => merk(m, true))}</div>
+      </div>
     </div>
   </div>;
 }
