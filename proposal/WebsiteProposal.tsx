@@ -11,10 +11,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { CLAIM_URL } from "./os-entry";
 import { Action } from "./ui";
 import { useButtonMagnetism } from "./useButtonMagnetism";
-import { Home, ProductenPagina } from "./pages";
+import { Home } from "./pages";
 // 30 september 2026 (Marinus: "WIL ECHT INSTANT LOADING"): elke pagina buiten de homepage is een eigen bestand dat pas
 // laadt als iemand die pagina opent (proposal/later.tsx). Het eerste script draagt alleen de header en de hero.
 import { OnderDeVouw, later } from "./later";
+const ProductenPagina = later(() => import("./ProductenPagina").then((m) => m.default));
 const BlogPage = later(() => import("./paginas").then((m) => m.BlogPage));
 const BlogPostPage = later(() => import("./paginas").then((m) => m.BlogPostPage));
 // 25 november 2026: /contact is de nieuwe pagina met maatwerk, onderwerpkeuze en het team (ContactNieuw.tsx).
@@ -238,7 +239,7 @@ function ProposalShell() {
             <img src="/images/SocialNow-Logo-2026.webp" alt="SocialNow" width="200" height="31" />
           </Link>
           <nav className="h-desktop-nav" aria-label="Hoofdnavigatie">
-            <NavLink to="/projecten" translate="no">Client Cases</NavLink>
+            <NavLink to="/projecten">Projecten</NavLink>
             {nav.map(([path, title]) => path === "/diensten" ? <React.Fragment key={path}><DienstenMenu /><SecurityLink /></React.Fragment> : (
               <NavLink key={path} to={path}>
                 {title}
@@ -269,7 +270,7 @@ function ProposalShell() {
           hidden={!menuOpen}
         >
           <NavLink end to="/" onClick={() => setMenuOpen(false)}>Home<ArrowUpRight size={17} /></NavLink>
-          <NavLink className="h-mobile-groep" to="/projecten" translate="no" onClick={() => setMenuOpen(false)}>Client Cases</NavLink>
+          <NavLink className="h-mobile-groep" to="/projecten" onClick={() => setMenuOpen(false)}>Projecten</NavLink>
           {nav.map(([path, title]) => path === "/diensten" ? (
             <React.Fragment key={path}>
               <p className="h-mobile-groep">{title}</p>

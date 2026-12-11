@@ -15,16 +15,13 @@ import {
 } from "lucide-react";
 import { miloPoster } from "./motion";
 import ProjectCase from "./ProjectCase";
-import ShowcaseFilms from "./ShowcaseFilms";
 import { translate, useLanguage } from "./i18n/context";
 import { Bento, Tegel } from "./Bento";
-import FeaturedWork from "./FeaturedWork";
-import ResultatenHero from "./ResultatenHero";
-import { WebsiteTegel } from "./FreeWebsite";
 import HeaderBestaand from "./HeaderBestaand";
 import SamenEnVeilig from "./SamenEnVeilig";
-import { ImageSliders, VideoSlider } from "./MediaSliders";
+import { VideoSlider } from "./MediaSliders";
 import OsEntry, { GRATIS_OS_URL } from "./os-entry";
+import ProjectenNieuw from "./ProjectenNieuw";
 import { agents, people } from "./content";
 import { projects } from "./projecten";
 import { PlanCallKnop } from "./PlanCall";
@@ -32,7 +29,7 @@ import TeamTrust from "./TeamTrust";
 import OsPeople from "./OsPeople";
 import { ProductOffer, ProductRoute } from "./ProductStart";
 import { allPosts } from "../data/posts";
-import InstagramWork from "./InstagramWork";
+import "./instagram-work.css";
 import PartnerMichelle from "./PartnerMichelle";
 import {
   Action,
@@ -229,18 +226,14 @@ export function ProjectsPage() {
       filter === "alles" ||
       (filter === "websites" ? project.url : !project.url),
   );
+  // 11 december 2026: nieuw ontwerp (ProjectenNieuw.tsx): websitecarrousel, Recent werk en de vier cases. Daaronder de lijst met
+  // alle cases (zodat elke /project/:slug bereikbaar blijft) en, als eigen sectie direct boven de voettekst, de films
+  // (VideoSlider) op volle grootte. ResultatenHero, FeaturedWork, WebsiteTegel, ImageSliders, ShowcaseFilms en InstagramWork
+  // staan hier niet meer.
   return (
-    <>
-      {/* 18 oktober 2026 (Marinus): één opening met de resultaten voorop, daarna meteen de cases. */}
-      <ResultatenHero />
-      <FeaturedWork kop={false} />
-      {/* 19 oktober 2026 (Marinus): "Deze vervangen door de andere website tile." */}
-      <WebsiteTegel />
-      <ImageSliders />
-      <VideoSlider />
-      <ShowcaseFilms />
-      <InstagramWork />
-      <section className="h-wrap h-projects-list">
+    <div className="np">
+      <ProjectenNieuw />
+      <section className="h-wrap h-projects-list" id="alle-cases">
         <div className="h-filters" role="group" aria-label="Filter projecten">
           {[
             ["alles", "Alles"],
@@ -266,7 +259,8 @@ export function ProjectsPage() {
           ))}
         </div>
       </section>
-    </>
+      <VideoSlider />
+    </div>
   );
 }
 export function ProjectPage() {
