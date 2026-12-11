@@ -9,6 +9,7 @@ import { REVIEWS_URL } from "./os-entry";
 import { useLanguage } from "./i18n/context";
 import { GoogleG } from "./NieuweHome";
 import PraktijkCases, { CasesEinde } from "./PraktijkCases";
+import { VideoSlider } from "./MediaSliders";
 
 // 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
 // Laadt via later() in pages.tsx, dus niet in het eerste script. Volgorde: Trusted by, teamstrook, aanpak in vijf stappen
@@ -273,6 +274,9 @@ export default function NieuweHomeOnder() {
     <TeamStrook />
     <Aanpak />
     <Praktijk />
+    {/* 12 december 2026: de filmslider van de vorige homepage ("Video en motion.") direct na de cases: slepen of vegen, de
+        films spelen in beeld en een tik opent de volledige film. */}
+    <div className="nh-films"><VideoSlider kort /></div>
     <Reviews />
     <Contact />
   </>;

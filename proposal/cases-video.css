@@ -1,0 +1,32 @@
+/* 12 december 2026: case-kaarten met werkende films en vergrootvenster (PraktijkCases.tsx), en de films en beeldrijen
+   (MediaSliders.tsx) binnen de nieuwe homepage en /projecten. Afstanden op het raster van 4 en 8. */
+
+/* Tegels in de collage van een case-kaart: knoppen die het vergrootvenster openen. */
+html:root .sn-site .nh-case-tegel { position: relative; display: block; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #ffffff0a; color: inherit; cursor: pointer; }
+html:root .sn-site .nh-case-tegel > img,
+html:root .sn-site .nh-case-tegel > .h-ambient-video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+html:root .sn-site .nh-case-tegel .h-ambient-video > img { height: 100%; border-radius: 0; }
+html:root .sn-site .nh-case-groot { height: 160px; }
+html:root .sn-site .nh-case-rij .nh-case-tegel { height: 176px; }
+html:root .sn-site .nh-case-tegel:hover > img,
+html:root .sn-site .nh-case-tegel:hover > .h-ambient-video { transform: scale(1.035); }
+html:root .sn-site .nh-case-tegel:focus-visible { outline: 2px solid var(--nh-groen); outline-offset: 3px; }
+html:root .sn-site .nh-case-tegel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff14; pointer-events: none; }
+
+/* Films en beeldrijen (MediaSliders) op de donkere nieuwe pagina's. */
+html:root .sn-site .nh-films { padding: 96px 0 0; }
+html:root .sn-site .nh-films .h-section { margin: 0; padding-top: 0; }
+html:root .sn-site .np .h-motion-showcase { padding-bottom: 96px; }
+/* Kop van de slider op dezelfde zijlijn als de rest van de nieuwe pagina's; de rij zelf loopt van rand tot rand. */
+html:root .sn-site :is(.nh-films, .np) .h-motion-showcase > .h-wrap { width: auto; margin-inline: var(--nh-zij); }
+
+@media (prefers-reduced-motion: reduce) {
+  html:root .sn-site .nh-case-tegel > img,
+  html:root .sn-site .nh-case-tegel > .h-ambient-video { transition: none; }
+  html:root .sn-site .nh-case-tegel:hover > img,
+  html:root .sn-site .nh-case-tegel:hover > .h-ambient-video { transform: none; }
+}
+@media (max-width: 700px) {
+  html:root .sn-site .nh-films { padding-top: 64px; }
+  html:root .sn-site .np .h-motion-showcase { padding-bottom: 64px; }
+}
