@@ -8,7 +8,7 @@ import "./cases.css";
 // 22 september 2026 (Marinus): de namen en het vergrootteken staan niet meer over de beelden heen;
 // het werk spreekt voor zich. De namen blijven in de captions staan, want ze vullen nog het
 // aria-label en de titel in het vergrootvenster.
-const selections = [
+export const selections = [
   {
     slug: "raveg-branding",
     color: "#F5940D",
@@ -47,6 +47,24 @@ const selections = [
   },
 ];
 
+// 12 december 2026: de tegels per case staan in één functie, zodat de nieuwe case-kaarten (PraktijkCases.tsx) precies
+// dezelfde beelden, films, titels en vergrootvensters tonen als deze sectie. RAVEG heeft een omslagbeeld en drie
+// motionfilms; de andere cases het hoofdbeeld plus de galerij.
+export function caseTegels(slug: string) {
+  const selection = selections.find((s) => s.slug === slug)!;
+  const project = projects.find((item) => item.slug === slug)!;
+  const motion = slug === "raveg-branding";
+  const sources = motion ? project.gallery! : [project.image, ...project.gallery!];
+  const tegels: MediaItem[] = sources.map((src, tile) => ({
+    src,
+    title: `${project.category} · ${selection.captions[tile]}`,
+    kind: motion ? "video" : "image",
+    slug: project.slug,
+  }));
+  const omslag: MediaItem | undefined = motion ? { src: project.image, title: "RAVEG · Hyperpower packaging", kind: "image", slug: project.slug } : undefined;
+  return { selection, project, motion, tegels, omslag };
+}
+
 // kop={false}: op /projecten opent ResultatenHero de pagina, dan staat hier geen tweede intro (18 oktober 2026).
 // 25 november 2026 (Marinus): "Verder boven video en motion nog deze 2 tiles met bekijk onze projecten oid. Client Cases." Daarom
 // kan de homepage met `alleen` een paar cases kiezen (Universal/Sony en AZ) en met `eind` de knop onderaan naar Client Cases zetten.
@@ -75,14 +93,8 @@ export default function FeaturedWork({ kop = true, alleen, eind }: { kop?: boole
 
       </Heading>}
       <div className="h-featured-cases">
-        {gekozen.map((selection, index) => {
-          const project = projects.find(
-            (item) => item.slug === selection.slug,
-          )!;
-          const motion = selection.slug === "raveg-branding";
-          const sources = motion
-            ? project.gallery!
-            : [project.image, ...project.gallery!];
+        {gekozen.map((gekozenCase, index) => {
+          const { selection, project, motion, tegels, omslag } = caseTegels(gekozenCase.slug);
           return (
             <article
               key={project.slug}
@@ -115,18 +127,13 @@ export default function FeaturedWork({ kop = true, alleen, eind }: { kop?: boole
                 </Action>
               </div>
               <div className="h-featured-media">
-                {motion && <button type="button" className="h-featured-tile h-featured-cover"
-                  onClick={() => setSelected({src:project.image,title:"RAVEG · Hyperpower packaging",kind:"image",slug:project.slug})}
-                  aria-label="RAVEG · Hyperpower packaging">
-                  <img src={project.image} alt="RAVEG · Hyperpower packaging" width="1920" height="1091" loading="lazy" />
+                {omslag && <button type="button" className="h-featured-tile h-featured-cover"
+                  onClick={() => setSelected(omslag)}
+                  aria-label={omslag.title}>
+                  <img src={omslag.src} alt={omslag.title} width="1920" height="1091" loading="lazy" />
                 </button>}
-                {sources.map((src, tile) => {
-                  const item: MediaItem = {
-                    src,
-                    title: `${project.category} · ${selection.captions[tile]}`,
-                    kind: motion ? "video" : "image",
-                    slug: project.slug,
-                  };
+                {tegels.map((item, tile) => {
+                  const { src } = item;
                   return (
                     <button
                       type="button"
