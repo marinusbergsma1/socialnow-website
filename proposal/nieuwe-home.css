@@ -173,8 +173,8 @@ html:root .sn-site .nh-kennis-status { font-size: 13px !important; font-weight: 
 html:root .sn-site .nh-footer { padding: 0 var(--nh-zij) 48px; color: #fff; }
 html:root .sn-site .nh-footer-midden { padding-top: 64px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 html:root .sn-site .nh-footer .nh-ey { color: #ffffff99; }
-html:root .sn-site .nh-footer-logos { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px; }
-html:root .sn-site .nh-footer-logos img { height: 28px; width: auto; display: block; }
+html:root .sn-site .nh-footer-logos { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; }
+html:root .sn-site .nh-footer-logos img { height: 20px; width: auto; display: block; }
 html:root .sn-site .nh-footer-midden p:not(.nh-ey) { font-size: 14px !important; font-weight: 500; line-height: 1.6; color: #ffffffb3; }
 html:root .sn-site .nh-footer-bedrijf { margin-top: 32px !important; }
 html:root .sn-site .nh-footer-btw { margin-top: 8px !important; max-width: 64ch !important; text-wrap: balance; }
@@ -284,7 +284,7 @@ html:root .sn-site .h-desktop-nav a.active { color: #fff; box-shadow: inset 0 -2
   html:root .sn-site .nh-kennis h3 { font-size: 28px !important; }
   html:root .sn-site .nh-kennis-kaart { padding: 16px; }
   html:root .sn-site .nh-footer-logos { gap: 24px 32px; }
-  html:root .sn-site .nh-footer-logos img { height: 24px; }
+  html:root .sn-site .nh-footer-logos img { height: 18px; }
   html:root .sn-site .nh-footer-eind { justify-content: flex-start; }
   html:root .sn-site .nh-footer-eind > span:first-child { flex-basis: 100%; }
   html:root .sn-site .np-sectie { padding-top: 64px; }

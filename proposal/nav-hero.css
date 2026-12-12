@@ -135,24 +135,47 @@ html:root body .sn-site .nh-trusted-rij { justify-content: center; width: auto; 
 /* Standaard staat het eindbeeld; de lus van 4,8 s speelt alleen zonder minder beweging en niet bij de pauzeknop. */
 html:root body .sn-site .nh-stappen svg * { transform-box: fill-box; }
 @media (prefers-reduced-motion: no-preference) {
-  html:root body .sn-site .nh-a-bouw { transform-origin: left center; animation: nh-bouw 4.8s ease-in-out infinite; }
-  html:root body .sn-site .nh-a-staaf { transform-origin: center bottom; animation: nh-staaf 4.8s cubic-bezier(.16,1,.3,1) infinite; }
-  html:root body .sn-site .nh-a-pop { transform-origin: center; animation: nh-pop 4.8s cubic-bezier(.16,1,.3,1) infinite; }
-  html:root body .sn-site .nh-a-teken { stroke-dasharray: 1; animation: nh-teken 4.8s ease-in-out infinite; }
-  html:root body .sn-site .nh-a-punt { transform-origin: center; animation: nh-punt 4.8s ease-in-out infinite; }
-  html:root body .sn-site .nh-a-puls { transform-origin: center; animation: nh-puls 2.4s ease-in-out infinite; }
+  html:root body .sn-site .nh-a-bouw { transform-origin: left center; animation: nh-bouw 12s ease-in-out infinite; }
+  html:root body .sn-site .nh-a-staaf { transform-origin: center bottom; animation: nh-staaf 12s cubic-bezier(.16,1,.3,1) infinite; }
+  html:root body .sn-site .nh-a-pop { transform-origin: center; animation: nh-pop 12s cubic-bezier(.16,1,.3,1) infinite; }
+  html:root body .sn-site .nh-a-teken { stroke-dasharray: 1; animation: nh-teken 12s ease-in-out infinite; }
+  html:root body .sn-site .nh-a-punt { transform-origin: center; animation: nh-punt 12s ease-in-out infinite; }
+  html:root body .sn-site .nh-a-puls { transform-origin: center; animation: nh-puls 4s ease-in-out infinite; }
   html:root body .sn-site .nh-d1 { animation-delay: .25s; }
   html:root body .sn-site .nh-d2 { animation-delay: .5s; }
   html:root body .sn-site .nh-d3 { animation-delay: .75s; }
   html:root body .sn-site .nh-d4 { animation-delay: 1s; }
   html:root body [data-motion-pauze="ja"] .sn-site .nh-stappen *, html:root body .sn-site [data-motion-pauze="ja"] .nh-stappen * { animation-play-state: paused; }
 }
-@keyframes nh-bouw { 0%, 8% { transform: scaleX(0); opacity: 0; } 24%, 82% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes nh-staaf { 0%, 6% { transform: scaleY(0); opacity: 0; } 30%, 84% { transform: scaleY(1); opacity: 1; } 96%, 100% { transform: scaleY(1); opacity: 0; } }
-@keyframes nh-pop { 0%, 6% { transform: scale(0); opacity: 0; } 22% { transform: scale(1.12); opacity: 1; } 30%, 84% { transform: scale(1); opacity: 1; } 96%, 100% { transform: scale(1); opacity: 0; } }
-@keyframes nh-teken { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 50%, 84% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes nh-punt { 0%, 40% { transform: scale(0); } 52% { transform: scale(1.4); } 60%, 84% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
-@keyframes nh-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+/* 12 december 2026 (Marinus): "de loop minder vaak". Cyclus van 12 s: opbouwen in de eerste 2,5 s, lang stil op het eindbeeld. */
+@keyframes nh-bouw { 0%, 3% { transform: scaleX(0); opacity: 0; } 10%, 92% { transform: scaleX(1); opacity: 1; } 98%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes nh-staaf { 0%, 3% { transform: scaleY(0); opacity: 0; } 12%, 92% { transform: scaleY(1); opacity: 1; } 98%, 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes nh-pop { 0%, 3% { transform: scale(0); opacity: 0; } 9% { transform: scale(1.12); opacity: 1; } 12%, 92% { transform: scale(1); opacity: 1; } 98%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes nh-teken { 0%, 3% { stroke-dashoffset: 1; opacity: 1; } 20%, 92% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes nh-punt { 0%, 18% { transform: scale(0); } 22% { transform: scale(1.4); } 25%, 92% { transform: scale(1); } 98%, 100% { transform: scale(0); } }
+@keyframes nh-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
 
 /* Geen weeswoord in een rol op smallere schermen (Head of Finance & Data). */
 html:root body .sn-site .nh-hero-rol { text-wrap: balance; }
+
+/* 12 december 2026 (Marinus): "de key elementen verder in het midden" en "de 6 key personen ook langzaam laten inkomen". */
+@media (min-width: 1101px) {
+  html:root body .sn-site .nh-hero { max-width: 1200px; margin-inline: auto; justify-content: center; gap: 96px; padding-inline: 32px; box-sizing: content-box; }
+  html:root body .sn-site .nh-hero-tekst { width: auto; flex: 0 1 560px; }
+  html:root body .sn-site .nh-hero-team { width: 544px; }
+  html:root body .sn-site .nh-hero-team img { height: 168px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:root body .sn-site .nh-hero-team figure { opacity: 0; animation: nh-lid-in 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+  html:root body .sn-site .nh-hero-team figure:nth-child(2) { animation-delay: .2s; }
+  html:root body .sn-site .nh-hero-team figure:nth-child(3) { animation-delay: .4s; }
+  html:root body .sn-site .nh-hero-team figure:nth-child(4) { animation-delay: .6s; }
+  html:root body .sn-site .nh-hero-team figure:nth-child(5) { animation-delay: .8s; }
+  html:root body .sn-site .nh-hero-team figure:nth-child(6) { animation-delay: 1s; }
+}
+@keyframes nh-lid-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* 12 december 2026 (Marinus): "deze vlakken op basis van elkaar beter in het midden uitlijnen": tekst en teamraster verticaal gecentreerd. */
+@media (min-width: 1101px) {
+  html:root body .sn-site .nh-hero { align-items: center; }
+  html:root body .sn-site .nh-hero-team { margin-top: 0; }
+}
