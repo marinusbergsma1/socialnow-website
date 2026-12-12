@@ -8,9 +8,9 @@ import { boekingsPlannerUrl } from "./PlanCall";
 import { REVIEWS_URL } from "./os-entry";
 import { useLanguage } from "./i18n/context";
 import { GoogleG } from "./NieuweHome";
-import PraktijkCases, { CasesEinde } from "./PraktijkCases";
-import { VideoSlider } from "./MediaSliders";
-import { Doorloop, WebsiteCarrousel } from "./Webtiles";
+import FeaturedWork from "./FeaturedWork";
+import { Doorloop } from "./Webtiles";
+import FreeWebsite from "./FreeWebsite";
 
 // 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
 // Laadt via later() in pages.tsx, dus niet in het eerste script. Volgorde: Trusted by, teamstrook, aanpak in vijf stappen
@@ -19,32 +19,30 @@ import { Doorloop, WebsiteCarrousel } from "./Webtiles";
 // Trusted by: dezelfde route en logobestanden als het startbeeld van de OS-film (ExplainerPlayer.tsx): AZ en Supperclub
 // direct, daarna Crafture en via Crafture Universal, Warner Bros., MOJO, IMAX en Marvel. Optisch even groot via --maat.
 const DIRECT = [
-  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, maat: 1.5 },
-  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, maat: 2.4 },
+  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, maat: 1.15 },
+  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, maat: 1.55 },
 ];
-const CRAFTURE = { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, maat: 2.65 };
+const CRAFTURE = { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, maat: 2.1 };
 const VIA_CRAFTURE = [
-  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, maat: 2.15 },
-  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, maat: 1.85 },
-  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, maat: 1 },
-  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, maat: 0.85 },
-  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, maat: 1.25 },
+  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, maat: 1.55 },
+  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, maat: 1.3 },
+  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, maat: 0.8 },
+  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, maat: 0.7 },
+  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, maat: 0.85 },
 ];
 type Merk = typeof CRAFTURE;
-const merk = (m: Merk, kopie = false) => <img key={m.naam} src={m.src} alt={kopie ? "" : m.naam} translate="no" width={Math.round(m.w * 24 * m.maat / m.h)} height={Math.round(24 * m.maat)} loading="lazy" style={{ height: Math.round(24 * m.maat) }} decoding="async" />;
+const merk = (m: Merk) => <img key={m.naam} src={m.src} alt={m.naam} translate="no" width={Math.round(m.w * 24 * m.maat / m.h)} height={Math.round(24 * m.maat)} loading="lazy" style={{ height: Math.round(24 * m.maat) }} decoding="async" />;
 
-// 12 december 2026 (Marinus): kop gecentreerd, de logo's eronder als rustige doorlopende rij over de volle breedte met een zachte
-// fade aan beide randen (zoals de oude h-merken-lus), zonder scheidingsstreepjes. De rij staat er twee keer in voor een naadloze lus;
-// de tweede is voor schermlezers verborgen. Opmaak en pauze bij reduced motion: nav-hero.css.
-const ALLE = [...DIRECT, CRAFTURE, ...VIA_CRAFTURE];
+// 12 december 2026 (Marinus): "de logo's van AZ etc hoe ze waren, geen slider". Vaste rij zoals op 11 december, gecentreerd.
 function TrustedBy() {
   return <div className="nh-trusted">
     <p className="nh-trusted-kop">Ons merkwerk en onze advertenties worden vertrouwd door</p>
-    <div className="nh-trusted-band">
-      <div className="nh-trusted-lus">
-        <div className="nh-trusted-rij">{ALLE.map((m) => merk(m))}</div>
-        <div className="nh-trusted-rij" aria-hidden="true">{ALLE.map((m) => merk(m, true))}</div>
-      </div>
+    <div className="nh-trusted-rij">
+      {DIRECT.map(merk)}
+      <i aria-hidden="true" />
+      {merk(CRAFTURE)}
+      <i aria-hidden="true" />
+      {VIA_CRAFTURE.map(merk)}
     </div>
   </div>;
 }
@@ -86,43 +84,43 @@ const STAPBEELDEN: React.ReactNode[] = [
     <rect x="10" y="12" width="140" height="80" rx="10" fill="#fff" stroke={RAND} strokeWidth="2" />
     <line x1="10" y1="28" x2="150" y2="28" stroke={RAND} strokeWidth="2" />
     <circle cx="22" cy="20" r="3" fill={RAND} /><circle cx="32" cy="20" r="3" fill={RAND} />
-    <rect x="24" y="40" width="64" height="8" rx="4" fill="#0b0e0d" />
-    <rect x="24" y="54" width="44" height="5" rx="2.5" fill={RAND} />
-    <rect x="24" y="68" width="32" height="12" rx="6" fill="#2D9CFF" />
-    <rect x="102" y="40" width="36" height="40" rx="6" fill="#1760CC59" />
+    <rect className="nh-a-bouw" x="24" y="40" width="64" height="8" rx="4" fill="#0b0e0d" />
+    <rect className="nh-a-bouw nh-d1" x="24" y="54" width="44" height="5" rx="2.5" fill={RAND} />
+    <rect className="nh-a-bouw nh-d2" x="24" y="68" width="32" height="12" rx="6" fill="#2D9CFF" />
+    <rect className="nh-a-pop nh-d3" x="102" y="40" width="36" height="40" rx="6" fill="#1760CC59" />
   </>,
   <>
     <defs>{[30, 55, 80, 105, 130].map((x, i) => <clipPath key={x} id={`nh-stap-c${i}`}><circle cx={x} cy="40" r="15" /></clipPath>)}</defs>
     {["marinus-profiel-blauw", "Steef-Komen", "Douwe-Kramer-attesso", "Gijsbert-Westeneng", "Tristan-Slobben"].map((stam, i) => {
       const x = 30 + i * 25;
-      return <g key={stam}>
+      return <g key={stam} className="nh-a-pop" style={{ animationDelay: `${i * 0.18}s` }}>
         <circle cx={x} cy="40" r="17" fill="#fff" stroke="#2D9CFF" strokeWidth="2" />
         <image href={`/images/klein/${stam}-96.webp`} x={x - 15} y="25" width="30" height="30" clipPath={`url(#nh-stap-c${i})`} preserveAspectRatio="xMidYMid slice" />
       </g>;
     })}
-    <rect x="24" y="68" width="112" height="7" rx="3.5" fill={RAND} />
-    <rect x="24" y="81" width="76" height="7" rx="3.5" fill="#2D9CFF" />
+    <rect className="nh-a-bouw nh-d3" x="24" y="68" width="112" height="7" rx="3.5" fill={RAND} />
+    <rect className="nh-a-bouw nh-d4" x="24" y="81" width="76" height="7" rx="3.5" fill="#2D9CFF" />
   </>,
   <>
     {(() => {
       const punten: Array<[number, number]> = [[120, 52], [100, 83.2], [60, 83.2], [40, 52], [60, 20.8], [100, 20.8]];
       return <>
-        {punten.map(([x, y], i) => { const [x2, y2] = punten[(i + 1) % 6]; return <line key={`r${i}`} x1={x} y1={y} x2={x2} y2={y2} stroke="#2D9CFF" strokeWidth="2" />; })}
-        {punten.map(([x, y], i) => <line key={`s${i}`} x1="80" y1="52" x2={x} y2={y} stroke="#2D9CFF" strokeOpacity=".45" strokeWidth="1.5" />)}
-        {punten.map(([x, y], i) => <circle key={`c${i}`} cx={x} cy={y} r="9" fill="#fff" stroke="#2D9CFF" strokeWidth="2" />)}
+        {punten.map(([x, y], i) => { const [x2, y2] = punten[(i + 1) % 6]; return <line key={`r${i}`} className="nh-a-teken" pathLength={1} style={{ animationDelay: `${i * 0.12}s` }} x1={x} y1={y} x2={x2} y2={y2} stroke="#2D9CFF" strokeWidth="2" />; })}
+        {punten.map(([x, y], i) => <line key={`s${i}`} className="nh-a-teken nh-d4" pathLength={1} x1="80" y1="52" x2={x} y2={y} stroke="#2D9CFF" strokeOpacity=".45" strokeWidth="1.5" />)}
+        {punten.map(([x, y], i) => <circle key={`c${i}`} className="nh-a-pop" style={{ animationDelay: `${0.2 + i * 0.12}s` }} cx={x} cy={y} r="9" fill="#fff" stroke="#2D9CFF" strokeWidth="2" />)}
       </>;
     })()}
-    <circle cx="80" cy="52" r="16" fill="#2D9CFF" />
+    <circle className="nh-a-puls" cx="80" cy="52" r="16" fill="#2D9CFF" />
     <text x="80" y="57" fontSize="13" fontWeight="800" fill="#fff" textAnchor="middle" translate="no">AI</text>
   </>,
   <>
-    {[[22, 66, 26], [44, 54, 38], [66, 60, 32], [88, 40, 52], [110, 28, 64]].map(([x, y, h]) => <rect key={x} x={x} y={y} width="16" height={h} rx="3" fill="#1760CC59" />)}
-    <polyline points="30,62 52,54 74,58 96,40 118,24 138,16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {[[22, 66, 26], [44, 54, 38], [66, 60, 32], [88, 40, 52], [110, 28, 64]].map(([x, y, h]) => <rect key={x} className="nh-a-staaf" style={{ animationDelay: `${(x - 22) / 22 * 0.15}s` }} x={x} y={y} width="16" height={h} rx="3" fill="#1760CC59" />)}
+    <polyline className="nh-a-teken nh-d3" pathLength={1} points="30,62 52,54 74,58 96,40 118,24 138,16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
   </>,
   <>
     <line x1="14" y1="58" x2="146" y2="58" stroke="#0b0e0d4d" strokeWidth="1.5" strokeDasharray="4 4" />
-    <path d="M14 84 C50 90 70 76 92 58 S124 26 146 16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" />
-    <circle cx="146" cy="16" r="6" fill="#25D366" />
+    <path className="nh-a-teken" pathLength={1} d="M14 84 C50 90 70 76 92 58 S124 26 146 16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" />
+    <circle className="nh-a-punt" cx="146" cy="16" r="6" fill="#25D366" />
   </>,
 ];
 const STAPPEN = [
@@ -173,8 +171,8 @@ function Praktijk() {
         <a className="nh-pager-knop" href="#ervaring" aria-label="Volgende: wat klanten zeggen"><ArrowRight size={20} /></a>
       </div>
     </div>
-    <PraktijkCases />
-    <CasesEinde />
+    {/* 12 december 2026 (Marinus): "de tiles die ik had": dezelfde FeaturedWork-tegels als op de vorige homepage. */}
+    <FeaturedWork kop={false} alleen={["universal-sony-banners", "az-alkmaar-socials"]} eind={{ tekst: "Meer werk en resultaten van onze klanten.", knop: "Bekijk onze Client Cases" }} />
   </section>;
 }
 
@@ -185,7 +183,7 @@ const REVIEWS = [
   { naam: "Hussein Awqati", bedrijf: "Divine Machines", beeld: "/images/Hussein.webp", tekst: "Erg tevreden met de ervaring en kennis van de team van socialnow. Via via zijn wij in contact gekomen en sindsdien is socialnow de designer van Divine Machines. Ga zo door!" },
   { naam: "Albert Deltour", bedrijf: "ELT Live", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
 ];
-const Ster = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#25D366" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>;
+const Ster = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#F5B300" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>;
 
 function Reviews() {
   return <section className="nh-reviews" id="ervaring" aria-labelledby="nh-reviews-kop">
@@ -279,11 +277,9 @@ export default function NieuweHomeOnder() {
     <TeamStrook />
     <Aanpak />
     {/* Stap 01 van de aanpak (fundament) direct onder de stappen, zoals de websites op de vorige homepage stap 01 waren. */}
-    <WebsiteCarrousel />
+    {/* 12 december 2026 (Marinus): de websitetegels met de echte screenrecords van de sites, zoals op de vorige homepage. */}
+    <FreeWebsite stap />
     <Praktijk />
-    {/* 12 december 2026: de filmslider van de vorige homepage ("Video en motion.") direct na de cases: slepen of vegen, de
-        films spelen in beeld en een tik opent de volledige film. */}
-    <div className="nh-films"><VideoSlider kort /></div>
     <Reviews />
     <Contact />
   </>;

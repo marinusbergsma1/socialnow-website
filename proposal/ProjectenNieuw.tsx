@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import PraktijkCases, { CasesEinde } from "./PraktijkCases";
 import { MediaDialog, type MediaItem } from "./MediaSliders";
-import { Doorloop, WebsiteCarrousel } from "./Webtiles";
+import { Doorloop } from "./Webtiles";
+import FreeWebsite from "./FreeWebsite";
+import FeaturedWork from "./FeaturedWork";
 
 // 11 december 2026: /projecten naar het nieuwe ontwerp. Eerst de websitecarrousel (stap 01, fundament), dan Recent werk in
 // twee rijen, dan dezelfde vier cases als op de homepage. De films (VideoSlider) en de lijst met alle cases zet
@@ -38,11 +39,10 @@ function RecentWerk() {
 
 export default function ProjectenNieuw() {
   return <>
-    <WebsiteCarrousel />
+    <FreeWebsite />
     <RecentWerk />
     <section className="np-sectie np-cases" aria-label="Cases">
-      <PraktijkCases />
-      <CasesEinde naar="#alle-cases" />
+      <FeaturedWork kop={false} />
     </section>
   </>;
 }
