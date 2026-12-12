@@ -192,13 +192,15 @@ function Reviews() {
         <p className="nh-ey nh-ey-stip">Reviews</p>
         <h2 id="nh-reviews-kop">Wat onze klanten zeggen.</h2>
       </div>
-      <div className="nh-score">
+      {/* 12 december 2026 (Marinus): "die 5,0 mag weg en die andere meer uitgebreid in de plaats". */}
+      <a className="nh-google nh-google-groot" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
+        <GoogleG />
         <strong>5,0</strong>
-        <span className="nh-score-rechts">
-          <span className="nh-score-sterren" aria-label="5 van 5 sterren"><Ster /><Ster /><Ster /><Ster /><Ster /></span>
-          <a href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">12 reviews op Google</a>
-        </span>
-      </div>
+        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
+        <span className="nh-google-aantal">12 reviews</span>
+        <span className="nh-google-lees">Lees de reviews op Google</span>
+        <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
+      </a>
     </div>
     <div className="nh-review-rij">
       {REVIEWS.map((r) => <figure key={r.naam} className="nh-review">
