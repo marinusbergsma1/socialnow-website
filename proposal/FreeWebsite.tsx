@@ -4,8 +4,27 @@ import { webShowcaseProjects } from "../data/projects";
 import { AmbientVideo } from "./motion";
 
 const productionEmbeds = new Set(["kwh-garant-website"]);
-const vastiqRecording = `${import.meta.env.BASE_URL}video/vastiq/website-demo-20261123`;
-const vastiqPoster = `${vastiqRecording}.webp`;
+// 12 december 2026 (Marinus): "Zorg dat elke website een hoogwaardige schermopname krijgt zodat je de mooie loops kan zien."
+// Elke site met een opname speelt die af in plaats van het iframe: <basis>.mp4 (2560 breed), <basis>-1280.mp4 voor schermen
+// tot 1100 px en <basis>.webp als poster. Sites zonder opname tonen nog steeds de live site.
+const opnamen: Record<string, string> = {
+  "vastiq-website": `${import.meta.env.BASE_URL}video/vastiq/website-demo-20261123`,
+  "kwh-garant-website": `${import.meta.env.BASE_URL}video/websites/kwhgarant`,
+  "ilgordo-website": `${import.meta.env.BASE_URL}video/websites/ilgordo`,
+  "vdz-brigade-website": `${import.meta.env.BASE_URL}video/websites/vdz-brigade`,
+  "newblack-website": `${import.meta.env.BASE_URL}video/websites/newblack`,
+  "divine-machines-website": `${import.meta.env.BASE_URL}video/websites/divine-machines`,
+};
+
+// Vaste labels: de prerender eist een vertaling per tekst (proposal/i18n/*.json).
+const opnameLabels: Record<string, string> = {
+  "vastiq-website": "Schermopname van de VASTIQ-website",
+  "kwh-garant-website": "Schermopname van de kWh Garant-website",
+  "ilgordo-website": "Schermopname van de Il Gordo-website",
+  "vdz-brigade-website": "Schermopname van de VDZ Brigade-website",
+  "newblack-website": "Schermopname van de NEW BLACK-website",
+  "divine-machines-website": "Schermopname van de Divine Machines-website",
+};
 
 const examples = webShowcaseProjects
   .filter(project => project.slug !== "vintage-watches-website" && project.url && (!project.offline || project.previewUrl))
@@ -19,6 +38,7 @@ export function WebsiteExamples({ stap = false }: { stap?: boolean }) {
   const [opened, setOpened] = useState<number[]>([0]);
   const [loadedFrames, setLoadedFrames] = useState<Record<number, boolean>>({});
   const [previewScale, setPreviewScale] = useState(1);
+  const [kleinScherm, setKleinScherm] = useState(false);
   const region = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
@@ -28,6 +48,13 @@ export function WebsiteExamples({ stap = false }: { stap?: boolean }) {
     setOpened(previous => previous.includes(target) ? previous : [...previous, target]);
     setIndex(target);
   };
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 1100px)");
+    const zet = () => setKleinScherm(query.matches);
+    zet();
+    query.addEventListener("change", zet);
+    return () => query.removeEventListener("change", zet);
+  }, []);
   useEffect(() => {
     setProductionHost(["https://socialnow.nl", "https://www.socialnow.nl"].includes(window.location.origin));
     const element = region.current;
@@ -84,7 +111,8 @@ export function WebsiteExamples({ stap = false }: { stap?: boolean }) {
         let offset = (i - index + examples.length) % examples.length;
         if (offset > examples.length / 2) offset -= examples.length;
         const active = offset === 0;
-        const hasRecording = item.slug === "vastiq-website";
+        const opname = opnamen[item.slug];
+        const hasRecording = Boolean(opname);
         const canEmbed = !hasRecording && (productionHost || !productionEmbeds.has(item.slug));
         return <article key={item.slug} className={`sn-web-tile${active ? " is-active" : ""}`} data-offset={offset}
           style={{ "--offset": offset, "--distance": Math.abs(offset), "--preview-scale": previewScale } as import("react").CSSProperties}>
@@ -95,11 +123,11 @@ export function WebsiteExamples({ stap = false }: { stap?: boolean }) {
             onKeyDown={event => { if (!active && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); choose(i); } }}
             onClick={event => { if ((!dragged.current || event.detail === 0) && !active) choose(i); }}>
             {hasRecording && active ? (
-              <AmbientVideo className="sn-web-recording" src={`${vastiqRecording}.mp4`}
-                poster={vastiqPoster} label="Schermopname van de VASTIQ-website" />
+              <AmbientVideo className="sn-web-recording" src={`${opname}${kleinScherm ? "-1280" : ""}.mp4`}
+                poster={`${opname}.webp`} label={opnameLabels[item.slug]} />
             ) : (
               <img className={`sn-web-thumbnail${hasRecording ? " sn-web-recording" : ""}`}
-                src={hasRecording ? vastiqPoster : item.image}
+                src={hasRecording ? `${opname}.webp` : item.image}
                 alt="" width="1280" height="800" loading="lazy" decoding="async" />
             )}
             {active && canEmbed && !loadedFrames[i] && <span className="sn-web-loading" role="status">Website laden…</span>}
