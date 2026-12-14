@@ -35,12 +35,12 @@ export const PARTNERS = [
 
 // Het team rechts in de hero: zes mensen in drie kolommen (variant metAlbert).
 const HERO_TEAM = [
-  { naam: "Marinus", beeld: "marinus-profiel-blauw.webp", rol: "Founder & CEO", vast: true },
-  { naam: "Steef", beeld: "Steef-Komen.webp", rol: "Head of Finance & Data", vast: true },
-  { naam: "Gijsbert", beeld: "Gijsbert-Westeneng.webp", rol: "Full Stack AI Engineer", vast: true },
-  { naam: "Douwe", beeld: "Douwe-Kramer-attesso.webp", rol: "AI & Data Engineer", vast: true },
-  { naam: "Tristan", beeld: "Tristan-Slobben.webp", rol: "Data & AI Engineer", vast: true },
-  { naam: "Albert", beeld: "Albert-Deltour.webp", rol: "Extern adviseur", vast: false },
+  { naam: "Marinus Bergsma", beeld: "marinus-profiel-blauw.webp", rol: "Founder & CEO", vast: true },
+  { naam: "Steef Komen", beeld: "Steef-Komen.webp", rol: "Head of Finance & Data", vast: true },
+  { naam: "Gijsbert Westeneng", beeld: "Gijsbert-Westeneng.webp", rol: "Full Stack AI Engineer", vast: true },
+  { naam: "Douwe Kramer", beeld: "Douwe-Kramer-attesso.webp", rol: "AI & Data Engineer", vast: true },
+  { naam: "Tristan Slobben", beeld: "Tristan-Slobben.webp", rol: "Data & AI Engineer", vast: true },
+  { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Extern adviseur", vast: false },
 ];
 
 export function HomeHero() {
