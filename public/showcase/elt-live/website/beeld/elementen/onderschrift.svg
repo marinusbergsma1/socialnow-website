@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Leesbaar ELT-onderschrift op de lichte achtergrond, met behoud van de oranje lijnen. -->
+  <filter id="licht" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 -.91 0 0   0 1 -.91 0 0   0 0 .1 0 0   0 0 0 1 0"/>
+  </filter>
+</svg>

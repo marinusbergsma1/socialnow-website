@@ -1,0 +1,332 @@
+{
+  "algemeen": {
+    "knopMaat": 100,
+    "bedrijfsnaam": "ELT Live",
+    "knopAanvraag": "Fissa un colloquio",
+    "menu": [
+      {
+        "tekst": "Approccio",
+        "link": "aanpak.html"
+      },
+      {
+        "tekst": "Cosa facciamo",
+        "link": "wat-we-doen.html"
+      },
+      {
+        "tekst": "Chi siamo",
+        "link": "over-ons.html"
+      },
+      {
+        "tekst": "Contatti",
+        "link": "contact.html"
+      }
+    ],
+    "adres": "Zwenkgrasstraat 5, 1313 LC Almere",
+    "telefoon": "+31 6 55 30 66 92",
+    "telefoonLink": "+31655306692",
+    "email": "albert@eltlive.com",
+    "linkedin": "",
+    "payoff": "Every little thing matters",
+    "voetnoot": "Strategic · Live · Communication",
+    "afsluiter": {
+      "kop": "Che cosa deve mettere in moto il tuo prossimo momento live?",
+      "tekst": "Vuoi che la tua strategia e la tua ambizione non vengano soltanto comunicate, ma prendano davvero vita all'interno della tua organizzazione e presso il tuo pubblico? Allora iniziamo con un primo colloquio conoscitivo.",
+      "knop": "Fissa un colloquio",
+      "foto": "beeld/stock/zaal-lichtbundels.webp"
+    },
+    "plaats": "Almere",
+    "omschrijving": "ELT Live è un'agenzia di comunicazione live strategica: congressi, eventi, meeting e lanci di prodotto. Strategia, creatività e produzione con un solo team e un'unica regia."
+  },
+  "ui": {
+    "rechten": "Tutti i diritti riservati",
+    "gemaaktDoor": "Realizzato da",
+    "taal": "Lingua",
+    "hoofdmenu": "Menu principale",
+    "naarHome": "vai alla home",
+    "planGesprek": "Fissa un colloquio",
+    "watWeMaken": "Cosa realizziamo",
+    "vormenKop": "Cinque formati, una sola domanda: che cosa deve produrre?",
+    "allesOverWatWeDoen": "Tutto su ciò che facciamo",
+    "zoWerkenWe": "Come lavoriamo",
+    "eenTeam": "Un solo team",
+    "contact": "Contatti",
+    "paginas": "Pagine",
+    "watWeDoen": "Cosa facciamo",
+    "volgOns": "Seguici",
+    "partners": "Partner specializzati",
+    "naam": "Nome",
+    "organisatie": "Organizzazione",
+    "email": "Indirizzo e-mail",
+    "telefoon": "Numero di telefono",
+    "soortMoment": "Tipo di momento live",
+    "datum": "Data o periodo",
+    "datumVoorbeeld": "Ad esempio primavera 2027",
+    "gasten": "Numero di ospiti",
+    "kiesAantal": "Scegli un numero",
+    "vraag": "La tua domanda",
+    "vraagVoorbeeld": "Che cosa vuoi ottenere, per chi, e che cosa sai già?",
+    "fout": "Inserisci nome, organizzazione, indirizzo e-mail e domanda.",
+    "verstuur": "Invia la richiesta",
+    "privacy": "Utilizziamo i tuoi dati esclusivamente per ricontattarti in merito a questa richiesta.",
+    "telefoonKort": "Telefono",
+    "emailKort": "E-mail",
+    "adres": "Indirizzo",
+    "menu": "Menu",
+    "fotoVolgt": "Foto in arrivo",
+    "nietGevondenLabel": "Errore 404",
+    "nietGevondenKop": "Questa pagina non esiste (più).",
+    "nietGevondenTekst": "Il link potrebbe non essere più valido. Riparti dalla home page oppure contattaci direttamente.",
+    "naarHomeKnop": "Torna alla home",
+    "leesMeer": "LinkedIn",
+    "vereist": "obbligatorio"
+  },
+  "home": {
+    "datum": "",
+    "titel": "ELT Live · comunicazione live strategica",
+    "kop": "Quando è stata l’ultima volta che la tua strategia ha fatto venire la pelle d’oca a qualcuno?",
+    "inleiding": "Un momento live non ha successo perché è stato ben organizzato o perché le persone si sono divertite. Ha successo quando mette in moto qualcosa.",
+    "foto": "beeld/stock/zaal-publiek-rood.webp",
+    "fotoOmschrijving": "Pubblico in una sala congressi buia, rivolto verso il palco",
+    "knopTwee": "Scopri il nostro approccio",
+    "wie": {
+      "label": "Siamo ELT Live",
+      "kop": "Un'agenzia di comunicazione live.",
+      "tekst": [
+        "Ideiamo e realizziamo congressi, eventi, meeting, lanci di prodotto e momenti live per organizzazioni, persone e brand.",
+        "Uniamo strategia, creatività e produzione, riunendo per ogni incarico le competenze giuste. Dalla prima domanda alla realizzazione, con un solo team e una regia chiara."
+      ],
+      "nadruk": "Perché quando tutto torna, un momento live può davvero mettere in moto le persone."
+    },
+    "begin": {
+      "label": "Il punto di partenza determina il risultato",
+      "kop": "Partiamo dall'obiettivo, non dal palco.",
+      "tekst": "Partiamo da obiettivi, scelte e significato, e non subito da palco, tecnica o scaletta. Progettiamo, dirigiamo e realizziamo momenti live in tutto il loro potenziale. Non come fine a sé stessi, ma come strumento strategico per raggiungere gli obiettivi e mettere in moto le persone.",
+      "foto": "beeld/stock/overleg-tafel.jpg",
+      "fotoOmschrijving": "Un piccolo gruppo discute gli obiettivi attorno a un tavolo"
+    },
+    "details": {
+      "label": "Every little thing matters",
+      "kop": "La forza sta nella coerenza di tutti gli elementi.",
+      "tekst": "Per questo in ELT Live ogni dettaglio viene valutato con cura, perché è proprio lì che nascono credibilità, fiducia e impatto.",
+      "punten": [
+        "La strategia non sta solo nelle grandi parole.",
+        "L'impatto nasce nei dettagli.",
+        "La fiducia nasce dalla coerenza.",
+        "La credibilità è la somma delle piccole cose."
+      ],
+      "foto": "beeld/stock/truss-spots.jpg",
+      "fotoOmschrijving": "Fari montati su una struttura metallica"
+    }
+  },
+  "aanpak": {
+    "titel": "Approccio · ELT Live",
+    "label": "Come diamo forma alla tua ambizione",
+    "kop": "Quattro fasi, un'unica regia.",
+    "inleiding": "Il nostro ruolo è quello di regista dei contenuti: responsabili di coerenza, direzione e qualità, dalla strategia e dal concept fino alla realizzazione.",
+    "foto": "beeld/stock/spreker-tegenlicht.webp",
+    "fotoOmschrijving": "Un relatore ripreso di spalle sul palco, davanti a una sala piena di luci",
+    "stappen": [
+      {
+        "naam": "Comprendiamo la tua ambizione",
+        "kop": "Capire che cosa deve produrre",
+        "tekst": "Partiamo da ciò che ci viene chiesto e da ciò che deve produrre. Che cosa deve succedere, per chi lo realizziamo e quando sarà davvero un successo?"
+      },
+      {
+        "naam": "Diamo forma all'esperienza",
+        "kop": "Un concept con una direzione",
+        "tekst": "Traduciamo tutto questo in un concept forte, in cui contenuti, esperienza e interazione si incontrano. Nessuna strategia fine a sé stessa, ma scelte che contribuiscono al risultato."
+      },
+      {
+        "naam": "Lo costruiamo insieme",
+        "kop": "Le persone giuste, insieme",
+        "tekst": "Riuniamo le persone e le competenze giuste e organizziamo tutto ciò che serve per realizzare l'idea in modo davvero distintivo. Con un solo team, responsabilità chiare e una regia centrale."
+      },
+      {
+        "naam": "Facciamo la differenza",
+        "kop": "Guardare oltre la giornata stessa",
+        "tekst": "Realizziamo il momento e guardiamo oltre un'esecuzione impeccabile. Che cosa ha messo in moto, che cosa porteranno con sé le persone e come rafforzarne l'effetto in seguito?"
+      }
+    ],
+    "rol": {
+      "kop": "Cosa puoi aspettarti da noi",
+      "foto": "beeld/stock/regie-mengtafel-handen.mp4",
+      "poster": "beeld/stock/regie-mengtafel-handen-poster.jpg",
+      "fotoOmschrijving": "Mani sui fader di un mixer digitale",
+      "punten": [
+        "Responsabili di coerenza, direzione e qualità",
+        "Coinvolti in strategia, concept e realizzazione",
+        "Esperti nel connettere contenuti, persone e discipline",
+        "Disponibili e diretti nella collaborazione"
+      ]
+    }
+  },
+  "watWeDoen": {
+    "titel": "Cosa facciamo · ELT Live",
+    "label": "Cosa realizziamo",
+    "kop": "Momenti live che toccano, connettono e mettono in moto le persone.",
+    "inleiding": "Per organizzazioni, persone e brand. Sempre con la stessa domanda come punto di partenza: che cosa deve produrre questo momento?",
+    "foto": "beeld/stock/zaal-podium-blauw.webp",
+    "fotoOmschrijving": "Una sala gremita davanti a un palco illuminato",
+    "vormen": [
+      {
+        "naam": "Congressi",
+        "foto": "beeld/stock/zaal-podium-blauw.webp",
+        "tekst": "Un'unica storia, dall'apertura all'ultima sessione. Contenuti, relatori e programma che si rafforzano a vicenda."
+      },
+      {
+        "naam": "Eventi",
+        "foto": "beeld/stock/borrel-gesprek.jpg",
+        "tekst": "Esperienza e messaggio in armonia. Per le tue persone o per i tuoi interlocutori."
+      },
+      {
+        "naam": "Lanci di prodotto",
+        "foto": "beeld/stock/spreker-tegenlicht.webp",
+        "tekst": "Il momento in cui qualcosa di nuovo viene presentato al mondo. Non solo visto, ma compreso."
+      },
+      {
+        "naam": "Stand e fiere",
+        "foto": "beeld/stock/ontvangst-balie.jpg",
+        "tekst": "Il tuo marchio in tre dimensioni. Uno stand che invita al dialogo e rende tangibile la tua storia."
+      },
+      {
+        "naam": "Meeting",
+        "foto": "beeld/stock/spreker-scherm.webp",
+        "tekst": "Formato contenuto, obiettivo chiaro. Al centro c'è il dialogo."
+      }
+    ],
+    "disciplines": {
+      "kop": "Strategia, creatività e produzione sotto un'unica regia",
+      "foto": "beeld/stock/regie-zicht-podium.jpg",
+      "fotoOmschrijving": "Un banco di regia con vista sul palco",
+      "punten": [
+        {
+          "naam": "Strategia",
+          "tekst": "Obiettivo, pubblico e la domanda su quando sarà un successo."
+        },
+        {
+          "naam": "Creatività",
+          "tekst": "Concept, drammaturgia, contenuti ed esperienza."
+        },
+        {
+          "naam": "Produzione",
+          "tekst": "Location, tecnica, partner, scaletta e regia nel giorno dell'evento."
+        },
+        {
+          "naam": "Follow-up",
+          "tekst": "Riflettere su ciò che il momento ha suscitato e rafforzarne l'effetto in seguito."
+        }
+      ]
+    },
+    "activiteiten": {
+      "label": "Attività complementari",
+      "kop": "E tutto ciò che serve.",
+      "tekst": "Oltre ai cinque formati, ci occupiamo di ogni aspetto di un evento dal vivo, direttamente o con i nostri partner specializzati.",
+      "punten": [
+        "Ricerca e selezione delle sedi",
+        "Programma, relatori e moderatori",
+        "Contenuti, presentazioni e preparazione dei relatori",
+        "Scenografia, allestimenti e costruzione di stand",
+        "Audio, luci, video e dirette streaming",
+        "Registrazioni, gestione degli ospiti e accoglienza"
+      ]
+    }
+  },
+  "overOns": {
+    "titel": "Chi siamo · ELT Live",
+    "label": "La nostra missione",
+    "kop": "Se non è piacevole da creare, non sarà nemmeno speciale da vivere.",
+    "inleiding": "Tutto ciò che facciamo è guidato dalla qualità, dalla fiducia e dalla convinzione che un lavoro eccezionale debba anche essere un piacere da creare insieme.",
+    "kopFoto": "beeld/stock/publiek-lacht.jpg",
+    "kopFotoOmschrijving": "Il pubblico ride durante una sessione",
+    "teamKop": "Fondatori",
+    "team": [
+      {
+        "id": "albert",
+        "naam": "Albert Deltour",
+        "rol": "Fondatore · strategia, concept e regia dei contenuti",
+        "tekst": "Albert Deltour lavora da oltre 35 anni all'incrocio tra strategia, comunicazione, eventi e progetti e concept live di particolare rilievo.\n\nCome imprenditore, stratega creativo e connettore, ha lavorato a un'ampia varietà di progetti nazionali e internazionali nei settori dei media, della cultura, della brand activation e della comunicazione live. Nel corso della sua carriera ha fondato e guidato diverse aziende e concept propri nella comunicazione live, negli eventi e nei media.\n\nIn ELT Live, Albert si occupa principalmente di strategia, sviluppo dei concept e regia dei contenuti. Traduce ambizioni e idee in esperienze live concrete, che danno una direzione e sono realmente realizzabili.",
+        "foto": "beeld/foto/team-albert.webp",
+        "linkedin": "https://www.linkedin.com/in/albert-deltour-020a8438/"
+      },
+      {
+        "id": "raymond",
+        "naam": "Raymond de Wild",
+        "rol": "Fondatore · regia finanziaria e operativa",
+        "tekst": "Raymond de Wild lavora da oltre 30 anni nei settori del branding, del retail e del design degli spazi.\n\nCome imprenditore e titolare di 4-Brands, ha lavorato a un'ampia varietà di progetti nel retail, nell'automotive, negli eventi e negli ambienti commerciali. Il suo punto di forza è creare calma, visione d'insieme e una solida base operativa nei progetti complessi.\n\nIn ELT Live, Raymond si occupa principalmente della regia finanziaria e operativa, del back office e della strutturazione e realizzazione dei progetti.",
+        "foto": "beeld/foto/team-raymond.webp",
+        "linkedin": "https://www.linkedin.com/in/raymond-de-wild-28a0a41b/"
+      },
+      {
+        "id": "sidney",
+        "naam": "Sidney Beesemer",
+        "rol": "Fondatore · brand strategy e posizionamento",
+        "tekst": "Sidney Beesemer vanta oltre 30 anni di esperienza in brand strategy, posizionamento, marketing e comunicazione.\n\nCome co-fondatore di 360 Degrees ed ex membro del consiglio di amministrazione di Grey Advertising/G2, ha maturato un'ampia esperienza nello sviluppo di brand, organizzazioni e strategie di comunicazione efficaci.\n\nIn ELT Live, Sidney si occupa principalmente di brand strategy, posizionamento e comunicazione di marketing. Collega le ambizioni di brand e organizzazioni a concept live pertinenti, che contribuiscono a obiettivi concreti di brand e di business.",
+        "foto": "beeld/foto/team-sidney.webp",
+        "linkedin": "https://www.linkedin.com/in/sidney-beesemer-51b6865/"
+      }
+    ],
+    "partnersLabel": "Il nostro team e i nostri partner specializzati",
+    "partnersKop": "Un'unica direzione dei contenuti, un'unica regia e un obiettivo condiviso.",
+    "partnersTekst": [
+      "Per ogni progetto riuniamo i giusti specialisti interni ed esterni, partner e discipline, in linea con l'ambizione, i contenuti e l'obiettivo dell'incarico.",
+      "Non crediamo nel voler fare tutto da soli, ma nel riunire il meglio in ogni ambito. Così non nasce un insieme di realtà separate, ma un tutto unico e solido."
+    ],
+    "partners": [
+      {
+        "naam": "Bourgonje",
+        "tekst": "Tecnologie per eventi, audio, luci, video e palchi per produzioni di ogni dimensione.",
+        "link": "https://bourgonje.nl/"
+      },
+      {
+        "naam": "Gravity Media",
+        "tekst": "Produzioni multicamera dal vivo, broadcast e streaming.",
+        "link": "https://www.gravitymedia.com/nl/"
+      },
+      {
+        "naam": "Studio Gagarin",
+        "tekst": "Progettazione di spazi per marchi, stand, pop-up e centri esperienziali.",
+        "link": "https://www.studiogagarin.nl/"
+      }
+    ],
+    "foto": "beeld/stock/regie-mengtafel.webp",
+    "fotoOmschrijving": "Un mixer digitale in luce blu"
+  },
+  "contact": {
+    "titel": "Contatti · ELT Live",
+    "label": "Contattaci",
+    "kop": "Raccontaci il tuo momento live.",
+    "inleiding": "Indica ciò che sai già. Il resto lo definiamo insieme.",
+    "formulierKop": "Richiesta",
+    "soortenEvent": [
+      "Congresso",
+      "Evento",
+      "Meeting",
+      "Lancio di prodotto",
+      "Stand o fiera",
+      "Altro momento live",
+      "Non lo so ancora"
+    ],
+    "aantallenGasten": [
+      "Fino a 50",
+      "Da 50 a 150",
+      "Da 150 a 500",
+      "Da 500 a 1.500",
+      "Oltre 1.500",
+      "Non lo so ancora"
+    ],
+    "bedankt": {
+      "kop": "Grazie, {naam}.",
+      "tekst": "Abbiamo ricevuto la tua richiesta.",
+      "vervolg": "I prossimi passi",
+      "stappen": [
+        "Leggiamo la richiesta e valutiamo i tuoi obiettivi.",
+        "Ti contattiamo per telefono o email per fissare un primo incontro.",
+        "Insieme definiamo il risultato che il tuo evento deve raggiungere."
+      ],
+      "knop": "Scopri il nostro approccio"
+    },
+    "belKop": "Preferisci chiamare o scrivere direttamente?",
+    "belFoto": "beeld/stock/ruimte-licht-stad.jpg",
+    "belTekst": "Chiama o scrivi ad Albert. Il primo colloquio è conoscitivo."
+  }
+}

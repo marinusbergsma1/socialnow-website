@@ -1,0 +1,332 @@
+{
+  "algemeen": {
+    "knopMaat": 100,
+    "bedrijfsnaam": "ELT Live",
+    "knopAanvraag": "Book a call",
+    "menu": [
+      {
+        "tekst": "Approach",
+        "link": "aanpak.html"
+      },
+      {
+        "tekst": "What we do",
+        "link": "wat-we-doen.html"
+      },
+      {
+        "tekst": "About us",
+        "link": "over-ons.html"
+      },
+      {
+        "tekst": "Contact",
+        "link": "contact.html"
+      }
+    ],
+    "adres": "Zwenkgrasstraat 5, 1313 LC Almere",
+    "telefoon": "+31 6 55 30 66 92",
+    "telefoonLink": "+31655306692",
+    "email": "albert@eltlive.com",
+    "linkedin": "",
+    "payoff": "Every little thing matters",
+    "voetnoot": "Strategic · Live · Communication",
+    "afsluiter": {
+      "kop": "What should your next live moment set in motion?",
+      "tekst": "Do you want your strategy and ambition not only to be communicated, but to truly come alive within your organisation and with your audience? Then let’s start with an initial exploratory conversation.",
+      "knop": "Book a call",
+      "foto": "beeld/stock/zaal-lichtbundels.webp"
+    },
+    "plaats": "Almere",
+    "omschrijving": "ELT Live is an agency for strategic live communication: conferences, events, meetings and product launches. Strategy, creativity and production with one team and one direction."
+  },
+  "ui": {
+    "rechten": "All rights reserved",
+    "gemaaktDoor": "Made by",
+    "taal": "Language",
+    "hoofdmenu": "Main menu",
+    "naarHome": "to home",
+    "planGesprek": "Book a call",
+    "watWeMaken": "What we create",
+    "vormenKop": "Five formats, one question: what does it need to achieve?",
+    "allesOverWatWeDoen": "Everything about what we do",
+    "zoWerkenWe": "How we work",
+    "eenTeam": "One team",
+    "contact": "Contact",
+    "paginas": "Pages",
+    "watWeDoen": "What we do",
+    "volgOns": "Follow us",
+    "partners": "Specialist partners",
+    "naam": "Name",
+    "organisatie": "Organisation",
+    "email": "Email address",
+    "telefoon": "Phone number",
+    "soortMoment": "Type of live moment",
+    "datum": "Date or period",
+    "datumVoorbeeld": "For example, spring 2027",
+    "gasten": "Number of guests",
+    "kiesAantal": "Choose a number",
+    "vraag": "Your question",
+    "vraagVoorbeeld": "What do you want to achieve, for whom, and what do you already know?",
+    "fout": "Please fill in your name, organisation, email address and question.",
+    "verstuur": "Send request",
+    "privacy": "We only use your details to contact you about this request.",
+    "telefoonKort": "Phone",
+    "emailKort": "Email",
+    "adres": "Address",
+    "menu": "Menu",
+    "fotoVolgt": "Photo follows",
+    "nietGevondenLabel": "Error 404",
+    "nietGevondenKop": "This page does not exist (anymore).",
+    "nietGevondenTekst": "The link may be outdated. Start again from the home page or get in touch directly.",
+    "naarHomeKnop": "Back to home",
+    "leesMeer": "LinkedIn",
+    "vereist": "required"
+  },
+  "home": {
+    "datum": "",
+    "titel": "ELT Live · strategic live communication",
+    "kop": "When it all comes together, a live moment can truly move people.",
+    "inleiding": "A live moment is not successful simply because it was well organised or because people enjoyed it. It is successful when it sets something in motion.",
+    "foto": "beeld/stock/zaal-publiek-rood.webp",
+    "fotoOmschrijving": "Audience in a dark conference hall, looking at the stage",
+    "knopTwee": "See our approach",
+    "wie": {
+      "label": "We are ELT Live",
+      "kop": "We are a live communication agency.",
+      "tekst": [
+        "We conceive and deliver conferences, events, meetings, product launches and live experiences for organisations, people and brands.",
+        "We combine strategy, creativity and production, bringing together the right expertise for every assignment. From the first question to final delivery. One team, clear direction and always focused on what it needs to achieve."
+      ],
+      "nadruk": "When everything comes together, a live moment can truly move people."
+    },
+    "begin": {
+      "label": "The beginning defines the outcome",
+      "kop": "We start with the objective, not the stage.",
+      "tekst": "We start with objectives, choices and meaning, rather than jumping straight into staging, technology or production schedules. We design, direct and deliver live moments to their full potential. Not as an end in themselves, but as a strategic instrument to achieve objectives and move people into action.",
+      "foto": "beeld/stock/overleg-tafel.jpg",
+      "fotoOmschrijving": "A small team around a table, discussing objectives and choices"
+    },
+    "details": {
+      "label": "Every little thing matters",
+      "kop": "The power lies in how all the elements come together.",
+      "tekst": "That is why at ELT Live every detail is considered carefully, because credibility, trust and impact are built in those details.",
+      "punten": [
+        "Strategy is not just about big words.",
+        "Impact is created in the details.",
+        "Trust comes from coherence.",
+        "Credibility is built through the sum of all the small things."
+      ],
+      "foto": "beeld/stock/truss-spots.jpg",
+      "fotoOmschrijving": "Lighting fixtures on a truss: every element in its place"
+    }
+  },
+  "aanpak": {
+    "titel": "Approach · ELT Live",
+    "label": "How we shape your ambition",
+    "kop": "Four steps, one direction.",
+    "inleiding": "Our role is that of a content-led director: responsible for coherence, direction and quality, from strategy and concept through to delivery.",
+    "foto": "beeld/stock/spreker-tegenlicht.webp",
+    "fotoOmschrijving": "A speaker seen from behind on stage, facing a hall full of lights",
+    "stappen": [
+      {
+        "naam": "We understand your ambition",
+        "kop": "Understanding what it needs to achieve",
+        "tekst": "We start by understanding what is being asked and what it needs to achieve. We want to understand what needs to happen, who we are creating it for and what success really looks like."
+      },
+      {
+        "naam": "We shape the experience",
+        "kop": "A concept with direction",
+        "tekst": "We translate that into a strong concept where content, experience and interaction come together. Everything we create has a purpose and contributes to the desired result."
+      },
+      {
+        "naam": "We build it together",
+        "kop": "The right people together",
+        "tekst": "We bring together the right people and expertise and organise everything needed to turn the idea into something truly distinctive. One team, clear responsibilities and central direction."
+      },
+      {
+        "naam": "We make it matter",
+        "kop": "Looking beyond the day itself",
+        "tekst": "We deliver the moment and look beyond flawless execution. What did it set in motion, what will people take away from it and how can we strengthen its impact afterwards?"
+      }
+    ],
+    "rol": {
+      "kop": "What you can expect from us",
+      "foto": "beeld/stock/regie-mengtafel-handen.mp4",
+      "poster": "beeld/stock/regie-mengtafel-handen-poster.jpg",
+      "fotoOmschrijving": "Hands on the faders of a digital mixing desk",
+      "punten": [
+        "Responsible for coherence, direction and quality",
+        "Involved across strategy, concept and delivery",
+        "Experienced in connecting content, people and disciplines",
+        "Approachable and straightforward to work with"
+      ]
+    }
+  },
+  "watWeDoen": {
+    "titel": "What we do · ELT Live",
+    "label": "What we create",
+    "kop": "Live moments that connect with people, engage them and move them into action.",
+    "inleiding": "For organisations, people and brands. Always starting from the same question: what does this moment need to achieve?",
+    "foto": "beeld/stock/zaal-podium-blauw.webp",
+    "fotoOmschrijving": "A full hall in front of a lit stage",
+    "vormen": [
+      {
+        "naam": "Conferences",
+        "foto": "beeld/stock/zaal-podium-blauw.webp",
+        "tekst": "One story, from the opening to the final session. Content, speakers and programme that reinforce each other."
+      },
+      {
+        "naam": "Events",
+        "foto": "beeld/stock/borrel-gesprek.jpg",
+        "tekst": "Experience and message in harmony. For your employees, clients or partners."
+      },
+      {
+        "naam": "Product launches",
+        "foto": "beeld/stock/spreker-tegenlicht.webp",
+        "tekst": "The moment something new goes out into the world. Not just seen, but understood."
+      },
+      {
+        "naam": "Stands and exhibitions",
+        "foto": "beeld/stock/ontvangst-balie.jpg",
+        "tekst": "Your brand in three dimensions at a trade fair or exhibition. A stand that invites conversation and makes your story tangible."
+      },
+      {
+        "naam": "Meetings",
+        "foto": "beeld/stock/spreker-scherm.webp",
+        "tekst": "Small in scale, clear in purpose. The conversation comes first."
+      }
+    ],
+    "disciplines": {
+      "kop": "Strategy, creativity and production under one direction",
+      "foto": "beeld/stock/regie-zicht-podium.jpg",
+      "fotoOmschrijving": "A control desk with a view of the stage",
+      "punten": [
+        {
+          "naam": "Strategy",
+          "tekst": "Objective, audience and what success looks like."
+        },
+        {
+          "naam": "Creativity",
+          "tekst": "Concept, dramaturgy, content and experience."
+        },
+        {
+          "naam": "Production",
+          "tekst": "Venue, technology, partners, run sheet and direction on the day."
+        },
+        {
+          "naam": "Follow-up",
+          "tekst": "Looking back on what it set in motion and strengthening its impact afterwards."
+        }
+      ]
+    },
+    "activiteiten": {
+      "label": "Additional activities",
+      "kop": "And everything that comes with it.",
+      "tekst": "Alongside the five formats, we take care of everything a live moment needs. Ourselves, or together with our specialist partners.",
+      "punten": [
+        "Venue and location scouting",
+        "Programme, speakers and hosts",
+        "Content, presentations and speaker coaching",
+        "Stage design, decor and stand building",
+        "Sound, light, video and livestreaming",
+        "Registration, guest management and hospitality"
+      ]
+    }
+  },
+  "overOns": {
+    "titel": "About us · ELT Live",
+    "label": "Our mission",
+    "kop": "If it’s not enjoyable to create, it won’t be great to experience.",
+    "inleiding": "It is our mission to ensure that every little thing we do is driven by quality, trust, and the belief that exceptional work should be genuinely fun to create together.",
+    "kopFoto": "beeld/stock/publiek-lacht.jpg",
+    "kopFotoOmschrijving": "An audience laughing together during a session",
+    "teamKop": "Founders",
+    "team": [
+      {
+        "id": "albert",
+        "naam": "Albert Deltour",
+        "rol": "Co-founder · strategy, concept and content-led direction",
+        "tekst": "Albert Deltour has spent more than 35 years at the intersection of strategy, communication, events, and distinctive live projects and concepts.\n\nAs an entrepreneur, creative strategist and connector, he has worked on a wide range of national and international projects across media, culture, brand activation and live communication. Throughout his career, he has built and led several of his own companies and concepts within live communication, events and media.\n\nWithin ELT Live, Albert focuses primarily on strategy, concept development and content-led orchestration. He translates ambition and ideas into concrete live experiences that provide direction and become genuinely executable.",
+        "foto": "beeld/foto/team-albert.webp",
+        "linkedin": "https://www.linkedin.com/in/albert-deltour-020a8438/"
+      },
+      {
+        "id": "raymond",
+        "naam": "Raymond de Wild",
+        "rol": "Co-founder · financial and operational direction",
+        "tekst": "Raymond de Wild has spent more than 30 years working in brand, retail and spatial design.\n\nAs an entrepreneur and owner of 4-Brands, he has worked on a wide variety of projects across retail, automotive, events and commercial environments. His strength lies in creating calm, oversight and a solid operational foundation behind complex projects.\n\nWithin ELT Live, Raymond focuses primarily on financial and operational orchestration, back office, delivery and structure.",
+        "foto": "beeld/foto/team-raymond.webp",
+        "linkedin": "https://www.linkedin.com/in/raymond-de-wild-28a0a41b/"
+      },
+      {
+        "id": "sidney",
+        "naam": "Sidney Beesemer",
+        "rol": "Co-founder · brand strategy and positioning",
+        "tekst": "Sidney Beesemer brings more than 30 years of experience in brand strategy, positioning, marketing and communication.\n\nAs co-founder of 360 Degrees and former board member of Grey Advertising/G2, he has extensive experience in building brands, developing businesses and creating effective communication strategies.\n\nWithin ELT Live, Sidney focuses primarily on brand strategy, positioning and marketing communication. He connects the ambitions of brands and organisations with relevant live concepts that not only engage and inspire audiences, but also contribute to tangible brand and business objectives.",
+        "foto": "beeld/foto/team-sidney.webp",
+        "linkedin": "https://www.linkedin.com/in/sidney-beesemer-51b6865/"
+      }
+    ],
+    "partnersLabel": "Our team, our specialist partners",
+    "partnersKop": "One strategic direction, one orchestration, one shared objective.",
+    "partnersTekst": [
+      "For every opportunity, we bring together the right mix of internal and external specialists, partners and disciplines to match the ambition, content and objective at hand.",
+      "We do not believe in wanting to do everything ourselves, but in bringing together the very best in every area. This creates not a collection of separate parties, but one strong whole."
+    ],
+    "partners": [
+      {
+        "naam": "Bourgonje",
+        "tekst": "Event technology: sound, light, video and staging, from small to large turnkey productions.",
+        "link": "https://bourgonje.nl/"
+      },
+      {
+        "naam": "Gravity Media",
+        "tekst": "Live multicamera production, broadcast and streaming.",
+        "link": "https://www.gravitymedia.com/nl/"
+      },
+      {
+        "naam": "Studio Gagarin",
+        "tekst": "Spatial brand design: stands, pop-ups and experience centres.",
+        "link": "https://www.studiogagarin.nl/"
+      }
+    ],
+    "foto": "beeld/stock/regie-mengtafel.webp",
+    "fotoOmschrijving": "A digital mixing desk in blue light"
+  },
+  "contact": {
+    "titel": "Contact · ELT Live",
+    "label": "Get in touch",
+    "kop": "Tell us about your live moment.",
+    "inleiding": "Fill in what you already know. We will discuss the rest together.",
+    "formulierKop": "Request",
+    "soortenEvent": [
+      "Conference",
+      "Event",
+      "Meeting",
+      "Product launch",
+      "Stand or exhibition",
+      "Other live moment",
+      "Not sure yet"
+    ],
+    "aantallenGasten": [
+      "Up to 50",
+      "50 to 150",
+      "150 to 500",
+      "500 to 1,500",
+      "More than 1,500",
+      "Not sure yet"
+    ],
+    "bedankt": {
+      "kop": "Thank you, {naam}.",
+      "tekst": "We have received your request.",
+      "vervolg": "What happens next",
+      "stappen": [
+        "We read your request and what you want to achieve.",
+        "We contact you by phone or email to plan a first conversation.",
+        "Together we explore what your live moment needs to set in motion."
+      ],
+      "knop": "Read about our approach"
+    },
+    "belKop": "Prefer to call or email directly?",
+    "belFoto": "beeld/stock/ruimte-licht-stad.jpg",
+    "belTekst": "Call or email Albert. A first conversation is purely exploratory."
+  }
+}

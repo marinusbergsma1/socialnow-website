@@ -1,265 +1,365 @@
-/* ELT Live · bouwt de pagina's op uit inhoud.js. Hier hoef je niets aan te veranderen. */
+/* ELT Live · website · bouwt elke pagina op uit content/<taal>.json (zie LEESMIJ.md en REGIE-LOG §2).
+   Afspraken met het OS:
+   - ?taal=en|nl|it|zh   taal kiezen (wordt onthouden); ?lang= werkt ook nog
+   - ?inhoud=/pad?x={taal} andere inhoudsbron (alleen eigen domein, pad begint met één /)
+   - ?voorbeeld=1        preview in de OS-chat: [Albert vult aan] zichtbaar, elt-herlaad/elt-markeer/elt-geladen werken, niets klikbaar
+   - ?bewerk=1           (niet meer in gebruik) klik-bewerken: elk element met data-inhoud stuurt postMessage "elt-bewerk"
+   - ?kleur=a|b          alleen ter vergelijking (A antraciet, B donkergrijs); zonder = het vaste bijna-zwart
+   Geen inline scripts of style-attributen; alleen eigen bestanden (CSP van het OS). */
 (function () {
-  var I = window.INHOUD, A = I.algemeen;
-  var pagina = document.body.getAttribute("data-pagina");
-  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  // [Albert vult aan]-plekken krijgen een opvallende markering
-  var t = function (s) { return esc(s).replace(/\[([^\]]+)\]/g, '<mark class="aanvul">[$1]</mark>'); };
-  var label = function (s) { return '<p class="label"><span class="streep" aria-hidden="true"></span>' + t(s) + "</p>"; };
-  var knop = function (tekst, link, soort) { return '<a class="knop ' + (soort || "") + '" href="' + link + '">' + esc(tekst) + '<span class="pijl" aria-hidden="true">→</span></a>'; };
-  // Foto of video: een pad dat op .mp4 eindigt wordt een stille, herhalende video
-  var foto = function (src, alt, cls, poster) {
-    if (!src) return "";
-    // het openingsbeeld meteen laden, de rest pas als het nodig is
-    var eerst = /podium-foto|paginakop-foto/.test(cls || "");
-    if (/\.mp4$/i.test(src)) return '<video class="' + (cls || "") + '" src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : "") + ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(alt) + '"></video>';
-    return '<img class="' + (cls || "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '"' + (eerst ? ' fetchpriority="high"' : ' loading="lazy"') + '>';
+  "use strict";
+
+  var TALEN = [["en", "English"], ["nl", "Nederlands"], ["it", "Italiano"], ["zh", "中文"]];
+  var CODES = TALEN.map(function (x) { return x[0]; });
+  var MARKER = "[Albert vult aan]";
+
+  var q = new URLSearchParams(location.search);
+  var BEWERK = false;
+  var KLEUR = false;
+  var html = document.documentElement;
+  if (KLEUR) html.classList.add("kleur-" + KLEUR);
+  if (BEWERK) html.classList.add("bewerk");
+  // ?voorbeeld=1: preview in de OS-chat. Markers zichtbaar en de berichten werken, maar niets is klikbaar of omlijnd.
+  var VOORBEELD = false;
+  var PREVIEW = BEWERK || VOORBEELD;   // markers tonen, geen inkomeffecten
+  if (VOORBEELD) html.classList.add("voorbeeld");
+
+  // inhoudsbron: standaard content/<taal>.json, of een eigen pad van het OS (alleen same-origin)
+  var inhoudUrl = t => 'content/'+t+'.json';
+  // De showcase telt geen bezoeken of aanvragen mee in het klantdashboard.
+  async function tel(event) { if (event === 'aanvraag') throw Error('Open de ELT-website'); }
+  var gevraagd = q.get("taal") || q.get("lang");
+  var taal = CODES.indexOf(gevraagd) >= 0 ? gevraagd : null;
+  if (taal) { try { sessionStorage.setItem("elt_taal", taal); } catch (e) {} }
+  else { try { taal = sessionStorage.getItem("elt_taal"); } catch (e) {} }
+  if (CODES.indexOf(taal) < 0) taal = "en";
+
+  // parameters die bij interne links mee moeten (preview in het OS, kleurvergelijking)
+  var MEE = [];
+  var link = function (href) {
+    if (href.startsWith("contact.html")) return "https://elt.socialnow.nl/website/contact.html?taal="+taal+(href.includes("#")?"#aanvraag":"");
+    if (!MEE.length || /^(https?:|mailto:|tel:|#)/.test(href)) return href;
+    var delen = href.split("#"), u = new URLSearchParams(delen[0].split("?")[1] || "");
+    MEE.forEach(function (k) { u.set(k, q.get(k)); });
+    u.set("taal", taal);
+    return delen[0].split("?")[0] + "?" + u.toString() + (delen[1] ? "#" + delen[1] : "");
   };
-  // Iconen uit de branding (dun lijnwerk met één oranje punt), inline zodat ze zich kunnen tekenen
+
+  var pagina = document.body.getAttribute("data-pagina");
+  var site = document.getElementById("site");
+  var I, A, U;   // huidige inhoud, algemeen, ui
+
+  /* ---------- hulpjes ---------- */
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var leeg = function (v) { return v == null || v === "" || String(v).trim() === MARKER; };
+  var waarde = function (pad) {
+    return pad.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, I);
+  };
+  // [Albert vult aan] is alleen zichtbaar in de bewerkpreview (?bewerk=1); publiek valt de marker weg
+  var zonderMarker = function (s) { return String(s == null ? "" : s).split(MARKER).join("").replace(/[ \t]{2,}/g, " ").trim(); };
+  var t = function (s) {
+    if (PREVIEW) return esc(s).replace(/\[([^\]]+)\]/g, '<mark class="aanvul">[$1]</mark>');
+    return esc(zonderMarker(s));
+  };
+  var leegPubliek = function (v) { return !PREVIEW && (v == null || zonderMarker(v) === ""); };
+  var di = function (pad, soort) { return ' data-inhoud="' + pad + '"' + (soort ? ' data-inhoud-soort="' + soort + '"' : ""); };
+  var tx = function (pad) { return t(waarde(pad)); };
+  // element met tekst uit de inhoud
+  var el = function (tag, pad, cls, extra) {
+    if (leegPubliek(waarde(pad))) return "";
+    return "<" + tag + (cls ? ' class="' + cls + '"' : "") + di(pad) + (extra || "") + ">" + tx(pad) + "</" + tag + ">";
+  };
+  // tekst met alinea's (lege regel = nieuwe alinea), in één bewerkbaar blok
+  var alineas = function (pad, cls) {
+    var s = String(waarde(pad) || "");
+    var delen = s.split(/\n\s*\n/).filter(function (p) { return PREVIEW || zonderMarker(p) !== ""; });
+    if (!delen.length && !PREVIEW) return "";
+    return '<div class="' + (cls || "lees-blok") + '"' + di(pad) + ">" + delen.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") + "</div>";
+  };
+  var label = function (pad) { if (leegPubliek(waarde(pad))) return ""; return '<p class="label"' + di(pad) + '><span class="streep" aria-hidden="true"></span>' + tx(pad) + "</p>"; };
+  var knop = function (pad, href, soort) {
+    if (leegPubliek(waarde(pad))) return "";
+    return '<a class="knop ' + (soort || "") + '" href="' + esc(link(href)) + '"' + di(pad) + ">" + esc(waarde(pad)) + '<span class="pijl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span></a>';
+  };
+  // foto of video uit de inhoud; .mp4 wordt een stille, herhalende video
+  var foto = function (pad, altPad, cls, posterPad) {
+    var src = waarde(pad);
+    if (leeg(src)) return "";
+    var alt = altPad ? waarde(altPad) : "";
+    var eerst = /podium-foto|paginakop-foto/.test(cls || "");
+    if (/\.mp4$/i.test(src)) {
+      var poster = posterPad ? waarde(posterPad) : "";
+      return '<video class="' + (cls || "") + '" src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : "") + ' autoplay muted loop playsinline preload="metadata" aria-label="' + esc(alt) + '"' + di(pad, "foto") + "></video>";
+    }
+    return '<img class="' + (cls || "") + '" src="' + esc(src) + '" alt="' + esc(alt) + '"' + (eerst ? ' fetchpriority="high"' : ' loading="lazy"') + di(pad, "foto") + ">";
+  };
+  var achtergrond = function (pad) {
+    var src = waarde(pad);
+    return leeg(src) ? "" : '<img class="achtergrond" src="' + esc(src) + '" alt="" aria-hidden="true" loading="lazy"' + di(pad, "foto") + ">";
+  };
+  // plaatshouder voor een foto die nog komt (klikbaar in bewerkmodus)
+  // publiek: geen marker; alleen een rustige vlakte met initialen (team) of niets (cases)
+  var fotoPlek = function (pad, cls, tekst, publiekTonen) {
+    if (!PREVIEW) return publiekTonen ? '<div class="' + cls + ' foto-plek foto-plek-stil" aria-hidden="true"><span>' + esc(tekst) + "</span></div>" : "";
+    return '<div class="' + cls + ' foto-plek"' + di(pad, "foto") + "><span>" + esc(tekst) + '</span><mark class="aanvul">' + esc(MARKER) + "</mark></div>";
+  };
   var ikoon = function (naam) { var b = (window.ICONEN || {})[naam]; return b ? '<svg class="ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + b + "</svg>" : ""; };
   var STAPIKOON = ["strategie", "creatie", "productie", "nazorg"];
-  var VORMIKOON = ["congres", "event", "meeting", "productintroductie", "kalender"];
-  var achtergrond = function (src) { return src ? '<img class="achtergrond" src="' + esc(src) + '" alt="" aria-hidden="true" loading="lazy">' : ""; };
+  var VORMIKOON = ["congres", "event", "productintroductie", "stand", "meeting"];
+  // LinkedIn-link; zolang er geen adres is een zichtbare plek
+  var linkedin = function (pad, tekst) {
+    var u = waarde(pad);
+    if (!leeg(u) && !/^https:\/\/(?:[a-z]+\.)?linkedin\.com\//i.test(u)) return "";
+    if (leeg(u) && !PREVIEW) return "";
+    if (leeg(u)) return '<span class="aanvul-link"' + di(pad) + ">" + esc(tekst) + ' <mark class="aanvul">' + esc(MARKER) + "</mark></span>";
+    return '<a href="' + esc(u) + '" rel="noopener noreferrer" target="_blank"' + di(pad) + ">" + esc(tekst) + "</a>";
+  };
+
+  // Originele ELT-woordmerken op donkere en lichte achtergronden.
+  var LOGO = { donker: "beeld/logo/elt-strategic-wit.png", licht: "beeld/logo/elt-strategic-zwart.png", b: 1604, h: 472 };
+  var logoAlt = "ELT Live";
 
   /* ---------- kop en menu ---------- */
   function kopbalk() {
-    var links = A.menu.map(function (m) {
-      var actief = location.pathname.split("/").pop() === m.link ? ' aria-current="page"' : "";
-      return '<li><a href="' + m.link + '"' + actief + ">" + esc(m.tekst) + "</a></li>";
+    var hier = location.pathname.split("/").pop() || "index.html";
+    var links = A.menu.map(function (m, i) {
+      if (!/^(aanpak|wat-we-doen|over-ons|contact)\.html$/.test(m.link)) return "";
+      return '<li><a href="' + esc(link(m.link)) + '"' + (hier === m.link ? ' aria-current="page"' : "") + di("algemeen.menu." + i + ".tekst") + ">" + esc(m.tekst) + "</a></li>";
     }).join("");
     return '<header class="kopbalk" id="kopbalk"><div class="kopbalk-in">' +
-      '<a class="merk" href="index.html" aria-label="' + esc(A.bedrijfsnaam) + ', naar home"><img class="merk-wit" src="beeld/logo/elt-woordmerk-wit.png" alt="' + esc(A.bedrijfsnaam) + '" width="566" height="135"><img class="merk-zwart" src="beeld/logo/elt-woordmerk-zwart.png" alt="" aria-hidden="true" width="566" height="135"></a>' +
-      '<nav class="menu" id="menu" aria-label="Hoofdmenu"><ul>' + links + "</ul></nav>" +
-      '<div class="kopbalk-acties">' + knop(A.knopAanvraag, "contact.html#aanvraag", "knop-klein") +
-      '<button class="menuknop" id="menuknop" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menu</span></button></div>' +
+      '<a class="merk" href="' + esc(link("index.html")) + '" aria-label="' + esc(A.bedrijfsnaam) + ", " + esc(U.naarHome) + '">' +
+      '<img class="merk-wit" src="' + LOGO.donker + '" alt="' + logoAlt + '" width="' + LOGO.b + '" height="' + LOGO.h + '">' +
+      '<img class="merk-zwart" src="' + LOGO.licht + '" alt="" aria-hidden="true" width="' + LOGO.b + '" height="' + LOGO.h + '"></a>' +
+      '<nav class="menu" id="menu" aria-label="' + esc(U.hoofdmenu) + '"><ul>' + links + "</ul>" + knop("algemeen.knopAanvraag", "contact.html#aanvraag", "knop-groot menu-cta") + "</nav>" +
+      '<div class="kopbalk-acties">' + taalkiezer() + knop("algemeen.knopAanvraag", "contact.html#aanvraag", "knop-klein") +
+      '<button class="menuknop" id="menuknop" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">' + esc(U.menu) + "</span></button></div>" +
       "</div></header>";
   }
 
-  function afsluiter() {
-    var f = A.afsluiter;
-    return '<section class="afsluiter met-achtergrond">' + achtergrond(f.foto) + '<div class="breed">' + label("Plan een gesprek") +
-      '<h2 class="kop-xl">' + t(f.kop) + "</h2><div class=\"afsluiter-rij\"><p class=\"groot\">" + t(f.tekst) + "</p></div></div></section>";
+  function taalkiezer() {
+    return '<details class="talen"><summary aria-label="' + esc(U.taal) + ' · ' + taal.toUpperCase() + '">' + taal.toUpperCase() + '</summary><div>' + TALEN.map(function (x) {
+      var u = new URLSearchParams(location.search);
+      u.set("taal", x[0]); u.delete("lang");
+      return '<a href="?' + esc(u.toString()) + esc(location.hash) + '" hreflang="' + x[0] + '" lang="' + x[0] + '" data-taal="' + x[0] + '"' + (x[0] === taal ? ' aria-current="true"' : "") + '>' + x[1] + "</a>";
+    }).join("") + "</div></details>";
   }
 
-  /* ---------- footeropties ter vergelijking (footer-optie-1.html t/m -4.html) ---------- */
-  var jaar = new Date().getFullYear();
-  var menuLinks = function () { return A.menu.map(function (m) { return '<li><a href="' + m.link + '">' + esc(m.tekst) + "</a></li>"; }).join(""); };
-  var contactRegels = function (scheiding) {
-    return [esc(A.adres), '<a href="mailto:' + A.email + '">' + esc(A.email) + "</a>", '<a href="tel:' + A.telefoonLink + '">' + esc(A.telefoon) + "</a>", '<a href="' + esc(A.linkedin) + '" rel="noopener">LinkedIn</a>'].join(scheiding);
-  };
-  var footerOpties = {
-    // 1. Compact: logo één keer, één rij met menu en contact, pay-off één keer in de slotregel
-    "1": function () {
-      return '<footer class="voet voet-1"><div class="breed v1-rij">' +
-        '<a class="v-merk" href="index.html"><img src="beeld/logo/elt-woordmerk-wit.png" alt="ELT Live" width="566" height="135"></a>' +
-        '<nav aria-label="Voetmenu"><ul>' + menuLinks() + "</ul></nav>" +
-        '<address>' + contactRegels("<br>") + "</address></div>" +
-        '<div class="breed v-onder"><span>© ' + jaar + " " + esc(A.bedrijfsnaam) + "</span><span>" + esc(A.payoff) + "</span></div></footer>";
-    },
-    // 2. Groot logo als slotbeeld: geen klein logo, één rustige rij info, dan ELT LIVE strak en subtiel over de volle breedte
-    "2": function () {
-      return '<footer class="voet voet-2"><div class="breed v2-rij">' +
-        '<p class="v2-contact">' + contactRegels('<span class="sep" aria-hidden="true">·</span>') + "</p>" +
-        '<nav aria-label="Voetmenu"><ul>' + menuLinks() + "</ul></nav></div>" +
-        '<div class="breed v-onder"><span>© ' + jaar + " " + esc(A.bedrijfsnaam) + "</span><span>" + esc(A.voetnoot) + "</span></div>" +
-        '<div class="voet-groot v2-logo"><img src="beeld/logo/elt-woordmerk-wit-groot.png" alt="ELT Live" width="2258" height="535"></div></footer>';
-    },
-    // 3. Wit en minimalistisch: logo, adres, mail, LinkedIn, één regel
-    "3": function () {
-      return '<footer class="voet voet-3 licht"><div class="breed v3-rij">' +
-        '<a class="v-merk" href="index.html"><img src="beeld/logo/elt-woordmerk-zwart.png" alt="ELT Live" width="566" height="135"></a>' +
-        '<p>' + [esc(A.adres), '<a href="mailto:' + A.email + '">' + esc(A.email) + "</a>", '<a href="' + esc(A.linkedin) + '" rel="noopener">LinkedIn</a>', "© " + jaar].join('<span class="sep" aria-hidden="true">·</span>') + "</p></div></footer>";
-    },
-    // 4. De oranje lijn eindigt in de voet en tekent de pay-off uit het logo als slotbeeld
-    "4": function () {
-      return '<footer class="voet voet-4"><div class="breed v4-slot"><img class="voet-slot" src="beeld/logo/elt-payoff-wit.png" alt="Every little thing matters" width="2051" height="268"></div>' +
-        '<div class="breed v4-rij"><a class="v-merk" href="index.html"><img src="beeld/logo/elt-woordmerk-wit.png" alt="ELT Live" width="566" height="135"></a>' +
-        '<p>' + contactRegels('<span class="sep" aria-hidden="true">·</span>') + '</p><span class="v4-jaar">© ' + jaar + "</span></div></footer>";
-    }
-  };
+  function afsluiter() {
+    return '<section class="afsluiter met-achtergrond">' + achtergrond("algemeen.afsluiter.foto") + '<div class="breed">' + label("ui.planGesprek") +
+      el("h2", "algemeen.afsluiter.kop", "kop-xl") + '<div class="afsluiter-rij">' + el("p", "algemeen.afsluiter.tekst", "groot") + "</div></div></section>";
+  }
+
+  function partner(i, metPijl) {
+    var p = I.overOns.partners[i], pad = "overOns.partners." + i + ".naam";
+    var tekst = el("span", pad);
+    if (!/^https:\/\/(?:bourgonje\.nl|www\.gravitymedia\.com|www\.studiogagarin\.nl)\//i.test(p.link)) return tekst;
+    return '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + tekst +
+      (metPijl ? '<span aria-hidden="true"> ↗</span>' : "") + "</a>";
+  }
 
   function voet() {
-    var fo = document.body.getAttribute("data-footer");
-    if (fo && footerOpties[fo]) return footerOpties[fo]();
-    var partners = (I.overOns.partners || []).map(function (x) { return esc(x.naam); }).join('<span class="sep" aria-hidden="true">·</span>');
-    return '<footer class="voet voet-def">' +
-      // slotbeeld: de oranje lijn tekent de pay-off en loopt door naar de knop
-      '<div class="breed v-slot"><div class="slot-tekst"><img class="voet-slot" src="beeld/logo/elt-payoff-tekst-wit.png" alt="Every little thing matters" width="1318" height="268"></div>' +
-      '<div class="voet-knop">' + knop(A.afsluiter.knop, "contact.html#aanvraag", "knop-groot") + "</div></div>" +
+    var partners = (I.overOns.partners || []).map(function (_, i) { return "<li>" + partner(i, false) + "</li>"; }).join("");
+    var menu = A.menu.map(function (m, i) {
+      if (!/^(aanpak|wat-we-doen|over-ons|contact)\.html$/.test(m.link)) return "";
+      return '<li><a href="' + esc(link(m.link)) + '"' + di("algemeen.menu." + i + ".tekst") + ">" + esc(m.tekst) + "</a></li>";
+    }).join("");
+    return '<footer class="voet voet-def licht">' +
+      '<div class="breed v-slot"><div class="slot-tekst"><img class="voet-slot" src="beeld/logo/elt-payoff-wit.png" alt="Every little thing matters" width="2051" height="268"></div>' +
+      '<div class="voet-knop">' + knop("algemeen.afsluiter.knop", "contact.html#aanvraag", "knop-groot") + "</div></div>" +
       '<div class="breed v-kolommen">' +
-        '<div class="v-intro"><a class="v-merk" href="index.html" aria-label="ELT Live, naar home"><img src="beeld/logo/elt-woordmerk-wit-groot.png" alt="ELT Live" width="2258" height="535"></a>' +
-        "<p>Bureau voor strategische live communicatie. Van eerste vraag tot uitvoering, vanuit één team en één regie.</p></div>" +
-        '<div class="v-kol"><h3>Contact</h3><address>' + esc(A.adres) + '<br><a href="tel:' + A.telefoonLink + '">' + esc(A.telefoon) + '</a><br><a href="mailto:' + A.email + '">' + esc(A.email) + "</a></address></div>" +
-        '<div class="v-kol"><h3>Pagina\'s</h3><ul>' + A.menu.map(function (m) { return '<li><a href="' + m.link + '">' + esc(m.tekst) + "</a></li>"; }).join("") + "</ul></div>" +
-        '<div class="v-kol"><h3>Wat we doen</h3><ul>' + I.watWeDoen.vormen.map(function (v) { return '<li><a href="wat-we-doen.html">' + esc(v.naam) + "</a></li>"; }).join("") + "</ul></div>" +
-        '<div class="v-kol"><h3>Volg ons</h3><ul><li><a href="' + esc(A.linkedin) + '" rel="noopener">LinkedIn</a></li></ul></div>' +
+        '<div class="v-intro"><a class="v-merk" href="' + esc(link("index.html")) + '" aria-label="' + esc(A.bedrijfsnaam) + ", " + esc(U.naarHome) + '"><img src="' + LOGO.licht + '" alt="' + logoAlt + '" width="' + LOGO.b + '" height="' + LOGO.h + '"></a></div>' +
+        '<div class="v-kol">' + el("h3", "ui.contact") + "<address><span" + di("algemeen.adres") + ">" + esc(A.adres) + '</span><br><a href="tel:' + esc(A.telefoonLink) + '"' + di("algemeen.telefoon") + ">" + esc(A.telefoon) + '</a><br><a href="mailto:' + esc(A.email) + '"' + di("algemeen.email") + ">" + esc(A.email) + "</a></address></div>" +
+        '<div class="v-kol">' + el("h3", "ui.paginas") + "<ul>" + menu + "</ul></div>" +
+        '<div class="v-kol">' + el("h3", "ui.partners") + "<ul>" + partners + "</ul></div>" +
       "</div>" +
-      (partners ? '<div class="breed v-partners"><h3>Partners</h3><p>' + partners + "</p></div>" : "") +
-      '<div class="breed v-onder"><span>© ' + new Date().getFullYear() + " " + esc(A.bedrijfsnaam) + '<span class="sep" aria-hidden="true">·</span>' + esc(A.voetnoot) + "</span></div></footer>";
-  }
-
-  function oudeVoet() {
-    return '<footer class="voet"><div class="breed voet-rij">' +
-      '<div class="voet-merk"><img src="beeld/logo/elt-logo-wit.png" alt="ELT Live, Strategic Live Communication, Every little thing matters" width="1086" height="514"></div>' +
-      '<div class="voet-blok"><h3>Contact</h3><p>' + esc(A.adres) + '</p><p><a href="tel:' + A.telefoonLink + '">' + esc(A.telefoon) + '</a><br><a href="mailto:' + A.email + '">' + esc(A.email) + "</a></p></div>" +
-      '<div class="voet-blok"><h3>Pagina\'s</h3><ul>' + A.menu.map(function (m) { return '<li><a href="' + m.link + '">' + esc(m.tekst) + "</a></li>"; }).join("") + "</ul></div>" +
-      '<div class="voet-blok"><h3>Volg ons</h3><p><a href="' + esc(A.linkedin) + '" rel="noopener">LinkedIn</a></p></div>' +
-      '</div><div class="breed voet-onder"><span>© ' + new Date().getFullYear() + " " + esc(A.bedrijfsnaam) + "</span><span>" + esc(A.voetnoot) + "</span></div>" +
-      '<div class="voet-groot" aria-hidden="true"><img src="beeld/logo/elt-beeldmerk-negatief.svg" alt="" width="2256" height="532"></div></footer>';
+      '<div class="breed v-onder"><span>© ' + new Date().getFullYear() + " " + esc(A.bedrijfsnaam) + ". <span" + di("ui.rechten") + ">" + esc(U.rechten) + "</span></span>" +
+      '<span class="v-maker"><span' + di("ui.gemaaktDoor") + ">" + esc(U.gemaaktDoor) + '</span> <a href="https://socialnow.nl" rel="noopener noreferrer" target="_blank" aria-label="SocialNow"><img src="beeld/logo/socialnow-zwart.webp" alt="SocialNow" width="720" height="132"></a></span></div></footer>';
   }
 
   /* ---------- paginakop met foto (binnenpagina's) ---------- */
-  function paginakop(p) {
-    return '<section class="paginakop">' + foto(p.foto, p.fotoOmschrijving, "paginakop-foto") +
-      '<div class="breed paginakop-in">' + label(p.label) + '<h1 class="kop-xl">' + t(p.kop) + '</h1><p class="groot">' + t(p.inleiding) + "</p></div></section>";
+  function paginakop(sleutel, extra) {
+    return '<section class="paginakop">' + foto(sleutel + ".foto", sleutel + ".fotoOmschrijving", "paginakop-foto") +
+      '<div class="breed paginakop-in">' + label(sleutel + ".label") + el("h1", sleutel + ".kop", "kop-xl") + el("p", sleutel + ".inleiding", "groot") + (extra || "") + "</div></section>";
   }
-
-  /* ---------- headeropties (alleen voor de vergelijking) ---------- */
-  var kopMetAccent = function (kop) { return t(kop).replace(/goosebumps\?/, '<span class="accent">goosebumps?</span>'); };
-  var knoppenHeld = function (h) { return '<div class="knoppen">' + knop(A.knopAanvraag, "contact.html#aanvraag", "knop-groot") + knop(h.knopTwee, "aanpak.html", "knop-rand") + "</div>"; };
-  var headerOpties = {
-    // 1. Typografisch: zwart podium, kop als hoofdrol, vormen als aftiteling onderaan
-    "1": function (h) {
-      return '<section class="held held-1"><div class="breed held-in">' + label(A.voetnoot) +
-        '<h1 class="kop-held">' + kopMetAccent(h.kop) + '</h1><div class="held-rij"><p class="groot">' + t(h.inleiding) + "</p>" + knoppenHeld(h) + "</div></div>" +
-        '<ul class="held-vormen breed">' + I.watWeDoen.vormen.map(function (v) { return "<li>" + esc(v.naam) + "</li>"; }).join("") + "</ul></section>";
-    },
-    // 2. Gesplitst: tekst links op zwart, rechts een staande foto van het lege podium tot de schermrand
-    "2": function (h) {
-      return '<section class="held held-2"><div class="held-tekst"><h1 class="kop-held">' + kopMetAccent(h.kop) + '</h1><p class="groot">' + t(h.inleiding) + "</p>" + knoppenHeld(h) + "</div>" +
-        '<div class="held-beeld">' + foto("beeld/stock/podium-stoel.webp", "Een lege stoel op een donker podium, vlak voor de show", "podium-foto") + "</div></section>";
-    },
-    // 3. Gecentreerd: groot zaalbeeld, logo in het midden van de kopbalk, kop en knop gecentreerd
-    "3": function (h) {
-      return '<section class="held held-3">' + foto("beeld/stock/zaal-lichtbundels.webp", "Een lege congreszaal met lichtbundels boven het podium", "podium-foto") +
-        '<div class="breed held-in"><h1 class="kop-held">' + kopMetAccent(h.kop) + '</h1><p class="groot">' + t(h.inleiding) + "</p>" + knoppenHeld(h) + "</div></section>";
-    },
-    // 4. Filmdoek: kop op zwart, eronder een breed beeld als projectiedoek; kopbalk minimaal (logo, knop, menu)
-    "4": function (h) {
-      return '<section class="held held-4"><div class="breed held-in"><h1 class="kop-held">' + kopMetAccent(h.kop) + '</h1><div class="held-rij"><p class="groot">' + t(h.inleiding) + "</p>" + knoppenHeld(h) + "</div></div>" +
-        '<div class="breed held-doek">' + foto("beeld/stock/podiumlicht-zijkant.webp", "Podiumlicht van opzij in een donkere zaal", "podium-foto") + "</div></section>";
-    }
+  var lijst = function (pad, cls, itemCls) {
+    return "<ul" + (cls ? ' class="' + cls + '"' : "") + ">" + waarde(pad).map(function (x, i) { return el("li", pad + "." + i, itemCls); }).join("") + "</ul>";
   };
-  if (document.body.getAttribute("data-header")) document.body.classList.add("kop-optie-" + document.body.getAttribute("data-header"));
 
   /* ---------- pagina's ---------- */
   var bouw = {
     home: function () {
       var h = I.home;
-      var held = '<section class="podium">' + foto(h.foto, h.fotoOmschrijving, "podium-foto") +
-        '<div class="breed podium-in"><h1 class="kop-held">' + t(h.kop) + '</h1>' +
-        '<div class="podium-onder"><p class="groot">' + t(h.inleiding) + '</p><div class="knoppen">' +
-        knop(A.knopAanvraag, "contact.html#aanvraag", "knop-groot") + knop(h.knopTwee, "aanpak.html", "knop-rand") + "</div></div></div>" +
-        '<p class="podium-voet breed"><span>' + esc(A.voetnoot) + '</span><span>Almere</span></p></section>';
-      // headeropties ter vergelijking (header-optie-1.html t/m -4.html); index.html gebruikt de standaard
-      var optie = document.body.getAttribute("data-header");
-      if (optie && headerOpties[optie]) held = headerOpties[optie](h);
-      return held +
+      return '<section class="podium">' + foto("home.foto", "home.fotoOmschrijving", "podium-foto") +
+        '<div class="breed podium-in"><time class="podium-datum" data-inhoud="home.datum" hidden></time>' + el("h1", "home.kop", "kop-held") +
+        '<div class="podium-onder">' + el("p", "home.inleiding", "groot") + '<div class="knoppen">' +
+        knop("algemeen.knopAanvraag", "contact.html#aanvraag", "knop-groot") + knop("home.knopTwee", "aanpak.html", "knop-rand") + "</div></div></div>" +
+        '<p class="podium-voet breed">' + el("span", "algemeen.voetnoot") + el("span", "algemeen.plaats") + "</p></section>" +
 
-        '<section class="sectie licht"><div class="breed twee"><div>' + label(h.wie.label) + '<h2 class="kop-l">' + t(h.wie.kop) + '</h2></div><div class="lees">' +
-        h.wie.tekst.map(function (p) { return "<p>" + t(p) + "</p>"; }).join("") + '<p class="nadruk">' + t(h.wie.nadruk) + "</p></div></div></section>" +
+        '<section class="sectie licht"><div class="breed twee"><div>' + label("home.wie.label") + el("h2", "home.wie.kop", "kop-l") + '</div><div class="lees">' +
+        h.wie.tekst.map(function (p, i) { return el("p", "home.wie.tekst." + i); }).join("") + el("p", "home.wie.nadruk", "nadruk") + "</div></div></section>" +
 
-        '<section class="sectie sectie-vlak vormen-sectie"><div class="breed"><div class="vormen-kop">' + label("Wat we maken") + '<h2 class="kop-l">Vijf vormen, één vraag: wat moet het opleveren?</h2></div>' +
-        knop("Alles over wat we doen", "wat-we-doen.html", "knop-rand vormen-knop") + '</div><ul class="vormkaarten">' +
+        '<section class="sectie sectie-vlak vormen-sectie"><div class="breed"><div class="vormen-kop">' + label("ui.watWeMaken") + el("h2", "ui.vormenKop", "kop-l") + "</div>" +
+        knop("ui.allesOverWatWeDoen", "wat-we-doen.html", "knop-rand vormen-knop") + '</div><ul class="vormkaarten">' +
         I.watWeDoen.vormen.map(function (v, i) {
-          return '<li class="vorm-kaart"><a href="wat-we-doen.html"><span class="vorm-beeld">' + foto(v.foto, v.naam) + '</span><span class="nr">0' + (i + 1) + '</span><span class="vorm-naam">' + esc(v.naam) + "</span></a></li>";
+          var p = "watWeDoen.vormen." + i;
+          return '<li class="vorm-kaart"><a href="' + esc(link("wat-we-doen.html")) + '"><span class="vorm-beeld">' + foto(p + ".foto", p + ".naam") + '</span><span class="nr">0' + (i + 1) + "</span>" + el("span", p + ".naam", "vorm-naam") + "</a></li>";
         }).join("") +
         "</ul></section>" +
 
-        '<section class="sectie licht"><div class="breed beeldtekst">' + foto(h.begin.foto, h.begin.fotoOmschrijving) + '<div>' + label(h.begin.label) +
-        '<h2 class="kop-l">' + t(h.begin.kop) + '</h2><p class="groot">' + t(h.begin.tekst) + "</p>" +
-        '<ol class="cues">' + I.aanpak.stappen.map(function (s, i) { return '<li><span class="nr">0' + (i + 1) + "</span>" + esc(s.naam) + "</li>"; }).join("") + "</ol>" +
-        knop("Zo werken we", "aanpak.html", "knop-rand") + "</div></div></section>" +
+        '<section class="sectie licht"><div class="breed beeldtekst">' + foto("home.begin.foto", "home.begin.fotoOmschrijving") + "<div>" + label("home.begin.label") +
+        el("h2", "home.begin.kop", "kop-l") + el("p", "home.begin.tekst", "groot") +
+        '<ol class="cues">' + I.aanpak.stappen.map(function (s, i) { return '<li><span class="nr">0' + (i + 1) + "</span>" + el("span", "aanpak.stappen." + i + ".naam") + "</li>"; }).join("") + "</ol>" +
+        knop("ui.zoWerkenWe", "aanpak.html", "knop-rand") + "</div></div></section>" +
 
-        '<section class="sectie spot"><div class="breed spot-rij"><div class="spot-tekst">' + label(h.details.label) + '<h2 class="kop-l">' + t(h.details.kop) + '</h2>' + (h.details.tekst ? '<p class="spot-inleiding">' + t(h.details.tekst) + "</p>" : "") +
-        '<ul class="spotlijst">' + h.details.punten.map(function (p) { return "<li>" + t(p) + "</li>"; }).join("") + "</ul>" +
-        '<img class="signatuur" src="beeld/logo/elt-matters.png" alt="matters" width="1472" height="266" loading="lazy"></div>' +
-        foto(h.details.foto, h.details.fotoOmschrijving, "spot-foto", h.details.poster) + "</div></section>";
+        '<section class="sectie spot"><div class="breed spot-rij"><div class="spot-tekst">' + label("home.details.label") + el("h2", "home.details.kop", "kop-l") +
+        (leeg(h.details.tekst) && !PREVIEW ? "" : el("p", "home.details.tekst", "spot-inleiding")) +
+        lijst("home.details.punten", "spotlijst") +
+        '<img class="signatuur" src="beeld/logo/elt-payoff-wit.png" alt="Every little thing matters" width="2051" height="268" loading="lazy"></div>' +
+        foto("home.details.foto", "home.details.fotoOmschrijving", "spot-foto", "home.details.poster") + "</div></section>";
     },
 
     aanpak: function () {
       var p = I.aanpak;
-      return paginakop(p) +
+      return paginakop("aanpak") +
         '<section class="sectie licht"><div class="breed"><ol class="draaiboek">' + p.stappen.map(function (s, i) {
-          return '<li><div class="cue-kol"><span class="cue">0' + (i + 1) + "</span>" + ikoon(STAPIKOON[i]) + '</div><div><p class="cue-naam">' + esc(s.naam) + '</p><h2 class="kop-m">' + t(s.kop) + "</h2></div><p>" + t(s.tekst) + "</p></li>";
+          var b = "aanpak.stappen." + i;
+          return '<li><div class="cue-kol"><span class="cue">0' + (i + 1) + "</span>" + ikoon(STAPIKOON[i]) + "</div><div>" + el("p", b + ".naam", "cue-naam") + el("h2", b + ".kop", "kop-m") + "</div>" + el("p", b + ".tekst") + "</li>";
         }).join("") + "</ol></div></section>" +
-        '<section class="sectie sectie-vlak"><div class="breed beeldtekst beeld-breed">' + foto(p.rol.foto, p.rol.fotoOmschrijving, "", p.rol.poster) + '<div><h2 class="kop-l">' + t(p.rol.kop) + '</h2><ul class="vinklijst">' +
-        p.rol.punten.map(function (x) { return "<li>" + t(x) + "</li>"; }).join("") + "</ul></div></div></section>";
+        '<section class="sectie sectie-vlak"><div class="breed beeldtekst beeld-breed">' + foto("aanpak.rol.foto", "aanpak.rol.fotoOmschrijving", "", "aanpak.rol.poster") + "<div>" + el("h2", "aanpak.rol.kop", "kop-l") +
+        lijst("aanpak.rol.punten", "vinklijst") + "</div></div></section>";
     },
 
     "wat-we-doen": function () {
       var p = I.watWeDoen;
-      return paginakop(p) +
+      return paginakop("watWeDoen") +
         '<section class="sectie licht"><div class="breed"><ul class="vormen">' + p.vormen.map(function (v, i) {
-          return "<li>" + ikoon(VORMIKOON[i]) + '<span class="nr">0' + (i + 1) + '</span><h2 class="kop-m">' + esc(v.naam) + "</h2><p>" + t(v.tekst) + "</p></li>";
+          var b = "watWeDoen.vormen." + i;
+          return "<li>" + ikoon(VORMIKOON[i]) + '<span class="nr">0' + (i + 1) + "</span>" + el("h2", b + ".naam", "kop-m") + el("p", b + ".tekst") + "</li>";
         }).join("") + "</ul></div></section>" +
-        '<section class="sectie sectie-vlak"><div class="breed">' + label("Eén team") + '<h2 class="kop-l smal">' + t(p.disciplines.kop) + '</h2>' + foto(p.disciplines.foto, p.disciplines.fotoOmschrijving, "band-foto") + '<ul class="kolommen">' +
-        p.disciplines.punten.map(function (d, i) { return "<li>" + ikoon(STAPIKOON[i]) + "<h3>" + esc(d.naam) + "</h3><p>" + t(d.tekst) + "</p></li>"; }).join("") + "</ul></div></section>";
-    },
-
-    werk: function () {
-      var p = I.werk;
-      return paginakop(p) +
-        '<section class="sectie licht"><div class="breed cases">' + p.cases.filter(function (c) { return c.zichtbaar; }).map(function (c, i) {
-          return '<article class="case">' + (c.foto ? foto(c.foto, c.kop, "case-foto") : '<div class="case-foto case-leeg"><span>Foto van case ' + (i + 1) + "</span></div>") +
-            '<div class="case-tekst"><p class="case-meta">' + t(c.opdrachtgever) + " · " + t(c.soort) + '</p><h2 class="kop-m">' + t(c.kop) + "</h2>" +
-            "<dl><dt>De vraag</dt><dd>" + t(c.vraag) + "</dd><dt>Wat we deden</dt><dd>" + t(c.aanpak) + "</dd><dt>Wat het opleverde</dt><dd>" + t(c.resultaat) + "</dd></dl></div></article>";
-        }).join("") + "</div></section>" +
-        '<section class="sectie sectie-vlak met-achtergrond">' + achtergrond(p.reactie.foto) + '<div class="breed"><blockquote class="citaat"><p>' + t(p.reactie.tekst) + "</p><footer>" + t(p.reactie.naam) + "</footer></blockquote></div></section>";
+        (p.activiteiten ? '<section class="sectie licht activiteiten"><div class="breed twee"><div>' + label("watWeDoen.activiteiten.label") +
+        el("h2", "watWeDoen.activiteiten.kop", "kop-l") + el("p", "watWeDoen.activiteiten.tekst", "groot") +
+        "</div>" + lijst("watWeDoen.activiteiten.punten", "vinklijst") + "</div></section>" : "") +
+        '<section class="sectie sectie-vlak"><div class="breed">' + label("ui.eenTeam") + el("h2", "watWeDoen.disciplines.kop", "kop-l smal") + foto("watWeDoen.disciplines.foto", "watWeDoen.disciplines.fotoOmschrijving", "band-foto") + '<ul class="kolommen">' +
+        p.disciplines.punten.map(function (d, i) { var b = "watWeDoen.disciplines.punten." + i; return "<li>" + ikoon(STAPIKOON[i]) + el("h3", b + ".naam") + el("p", b + ".tekst") + "</li>"; }).join("") + "</ul></div></section>";
     },
 
     "over-ons": function () {
       var p = I.overOns;
-      return '<section class="paginakop">' + foto(p.kopFoto, p.kopFotoOmschrijving, "paginakop-foto") + '<div class="breed paginakop-in">' + label(p.label) + '<h1 class="kop-xl">' + t(p.kop) + '</h1><p class="groot">' + t(p.inleiding) + "</p>" +
-        '<ul class="waarden">' + p.waarden.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div></section>" +
-        '<section class="sectie licht"><div class="breed">' + label(p.teamKop) + '<ul class="team">' + p.team.map(function (m) {
-          var ini = m.naam.split(" ").map(function (d) { return d[0]; }).filter(function (c) { return c === c.toUpperCase(); }).join("");
-          return '<li>' + (m.foto ? foto(m.foto, m.naam, "team-foto") : '<div class="team-foto team-leeg" aria-hidden="true"><span>' + ini + "</span></div>") +
-            '<h2 class="kop-m">' + esc(m.naam) + '</h2><p class="team-rol">' + esc(m.rol) + "</p><p>" + t(m.tekst) + "</p>" +
-            (m.linkedin ? '<p><a class="tekstlink" href="' + esc(m.linkedin) + '" rel="noopener">LinkedIn</a></p>' : "") + "</li>";
+      return '<section class="paginakop">' + foto("overOns.kopFoto", "overOns.kopFotoOmschrijving", "paginakop-foto") + '<div class="breed paginakop-in">' + label("overOns.label") + el("h1", "overOns.kop", "kop-xl") + el("p", "overOns.inleiding", "groot") +
+        "</div></section>" +
+        '<section class="sectie licht" id="team"><div class="breed">' + label("overOns.teamKop") + '<ul class="team">' + p.team.map(function (m, i) {
+          var b = "overOns.team." + i;
+          var ini = String(m.naam || "").split(" ").map(function (d) { return d[0] || ""; }).filter(function (c) { return c && c === c.toUpperCase(); }).join("");
+          return '<li id="team-' + esc(m.id) + '">' + (leeg(m.foto) ? fotoPlek(b + ".foto", "team-foto team-leeg", ini, true) : foto(b + ".foto", b + ".naam", "team-foto")) +
+            el("h2", b + ".naam", "kop-m") + el("p", b + ".rol", "team-rol") + alineas(b + ".tekst", "team-tekst") +
+            (leegPubliek(m.linkedin) ? "" : '<p class="team-link">' + linkedin(b + ".linkedin", "LinkedIn") + "</p>") + "</li>";
         }).join("") + "</ul></div></section>" +
-        '<section class="sectie sectie-vlak"><div class="breed beeldtekst">' + foto(p.foto, p.fotoOmschrijving) + "<div>" + label(p.partnersLabel) +
-        '<h2 class="kop-l">' + t(p.partnersKop) + "</h2>" + p.partnersTekst.map(function (x) { return "<p>" + t(x) + "</p>"; }).join("") +
-        '<ul class="partners">' + p.partners.map(function (x) { return "<li><h3>" + esc(x.naam) + "</h3><p>" + t(x.tekst) + "</p></li>"; }).join("") + "</ul></div></div></section>";
+        '<section class="sectie sectie-vlak"><div class="breed beeldtekst">' + foto("overOns.foto", "overOns.fotoOmschrijving") + "<div>" + label("overOns.partnersLabel") +
+        el("h2", "overOns.partnersKop", "kop-l") + p.partnersTekst.map(function (x, i) { return el("p", "overOns.partnersTekst." + i); }).join("") +
+        '<ul class="partners">' + p.partners.map(function (x, i) { var b = "overOns.partners." + i; return "<li><h3>" + partner(i, true) + "</h3>" + el("p", b + ".tekst") + "</li>"; }).join("") + "</ul></div></div></section>";
     },
 
     contact: function () {
       var p = I.contact;
-      var keuzes = function (naam, lijst) {
-        return lijst.map(function (o, i) { return '<label class="keuze"><input type="radio" name="' + naam + '" value="' + esc(o) + '"' + (i === 0 && false ? " checked" : "") + "><span>" + esc(o) + "</span></label>"; }).join("");
+      var keuzes = function (naam, pad) {
+        return waarde(pad).map(function (o, i) { return '<label class="keuze"><input type="radio" name="' + naam + '" value="' + esc(o) + '">' + el("span", pad + "." + i) + "</label>"; }).join("");
       };
-      return '<section class="paginakop paginakop-kaal"><div class="breed paginakop-in">' + label(p.label) + '<h1 class="kop-xl">' + t(p.kop) + '</h1><p class="groot">' + t(p.inleiding) + "</p></div></section>" +
+      var veld = function (id, pad, verplicht, attr) {
+        return '<div class="veld"><label for="' + id + '"><span' + di(pad) + ">" + esc(waarde(pad)) + "</span>" + (verplicht ? ' <span class="vereist" aria-hidden="true">*</span>' : "") + '</label><input id="' + id + '" name="' + id + '"' + (attr || "") + (verplicht ? " required" : "") + "></div>";
+      };
+      return '<section class="paginakop paginakop-kaal"><div class="breed paginakop-in">' + label("contact.label") + el("h1", "contact.kop", "kop-xl") + el("p", "contact.inleiding", "groot") + "</div></section>" +
         '<section class="sectie licht" id="aanvraag"><div class="breed contact-rij">' +
-        '<form class="formulier" id="formulier" novalidate>' +
-        '<h2 class="kop-m">' + esc(p.formulierKop) + "</h2>" +
-        '<div class="velden2"><div class="veld"><label for="naam">Naam <span class="vereist">*</span></label><input id="naam" name="naam" autocomplete="name" required></div>' +
-        '<div class="veld"><label for="organisatie">Organisatie <span class="vereist">*</span></label><input id="organisatie" name="organisatie" autocomplete="organization" required></div>' +
-        '<div class="veld"><label for="email">E-mailadres <span class="vereist">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>' +
-        '<div class="veld"><label for="telefoon">Telefoonnummer</label><input id="telefoon" name="telefoon" type="tel" autocomplete="tel"></div></div>' +
-        '<fieldset class="veld"><legend>Soort live moment</legend><div class="keuzes">' + keuzes("soort", p.soortenEvent) + "</div></fieldset>" +
-        '<div class="velden2"><div class="veld"><label for="datum">Datum of periode</label><input id="datum" name="datum" placeholder="Bijvoorbeeld voorjaar 2027"></div>' +
-        '<div class="veld"><label for="gasten">Aantal gasten</label><select id="gasten" name="gasten"><option value="">Kies een aantal</option>' + p.aantallenGasten.map(function (o) { return "<option>" + esc(o) + "</option>"; }).join("") + "</select></div></div>" +
-        '<div class="veld"><label for="vraag">Je vraag <span class="vereist">*</span></label><textarea id="vraag" name="vraag" rows="6" required placeholder="Wat wil je bereiken, voor wie, en wat weet je al?"></textarea></div>' +
-        '<p class="fout" id="fout" role="alert" hidden>Vul je naam, organisatie, e-mailadres en vraag in.</p>' +
-        '<button class="knop knop-groot" type="submit">Verstuur aanvraag<span class="pijl" aria-hidden="true">→</span></button>' +
-        '<p class="klein">We gebruiken je gegevens alleen om contact met je op te nemen over deze aanvraag.</p></form>' +
-        '<div class="bedankt" id="bedankt" hidden tabindex="-1"><h2 class="kop-l">' + t(p.bedankt.kop) + "</h2><p class=\"groot\">" + t(p.bedankt.tekst) + "</p></div>" +
-        '<aside class="contactkaart">' + (p.belFoto ? '<img class="contactkaart-band" src="' + esc(p.belFoto) + '" alt="" aria-hidden="true">' : "") + '<h2 class="kop-m">' + t(p.belKop) + "</h2><p>" + t(p.belTekst) + "</p>" +
-        '<p class="contactregel"><span>' + ikoon("telefoon") + 'Telefoon</span><a href="tel:' + A.telefoonLink + '">' + esc(A.telefoon) + "</a></p>" +
-        '<p class="contactregel"><span>' + ikoon("mail") + 'E-mail</span><a href="mailto:' + A.email + '">' + esc(A.email) + "</a></p>" +
-        '<p class="contactregel"><span>' + ikoon("locatie") + 'Adres</span>' + esc(A.adres) + "</p></aside>" +
+        '<form class="formulier" id="formulier" novalidate>' + el("h2", "contact.formulierKop", "kop-m") +
+        '<div class="velden2">' + veld("naam", "ui.naam", true, ' autocomplete="name"') + veld("organisatie", "ui.organisatie", true, ' autocomplete="organization"') +
+        veld("email", "ui.email", true, ' type="email" autocomplete="email"') + veld("telefoon", "ui.telefoon", false, ' type="tel" autocomplete="tel"') + "</div>" +
+        '<fieldset class="veld">' + el("legend", "ui.soortMoment") + '<div class="keuzes">' + keuzes("soort", "contact.soortenEvent") + "</div></fieldset>" +
+        '<div class="velden2">' + veld("datum", "ui.datum", false, ' placeholder="' + esc(U.datumVoorbeeld) + '"') +
+        '<div class="veld"><label for="gasten"' + di("ui.gasten") + ">" + esc(U.gasten) + '</label><select id="gasten" name="gasten"><option value="">' + esc(U.kiesAantal) + "</option>" +
+        p.aantallenGasten.map(function (o, i) { return "<option" + di("contact.aantallenGasten." + i) + ">" + esc(o) + "</option>"; }).join("") + "</select></div></div>" +
+        '<div class="veld"><label for="vraag"><span' + di("ui.vraag") + ">" + esc(U.vraag) + '</span> <span class="vereist" aria-hidden="true">*</span></label><textarea id="vraag" name="vraag" rows="6" required placeholder="' + esc(U.vraagVoorbeeld) + '"></textarea></div>' +
+        '<p class="fout" id="fout" role="alert" hidden' + di("ui.fout") + ">" + esc(U.fout) + "</p>" +
+        '<button class="knop knop-groot" type="submit"><span' + di("ui.verstuur") + ">" + esc(U.verstuur) + '</span><span class="pijl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></span></button>' +
+        el("p", "ui.privacy", "klein") + "</form>" +
+        '<div class="bedankt" id="bedankt" hidden tabindex="-1">' + el("h2", "contact.bedankt.kop", "kop-l") + el("p", "contact.bedankt.tekst", "groot") +
+        (p.bedankt.stappen ? el("h3", "contact.bedankt.vervolg") + lijst("contact.bedankt.stappen", "stappen") +
+        knop("contact.bedankt.knop", "aanpak.html", "knop-rand") : "") + "</div>" +
+        '<aside class="contactkaart">' + (leeg(p.belFoto) ? "" : '<img class="contactkaart-band" src="' + esc(p.belFoto) + '" alt="" aria-hidden="true"' + di("contact.belFoto", "foto") + ">") + el("h2", "contact.belKop", "kop-m") + el("p", "contact.belTekst") +
+        '<p class="contactregel"><span>' + ikoon("telefoon") + el("span", "ui.telefoonKort") + '</span><a href="tel:' + esc(A.telefoonLink) + '"' + di("algemeen.telefoon") + ">" + esc(A.telefoon) + "</a></p>" +
+        '<p class="contactregel"><span>' + ikoon("mail") + el("span", "ui.emailKort") + '</span><a href="mailto:' + esc(A.email) + '"' + di("algemeen.email") + ">" + esc(A.email) + "</a></p>" +
+        '<p class="contactregel"><span>' + ikoon("locatie") + el("span", "ui.adres") + "</span>" + el("span", "algemeen.adres") + "</p></aside>" +
         "</div></section>";
+    },
+
+    "404": function () {
+      return '<section class="paginakop paginakop-404"><img class="paginakop-foto" src="beeld/stock/zaal-leeg-lichtcirkel.webp" alt="" aria-hidden="true">' +
+        '<div class="breed paginakop-in">' + label("ui.nietGevondenLabel") + el("h1", "ui.nietGevondenKop", "kop-xl") + el("p", "ui.nietGevondenTekst", "groot") +
+        '<div class="knoppen">' + knop("ui.naarHomeKnop", "index.html", "knop-groot") + knop("ui.contact", "contact.html", "knop-rand") + "</div></div></section>";
     }
   };
 
-  var titels = { home: I.home.titel, aanpak: I.aanpak.titel, "wat-we-doen": I.watWeDoen.titel, werk: I.werk.titel, "over-ons": I.overOns.titel, contact: I.contact.titel };
-  document.title = titels[pagina] || A.bedrijfsnaam;
-  document.getElementById("site").innerHTML = kopbalk() + '<main id="inhoud">' + bouw[pagina]() + "</main>" + (pagina === "contact" ? "" : afsluiter()) + voet();
+  var TITELS = { home: "home.titel", aanpak: "aanpak.titel", "wat-we-doen": "watWeDoen.titel", "over-ons": "overOns.titel", contact: "contact.titel" };
 
-  /* ---------- gedrag ---------- */
-  var kb = document.getElementById("kopbalk");
-  // De kopbalk kleurt mee met de sectie eronder: wit op zwart, zwart op wit
-  var opScroll = function () {
+  /* ---------- opbouwen ---------- */
+  function render() {
+    A = I.algemeen; U = I.ui;
+    html.lang = taal === "zh" ? "zh-Hans" : taal;
+    CODES.forEach(function (c) { html.classList.toggle("taal-" + c, c === taal); });
+    document.title = pagina === "404" ? U.nietGevondenKop + " · " + A.bedrijfsnaam : (TITELS[pagina] && waarde(TITELS[pagina])) || A.bedrijfsnaam;
+    var md = document.querySelector('meta[name="description"]'); if (md && A.omschrijving) md.setAttribute("content", A.omschrijving);
+    var maak = bouw[pagina] || bouw["404"];
+    site.innerHTML = kopbalk() + '<main id="inhoud">' + maak() + "</main>" + (pagina === "contact" || pagina === "404" ? "" : afsluiter()) + voet();
+    orden(I._volgorde?.[pagina]);
+    if(pagina==='home'){
+      ['blogs','reviews'].forEach(function(key){
+        if(!Array.isArray(I[key])||!I[key].length)return;
+        var section=document.createElement('section');
+        section.className='sectie licht';
+        var inner=document.createElement('div');inner.className='breed';
+        var title=document.createElement('h2');title.className='kop-l';
+        title.textContent=key==='blogs'?'Blog':'Reviews';inner.append(title);
+        I[key].forEach(function(item){
+          var article=document.createElement('article');article.className='lees';
+          var h=document.createElement('h3');h.className='kop-m';h.textContent=item.titel;
+          article.append(h);
+          item.tekst.split(/\n+/).forEach(function(t){var p=document.createElement('p');p.textContent=t;article.append(p)});
+          inner.append(article);
+        });
+        section.append(inner);site.querySelector('main').append(section);
+      });
+    }
+    if (pagina === "home") pasOpeningsblokAan(A.knopMaat, I.home.datum);
+    gedrag();
+  }
+
+  function orden(rij){
+    const hoofd=site.querySelector('main');
+    const delen=Array.from(hoofd.children).filter(n=>n.tagName==='SECTION');
+    delen.forEach((n,i)=>{if(!n.dataset.blok)n.dataset.blok=String(i)});
+    if(!rij)rij=delen.map((_,i)=>i);
+    if(rij.length!==delen.length||rij.every((id,i)=>Number(delen[i].dataset.blok)===id))return;
+    const origineel=Object.fromEntries(delen.map(n=>[n.dataset.blok,n]));
+    if(rij.every(i=>origineel[i]))hoofd.append(...rij.map(i=>origineel[i]));
+  }
+  function pasOpeningsblokAan(maat, datum) {
+    var knop = site.querySelector(".podium-onder .knop-groot"), tijd = site.querySelector(".podium-datum");
+    if (knop) knop.style.setProperty("--maat", String(Math.max(75, Math.min(155, Number(maat) || 100)) / 100));
+    if (!tijd) return;
+    var dag = /^\d{4}-\d{2}-\d{2}$/.test(datum || "") ? new Date(datum + "T12:00:00Z") : null;
+    tijd.hidden = !dag || !Number.isFinite(dag.getTime());
+    tijd.dateTime = tijd.hidden ? "" : datum;
+    tijd.textContent = tijd.hidden ? "" : dag.toLocaleDateString(taal, {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+  }
+
+  /* ---------- gedrag per opbouw ---------- */
+  var rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var kanIO = "IntersectionObserver" in window;
+  var FX = !rustig && kanIO && !PREVIEW;   // in de bewerkpreview geen inkomeffecten: alles staat meteen stil en zichtbaar
+  var waarnemers = [];
+  var io = function (cb, opt) { var o = new IntersectionObserver(cb, opt); waarnemers.push(o); return o; };
+  var scrollTeksten = [];
+
+  function opScroll() {
+    var kb = document.getElementById("kopbalk"); if (!kb) return;
     var vlakken = document.querySelectorAll("main > section, .afsluiter, .voet");
     kb.classList.toggle("vast", window.scrollY > 24);
     var y = kb.offsetHeight / 2, licht = false;
@@ -268,51 +368,11 @@
       if (r.top <= y && r.bottom > y) { licht = vlakken[i].classList.contains("licht"); break; }
     }
     kb.classList.toggle("op-licht", licht);
-  };
-  // ook bij laden, terugkeren naar een scrollpositie, ankers en formaatwijziging
-  opScroll(); window.addEventListener("scroll", opScroll, { passive: true });
-  ["load", "resize", "hashchange", "pageshow"].forEach(function (ev) { addEventListener(ev, function () { requestAnimationFrame(opScroll); }); });
-  setTimeout(opScroll, 300);
-
-  var mk = document.getElementById("menuknop");
-  mk.addEventListener("click", function () {
-    var open = document.body.classList.toggle("menu-open");
-    mk.setAttribute("aria-expanded", open);
-  });
-
-  // Spotlicht: de regel in beeld licht op, de rest blijft in het donker
-  var spot = document.querySelectorAll(".spotlijst li");
-  if (spot.length && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var idx = Array.prototype.indexOf.call(spot, e.target);
-        spot.forEach(function (l, i) { l.classList.toggle("aan", i === idx); if (i <= idx) l.classList.add("gezien"); });
-      });
-    }, { rootMargin: "-45% 0px -45% 0px" });
-    spot.forEach(function (l) { io.observe(l); });
-    spot[0].classList.add("aan", "gezien");
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) spot.forEach(function (l) { l.classList.add("gezien"); });
-  } else { spot.forEach(function (l) { l.classList.add("gezien"); }); }
-
-  // Rustig binnenkomen bij scrollen
-  var reveal = document.querySelectorAll(".sectie .breed > *, .draaiboek li, .vormen li, .case, .team li");
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("zicht"); ro.unobserve(e.target); } }); }, { rootMargin: "0px 0px -4% 0px" });
-    reveal.forEach(function (el) {
-      if (el.getBoundingClientRect().top < innerHeight) return;   // al in beeld bij laden: gewoon tonen
-      el.classList.add("verborgen"); ro.observe(el);
-    });
   }
 
-  /* ---------- Effecten: blur-in koppen, woord-voor-woord, logo in de voet ----------
-     Zonder JS of met 'minder beweging' blijft alle tekst gewoon zichtbaar. */
-  var rustig = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var kanIO = "IntersectionObserver" in window;
-
-  // Splitst tekst in losse woorden (span per woord); spaties blijven echte spaties
-  function splitsWoorden(el, cls) {
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n = 0;
+  // splitst tekst in losse woorden (span per woord); spaties blijven echte spaties
+  function splitsWoorden(e, cls) {
+    var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), nodes = [], n = 0;
     while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(function (tn) {
       var frag = document.createDocumentFragment();
@@ -323,78 +383,135 @@
       });
       tn.parentNode.replaceChild(frag, tn);
     });
-    return el.querySelectorAll("." + cls);
+    return e.querySelectorAll("." + cls);
   }
 
-  if (!rustig && kanIO) {
-    document.documentElement.classList.add("fx");
+  document.addEventListener("click", function(e) {
+    var menu = document.querySelector(".talen[open]");
+    if (menu && !menu.contains(e.target)) menu.open = false;
+  });
+  function gedrag() {
+    waarnemers.forEach(function (o) { o.disconnect(); }); waarnemers = []; scrollTeksten = [];
+    document.body.classList.remove("menu-open");
+    opScroll();
 
-    // 1. Blur-in: koppen worden van wazig scherp, woord voor woord, eenmalig
-    var koppen = document.querySelectorAll("main h1, main h2, .afsluiter h2");
-    var ko = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ko.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -4% 0px" });
-    koppen.forEach(function (k) {
-      // al in beeld bij laden (behalve de grote openingskop): direct tonen
-      if (k.getBoundingClientRect().top < innerHeight && !k.classList.contains("kop-held")) return;
-      splitsWoorden(k, "bw"); k.classList.add("blur-kop");
-      if (k.classList.contains("kop-held")) requestAnimationFrame(function () { requestAnimationFrame(function () { k.classList.add("in"); }); });
-      else ko.observe(k);
+    var mk = document.getElementById("menuknop");
+    var talen = document.querySelector(".talen");
+    talen.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !talen.contains(event.relatedTarget)) talen.open = false;
+    });
+    mk.closest("header").addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && talen.open) {
+        talen.open = false; talen.querySelector("summary").focus(); return;
+      }
+      if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
+        mk.click(); mk.focus();
+      }
+    });
+    mk.addEventListener("click", function () {
+      var open = document.body.classList.toggle("menu-open");
+      mk.setAttribute("aria-expanded", open);
     });
 
-    // Iconen tekenen zich één keer zodra ze in beeld komen; daarna het oranje moment
-    var ics = document.querySelectorAll(".ic");
-    var ico = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ico.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
-    ics.forEach(function (ic) { ico.observe(ic); });
-    // Handgeschreven "matters" schrijft zich van links naar rechts
-    var sig = document.querySelector(".signatuur");
-    if (sig) new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { sig.classList.add("in"); o.disconnect(); } }); }, { rootMargin: "0px 0px -12% 0px" }).observe(sig);
-
-    // Vormen op home: beelden schuiven één voor één open
-    var vk = document.querySelector(".vormkaarten");
-    if (vk) {
-      vk.querySelectorAll(".vorm-kaart").forEach(function (li, i) { li.style.setProperty("--k", i); });
-      new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { vk.classList.add("in"); o.disconnect(); } }); }, { rootMargin: "0px 0px -10% 0px" }).observe(vk);
-    }
-
-    // 2. Woord voor woord: alleen een paar sleutelteksten
-    var sleutel = document.querySelectorAll(
-      'body[data-pagina="home"] .beeldtekst .groot, body[data-pagina="aanpak"] .paginakop .groot, body[data-pagina="over-ons"] .paginakop .groot');
-    var scrollTeksten = [];
-    sleutel.forEach(function (p) {
-      var woorden = splitsWoorden(p, "ww"); p.classList.add("woord-voor-woord");
-      var r = p.getBoundingClientRect();
-      if (r.top < innerHeight * 0.85) {
-        // al in beeld bij openen: korte sequentie
-        woorden.forEach(function (wd, i) { setTimeout(function () { wd.classList.add("aan"); }, 250 + i * 35); });
-      } else { scrollTeksten.push({ el: p, woorden: woorden }); }
-    });
-    if (scrollTeksten.length) {
-      var bezig = false;
-      var werkBij = function () {
-        bezig = false;
-        scrollTeksten.forEach(function (t) {
-          var r = t.el.getBoundingClientRect();
-          // begint als de alinea op 90% van het scherm staat, klaar rond 40%
-          var p = Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.3)));
-          var tot = Math.round(p * t.woorden.length);
-          t.woorden.forEach(function (wd, i) { wd.classList.toggle("aan", i < tot); });
+    // spotlicht: de regel in beeld licht op
+    var spot = document.querySelectorAll(".spotlijst li");
+    if (spot.length && kanIO && !PREVIEW) {
+      var so = io(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var idx = Array.prototype.indexOf.call(spot, e.target);
+          spot.forEach(function (l, i) { l.classList.toggle("aan", i === idx); if (i <= idx) l.classList.add("gezien"); });
         });
-      };
-      addEventListener("scroll", function () { if (!bezig) { bezig = true; requestAnimationFrame(werkBij); } }, { passive: true });
-      werkBij();
+      }, { rootMargin: "-45% 0px -45% 0px" });
+      spot.forEach(function (l) { so.observe(l); });
+      spot[0].classList.add("aan", "gezien");
+      if (rustig) spot.forEach(function (l) { l.classList.add("gezien"); });
+    } else { spot.forEach(function (l) { l.classList.add("gezien"); }); }
+
+    if (FX) {
+      html.classList.add("fx");
+      // rustig binnenkomen bij scrollen
+      var ro = io(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("zicht"); ro.unobserve(e.target); } }); }, { rootMargin: "0px 0px -4% 0px" });
+      document.querySelectorAll(".sectie .breed > *, .draaiboek li, .vormen li, .case, .team li").forEach(function (e) {
+        if (e.getBoundingClientRect().top < innerHeight) return;
+        e.classList.add("verborgen"); ro.observe(e);
+      });
+      // Koppen op de bedankkaart blijven beschikbaar wanneer het formulier wisselt.
+      var ko = io(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ko.unobserve(e.target); } }); }, { rootMargin: "0px 0px -4% 0px" });
+      document.querySelectorAll("main h1, main h2, .afsluiter h2").forEach(function (k) {
+        if (k.closest("[hidden]") || taal === "zh") return;
+        if (k.getBoundingClientRect().top < innerHeight && !k.classList.contains("kop-held")) return;
+        splitsWoorden(k, "bw"); k.classList.add("blur-kop");
+        if (k.classList.contains("kop-held")) { requestAnimationFrame(function () { requestAnimationFrame(function () { k.classList.add("in"); }); }); setTimeout(function () { k.classList.add("in"); }, 150); }   // ook als frames even stilstaan (tab op de achtergrond)
+        else ko.observe(k);
+      });
+      // iconen tekenen zich één keer
+      var ico = io(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); ico.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+      document.querySelectorAll(".ic").forEach(function (ic) { ico.observe(ic); });
+      // vormen op home schuiven één voor één open
+      var vk = document.querySelector(".vormkaarten");
+      if (vk) {
+        vk.querySelectorAll(".vorm-kaart").forEach(function (li, i) { li.style.setProperty("--k", i); });
+        io(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { vk.classList.add("in"); o.disconnect(); } }); }, { rootMargin: "0px 0px -10% 0px" }).observe(vk);
+      }
+      // woord voor woord: een paar sleutelteksten
+      document.querySelectorAll('body[data-pagina="home"] .beeldtekst .groot, body[data-pagina="aanpak"] .paginakop .groot, body[data-pagina="over-ons"] .paginakop .groot').forEach(function (p) {
+        var woorden = splitsWoorden(p, "ww"); p.classList.add("woord-voor-woord");
+        if (p.getBoundingClientRect().top < innerHeight * 0.85) woorden.forEach(function (wd, i) { setTimeout(function () { wd.classList.add("aan"); }, 250 + i * 35); });
+        else scrollTeksten.push({ el: p, woorden: woorden });
+      });
+      werkWoordenBij();
+    } else {
+      html.classList.remove("fx");
     }
 
-    // 3. Groot logo in de voet: wordt eenmalig van vaag scherp en schuift een paar procent omhoog
-    var groot = document.querySelector(".voet-groot");
-    if (groot) new IntersectionObserver(function (es, o) { es.forEach(function (e) { if (e.isIntersecting) { groot.classList.add("in"); o.disconnect(); } }); }, { rootMargin: "0px 0px -10% 0px" }).observe(groot);
+    // aanvraagformulier: lokaal alleen controleren en bedanken (verzendroute: zie OPLEVERING.md)
+    var form = document.getElementById("formulier");
+    if (form) form.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      if (PREVIEW) return;
+      var ok = true;
+      ["naam", "organisatie", "email", "vraag"].forEach(function (id) {
+        var v = document.getElementById(id), goed = v.value.trim() !== "" && (id !== "email" || /\S+@\S+\.\S+/.test(v.value));
+        v.setAttribute("aria-invalid", !goed); if (!goed) ok = false;
+      });
+      document.getElementById("fout").hidden = ok;
+      if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+      const knop=form.querySelector('button[type=submit]');
+      if(knop.disabled)return;
+      knop.disabled=true;
+      try{
+        const fd=new FormData(form)
+        await tel('aanvraag',{...Object.fromEntries(fd),soort:fd.getAll('soort').join(', ')})
+      }catch(e){
+        knop.disabled=false;
+        const fout=document.getElementById('fout')
+        fout.hidden=false
+        fout.textContent={nl:'Versturen mislukt. Probeer het later opnieuw.',en:'Please try again later.',it:'Riprova più tardi.',zh:'请稍后重试。'}[taal]
+        return
+      }
+      form.hidden = true;
+      var b = document.getElementById("bedankt");
+      var naam = form.elements.naam.value.trim().split(/\s+/)[0].slice(0, 60);
+      b.querySelector("h2").textContent = I.contact.bedankt.kop.replace("{naam}", function () { return naam; });
+      b.hidden = false; b.classList.add("zicht"); b.scrollIntoView({ block: "center" }); b.focus();
+    });
+
+    draad.meet();
+  }
+
+  function werkWoordenBij() {
+    scrollTeksten.forEach(function (s) {
+      var r = s.el.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.3)));
+      var tot = Math.round(p * s.woorden.length);
+      s.woorden.forEach(function (wd, i) { wd.classList.toggle("aan", i < tot); });
+    });
   }
 
   /* ---------- De rode draad: één oranje lijn die zich tekent terwijl je scrollt ----------
-     Loopt in de linkermarge (nooit door tekst) van de paginakop tot de aanvraagknop.
-     Bij elk sectielabel buigt hij af naar de kop; elke stap is een punt dat oplicht.
-     Aan het eind buigt hij de knop "Plan een gesprek" in, die oplicht als de lijn aankomt. */
-  (function () {
+     Loopt in de linkermarge (nooit door tekst) van de paginakop tot de aanvraagknop. */
+  var draad = (function () {
     var NS = "http://www.w3.org/2000/svg";
     var svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "draad"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
@@ -403,63 +520,55 @@
     var vervolg = null, voetKnop = null;
     var stam, lengte = 0, start = 0, rechtTot = 0, takken = [], punten = [], cta = null, bezig = false;
     var maak = function (n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
-    var pagina = function (r) { return { x: r.left + scrollX, y: r.top + scrollY, r: r.right + scrollX, b: r.bottom + scrollY, w: r.width, h: r.height }; };
+    var pag = function (r) { return { x: r.left + scrollX, y: r.top + scrollY, r: r.right + scrollX, b: r.bottom + scrollY, w: r.width, h: r.height }; };
 
     function meet() {
-      // meet de eindposities: inkom-animaties (verschuiving) tijdelijk uit, anders ligt de tak naast het label
-      document.documentElement.classList.add("meten"); void document.body.offsetHeight;
-      try { meetNu(); } finally { document.documentElement.classList.remove("meten"); }
+      html.classList.add("meten"); void document.body.offsetHeight;
+      try { meetNu(); } finally { html.classList.remove("meten"); }
     }
     function meetNu() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      takken = []; punten = [];
+      takken = []; punten = []; stam = null; vervolg = null;
       var breed = document.querySelector("main .breed");
       if (!breed) return;
       var br = breed.getBoundingClientRect(), pad = parseFloat(getComputedStyle(breed).paddingLeft);
-      // hele pixels: een lijn van 2 px op een heel getal valt precies op het pixelraster (ook bij zoom en retina)
       var gx = Math.round(br.left + scrollX + pad / 2), inhoudX = br.left + scrollX + pad, R = Math.round;
-      // hoogte van de site zelf, niet van het document: anders duwt de lijnlaag een lege band onder de voet
-      var W = document.documentElement.clientWidth, H = document.getElementById("site").offsetHeight;
+      var W = document.documentElement.clientWidth, H = site.offsetHeight;
       svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
 
       var knopen = Array.prototype.slice.call(document.querySelectorAll(doelen)).filter(function (e) { return e.offsetParent !== null; }).map(function (e) {
-        var r = pagina(e.getBoundingClientRect());
+        var r = pag(e.getBoundingClientRect());
         var lh = parseFloat(getComputedStyle(e).lineHeight) || 40;
         var y = e.tagName === "H1" ? r.y + Math.min(r.h, lh) / 2
-              : e.matches(".spotlijst li") ? r.y + parseFloat(getComputedStyle(e).paddingTop) + lh / 2   // midden van de eerste regel
+              : e.matches(".spotlijst li") ? r.y + parseFloat(getComputedStyle(e).paddingTop) + lh / 2
               : r.y + r.h / 2;
         var streep = e.querySelector && e.querySelector(".streep"), tekstX = null;
         if (streep) {
-          // midden en begin van de labeltekst zelf (niet van het hele element)
           var tn = Array.prototype.filter.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }).pop();
-          if (tn) { var rg = document.createRange(); rg.selectNodeContents(tn); var tr0 = pagina(rg.getBoundingClientRect()); y = tr0.y + tr0.h / 2; tekstX = tr0.x; }
+          if (tn) { var rg = document.createRange(); rg.selectNodeContents(tn); var tr0 = pag(rg.getBoundingClientRect()); y = tr0.y + tr0.h / 2; tekstX = tr0.x; }
         }
         var blok = e.closest(".beeldtekst"), media = blok && blok.querySelector("img, video");
-        return { el: e, y: R(y), licht: !!e.closest(".licht"), naar: streep ? pagina(streep.getBoundingClientRect()).x : null, tekstX: tekstX,
-                 boven: media ? R(Math.min(pagina(media.getBoundingClientRect()).y, r.y) - 30) : null };
+        return { el: e, y: R(y), licht: !!e.closest(".licht"), naar: streep ? pag(streep.getBoundingClientRect()).x : null, tekstX: tekstX,
+                 boven: media ? R(Math.min(pag(media.getBoundingClientRect()).y, r.y) - 30) : null };
       }).sort(function (a, b) { return a.y - b.y; });
       if (!knopen.length) return;
       start = knopen[0].y;
 
-      // eindpunt: de aanvraagknop onderaan (afsluiter) of de verstuurknop
-      // eindpunt: de pay-off in de voet (footeroptie 4), anders de aanvraagknop onderaan of de verstuurknop
       var knop = document.querySelector(".voet-slot") || document.querySelector(".afsluiter .knop") || document.querySelector(".formulier .knop");
       cta = knop;
       var d = "M" + gx + " " + start, rr = innerWidth < 760 ? 9 : 14;
-      var PO_Y = 0.1194, PO_GAT = 0.0275;   // streephoogte en tussenruimte zoals in het originele logo
+      var PO_Y = 32 / 268;
+      var k, ym;
       if (knop && knop.classList.contains("voet-slot")) {
-        var k = pagina(knop.getBoundingClientRect());
-        var ym = R(k.y + k.h * PO_Y); rechtTot = ym - rr;
-        d += " V" + rechtTot + " Q" + gx + " " + ym + " " + (gx + rr) + " " + ym + " H" + R(k.x - k.w * PO_GAT);
+        k = pag(knop.getBoundingClientRect());
+        ym = k.y + k.h * PO_Y; rechtTot = ym - rr;
+        d += " V" + rechtTot + " Q" + gx + " " + ym + " " + (gx + rr) + " " + ym + " H" + (k.x + k.w * 0.145);
       } else if (knop) {
-        var k = pagina(knop.getBoundingClientRect());
+        k = pag(knop.getBoundingClientRect());
         if (k.x - inhoudX < 12) {
-          // niets links van de knop: van links de knop in, op halve hoogte
-          // bij de pay-off sluit de lijn aan op het oranje streepje links van "EVERY LITTLE THING" (31/268 van de hoogte)
-          var ym = R(knop.classList.contains("voet-slot") ? k.y + k.h * 31 / 268 : k.y + k.h / 2); rechtTot = ym - rr;
+          ym = R(k.y + k.h / 2); rechtTot = ym - rr;
           d += " V" + rechtTot + " Q" + gx + " " + ym + " " + (gx + rr) + " " + ym + " H" + R(k.x);
         } else {
-          // tekst links van de knop: eronderdoor en van onderen de knop in
           var yb = R(k.b + 26), kx = R(k.x + k.w / 2); rechtTot = yb - rr;
           d += " V" + rechtTot + " Q" + gx + " " + yb + " " + (gx + rr) + " " + yb + " H" + (kx - rr) + " Q" + kx + " " + yb + " " + kx + " " + (yb - rr) + " V" + R(k.b);
         }
@@ -470,21 +579,19 @@
       lengte = stam.getTotalLength();
       stam.style.strokeDasharray = lengte; stam.style.strokeDashoffset = lengte;
 
-      // Doorloop: na "EVERY LITTLE THING" loopt dezelfde lijn verder: rechter streepje, bocht omlaag, midden van de knop in.
-      // (Een SVG-pad met een sprong begint zijn streep opnieuw; daarom twee paden met precies dezelfde lijn, die als één animatie tekenen.)
-      vervolg = null; voetKnop = document.querySelector(".voet-knop .knop");
+      voetKnop = document.querySelector(".voet-knop .knop");
       var slot = document.querySelector(".voet-slot");
       if (slot && voetKnop) {
-        var sl = pagina(slot.getBoundingClientRect()), kb = pagina(voetKnop.getBoundingClientRect());
-        var ry = R(sl.y + sl.h * PO_Y), px = R(sl.r + sl.w * PO_GAT), kcx = R(kb.x + kb.w / 2), kt = R(kb.y), r2 = rr, d2;
-        if (kcx - px > 4 * r2) {
-          // knop staat rechts: rechtdoor, één bocht omlaag, van boven het midden van de knop in
+        var sl = pag(slot.getBoundingClientRect()), kb = pag(voetKnop.getBoundingClientRect());
+        var ry = sl.y + sl.h * PO_Y, px = sl.r - sl.w * 0.156, kcx = R(kb.x + kb.w / 2), kt = R(kb.y), r2 = rr, d2;
+        if (kb.x - px > 0 && ry >= kb.y && ry <= kb.b) {
+          d2 = "M" + px + " " + ry + " H" + R(kb.x);
+        } else if (kcx - sl.r > 4 * r2) {
           d2 = "M" + px + " " + ry + " H" + (kcx - r2) + " Q" + kcx + " " + ry + " " + kcx + " " + (ry + r2) + " V" + kt;
         } else {
-          // knop staat eronder (mobiel): streepje naar rechts, omlaag, terug naar het midden, de knop in
-          var xe = R(Math.min(sl.r + 44, W - 12)), ym2 = R(sl.b + (kb.y - sl.b) / 2), q = Math.min(r2, Math.floor((kb.y - sl.b) / 4));
-          d2 = "M" + px + " " + ry + " H" + (xe - q) + " Q" + xe + " " + ry + " " + xe + " " + (ry + q) + " V" + (ym2 - q) + " Q" + xe + " " + ym2 + " " + (xe - q) + " " + ym2 +
-               " H" + (kcx + q) + " Q" + kcx + " " + ym2 + " " + kcx + " " + (ym2 + q) + " V" + kt;
+          var xe = R(Math.min(sl.r + 44, W - 12)), ym2 = R(sl.b + (kb.y - sl.b) / 2), qq = Math.min(r2, Math.floor((kb.y - sl.b) / 4));
+          d2 = "M" + px + " " + ry + " H" + (xe - qq) + " Q" + xe + " " + ry + " " + xe + " " + (ry + qq) + " V" + (ym2 - qq) + " Q" + xe + " " + ym2 + " " + (xe - qq) + " " + ym2 +
+               " H" + (kcx + qq) + " Q" + kcx + " " + ym2 + " " + kcx + " " + (ym2 + qq) + " V" + kt;
         }
         maak("path", { d: d2, class: "draad-spoor" });
         var p2 = maak("path", { d: d2, class: "draad-lijn" }), l2 = p2.getTotalLength();
@@ -492,29 +599,25 @@
         vervolg = { el: p2, l: l2, tot: kt };
       }
 
-      // Takken: vertrekken precies uit het midden van de punt (T-aansluiting onder de punt),
-      // horizontaal, en eindigen op vaste afstand (GAT) vóór de labeltekst, verticaal op het tekstmidden.
-      // Bochten (alleen bij labels naast een beeld) zijn één pad met overal dezelfde radius.
       var GAT = 12;
       document.querySelectorAll(".label.met-tak").forEach(function (l) { l.classList.remove("met-tak"); });
       knopen.forEach(function (n) {
         if (!n.naar || n.tekstX === null) return;
         var eindX = R(n.tekstX - GAT), td, br2 = rr;
         if (n.naar - inhoudX > 24 && n.boven !== null) {
-          // label naast een beeld: vanaf de punt boven het beeld langs, bocht omlaag, bocht naar rechts het label in
           var ya = n.boven, ly = n.y, xd = R(n.naar);
           br2 = Math.min(rr, Math.floor((eindX - xd) / 2), Math.floor((ly - ya) / 2));
           td = "M" + gx + " " + ya + " H" + (xd - br2) + " Q" + xd + " " + ya + " " + xd + " " + (ya + br2) +
                " V" + (ly - br2) + " Q" + xd + " " + ly + " " + (xd + br2) + " " + ly + " H" + eindX;
-          n.y = ya;   // het knooppunt op de lijn ligt waar de tak vertrekt
+          n.y = ya;
         } else {
           td = "M" + gx + " " + n.y + " H" + eindX;
         }
         if (eindX - gx < 8) return;
-        n.el.classList.add("met-tak");   // de losse oranje streep van het label wordt de tak
-        var t = maak("path", { d: td, class: "draad-tak" });
-        var tl = t.getTotalLength(); t.style.strokeDasharray = tl; t.style.strokeDashoffset = tl;
-        takken.push({ el: t, y: n.y, l: tl });
+        n.el.classList.add("met-tak");
+        var tk = maak("path", { d: td, class: "draad-tak" });
+        var tl = tk.getTotalLength(); tk.style.strokeDasharray = tl; tk.style.strokeDashoffset = tl;
+        takken.push({ el: tk, y: n.y, l: tl });
       });
       knopen.forEach(function (n) {
         var c = maak("circle", { cx: gx, cy: n.y, r: innerWidth < 760 ? 4.5 : 5.5, class: "draad-punt" + (n.licht ? " op-licht" : "") });
@@ -526,24 +629,21 @@
     function teken() {
       bezig = false;
       if (!stam) return;
-      var tip = rustig ? Infinity : scrollY + innerHeight * 0.75;   // de lijn loopt iets vóór op de lezer
+      var alles = rustig || PREVIEW;
+      var tip = alles ? Infinity : scrollY + innerHeight * 0.75;
       var recht = rechtTot - start;
       var getekend = Math.max(0, Math.min(recht, tip - start));
-      // de laatste bocht naar de knop tekent zich binnen ±120 px scroll, zodat de knop nog in beeld is als hij oplicht
-      // ...en is altijd af als je helemaal onderaan bent, ook als het eindpunt laag op de pagina staat
       var venster = Math.max(16, Math.min(120, document.documentElement.scrollHeight - innerHeight * 0.25 - rechtTot - 4));
       var totaal = lengte + (vervolg ? vervolg.l : 0), g = getekend;
       if (vervolg) {
-        // één doorlopende beweging: na het rechte stuk gaat het tekenen zonder pauze door tot in de knop,
-        // gekoppeld aan het scrollen tot de bovenkant van de knop (en altijd af als je onderaan bent)
         var eindTip = Math.min(vervolg.tot + 40, document.documentElement.scrollHeight - innerHeight * 0.25 - 2);
         if (tip - start > recht) g = recht + Math.min(1, (tip - start - recht) / Math.max(40, eindTip - rechtTot)) * (totaal - recht);
-        if (rustig || scrollY + innerHeight >= document.documentElement.scrollHeight - 2 && tip - start > recht) g = totaal;
+        if (alles || scrollY + innerHeight >= document.documentElement.scrollHeight - 2) g = totaal;
         getekend = Math.min(lengte, g);
       } else if (tip - start > recht) getekend = Math.min(lengte, recht + (tip - start - recht) / venster * (lengte - recht));
       stam.style.strokeDashoffset = lengte - getekend;
       var bereikt = start + Math.min(getekend, recht);
-      takken.forEach(function (t) { var aan = t.y <= bereikt + 1; t.el.classList.toggle("aan", aan); t.el.style.strokeDashoffset = aan ? 0 : t.l; });
+      takken.forEach(function (tk) { var aan = tk.y <= bereikt + 1; tk.el.classList.toggle("aan", aan); tk.el.style.strokeDashoffset = aan ? 0 : tk.l; });
       punten.forEach(function (p) { p.el.classList.toggle("aan", p.y <= bereikt + 1); });
       var klaar = getekend >= lengte - 1;
       if (cta) cta.classList.toggle("draad-aan", klaar);
@@ -558,26 +658,157 @@
     var hermeet; var opnieuw = function () { clearTimeout(hermeet); hermeet = setTimeout(meet, 150); };
     addEventListener("resize", opnieuw); addEventListener("load", meet);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(meet);
-    if ("ResizeObserver" in window) new ResizeObserver(opnieuw).observe(document.getElementById("site"));
-    meet();
+    if ("ResizeObserver" in window) new ResizeObserver(opnieuw).observe(site);
+    return { meet: meet, opnieuw: opnieuw };
   })();
 
-  // Aanvraagformulier: lokaal alleen controleren en bedanken. Verzendroute: zie LEESMIJ.md
-  var form = document.getElementById("formulier");
-  if (form) {
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var ok = true;
-      ["naam", "organisatie", "email", "vraag"].forEach(function (id) {
-        var el = document.getElementById(id), goed = el.value.trim() !== "" && (id !== "email" || /\S+@\S+\.\S+/.test(el.value));
-        el.setAttribute("aria-invalid", !goed); if (!goed) ok = false;
+  // vensterbrede luisteraars: één keer
+  addEventListener("scroll", opScroll, { passive: true });
+  ["load", "resize", "hashchange", "pageshow"].forEach(function (ev) { addEventListener(ev, function () { requestAnimationFrame(opScroll); }); });
+  var woordBezig = false;
+  addEventListener("scroll", function () { if (scrollTeksten.length && !woordBezig) { woordBezig = true; requestAnimationFrame(function () { woordBezig = false; werkWoordenBij(); }); } }, { passive: true });
+
+  /* ---------- klik-bewerken voor het OS (REGIE-LOG §2) ---------- */
+  var IN_FRAME = window.parent && window.parent !== window;
+  var meld = function (bericht) { if (IN_FRAME) window.parent.postMessage(bericht, location.origin); };
+
+  if (VOORBEELD && !BEWERK) {
+    // in het voorbeeld: interne pagina's wel (met dezelfde parameters), externe links en mail/tel niet
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href]");
+      if (a && (a.target === "_blank" || /^(mailto:|tel:)/.test(a.getAttribute("href")) || a.origin !== location.origin)) ev.preventDefault();
+    }, true);
+  }
+
+  if (BEWERK) {
+    document.addEventListener("click", function (ev) {
+      // Cmd/Ctrl-klik op een interne link: toch naar die pagina (in hetzelfde venster, met dezelfde parameters)
+      var a0 = ev.target.closest && ev.target.closest("a[href]");
+      if (a0 && (ev.metaKey || ev.ctrlKey) && a0.origin === location.origin && a0.target !== "_blank") {
+        ev.preventDefault(); ev.stopPropagation(); location.href = a0.href; return;
+      }
+      // menuknop (mobiel) en taalknop blijven gewoon werken
+      if (ev.target.closest && ev.target.closest("#menuknop, [data-taal]")) return;
+      var doel = ev.target.closest && ev.target.closest("[data-inhoud]");
+      // klik op een lege plek in een sectie met een foto erachter (achter een donkere laag): die foto bewerken
+      if (!doel && ev.target.closest) {
+        var sec = ev.target.closest("section");
+        var vrij = sec && (ev.target === sec || ev.target.classList.contains("breed") || ev.target.classList.contains("paginakop-in") || ev.target.classList.contains("podium-in"));
+        if (vrij) doel = sec.querySelector(":scope > img[data-inhoud], :scope > video[data-inhoud]");
+      }
+      if (doel) {
+        ev.preventDefault(); ev.stopPropagation();
+        var pad = doel.getAttribute("data-inhoud");
+        var soort = doel.getAttribute("data-inhoud-soort") === "foto" ? "foto" : "tekst";
+        var w = waarde(pad);
+        meld({ type: "elt-bewerk", pad: pad, soort: soort, waarde: w == null ? "" : w, taal: taal });
+        document.querySelectorAll(".bewerk-gekozen").forEach(function (x) { x.classList.remove("bewerk-gekozen"); });
+        doel.classList.add("bewerk-gekozen");
+        return;
+      }
+      // in de preview: externe links en mail/tel niet openen; interne pagina's wel (met dezelfde parameters)
+      var a = ev.target.closest && ev.target.closest("a[href]");
+      if (a && (a.target === "_blank" || /^(mailto:|tel:)/.test(a.getAttribute("href")) || a.origin !== location.origin)) ev.preventDefault();
+    }, true);
+  }
+
+  function markeer(paden) {
+    var lijstPaden = [].concat(paden || []);
+    var gevonden = [];
+    document.querySelectorAll("[data-inhoud]").forEach(function (e) {
+      var p = e.getAttribute("data-inhoud");
+      if (lijstPaden.some(function (x) { return p === x || p.indexOf(x + ".") === 0; })) gevonden.push(e);
+    });
+    gevonden.forEach(function (e) { e.classList.remove("elt-markeer"); void e.offsetWidth; e.classList.add("elt-markeer"); });
+    if (gevonden[0]) {
+      var r = gevonden[0].getBoundingClientRect();
+      // alleen binnen de site scrollen (scrollIntoView zou ook het OS-venster eromheen verschuiven)
+      if (r.top < 80 || r.bottom > innerHeight) scrollTo({ top: Math.max(0, scrollY + r.top - innerHeight / 2 + Math.min(r.height, innerHeight / 2) / 2), behavior: rustig ? "auto" : "smooth" });
+    }
+    setTimeout(function () { gevonden.forEach(function (e) { e.classList.remove("elt-markeer"); }); }, 3000);
+  }
+
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== location.origin || !ev.data || typeof ev.data !== "object") return;
+    if (IN_FRAME && ev.source !== window.parent) return;
+    if (VOORBEELD && IN_FRAME && ev.data.type === "elt-webvoorstel") {
+      var v = ev.data.velden;
+      if (!v || typeof v !== "object") return;
+      orden(JSON.parse(v.volgorde||'{}')[pagina]);
+      var extra = JSON.parse(v.pagina || '{}');
+      site.querySelectorAll('[data-inhoud]').forEach(function(n){
+        var k=n.dataset.inhoud;
+        if(!n._basis)n._basis=Array.from(n.childNodes).map(function(x){return x.cloneNode(true)});
+        if(!(k in extra)){
+          if(n._bewerkt){n.replaceChildren(...n._basis.map(function(x){return x.cloneNode(true)}));n._bewerkt=false}
+          return
+        }
+        if(n._bewerkt===extra[k])return;
+        n._bewerkt=extra[k];
+        if(n.querySelector(':scope>p')){
+          n.replaceChildren(...extra[k].split(/\n\s*\n/).map(function(x){var p=document.createElement('p');p.textContent=x;return p}))
+        }else{
+          var t=Array.from(n.childNodes).find(function(c){return c.nodeType===3&&c.textContent.trim()});
+          if(t)t.textContent=extra[k];else n.prepend(document.createTextNode(extra[k]))
+        }
       });
-      document.getElementById("fout").hidden = ok;
-      if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
-      var data = Object.fromEntries(new FormData(form).entries());
-      console.info("Aanvraag (lokaal, niet verstuurd):", data);
-      form.hidden = true;
-      var b = document.getElementById("bedankt"); b.hidden = false; b.classList.add("zicht"); b.scrollIntoView({ block: "center" }); b.focus();
+      var paden = {kop:"home.kop",tekst:"home.inleiding",knop:"algemeen.knopAanvraag"};
+      Object.keys(paden).forEach(function (k) {
+        if (typeof v[k] !== "string") return;
+        site.querySelectorAll('[data-inhoud="' + paden[k] + '"]').forEach(function (n) {
+          if (n.firstChild && n.firstChild.nodeType === Node.TEXT_NODE) n.firstChild.textContent = v[k];
+          else n.insertBefore(document.createTextNode(v[k]), n.firstChild);
+        });
+      });
+      var bron = ev.data.beeld;
+      if (typeof bron === "string" && (
+          /^\/(?:beeldbank\/web|website\/beeld\/stock)\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|webp|png)$/.test(bron) ||
+          /^\/api\/bibliotheek\.php\?media=[a-f0-9]{32}&preview$/.test(bron) ||
+          /^\/api\/bestand\.php\?id=[a-f0-9]{16}$/.test(bron) ||
+          /^\/api\/webvoorstel\.php\?actie=foto&taal=(?:nl|en|it|zh)&revisie=[1-9]\d{0,8}$/.test(bron))) {
+        var beeld = site.querySelector(".podium-foto");
+        if (beeld && beeld.src !== location.origin + bron) beeld.src = bron;
+      }
+      if(pagina==="home")pasOpeningsblokAan(v.maat, v.datum);
+      draad.opnieuw();
+    } else if (ev.data.type === "elt-herlaad") {
+      var y = scrollY;
+      laad(taal).then(function (inhoud) {
+        I = inhoud; render(); scrollTo(0, y); opScroll(); requestAnimationFrame(function () { scrollTo(0, y); opScroll(); draad.meet(); });
+        meld({ type: "elt-geladen", taal: taal, pagina: pagina, herladen: true });
+        if (ev.data.paden) markeer(ev.data.paden);
+      });
+    } else if (ev.data.type === "elt-markeer") {
+      markeer(ev.data.paden);
+    }
+  });
+
+  /* ---------- inhoud laden ---------- */
+  function laad(t) {
+    return fetch(inhoudUrl(t), { cache: "no-store", credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("inhoud " + t + ": " + r.status);
+      return r.json();
     });
   }
+
+  function fout() {
+    site.innerHTML = '<div class="geen-js"><img src="' + LOGO.donker + '" alt="' + logoAlt + '" width="' + LOGO.b + '" height="' + LOGO.h + '">' +
+      "<h1>ELT Live</h1><p>The content could not be loaded. Please try again in a moment.</p>" +
+      '<p><a href="mailto:albert@eltlive.com">albert@eltlive.com</a></p></div>';
+  }
+
+  laad(taal).catch(function () {
+    if (taal === "en") throw new Error("geen inhoud");
+    taal = "en"; return laad("en");
+  }).then(function (inhoud) {
+    I = inhoud;
+    render();
+    if(Object.hasOwn(TITELS,pagina)){
+      tel('weergave').catch(()=>{})
+      document.addEventListener('click',e=>{
+        if(e.target.closest('a[href*="contact.html"],a[href^="tel:"],a[href^="mailto:"]'))tel('contactklik').catch(()=>{})
+      })
+    }
+    meld({ type: "elt-geladen", taal: taal, pagina: pagina });
+  }).catch(fout);
 })();

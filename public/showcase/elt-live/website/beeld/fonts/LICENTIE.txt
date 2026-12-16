@@ -1,0 +1,4 @@
+Lettertypen, zelf gehost (geen externe bronnen).
+- archivo-vf.woff2 : Archivo (variabel, breedte + gewicht), Copyright 2019 The Archivo Project Authors (Omnibus-Type). SIL Open Font License 1.1.
+- barlow-400/500/600.woff2 : Barlow, Copyright 2017 The Barlow Project Authors (Jeremy Tribby). SIL Open Font License 1.1.
+Licentietekst: https://openfontlicense.org (OFL 1.1). Vrij te gebruiken op websites, ook commercieel.

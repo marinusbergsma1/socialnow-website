@@ -1,0 +1,332 @@
+{
+  "algemeen": {
+    "knopMaat": 100,
+    "bedrijfsnaam": "ELT Live",
+    "knopAanvraag": "预约沟通",
+    "menu": [
+      {
+        "tekst": "工作方法",
+        "link": "aanpak.html"
+      },
+      {
+        "tekst": "服务内容",
+        "link": "wat-we-doen.html"
+      },
+      {
+        "tekst": "关于我们",
+        "link": "over-ons.html"
+      },
+      {
+        "tekst": "联系我们",
+        "link": "contact.html"
+      }
+    ],
+    "adres": "Zwenkgrasstraat 5, 1313 LC Almere",
+    "telefoon": "+31 6 55 30 66 92",
+    "telefoonLink": "+31655306692",
+    "email": "albert@eltlive.com",
+    "linkedin": "",
+    "payoff": "Every little thing matters",
+    "voetnoot": "Strategic · Live · Communication",
+    "afsluiter": {
+      "kop": "您的下一个现场时刻，应当推动什么改变？",
+      "tekst": "您是否希望自己的战略与愿景不只是被传达，而是真正在组织内部和目标受众中落地生根？那就让我们从一次初步的探讨开始。",
+      "knop": "预约沟通",
+      "foto": "beeld/stock/zaal-lichtbundels.webp"
+    },
+    "plaats": "Almere",
+    "omschrijving": "ELT Live 是一家战略性现场传播机构：会议大会、活动、商务会面与产品发布。由一个团队统一统筹战略、创意与制作。"
+  },
+  "ui": {
+    "rechten": "版权所有",
+    "gemaaktDoor": "制作：",
+    "taal": "语言",
+    "hoofdmenu": "主菜单",
+    "naarHome": "返回首页",
+    "planGesprek": "预约沟通",
+    "watWeMaken": "我们打造什么",
+    "vormenKop": "五种形式，同一个问题：它应当带来什么成果？",
+    "allesOverWatWeDoen": "了解我们的全部服务",
+    "zoWerkenWe": "我们的工作方式",
+    "eenTeam": "一个团队",
+    "contact": "联系方式",
+    "paginas": "页面",
+    "watWeDoen": "服务内容",
+    "volgOns": "关注我们",
+    "partners": "专业合作伙伴",
+    "naam": "姓名",
+    "organisatie": "机构名称",
+    "email": "电子邮箱",
+    "telefoon": "电话号码",
+    "soortMoment": "现场活动类型",
+    "datum": "日期或时间段",
+    "datumVoorbeeld": "例如：2027年春季",
+    "gasten": "嘉宾人数",
+    "kiesAantal": "请选择人数",
+    "vraag": "您的需求",
+    "vraagVoorbeeld": "您希望达成什么目标？面向哪些人？目前已经明确了哪些信息？",
+    "fout": "请填写您的姓名、机构名称、电子邮箱和需求。",
+    "verstuur": "提交申请",
+    "privacy": "您的信息仅用于就本次申请与您联系。",
+    "telefoonKort": "电话",
+    "emailKort": "邮箱",
+    "adres": "地址",
+    "menu": "菜单",
+    "fotoVolgt": "照片即将上传",
+    "nietGevondenLabel": "错误 404",
+    "nietGevondenKop": "该页面不存在或已被移除。",
+    "nietGevondenTekst": "链接可能已失效。请返回首页，或直接与我们联系。",
+    "naarHomeKnop": "返回首页",
+    "leesMeer": "LinkedIn",
+    "vereist": "必填"
+  },
+  "home": {
+    "datum": "",
+    "titel": "ELT Live · 战略性现场传播",
+    "kop": "您的战略，上一次让人心潮澎湃是什么时候？",
+    "inleiding": "一个现场时刻的成功，并不在于组织得井井有条，也不在于大家觉得有趣。真正的成功，在于它推动了改变。",
+    "foto": "beeld/stock/zaal-publiek-rood.webp",
+    "fotoOmschrijving": "昏暗会场中的观众正望向舞台",
+    "knopTwee": "了解我们的方法",
+    "wie": {
+      "label": "我们是 ELT Live",
+      "kop": "一家现场传播机构。",
+      "tekst": [
+        "我们为机构、个人和品牌构思并落地各类会议、活动、商务会面、产品发布及现场时刻。",
+        "我们融合战略、创意与制作，为每一项委托汇聚恰当的专业力量。从最初的问题到最终执行，由一个团队、以清晰的统筹全程负责。"
+      ],
+      "nadruk": "因为当一切环环相扣，一个现场时刻才能真正推动改变。"
+    },
+    "begin": {
+      "label": "起点决定结果",
+      "kop": "我们从目标出发，而不是从舞台出发。",
+      "tekst": "我们从目标、取舍与意义出发，而不是一开始就着眼于舞台、技术或流程脚本。我们设计、导演并实现现场时刻，充分释放其力量。它本身不是目的，而是实现目标、推动人们行动的战略工具。",
+      "foto": "beeld/stock/overleg-tafel.jpg",
+      "fotoOmschrijving": "团队围桌讨论目标和方案"
+    },
+    "details": {
+      "label": "Every little thing matters",
+      "kop": "力量源于所有环节的协调统一。",
+      "tekst": "因此，在 ELT Live，每一个细节都经过深思熟虑，因为可信度、信任与影响力正是在细节中建立的。",
+      "punten": [
+        "战略不只存在于宏大的言辞之中。",
+        "影响力源于细节。",
+        "信任源于协调统一。",
+        "可信度来自点滴细节的累积。"
+      ],
+      "foto": "beeld/stock/truss-spots.jpg",
+      "fotoOmschrijving": "桁架上的舞台灯具"
+    }
+  },
+  "aanpak": {
+    "titel": "工作方法 · ELT Live",
+    "label": "我们如何将愿景化为现实",
+    "kop": "四个步骤，统一统筹。",
+    "inleiding": "我们的角色是内容总导演：从战略、概念直至落地实施，全面负责整体的协调性、方向与品质。",
+    "foto": "beeld/stock/spreker-tegenlicht.webp",
+    "fotoOmschrijving": "舞台上演讲者的背影，面前是满场点点灯光",
+    "stappen": [
+      {
+        "naam": "理解您的愿景",
+        "kop": "理解它应带来的成果",
+        "tekst": "我们从需求本身以及它应带来的成果出发：需要发生什么？我们为谁而做？怎样才算真正成功？"
+      },
+      {
+        "naam": "设计现场体验",
+        "kop": "有方向的创意概念",
+        "tekst": "我们将其转化为一个有力的概念，让内容、体验与互动融为一体。不为战略而战略，每一个选择都服务于最终成果。"
+      },
+      {
+        "naam": "与您共同打造",
+        "kop": "汇聚合适的人才",
+        "tekst": "我们汇聚合适的人才与专业力量，统筹一切所需，将创意出色地实现。一个团队，职责清晰，集中统筹。"
+      },
+      {
+        "naam": "让活动更有意义",
+        "kop": "着眼于活动当天之后",
+        "tekst": "我们实现这一时刻，但目光不止于完美的执行。它激发了什么？人们带走了什么？之后又如何进一步放大它的效果？"
+      }
+    ],
+    "rol": {
+      "kop": "您可以期待我们做到的",
+      "foto": "beeld/stock/regie-mengtafel-handen.mp4",
+      "poster": "beeld/stock/regie-mengtafel-handen-poster.jpg",
+      "fotoOmschrijving": "双手正在操作数字调音台的推子",
+      "punten": [
+        "全面负责协调性、方向与品质",
+        "深度参与战略、概念与落地实施",
+        "善于连接内容、人与各专业领域",
+        "合作中平易近人、简单高效"
+      ]
+    }
+  },
+  "watWeDoen": {
+    "titel": "服务内容 · ELT Live",
+    "label": "我们打造什么",
+    "kop": "触动人心、凝聚共识、推动行动的现场时刻。",
+    "inleiding": "服务于机构、个人与品牌。始终以同一个问题为起点：这一时刻应当带来什么成果？",
+    "foto": "beeld/stock/zaal-podium-blauw.webp",
+    "fotoOmschrijving": "灯光舞台前座无虚席的会场",
+    "vormen": [
+      {
+        "naam": "会议大会",
+        "foto": "beeld/stock/zaal-podium-blauw.webp",
+        "tekst": "从开幕到最后一场议程，讲好一个完整的故事。内容、演讲嘉宾与议程相互成就。"
+      },
+      {
+        "naam": "活动",
+        "foto": "beeld/stock/borrel-gesprek.jpg",
+        "tekst": "体验与信息协调统一。面向您的员工，也面向您的合作伙伴与客户。"
+      },
+      {
+        "naam": "产品发布",
+        "foto": "beeld/stock/spreker-tegenlicht.webp",
+        "tekst": "新事物面向世界的时刻。不只被看见，更被理解。"
+      },
+      {
+        "naam": "展台与展会",
+        "foto": "beeld/stock/ontvangst-balie.jpg",
+        "tekst": "让品牌在展会上立体呈现。一个能引发交流的展台，让品牌故事触手可及。"
+      },
+      {
+        "naam": "商务会面",
+        "foto": "beeld/stock/spreker-scherm.webp",
+        "tekst": "规模精简，目标明确。以对话为核心。"
+      }
+    ],
+    "disciplines": {
+      "kop": "战略、创意与制作，统一统筹",
+      "foto": "beeld/stock/regie-zicht-podium.jpg",
+      "fotoOmschrijving": "可看到舞台的控制台",
+      "punten": [
+        {
+          "naam": "战略",
+          "tekst": "目标、目标受众，以及怎样才算成功。"
+        },
+        {
+          "naam": "创意",
+          "tekst": "概念、叙事结构、内容与体验。"
+        },
+        {
+          "naam": "制作",
+          "tekst": "场地、技术、合作伙伴、流程脚本及现场导演。"
+        },
+        {
+          "naam": "后续跟进",
+          "tekst": "回顾它所激发的改变，并在之后进一步放大效果。"
+        }
+      ]
+    },
+    "activiteiten": {
+      "label": "配套服务",
+      "kop": "以及现场活动所需的一切。",
+      "tekst": "除以上五种形式外，我们也会独立或与专业合作伙伴共同提供所需服务。",
+      "punten": [
+        "场地考察与筛选",
+        "流程、演讲嘉宾及主持人安排",
+        "内容、演示文稿与演讲培训",
+        "舞台设计、布景与展台搭建",
+        "音响、灯光、视频与直播",
+        "报名登记、来宾管理与接待"
+      ]
+    }
+  },
+  "overOns": {
+    "titel": "关于我们 · ELT Live",
+    "label": "我们的使命",
+    "kop": "如果创作的过程不愉快，体验也不会与众不同。",
+    "inleiding": "我们所做的一切，都源于对品质与信任的坚持，以及这样一个信念：卓越的作品，在共同创作的过程中也应当充满乐趣。",
+    "kopFoto": "beeld/stock/publiek-lacht.jpg",
+    "kopFotoOmschrijving": "活动中开怀大笑的观众",
+    "teamKop": "创始人",
+    "team": [
+      {
+        "id": "albert",
+        "naam": "Albert Deltour",
+        "rol": "创始人 · 战略、概念与内容统筹",
+        "tekst": "Albert Deltour 在战略、传播、活动以及特色现场项目与概念的交汇领域深耕逾 35 年。\n\n作为企业家、创意策略师和资源连接者，他参与过媒体、文化、品牌激活及现场传播领域的众多国内外项目。在职业生涯中，他在现场传播、活动和媒体领域创立并领导了多家企业和项目品牌。\n\n在 ELT Live，Albert 主要负责战略、概念开发与内容统筹。他将愿景与创意转化为具体的现场体验，既指明方向，又切实可行。",
+        "foto": "beeld/foto/team-albert.webp",
+        "linkedin": "https://www.linkedin.com/in/albert-deltour-020a8438/"
+      },
+      {
+        "id": "raymond",
+        "naam": "Raymond de Wild",
+        "rol": "创始人 · 财务与运营统筹",
+        "tekst": "Raymond de Wild 在品牌、零售与空间设计领域拥有逾 30 年经验。\n\n作为企业家及 4-Brands 的所有者，他参与过零售、汽车、活动及商业空间领域的各类项目。他的专长在于为复杂项目带来从容、全局把控和稳固的运营基础。\n\n在 ELT Live，Raymond 主要负责财务与运营统筹、后台管理，以及项目的架构搭建与落地实施。",
+        "foto": "beeld/foto/team-raymond.webp",
+        "linkedin": "https://www.linkedin.com/in/raymond-de-wild-28a0a41b/"
+      },
+      {
+        "id": "sidney",
+        "naam": "Sidney Beesemer",
+        "rol": "创始人 · 品牌战略与定位",
+        "tekst": "Sidney Beesemer 在品牌战略、定位、营销与传播领域拥有逾 30 年经验。\n\n作为 360 Degrees 联合创始人及 Grey Advertising/G2 前董事会成员，他在品牌建设、组织发展和制定有效传播战略方面积累了丰富经验。\n\n在 ELT Live，Sidney 主要负责品牌战略、定位与营销传播。他将品牌与机构的愿景同恰当的现场概念相连接，助力实现切实的品牌与组织目标。",
+        "foto": "beeld/foto/team-sidney.webp",
+        "linkedin": "https://www.linkedin.com/in/sidney-beesemer-51b6865/"
+      }
+    ],
+    "partnersLabel": "我们的团队与专业合作伙伴",
+    "partnersKop": "一个内容方向，统一统筹，共同目标。",
+    "partnersTekst": [
+      "针对每个项目，我们根据委托的愿景、内容与目标，汇聚合适的内外部专家、合作伙伴与专业领域。",
+      "我们不追求事事亲力亲为，而是在每个环节汇聚最优秀的力量。由此形成的不是一群各自为政的团队，而是一个强大的整体。"
+    ],
+    "partners": [
+      {
+        "naam": "Bourgonje",
+        "tekst": "为各种规模的活动提供音响、灯光、视频和舞台技术。",
+        "link": "https://bourgonje.nl/"
+      },
+      {
+        "naam": "Gravity Media",
+        "tekst": "现场多机位制作、广播与直播。",
+        "link": "https://www.gravitymedia.com/nl/"
+      },
+      {
+        "naam": "Studio Gagarin",
+        "tekst": "品牌空间设计，包括展台、快闪店和体验中心。",
+        "link": "https://www.studiogagarin.nl/"
+      }
+    ],
+    "foto": "beeld/stock/regie-mengtafel.webp",
+    "fotoOmschrijving": "蓝色灯光下的数字调音台"
+  },
+  "contact": {
+    "titel": "联系我们 · ELT Live",
+    "label": "联系我们",
+    "kop": "跟我们聊聊您的现场时刻。",
+    "inleiding": "填写您目前已知的信息，其余我们一起商讨。",
+    "formulierKop": "咨询申请",
+    "soortenEvent": [
+      "会议大会",
+      "活动",
+      "商务会面",
+      "产品发布",
+      "展台或展会",
+      "其他现场时刻",
+      "尚未确定"
+    ],
+    "aantallenGasten": [
+      "50 人以内",
+      "50 至 150 人",
+      "150 至 500 人",
+      "500 至 1,500 人",
+      "1,500 人以上",
+      "尚未确定"
+    ],
+    "bedankt": {
+      "kop": "谢谢您，{naam}。",
+      "tekst": "我们已收到您的申请。",
+      "vervolg": "接下来的步骤",
+      "stappen": [
+        "我们会阅读您的申请，了解您的目标。",
+        "我们将通过电话或邮件安排首次沟通。",
+        "一起探讨您期望现场活动带来的改变。"
+      ],
+      "knop": "了解我们的工作方法"
+    },
+    "belKop": "更希望直接致电或发邮件？",
+    "belFoto": "beeld/stock/ruimte-licht-stad.jpg",
+    "belTekst": "欢迎致电或发邮件给 Albert。初次沟通以了解需求为主。"
+  }
+}
