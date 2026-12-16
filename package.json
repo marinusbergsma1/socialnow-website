@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/legal-pdf.mjs && vite build && node scripts/postbuild.mjs",
+    "build": "node scripts/check-elt-home.mjs && node scripts/legal-pdf.mjs && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "dev:voorstel": "vite --host 127.0.0.1 --port 3001 --strictPort",
     "build:voorstel": "vite build --config vite.proposal.config.ts",
