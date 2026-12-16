@@ -58,7 +58,7 @@
   --tekst: "Barlow", "Helvetica Neue", Arial, sans-serif;
   --breed: 1240px;
   --rand: clamp(20px, 5vw, 64px);
-  --kop-h: 84px;            /* hoogte kopbalk bovenaan; kleiner zodra je scrolt */
+  --kop-h: clamp(100px, 92px + 1.5vw, 112px);            /* hoogte kopbalk bovenaan; kleiner zodra je scrolt */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -471,7 +471,6 @@ body[data-pagina="contact"] .kopbalk .knop-klein { display: none; }
 }
 @media (max-width: 760px) {
   body { font-size: 17px; }
-  :root { --kop-h: 84px; }
   .kopbalk.vast { --kop-h: 72px; }
   .kopbalk-in { gap: 12px; }
   .merk img { height: 26px; }
