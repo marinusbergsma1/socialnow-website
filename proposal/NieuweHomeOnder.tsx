@@ -124,7 +124,7 @@ const STAPBEELDEN: React.ReactNode[] = [
   </>,
 ];
 const STAPPEN = [
-  { titel: "Fundament", tekst: "Merk, design, advertentiecreaties en website in één stijl." },
+  { titel: "Fundament", tekst: "We ontwerpen je huisstijl, advertenties en website zodat klanten zien wat je biedt en waarom ze je kunnen vertrouwen." },
   { titel: "Scope en plan op maat", tekst: "Spreek met ons team precies af wat we bouwen." },
   { titel: "Bouw en structuur", tekst: "Alle onderdelen verbonden, met AI in het midden." },
   { titel: "Marketing", tekst: "Advertenties en opvolging die nieuwe klanten opleveren." },
