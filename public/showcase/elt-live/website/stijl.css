@@ -122,6 +122,15 @@ body:not(.menu-open) .kopbalk:not(.vast) .merk { transform: translateY(16.74%); 
 .menu a { text-decoration: none; font-size: 1rem; color: var(--wit); opacity: .82; padding: 6px 0; border-bottom: 1.5px solid transparent; }
 .menu a:hover, .menu a[aria-current] { opacity: 1; border-color: var(--oranje); }
 .kopbalk-acties { display: flex; align-items: center; gap: 12px; }
+/* Eén lettermaat en regelhoogte voor de volledige navigatierij. */
+@media (min-width: 1081px) {
+  .menu li a, .kopbalk-acties .talen summary, .kopbalk-acties .knop-klein {
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+  .menu li a { display: block; border-top: 1.5px solid transparent; }
+  .kopbalk-acties .knop-klein { padding-block: 13px; }
+}
 .menuknop { display: none; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; position: relative; }
 .menuknop span:not(.sr) { position: absolute; left: 11px; width: 22px; height: 1.5px; background: var(--wit); transition: transform .25s ease, top .25s ease; }
 .menuknop span:nth-child(1) { top: 17px; } .menuknop span:nth-child(2) { top: 25px; }
