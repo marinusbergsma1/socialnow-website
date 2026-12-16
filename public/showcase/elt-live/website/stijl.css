@@ -621,7 +621,16 @@ body:not(.menu-open) .kopbalk.op-licht .taalkiezer a { color: #1c1c1f; }
 }
 
 /* Volledig ELT-logo en één taalkeuze op alle schermen. */
-.kopbalk .merk img{width:clamp(170px,15.6vw,216px);height:auto}
+.kopbalk .merk img{width:clamp(190px,17.5vw,240px);height:auto}
+.kopbalk.vast .merk img{max-width:216px}
+body:not(.menu-open) .kopbalk:not(.vast):not(.op-licht)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -62px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 68%), rgb(0 0 0 / 52%) 62%, transparent);
+}
 .voet-def .v-merk img{width:clamp(142px,13vw,180px);height:auto}
 .pijl{display:inline-flex;align-items:center;flex:none}
 .knop:hover .pijl{transform:translateX(2px)}
@@ -635,5 +644,5 @@ body:not(.menu-open) .kopbalk.op-licht .talen{color:#1c1c1f}
 .talen a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:5px;text-decoration:none}
 .talen a:hover,.talen a:focus-visible{background:#f5f3f0}
 .talen a[aria-current]:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--oranje)}
-@media(max-width:620px){.kopbalk-acties .knop-klein{display:none}.kopbalk .merk img{width:clamp(144px,44vw,180px)}.talen a{min-height:44px}}
+@media(max-width:620px){.kopbalk-acties .knop-klein{display:none}.kopbalk .merk img{width:clamp(164px,50vw,210px)}.talen a{min-height:44px}}
 @media(max-width:380px){.kopbalk-in{gap:4px;padding-inline:14px}.talen summary{padding-inline:6px}}
