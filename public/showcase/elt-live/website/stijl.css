@@ -114,8 +114,8 @@ mark.aanvul { background: rgba(247, 78, 1, .14); color: #ffb58f; padding: 0 .25e
 .kopbalk.vast { --kop-h: 76px; }
 /* Origineel ELT Live-woordmerk. */
 .merk { flex: none; display: block; transition: transform .3s ease; }
-/* Geef het logo bovenaan meer ruimte. In de compacte balk blijft het gecentreerd. */
-body:not(.menu-open) .kopbalk:not(.vast) .merk { transform: translateY(clamp(14px, 1.5vw, 22px)); }
+/* Het midden van de letters ELT LIVE ligt 79 van de 472 px boven het beeldmidden. Lijn de letters uit met het menu. */
+body:not(.menu-open) .kopbalk:not(.vast) .merk { transform: translateY(16.74%); }
 .merk img { height: 30px; width: auto; transition: height .3s ease; }
 .menu { margin-left: auto; }
 .menu ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
