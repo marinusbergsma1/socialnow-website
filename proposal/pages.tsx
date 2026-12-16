@@ -3,7 +3,6 @@ import "./hero-c.css";
 import "./partner-intro.css";
 import "./bereikt.css";
 import "./mens-en-ai.css";
-import "./vacatures-bento.css";
 import "./veiligheid.css";
 import "./audit.css";
 import "./cases.css";

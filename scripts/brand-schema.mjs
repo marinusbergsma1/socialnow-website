@@ -6,7 +6,7 @@ const BASE = 'https://socialnow.nl';
 // linkt en die bestaan (LinkedIn-bedrijfspagina gaf op 3 december 2026 een 404 en staat er daarom niet in).
 const ADDRESS = { '@type': 'PostalAddress', streetAddress: 'Amstelstraat 43G', postalCode: '1017 DA', addressLocality: 'Amsterdam', addressRegion: 'Noord-Holland', addressCountry: 'NL' };
 const SAME_AS = ['https://www.instagram.com/socialnow.nl/'];
-const ROUTES = ['/', '/het-os', '/team', '/diensten', '/prijzen', '/contact', '/vacatures'];
+const ROUTES = ['/', '/het-os', '/team', '/diensten', '/prijzen', '/contact'];
 const COPY = {
   en: {
     pages: ['SocialNow', 'SocialNow OS', 'People and partners', 'Services', 'Pricing', 'Contact', 'Work with SocialNow'],

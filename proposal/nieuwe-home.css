@@ -37,7 +37,7 @@ html:root .sn-site .nh-pil-wit:hover .nh-pil-rond { background: var(--nh-groen);
 html:root .sn-site .nh-hero { min-height: 614px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 64px; padding: 0 var(--nh-zij) 64px; }
 html:root .sn-site .nh-hero-tekst { display: flex; flex-direction: column; width: 640px; min-width: 0; }
 html:root .sn-site .nh-hero h1 { margin-top: 32px; font-size: 72px !important; line-height: 1.05; }
-html:root .sn-site .nh-hero-sub { margin-top: 32px; max-width: 52ch; font-size: 20px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
+html:root .sn-site .nh-hero-sub { text-wrap: balance; margin-top: 32px; max-width: 52ch; font-size: 20px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
 html:root .sn-site .nh-hero-knoppen { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
 html:root .sn-site .nh-hero-partners { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
 html:root .sn-site .nh-hero-partners img { height: 18px; width: auto; display: block; }
@@ -80,7 +80,7 @@ html:root .sn-site .nh-stappen li.is-laatste { border: 2px solid var(--nh-groen)
 html:root .sn-site .nh-stappen svg { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; background: #fff; border: 1px solid #0b0e0d14; box-sizing: border-box; display: block; margin-bottom: 16px; }
 html:root .sn-site .nh-stap-nr { font-size: 20px; font-weight: 700; line-height: 1; color: #1760CC; font-variant-numeric: tabular-nums; }
 html:root .sn-site .nh-stappen b { margin-top: 8px; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
-html:root .sn-site .nh-stap-tekst { font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
+html:root .sn-site .nh-stap-tekst { text-wrap: pretty; font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
 
 /* ── In de praktijk en cases ──────────────────────────────────────────────── */
 html:root .sn-site .nh-praktijk { padding: 96px var(--nh-zij) 0; }

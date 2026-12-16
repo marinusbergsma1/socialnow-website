@@ -40,7 +40,6 @@ const routeMeta = {
   // 22 oktober 2026: gratis securityscan (php2shell, CVE-2026-109618 en CVE-2026-109619). Eerst /check, sinds de middag
   // /security (Marinus: "dit kan wel eens een belangrijke pagina worden"). Eigen deelbeeld: public/images/og-security.jpg.
   security: {title: 'Gratis securityscan: is je website veilig voor php2shell? | SocialNow', description: 'Scan je website gratis op het PHP-lek php2shell en vijf andere punten, van https tot e-mailbeveiliging. Passief, niets opgeslagen, uitslag in seconden.', image: 'https://socialnow.nl/images/og-security.jpg', imageAlt: 'Is je website veilig? Gratis securityscan van SocialNow'},
-  vacatures: {title: 'Vacatures: word de verbindende laag | SocialNow', description: 'AI doet het werk, mensen maken het verschil. Bekijk de vacatures bij SocialNow: partner, customer success, onboarding, Odoo, sales, support, content, ads en development.'},
   team: {title: 'Team: de mensen achter het OS | SocialNow', description: 'Maak kennis met oprichter Marinus Bergsma, partner Steef Komen en de specialisten achter SocialNow.'},
   blog: {title: 'Blog: vanuit de praktijk | SocialNow', description: 'Inzichten over websites, AI, content en vindbaarheid vanuit het werk van SocialNow.'},
   // 19 september 2026: de juridische laag. Elk document krijgt een eigen route met eigen
@@ -67,7 +66,6 @@ const crumbLabels = {
   privacy: 'Privacybeleid',
   voorwaarden: 'Algemene voorwaarden',
   team: 'Team',
-  vacatures: 'Vacatures',
   'gratis-website': 'Gratis website-upgrade',
   'black-friday': 'Black Friday Deal',
   'gratis-os-demo': 'Gratis OS-demo',

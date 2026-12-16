@@ -47,7 +47,7 @@ export function HomeHero() {
   return <section className="nh-hero" id="home">
     <div className="nh-hero-tekst">
       <h1>Consultancy voor AI en groei.</h1>
-      <p className="nh-hero-sub">Van een gesprek naar een gezond AI native bedrijf binnen 3 maanden.<br />Lokale en persoonlijke operatie en management.</p>
+      <p className="nh-hero-sub">Van het eerste gesprek naar een gezond AI-native bedrijf binnen 3 maanden.<br />Wij doen het werk. We bouwen een systeem op maat dat lokaal draait en waarmee je de dagelijkse bedrijfsvoering aanstuurt.</p>
       <div className="nh-hero-knoppen">
         <Pil naar={boekingsPlannerUrl}>Plan een call</Pil>
         <Pil naar="/projecten" kleur="wit">Bekijk projecten</Pil>

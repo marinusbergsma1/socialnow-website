@@ -37,10 +37,6 @@ const metadata = {
       'Contact SocialNow: plan a short call about AI',
       'Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call. Amstelstraat 43G, Amsterdam.',
     ],
-    '/vacatures': [
-      'Careers at SocialNow: open roles and partner roles',
-      'Help build better companies, with personal contact and AI. See the open roles and partner roles at SocialNow in Amsterdam and apply directly with Steef.',
-    ],
     '/projecten': [
       'Our work: client cases and reviews | SocialNow',
       'Websites, branding, video and campaigns for VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony and more. Explore the cases and read what clients say.',
@@ -90,10 +86,6 @@ const metadata = {
     '/contact': [
       'Contact SocialNow: plan een kort gesprek over AI',
       'Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons een bericht of plan een kort gesprek. Amstelstraat 43G, Amsterdam.',
-    ],
-    '/vacatures': [
-      'Werken bij SocialNow: vacatures en partnerrollen',
-      'Bouw mee aan betere bedrijven, met persoonlijk contact en AI. Bekijk de open functies en partnerrollen bij SocialNow in Amsterdam en solliciteer direct bij Steef.',
     ],
     '/projecten': [
       'Ons werk: klantcases en ervaringen | SocialNow',
@@ -145,10 +137,6 @@ const metadata = {
       'Kontakt zu SocialNow: kurzes Gespräch über KI planen',
       'Hilfe bei KI in deinem Unternehmen oder eine Idee für ein neues? Schreib uns oder plane ein kurzes Gespräch. Amstelstraat 43G, Amsterdam.',
     ],
-    '/vacatures': [
-      'Karriere bei SocialNow: offene Stellen und Partnerrollen',
-      'Baue mit an besseren Unternehmen, mit persönlichem Kontakt und KI. Sieh dir die offenen Stellen und Partnerrollen bei SocialNow in Amsterdam an und bewirb dich direkt bei Steef.',
-    ],
     '/projecten': [
       'Unsere Arbeit: Kundenprojekte und Stimmen | SocialNow',
       'Websites, Branding, Video und Kampagnen für VASTIQ, kWh Garant, Il Gordo, AZ, Universal und Sony. Entdecke die Projekte und lies, was Kunden sagen.',
@@ -198,10 +186,6 @@ const metadata = {
     '/contact': [
       'Contacter SocialNow : planifier un court appel sur l’IA',
       'Besoin d’aide pour l’IA dans votre entreprise, ou une idée d’entreprise ? Écrivez-nous ou planifiez un court appel. Amstelstraat 43G, Amsterdam.',
-    ],
-    '/vacatures': [
-      'Carrières chez SocialNow : postes et rôles de partenaire',
-      'Construisez de meilleures entreprises, avec un contact personnel et l’IA. Découvrez les postes ouverts et les rôles de partenaire chez SocialNow à Amsterdam et postulez auprès de Steef.',
     ],
     '/projecten': [
       'Nos réalisations : projets clients et avis | SocialNow',
@@ -253,10 +237,6 @@ const metadata = {
       'Contacto con SocialNow: agenda una breve llamada sobre IA',
       '¿Necesitas ayuda con la IA en tu empresa o tienes una idea para una nueva? Escríbenos o agenda una breve llamada. Amstelstraat 43G, Amsterdam.',
     ],
-    '/vacatures': [
-      'Trabaja en SocialNow: vacantes y roles de socio',
-      'Ayuda a construir mejores empresas, con contacto personal e IA. Consulta las vacantes y los roles de socio en SocialNow en Ámsterdam y postúlate directamente con Steef.',
-    ],
     '/projecten': [
       'Nuestro trabajo: casos de clientes y opiniones | SocialNow',
       'Webs, branding, vídeo y campañas para VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony y más. Descubre los casos y lee lo que dicen los clientes.',
@@ -306,10 +286,6 @@ const metadata = {
     '/contact': [
       'Contatta SocialNow: fissa una breve chiamata sull’IA',
       'Ti serve aiuto con l’IA nella tua azienda o hai un’idea per una nuova? Scrivici o fissa una breve chiamata. Amstelstraat 43G, Amsterdam.',
-    ],
-    '/vacatures': [
-      'Lavora con SocialNow: posizioni aperte e ruoli partner',
-      'Costruisci aziende migliori, con contatto personale e IA. Guarda le posizioni aperte e i ruoli partner di SocialNow ad Amsterdam e candidati direttamente con Steef.',
     ],
     '/projecten': [
       'Il nostro lavoro: casi clienti e recensioni | SocialNow',
@@ -361,10 +337,6 @@ const metadata = {
       'Contacte a SocialNow: marque uma breve chamada sobre IA',
       'Precisa de ajuda com IA na sua empresa ou tem uma ideia para uma nova? Envie uma mensagem ou marque uma breve chamada. Amstelstraat 43G, Amsterdam.',
     ],
-    '/vacatures': [
-      'Trabalhar na SocialNow: vagas e funções de parceiro',
-      'Ajude a construir empresas melhores, com contacto pessoal e IA. Veja as vagas e as funções de parceiro na SocialNow em Amesterdão e candidate-se diretamente ao Steef.',
-    ],
     '/projecten': [
       'O nosso trabalho: casos de clientes e opiniões | SocialNow',
       'Websites, branding, vídeo e campanhas para VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony e outros. Explore os casos e leia o que dizem os clientes.',
@@ -414,10 +386,6 @@ const metadata = {
     '/contact': [
       'Kontakt z SocialNow: umów krótką rozmowę o AI',
       'Potrzebujesz pomocy z AI w firmie albo masz pomysł na nową? Napisz do nas lub umów krótką rozmowę. Amstelstraat 43G, Amsterdam.',
-    ],
-    '/vacatures': [
-      'Praca w SocialNow: oferty i role partnerskie',
-      'Buduj lepsze firmy dzięki osobistemu kontaktowi i AI. Zobacz otwarte stanowiska i role partnerskie w SocialNow w Amsterdamie i aplikuj bezpośrednio do Steefa.',
     ],
     '/projecten': [
       'Nasze realizacje: projekty i opinie klientów | SocialNow',
@@ -469,10 +437,6 @@ const metadata = {
       'Kontakta SocialNow: boka ett kort samtal om AI',
       'Behöver du hjälp med AI i ditt företag eller har du en idé om ett nytt? Skriv till oss eller boka ett kort samtal. Amstelstraat 43G, Amsterdam.',
     ],
-    '/vacatures': [
-      'Jobba på SocialNow: lediga tjänster och partnerroller',
-      'Bygg bättre företag med personlig kontakt och AI. Se lediga tjänster och partnerroller på SocialNow i Amsterdam och sök direkt hos Steef.',
-    ],
     '/projecten': [
       'Vårt arbete: kundcase och omdömen | SocialNow',
       'Webbplatser, varumärke, video och kampanjer för VASTIQ, kWh Garant, Il Gordo, AZ, Universal, Sony med flera. Utforska casen och läs vad kunderna säger.',
@@ -522,10 +486,6 @@ const metadata = {
     '/contact': [
       'Kontakt SocialNow: book en kort samtale om AI',
       'Brug for hjælp til AI i din virksomhed, eller har du en idé til en ny? Skriv til os eller book en kort samtale. Amstelstraat 43G, Amsterdam.',
-    ],
-    '/vacatures': [
-      'Arbejd hos SocialNow: ledige stillinger og partnerroller',
-      'Byg bedre virksomheder med personlig kontakt og AI. Se ledige stillinger og partnerroller hos SocialNow i Amsterdam, og søg direkte hos Steef.',
     ],
     '/projecten': [
       'Vores arbejde: kundecases og anmeldelser | SocialNow',
