@@ -29,7 +29,6 @@ const TeamPage = later(() => import("./paginas").then((m) => m.TeamPage));
 const AuditPage = later(() => import("./AuditPage").then((m) => m.AuditPage));
 // 22 oktober 2026: gratis php2shell-check (api/php-check.js).
 const PhpCheckPage = later(() => import("./PhpCheck").then((m) => m.PhpCheckPage));
-const VacaturesPage = later(() => import("./VacaturesPage").then((m) => m.VacaturesPage));
 const InvesteerdersPage = later(() => import("./InvesteerdersPage").then((m) => m.InvesteerdersPage));
 // Opmaak blijft statisch, op de plek van voorheen (zie pages.tsx).
 import "./gratis-website.css";
@@ -324,7 +323,6 @@ function ProposalShell() {
           <Route path="/security" element={<PhpCheckPage />} />
           <Route path="/check" element={<NaarSecurity />} />
           <Route path="/php-check" element={<NaarSecurity />} />
-          <Route path="/vacatures" element={<VacaturesPage />} />
           {/* 28 september 2026 (Marinus): investeerders doen een aanvraag naar invest@. /investors is een alias. */}
           <Route path="/investeerders" element={<InvesteerdersPage />} />
           <Route path="/investors" element={<Navigate to="/investeerders" replace />} />
@@ -371,7 +369,7 @@ function ProposalShell() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         {["/het-os"].includes(location.pathname) && <BrandFaq />}
-        {["/het-os", "/team", "/contact", "/vacatures"].includes(location.pathname) && <ConnectionLinks />}
+        {["/het-os", "/team", "/contact"].includes(location.pathname) && <ConnectionLinks />}
         <NaLaden key={location.pathname} klaar={() => {
           zetMeta();
           if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start" });

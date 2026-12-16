@@ -107,6 +107,12 @@ const paginas = htmlBestanden(dist).map((rel) => {
   };
 });
 const kaart = lees(join(dist, 'sitemap.xml'));
+if (/\/vacatures\b/.test(kaart)) fout('B', 'Vacatures staan nog in de sitemap');
+for (const p of paginas) {
+  if (p.route === '/vacatures' || /href=["'](?:\/[a-z]{2})?\/vacatures\b|"@type"\s*:\s*"JobPosting"/i.test(p.html)) {
+    fout('B', `${p.rel || '/'}: vacaturepagina, vacaturelink of JobPosting gevonden`);
+  }
+}
 const inKaart = [...kaart.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/\/$/, '') || BASE);
 const indexeerbaar = paginas.filter((p) => !p.noindex && inKaart.includes(`${BASE}${p.taal === 'en' ? '' : '/' + p.taal}${p.route === '/' ? '' : p.route}`.replace(/\/$/, '') || BASE));
 
@@ -114,7 +120,7 @@ const indexeerbaar = paginas.filter((p) => !p.noindex && inKaart.includes(`${BAS
 const OUDE_ZINNEN = [/verbindt klanten en zelfstandige (partners|ondernemers)/i, /brings customers and independent entrepreneurs together/i, /GRATIS tot 10 GB/, /Coming November 15th/i];
 const VERBODEN = [[/[–—]|\s-\s/, 'streepje'], [/\b(Claude|Anthropic|ChatGPT|GPT-?\d|OpenAI|Gemini|Llama|Mistral)\b/i, 'modelnaam'], [/Odoo[^.|]{0,40}\bAI[- ]?(based|gestuurd)/i, 'Odoo als AI-based'], [/→/, 'pijl']];
 // Kernroutes: hier moet de tekst passen bij wat de pagina laat zien. Zaak- en blogpagina's hebben al eigen teksten.
-const KERN = ['/', '/producten', '/het-os', '/team', '/diensten', '/contact', '/vacatures', '/projecten', '/black-friday', '/gratis-os-demo', '/security', '/blog', '/veiligheid'];
+const KERN = ['/', '/producten', '/het-os', '/team', '/diensten', '/contact', '/projecten', '/black-friday', '/gratis-os-demo', '/security', '/blog', '/veiligheid'];
 for (const taal of TALEN) {
   const groep = indexeerbaar.filter((p) => p.taal === taal);
   for (const [veld, naam] of [['titel', 'titel'], ['beschrijving', 'beschrijving']]) {

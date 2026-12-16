@@ -131,7 +131,6 @@ function TeamPerFunctie() {
         </div>;
       })}
     </div>}
-    <Link to="/vacatures" className="h-team-netwerk">Running your own business too? <b>Join the network &rarr;</b></Link>
   </div>;
 }
 
