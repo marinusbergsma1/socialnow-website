@@ -113,7 +113,9 @@ mark.aanvul { background: rgba(247, 78, 1, .14); color: #ffb58f; padding: 0 .25e
 .kopbalk-in { max-width: calc(var(--breed) + 2 * var(--rand)); margin: 0 auto; padding: 0 var(--rand); height: var(--kop-h); display: flex; align-items: center; gap: 32px; transition: height .3s ease; }
 .kopbalk.vast { --kop-h: 76px; }
 /* Origineel ELT Live-woordmerk. */
-.merk { flex: none; display: block; }
+.merk { flex: none; display: block; transition: transform .3s ease; }
+/* Geef het logo bovenaan meer ruimte. In de compacte balk blijft het gecentreerd. */
+body:not(.menu-open) .kopbalk:not(.vast) .merk { transform: translateY(clamp(14px, 1.5vw, 22px)); }
 .merk img { height: 30px; width: auto; transition: height .3s ease; }
 .menu { margin-left: auto; }
 .menu ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; }
