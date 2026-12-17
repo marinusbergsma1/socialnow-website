@@ -14,7 +14,7 @@ const SITES = [
   // VASTIQ eerst en in het midden: die speelt de schermopname van de site (zoals FreeWebsite), de rest toont de header.
   { domein: "vastiq.ai", url: "https://vastiq.ai/", beeld: `${VASTIQ_FILM}.webp`, klein: "/images/klein/vastiq-hero-640.webp", breed: 1600, film: true },
   { domein: "kwhgarant.nl", url: "https://kwhgarant.nl", beeld: "/screenshots/kwhgarant-hero.webp", klein: "/images/klein/kwhgarant-hero-640.webp", breed: 1280 },
-  { domein: "ilgordo.nl", url: "https://ilgordo.nl", beeld: "/screenshots/ilgordo-hero.webp", klein: "/images/klein/ilgordo-hero-640.webp", breed: 1440 },
+  { domein: "ilgordo.nl", url: "https://ilgordo.nl", beeld: "/screenshots/ilgordo-hero-clean.webp", klein: "/images/klein/ilgordo-hero-clean-640.webp", breed: 1440 },
   { domein: "vdz-brigade.nl", url: "https://vdz-brigade.nl", beeld: "/screenshots/vdz-brigade-hero.webp", klein: "/images/klein/vdz-brigade-hero-640.webp", breed: 1440 },
   { domein: "newblack", url: "https://newblack.client-demo.socialnow.nl/", beeld: "/screenshots/newblack-hero.webp", klein: "/images/klein/newblack-hero-640.webp", breed: 1440 },
   { domein: "divinemachines.nl", url: "https://divinemachines.nl", beeld: "/screenshots/divine-machines-hero.webp", klein: "/images/klein/divine-machines-hero-640.webp", breed: 1440 },

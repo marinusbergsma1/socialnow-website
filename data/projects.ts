@@ -63,7 +63,7 @@ export const webShowcaseProjects: Project[] = [
     services: ["AI Website Development", "UX/UI Design", "Full-Stack Development", "Brand Storytelling"],
     // 28 september 2026: reserveren kan niet op de site; bestellen wel (WhatsApp, Uber Eats, bellen).
     description: "Italiaans streetfood aan de Amstelstraat in Amsterdam. Een website met de hele kaart en prijzen, bestellen via WhatsApp met een kant-en-klaar bericht, Uber Eats en een live Instagram-feed.",
-    image: `${import.meta.env.BASE_URL}screenshots/ilgordo-hero.webp`,
+    image: `${import.meta.env.BASE_URL}screenshots/ilgordo-hero-clean.webp`,
     fullPageScreenshot: `${import.meta.env.BASE_URL}screenshots/ilgordo-full.webp`,
     align: 'left',
     url: "https://ilgordo.nl",
