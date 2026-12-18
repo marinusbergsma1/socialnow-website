@@ -149,22 +149,25 @@ function Aanpak() {
         <span className="nh-stap-tekst">{stap.tekst}</span>
       </li>)}
     </ol>
-    <div className="nh-partners" role="group" aria-labelledby="nh-partner-kop">
+  </section>;
+}
+
+function Partners() {
+  return <div className="nh-partners" role="group" aria-labelledby="nh-partner-kop">
       <p className="nh-ey" id="nh-partner-kop">Onze partners</p>
       <div translate="no">
         <a href="https://eltlive.com/" target="_blank" rel="noopener noreferrer">
-          <img src="/images/merken/elt-live.webp" alt="ELT Live" width="144" height="36" />
+          <img src="/images/merken/elt-live-licht.webp" alt="ELT Live" width="144" height="36" />
         </a>
         <a href="https://www.komenconsultancy.com/" target="_blank" rel="noopener noreferrer">
-          <img className="nh-komen" src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="192" height="31" />
+          <img src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="192" height="31" />
         </a>
         <a href="https://www.ethux.net/" target="_blank" rel="noopener noreferrer">
           <img src={ethuxLogo} alt="" width="38" height="38" />ETHUX
         </a>
         <a href="https://www.attesso.com/" aria-label="Attesso" target="_blank" rel="noopener noreferrer"><code>~/attesso</code></a>
       </div>
-    </div>
-  </section>;
+    </div>;
 }
 
 function Praktijk() {
@@ -290,6 +293,7 @@ export default function NieuweHomeOnder() {
     <TrustedBy />
     <TeamStrook />
     <Aanpak />
+    <Partners />
     {/* Stap 01 van de aanpak (fundament) direct onder de stappen, zoals de websites op de vorige homepage stap 01 waren. */}
     {/* 12 december 2026 (Marinus): de websitetegels met de echte screenrecords van de sites, zoals op de vorige homepage. */}
     <FreeWebsite stap />

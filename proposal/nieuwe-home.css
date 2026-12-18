@@ -84,13 +84,14 @@ html:root .sn-site .nh-stap-nr { font-size: 20px; font-weight: 700; line-height:
 html:root .sn-site .nh-stappen b { margin-top: 8px; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
 html:root .sn-site .nh-stap-tekst { text-wrap: pretty; font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
 
-html:root .sn-site .nh-partners { margin-top: 40px; padding-top: 28px; border-top: 1px solid #0b0e0d1f; text-align: center; }
+html:root .sn-site .nh-wit.nh-aanpak { padding-bottom: 40px; }
+html:root .sn-site .nh-partners { padding: 28px 16px 32px; background: #101b2b; text-align: center; }
+html:root .sn-site .nh-partners .nh-ey { color: #d6e3f1; }
 html:root .sn-site .nh-partners > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1060px; margin: 18px auto 0; }
-html:root .sn-site .nh-partners a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: #111; font-size: 23px; font-weight: 800; text-decoration: none; }
+html:root .sn-site .nh-partners a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: #fff; font-size: 23px; font-weight: 800; text-decoration: none; }
 html:root body .sn-site .nh-partners img { max-width: 100%; height: auto; }
-html:root .sn-site .nh-partners .nh-komen { background: #101b2b; border-radius: 2px; box-shadow: 0 0 0 8px #101b2b; }
 html:root .sn-site .nh-partners code { color: inherit; font: 700 24px/1.2 ui-monospace, monospace; }
-html:root .sn-site .nh-partners a:focus-visible { outline: 2px solid #1760cc; outline-offset: 2px; }
+html:root .sn-site .nh-partners a:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
 @media (max-width: 900px) {
   html:root .sn-site .nh-partners > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
   html:root .sn-site .nh-partners a, html:root .sn-site .nh-partners code { font-size: 20px; }
