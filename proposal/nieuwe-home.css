@@ -49,18 +49,19 @@ html:root .sn-site .nh-hero-sub { text-wrap: pretty; margin-top: 24px; max-width
 html:root .sn-site .nh-hero-knoppen { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
 html:root .sn-site .nh-hero-sub strong { color: #fff; font-weight: 700; }
 html:root .sn-site .nh-hero-sub strong:first-child { display: block; margin-bottom: 12px; font-size: 1.12em; text-wrap: balance; }
-html:root .sn-site .nh-hero-partners > div { display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin-top: 22px; }
-html:root .sn-site .nh-hero-partners a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; }
+html:root .sn-site .nh-hero-partners { container-type: inline-size; }
+html:root .sn-site .nh-hero-partners > div { display: flex; align-items: center; gap: 4cqi; margin-top: 22px; }
+html:root .sn-site .nh-hero-partners a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: #fff; font-size: min(3.2cqi, 18px); font-weight: 800; text-decoration: none; }
 html:root .sn-site .nh-hero-partners a:focus-visible { outline: 2px solid #91caff; outline-offset: 2px; }
-html:root .sn-site .nh-hero-partners img { height: 18px; width: auto; display: block; }
-html:root .sn-site .nh-hero-partners code { color: inherit; font: 700 14px/1.2 ui-monospace, monospace; }
+html:root .sn-site .nh-hero-partners img { height: min(4.5cqi, 25px); width: auto; display: block; }
+html:root .sn-site .nh-hero-partners code { color: inherit; font: 700 min(3.4cqi, 19px)/1.2 ui-monospace, monospace; }
 @media (max-width: 600px) {
   .sn-site:has(.nh-hero .nh-google[data-contact-vrij="false"]) .sn-bel-app { visibility: hidden; }
 }
-@media (max-width: 440px) {
-  html:root .sn-site .nh-hero-partners > div { justify-content: space-between; gap: 6px; }
-  html:root .sn-site .nh-hero-partners img { height: 4vw; }
-  html:root .sn-site .nh-hero-partners a, html:root .sn-site .nh-hero-partners code { font-size: 3.2vw; }
+@container (max-width: 430px) {
+  html:root .sn-site .nh-hero-partners > div { display: grid; grid-template-columns: 2fr 3fr; gap: 8px 6cqi; }
+  html:root .sn-site .nh-hero-partners img { height: min(7.5cqi, 25px); }
+  html:root .sn-site .nh-hero-partners a, html:root .sn-site .nh-hero-partners code { font-size: min(5cqi, 18px); }
 }
 html:root .sn-site .nh-google { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 10px; color: #fff; text-decoration: none; }
 html:root .sn-site .nh-google strong { font-size: 14px; font-weight: 700; line-height: 1; }

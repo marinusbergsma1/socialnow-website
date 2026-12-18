@@ -6,7 +6,7 @@
 /* ── Menubalk ─────────────────────────────────────────────────────────────── */
 /* Hoogte 96: 16 boven, 64 balk, 16 onder (de 5 YEARS-regel in hoofdmenu.css zet dezelfde ruimte). */
 html:root body .sn-site > .h-header.nh-balk { padding-top: 16px; padding-bottom: 16px;
-  background: radial-gradient(circle at 16px 16px, #ffffff15 1px, transparent 1.6px) 0 0 / 32px 32px, var(--sn-inktlaag) fixed #010204;
+  background: var(--sn-inktlaag) fixed #010204;
 }
 html:root body .sn-site > .h-header.nh-balk .h-mobile-product { background: #080f1b; }
 html:root body .sn-site > .h-header.nh-balk .h-mobile-product:is(:active, :focus-visible) { background: #101b2b; }
