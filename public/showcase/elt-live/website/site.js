@@ -208,7 +208,10 @@
 
         '<section class="sectie licht"><div class="breed beeldtekst">' + foto("home.begin.foto", "home.begin.fotoOmschrijving") + "<div>" + label("home.begin.label") +
         el("h2", "home.begin.kop", "kop-l") + el("p", "home.begin.tekst", "groot") +
-        '<ol class="cues">' + I.aanpak.stappen.map(function (s, i) { return '<li><span class="nr">0' + (i + 1) + "</span>" + el("span", "aanpak.stappen." + i + ".naam") + "</li>"; }).join("") + "</ol>" +
+        '<ol class="cues">' + I.aanpak.stappen.map(function (s, i) {
+          var basis = "aanpak.stappen." + i;
+          return '<li><span class="nr">0' + (i + 1) + '</span><div>' + el("strong", basis + ".naam") + el("p", basis + ".tekst") + "</div></li>";
+        }).join("") + "</ol>" +
         knop("ui.zoWerkenWe", "aanpak.html", "knop-rand") + "</div></div></section>" +
 
         '<section class="sectie spot"><div class="breed spot-rij"><div class="spot-tekst">' + label("home.details.label") + el("h2", "home.details.kop", "kop-l") +
