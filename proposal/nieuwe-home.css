@@ -43,11 +43,9 @@ html:root .sn-site .nh-hero-tekst { display: flex; flex-direction: column; width
 html:root .sn-site .nh-hero h1 { margin-top: 32px; font-size: 72px !important; line-height: 1.05; }
 html:root .sn-site .nh-hero-sub { text-wrap: balance; margin-top: 32px; max-width: 52ch; font-size: 20px !important; font-weight: 500; line-height: 1.5; color: #ffffffb3; }
 html:root .sn-site .nh-hero-knoppen { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
-html:root .sn-site .nh-hero-partners { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
-html:root .sn-site .nh-hero-partners img { height: 18px; width: auto; display: block; }
 html:root .sn-site .nh-google { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 10px; color: #fff; text-decoration: none; }
 html:root .sn-site .nh-google strong { font-size: 14px; font-weight: 700; line-height: 1; }
-html:root .sn-site .nh-sterren { font-size: 15px; line-height: 1; color: #F5B300; letter-spacing: 0; margin-right: 4px; }
+html:root .sn-site .nh-sterren { font-size: 12px; line-height: 1; color: #F5B300; letter-spacing: 0; margin-right: 4px; }
 html:root .sn-site .nh-google-aantal { font-size: 12px; font-weight: 500; line-height: 1; color: #ffffffb3; }
 html:root .sn-site .nh-google:hover .nh-google-aantal { color: #fff; }
 html:root .sn-site .nh-hero-team { width: 600px; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
@@ -90,7 +88,7 @@ html:root .sn-site .nh-partners { margin-top: 40px; padding-top: 28px; border-to
 html:root .sn-site .nh-partners > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1060px; margin: 18px auto 0; }
 html:root .sn-site .nh-partners a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: #111; font-size: 23px; font-weight: 800; text-decoration: none; }
 html:root body .sn-site .nh-partners img { max-width: 100%; height: auto; }
-html:root .sn-site .nh-partners .nh-komen { filter: brightness(0); }
+html:root .sn-site .nh-partners .nh-komen { background: #101b2b; border-radius: 2px; box-shadow: 0 0 0 8px #101b2b; }
 html:root .sn-site .nh-partners code { color: inherit; font: 700 24px/1.2 ui-monospace, monospace; }
 html:root .sn-site .nh-partners a:focus-visible { outline: 2px solid #1760cc; outline-offset: 2px; }
 @media (max-width: 900px) {
@@ -285,7 +283,6 @@ html:root .sn-site .h-desktop-nav a.active { color: #fff; box-shadow: inset 0 -2
   html:root .sn-site .nh-hero-sub { margin-top: 24px; font-size: 18px !important; }
   html:root .sn-site .nh-hero-knoppen { margin-top: 32px; flex-direction: column; align-items: stretch; }
   html:root .sn-site .nh-hero-knoppen .nh-pil { justify-content: space-between; }
-  html:root .sn-site .nh-hero-partners { gap: 16px 24px; flex-wrap: wrap; }
   html:root .sn-site .nh-google { flex-wrap: wrap; }
   html:root .sn-site .nh-hero-team { gap: 24px 12px; }
   html:root .sn-site .nh-hero-team img { height: auto; aspect-ratio: 1; border-radius: 16px; }

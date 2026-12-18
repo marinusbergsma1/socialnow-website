@@ -25,7 +25,7 @@ export function GoogleG({ maat = 16 }: { maat?: number }) {
   </svg>;
 }
 
-// Partnerlogo's: optisch even groot (maatvoering §6), hoogte 18 in de hero en 28 in de voettekst.
+// Softwarelogo’s voor de voettekst.
 export const PARTNERS = [
   { src: "/images/partners/samen/odoo.svg", alt: "Odoo Silver Partner", w: 83 },
   { src: "/images/partners/samen/shopify.svg", alt: "Shopify Partners", w: 241 },
@@ -52,11 +52,9 @@ export function HomeHero() {
         <Pil naar={boekingsPlannerUrl}>Plan een call</Pil>
         <Pil naar="/projecten" kleur="wit">Bekijk projecten</Pil>
       </div>
-      <div className="nh-hero-partners">
-        {PARTNERS.map((p) => <img key={p.src} src={p.src} alt={p.alt} width={Math.round(p.w * 18 / 40)} height="18" decoding="async" />)}
-      </div>
       <a className="nh-google" href="#ervaring">
         <GoogleG maat={14} />
+        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
         <span className="nh-google-aantal">12 klantreviews op Google</span>
       </a>
     </div>
