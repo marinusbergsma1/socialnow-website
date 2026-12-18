@@ -152,7 +152,7 @@
   function partner(i, metPijl) {
     var p = I.overOns.partners[i], pad = "overOns.partners." + i + ".naam";
     var tekst = el("span", pad);
-    if (!/^https:\/\/(?:bourgonje\.nl|www\.gravitymedia\.com|www\.studiogagarin\.nl)\//i.test(p.link)) return tekst;
+    if (!/^https:\/\/(?:bourgonje\.nl|www\.gravitymedia\.com|www\.starlive\.nl)\//i.test(p.link)) return tekst;
     return '<a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer">' + tekst +
       (metPijl ? '<span aria-hidden="true"> ↗</span>' : "") + "</a>";
   }
