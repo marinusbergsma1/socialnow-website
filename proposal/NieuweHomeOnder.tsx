@@ -114,8 +114,24 @@ const STAPBEELDEN: React.ReactNode[] = [
     <text x="80" y="57" fontSize="13" fontWeight="800" fill="#fff" textAnchor="middle" translate="no">AI</text>
   </>,
   <>
-    {[[22, 66, 26], [44, 54, 38], [66, 60, 32], [88, 40, 52], [110, 28, 64]].map(([x, y, h]) => <rect key={x} className="nh-a-staaf" style={{ animationDelay: `${(x - 22) / 22 * 0.15}s` }} x={x} y={y} width="16" height={h} rx="3" fill="#1760CC59" />)}
-    <polyline className="nh-a-teken nh-d3" pathLength={1} points="30,62 52,54 74,58 96,40 118,24 138,16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Advertentie → aanvraag → opvolging. Geen tweede groeigrafiek naast stap 05. */}
+    <path d="M47 48h14m-5-4 5 4-5 4m43-4h14m-5-4 5 4-5 4" fill="none" stroke="#7186a8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    <g className="nh-flow nh-flow-ad">
+      <rect x="10" y="23" width="37" height="50" rx="8" fill="#1760CC1a" stroke="#1760CC8c" />
+      <path d="M19 48v-5l11-4 5-4v18l-5-4-11-1zm5 1 2 6" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M19 62h19" stroke="#7186a8" strokeWidth="2" strokeLinecap="round" />
+    </g>
+    <g className="nh-flow nh-flow-lead">
+      <rect x="62" y="23" width="37" height="50" rx="8" fill="#1760CC1a" stroke="#1760CC8c" />
+      <circle cx="80.5" cy="40" r="4" fill="none" stroke="#1760CC" strokeWidth="2" />
+      <path d="M73 53v-2a7.5 7.5 0 0 1 15 0v2m-13 9h11" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" />
+    </g>
+    <g className="nh-flow nh-flow-reply">
+      <rect x="114" y="23" width="37" height="50" rx="8" fill="#1760CC26" stroke="#1760CC" />
+      <path d="M123 39h19v12h-9l-5 4v-4h-5z" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="m128 45 3 3 6-6" fill="none" stroke="#1760CC" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M124 62h17" stroke="#7186a8" strokeWidth="2" strokeLinecap="round" />
+    </g>
   </>,
   <>
     <line x1="14" y1="58" x2="146" y2="58" stroke="#0b0e0d4d" strokeWidth="1.5" strokeDasharray="4 4" />

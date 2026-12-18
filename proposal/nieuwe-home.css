@@ -138,7 +138,7 @@ html:root .sn-site .nh-review figcaption b { font-size: 16px; font-weight: 700; 
 html:root .sn-site .nh-review figcaption b + span { font-size: 14px; font-weight: 500; line-height: 1.2; color: #ffffffb3; }
 
 /* ── Contact ──────────────────────────────────────────────────────────────── */
-html:root .sn-site .nh-contact { margin-top: 128px; padding-block: 128px; text-align: center; }
+html:root .sn-site .nh-contact { --nh-contact-blauw:#1760cc; --nh-contact-blauw-hover:#104b9f; --nh-groen:var(--nh-contact-blauw); margin-top: 128px; padding-block: 128px; text-align: center; }
 html:root .sn-site .nh-contact > .nh-ey { justify-content: center; }
 html:root .sn-site .nh-contact-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; text-align: left; }
 html:root .sn-site .nh-contact-kaart { display: flex; flex-direction: column; gap: 24px; padding: 24px; border-radius: 24px; background: #f3f5f4; border: 1px solid #0b0e0d14; }
@@ -149,11 +149,11 @@ html:root .sn-site .nh-contact-wie b { font-size: 18px; font-weight: 700; line-h
 html:root .sn-site :is(.nh-contact-wie, .nh-kennis-persoon) b + span { font-size: 14px; font-weight: 500; line-height: 1.4; color: #0b0e0db3; }
 html:root .sn-site .nh-contact-hoe { display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid #0b0e0d14; }
 html:root .sn-site .nh-contact-hoe a { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); text-decoration: none; overflow-wrap: anywhere; }
-html:root .sn-site .nh-contact-hoe svg { color: #1FA855; flex: none; }
-html:root .sn-site .nh-contact-hoe a:hover { color: #1FA855; }
-html:root .sn-site .nh-kennis { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 64px; padding: 48px; border-radius: 24px; background: #f3f5f4; border: 2px solid var(--nh-groen); text-align: left; }
+html:root .sn-site .nh-contact-hoe svg { color: var(--nh-contact-blauw); flex: none; }
+html:root .sn-site .nh-contact-hoe a:hover { color: var(--nh-contact-blauw); }
+html:root .sn-site .nh-kennis { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 64px; padding: 48px; border-radius: 24px; background: #f3f5f4; border: 2px solid var(--nh-contact-blauw); text-align: left; }
 html:root .sn-site .nh-kennis-tekst { display: flex; flex-direction: column; max-width: 560px; }
-html:root .sn-site .nh-kennis-ey { display: flex; align-items: center; gap: 12px; color: #1FA855 !important; }
+html:root .sn-site .nh-kennis-ey { display: flex; align-items: center; gap: 12px; color: var(--nh-contact-blauw) !important; }
 html:root .sn-site .nh-kennis h3 { margin-top: 16px; font-size: 40px !important; line-height: 1.1; }
 html:root .sn-site .nh-kennis-tekst > p:not(.nh-ey) { margin-top: 16px; font-size: 18px !important; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
 html:root .sn-site .nh-kennis-team { margin-top: 32px; display: flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 700; line-height: 1; color: var(--nh-inkt); text-decoration: none; border-bottom: 1px solid var(--nh-inkt); padding-bottom: 4px; }
@@ -164,10 +164,19 @@ html:root .sn-site .nh-keuze svg { position: absolute; right: 16px; top: 15px; p
 html:root .sn-site .nh-kennis-persoon { display: flex; align-items: center; gap: 16px; }
 html:root .sn-site .nh-kennis-persoon img { width: 56px; height: 56px; flex: none; object-fit: cover; object-position: 50% 20%; border-radius: 12px; display: block; }
 html:root .sn-site .nh-kennis-persoon b { font-size: 16px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
-html:root .sn-site .nh-kennis-knop { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 20px; border-radius: 999px; background: #25D366; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; transition: background .2s; }
+html:root .sn-site .nh-kennis-knop { display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 20px; border-radius: 999px; background: var(--nh-contact-blauw); color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; text-transform: uppercase; line-height: 1; transition: background .2s; }
 html:root .sn-site .nh-kennis-knop > span { display: flex; align-items: center; gap: 12px; }
-html:root .sn-site .nh-kennis-knop:hover { background: #1fb558; color: #fff; }
+html:root .sn-site .nh-kennis-knop:hover { background: var(--nh-contact-blauw-hover); color: #fff; }
 html:root .sn-site .nh-kennis-status { font-size: 13px !important; font-weight: 500; line-height: 1.2; color: #0b0e0d99; text-align: center; }
+html:root .sn-site .nh-contact > .nh-ey-stip::before { background:var(--nh-contact-blauw); }
+html:root .sn-site .nh-contact :is(a,select):focus-visible { outline:2px solid var(--nh-contact-blauw);outline-offset:3px; }
+@media(prefers-reduced-motion:no-preference) {
+  html:root .sn-site .nh-stappen .nh-flow { animation:nh-marketing-volgorde 5s ease-in-out infinite; }
+  html:root .sn-site .nh-stappen .nh-flow-lead { animation-delay:.4s; }
+  html:root .sn-site .nh-stappen .nh-flow-reply { animation-delay:.8s; }
+}
+@keyframes nh-marketing-volgorde { 0%,35%,100% { opacity:.76; } 13%,21% { opacity:1; } }
+
 
 /* ── Voettekst ────────────────────────────────────────────────────────────── */
 html:root .sn-site .nh-footer { padding: 0 var(--nh-zij) 48px; color: #fff; }
