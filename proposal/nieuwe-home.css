@@ -119,6 +119,59 @@ html:root .sn-site .nh-partners a:focus-visible { outline: 2px solid #91caff; ou
 
 /* ── In de praktijk en cases ──────────────────────────────────────────────── */
 html:root .sn-site .nh-praktijk { padding: 96px var(--nh-zij) 0; }
+/* Eén project per rij, met de diensten als compacte tekstlijst. */
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-cases {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-case {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 6vw, 96px);
+  padding: clamp(32px, 5vw, 72px) 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #ffffff24;
+  border-radius: 0;
+  overflow: visible;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-copy h3 {
+  margin: 20px 0 16px;
+  font-size: clamp(26px, 3vw, 44px) !important;
+  line-height: 1.1;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-copy > p:not(.h-eyebrow) {
+  max-width: 46ch;
+  font-size: 16px;
+  color: #ffffffbd;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-copy ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  max-width: 380px;
+  margin: 24px 0 28px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff24;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-copy li {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #ffffffad;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-case > .h-featured-media {
+  padding: 0;
+  border: 0;
+  background: none;
+  max-width: none;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  html:root body .sn-site :is(.nh-praktijk, .np-cases) .h-featured-case { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
 html:root .sn-site .nh-kopregel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 html:root .sn-site .nh-google-groot { margin-top: 0; padding-bottom: 4px; gap: 6px; }
 html:root .sn-site .nh-google-groot strong { font-size: 13px; }
