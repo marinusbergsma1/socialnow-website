@@ -6,10 +6,10 @@
 /* ── Menubalk ─────────────────────────────────────────────────────────────── */
 /* Hoogte 96: 16 boven, 64 balk, 16 onder (de 5 YEARS-regel in hoofdmenu.css zet dezelfde ruimte). */
 html:root body .sn-site > .h-header.nh-balk { padding-top: 16px; padding-bottom: 16px;
-  background: radial-gradient(ellipse at 82% 10%, #12346580, #081b364d 54%, transparent 95%) fixed #050e1d;
+  background: radial-gradient(circle at 16px 16px, #ffffff15 1px, transparent 1.6px) 0 0 / 32px 32px, var(--sn-inktlaag) fixed #010204;
 }
-html:root body .sn-site > .h-header.nh-balk .h-mobile-product { background: #101f36; }
-html:root body .sn-site > .h-header.nh-balk .h-mobile-product:is(:active, :focus-visible) { background: #193456; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-product { background: #080f1b; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-product:is(:active, :focus-visible) { background: #101b2b; }
 html:root body .sn-site > .h-header.nh-balk > .h-nav { display: flex; align-items: center; gap: 0; min-height: 64px; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav {
   position: static; transform: none; left: auto; top: auto;
@@ -37,7 +37,7 @@ html:root body .sn-site > .h-header.nh-balk .h-desktop-nav :is(a, button):focus-
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop > svg { opacity: .7; }
 
 /* Diensten: hetzelfde uitklapmenu, rustiger. Gewone letter, ruimte uit het raster, geen mono in de maatwerkregel. */
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu { left: -16px; margin-top: 8px; padding: 8px; gap: 4px; border-radius: 16px; border-color: #ffffff1a; background: #0c1d32; box-shadow: 0 24px 64px #000000b3; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu { left: -16px; margin-top: 8px; padding: 8px; gap: 4px; border-radius: 16px; border-color: #ffffff1a; background: #060e1b; box-shadow: 0 24px 64px #000000b3; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a { padding: 12px 16px; border-radius: 12px; gap: 4px 12px; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a::after { display: none; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a:is(:hover, :focus-visible) { background: #ffffff0d; }

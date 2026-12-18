@@ -9,9 +9,13 @@ html:root .sn-site { --nh-zij: max(64px, calc((100% - 1312px) / 2)); --nh-groen:
 @media (max-width: 700px) { html:root .sn-site { --nh-zij: 16px; } }
 
 html:root .sn-site .nh, html:root .sn-site .np { color: #fff; overflow-x: clip; }
-/* Transparante inktlaag boven het stippenveld, uitsluitend op de homepage. */
-html:root body .sn-site:has(.nh) {
-  background: radial-gradient(ellipse at 82% 10%, #12346580, #081b364d 54%, transparent 95%) fixed !important;
+/* De donkere inktlaag van Stap 01 loopt door achter het hoofdmenu. */
+:root {
+  --sn-inktlaag: radial-gradient(ellipse at 82% 10%, #0c1e3880, #0613264d 54%, transparent 95%);
+  --sn-menuvlak: linear-gradient(145deg, #081221, #03070e 70%);
+}
+html:root body .sn-site:has(> .nh-balk) {
+  background: var(--sn-inktlaag) fixed !important;
 }
 /* Basis met lage specificiteit (:where), zodat de klassen hieronder altijd winnen, maar hoger dan de globale :root .sn-site p. */
 html:root body .sn-site :where(.nh, .np, .nh-footer) :where(h1, h2, h3, p, figure, blockquote, ol, ul) { margin: 0; max-width: none; }
@@ -157,9 +161,9 @@ html:root .sn-site .nh-score-sterren, html:root .sn-site .nh-review-sterren { di
 html:root .sn-site .nh-score a { font-size: 14px; font-weight: 700; line-height: 1; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 4px; }
 html:root .sn-site .nh-review-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 html:root .sn-site .nh-review { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px;
-  background: linear-gradient(145deg, #27466a66, transparent 48%), linear-gradient(170deg, #102643d9, #071326eb);
-  border: 1px solid #a1c9ff29;
-  border-top-color: #cee3ff52;
+  background: linear-gradient(145deg, #18253840, transparent 48%), linear-gradient(170deg, #081220d9, #030710eb);
+  border: 1px solid #c2cede21;
+  border-top-color: #d9e3ee38;
   box-shadow: inset 0 1px 0 #ffffff0f, inset 0 -2px 6px #030c1b33, 0 12px 28px #0003;
   backdrop-filter: blur(12px);
 }

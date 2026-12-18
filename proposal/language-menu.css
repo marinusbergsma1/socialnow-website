@@ -20,7 +20,7 @@
   list-style: none;
   border: 1px solid #ffffff20;
   border-radius: 14px;
-  background: linear-gradient(145deg, #0c1d32 0%, #06101e 70%);
+  background: var(--sn-menuvlak);
   box-shadow: 0 22px 60px #000b;
   animation: none;
   visibility: hidden;
