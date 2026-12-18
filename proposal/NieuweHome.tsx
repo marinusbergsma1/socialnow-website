@@ -55,12 +55,9 @@ export function HomeHero() {
       <div className="nh-hero-partners">
         {PARTNERS.map((p) => <img key={p.src} src={p.src} alt={p.alt} width={Math.round(p.w * 18 / 40)} height="18" decoding="async" />)}
       </div>
-      <a className="nh-google" href="#ervaring" aria-label="5,0 uit 5 sterren, 12 reviews. Bekijk de reviews">
-        <GoogleG />
-        <strong>5,0</strong>
-        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
+      <a className="nh-google" href="#ervaring">
+        <GoogleG maat={14} />
         <span className="nh-google-aantal">12 klantreviews op Google</span>
-        <ArrowUpRight size={12} strokeWidth={2.4} aria-hidden="true" />
       </a>
     </div>
     <div className="nh-hero-team">

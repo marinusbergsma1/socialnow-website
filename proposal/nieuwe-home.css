@@ -9,6 +9,10 @@ html:root .sn-site { --nh-zij: max(64px, calc((100% - 1312px) / 2)); --nh-groen:
 @media (max-width: 700px) { html:root .sn-site { --nh-zij: 16px; } }
 
 html:root .sn-site .nh, html:root .sn-site .np { color: #fff; overflow-x: clip; }
+/* Transparante inktlaag boven het stippenveld, uitsluitend op de homepage. */
+html:root body .sn-site:has(.nh) {
+  background: radial-gradient(ellipse at 82% 10%, #12346580, #081b364d 54%, transparent 95%) fixed !important;
+}
 /* Basis met lage specificiteit (:where), zodat de klassen hieronder altijd winnen, maar hoger dan de globale :root .sn-site p. */
 html:root body .sn-site :where(.nh, .np, .nh-footer) :where(h1, h2, h3, p, figure, blockquote, ol, ul) { margin: 0; max-width: none; }
 html:root body .sn-site :where(.nh, .np, .nh-footer) :where(h1, h2, h3) { color: #fff; font-weight: 700; letter-spacing: 0; text-wrap: balance; text-transform: none; }
@@ -41,10 +45,10 @@ html:root .sn-site .nh-hero-sub { text-wrap: balance; margin-top: 32px; max-widt
 html:root .sn-site .nh-hero-knoppen { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
 html:root .sn-site .nh-hero-partners { display: flex; align-items: center; gap: 32px; margin-top: 32px; }
 html:root .sn-site .nh-hero-partners img { height: 18px; width: auto; display: block; }
-html:root .sn-site .nh-google { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 24px; color: #fff; text-decoration: none; }
+html:root .sn-site .nh-google { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; min-height: 44px; margin-top: 10px; color: #fff; text-decoration: none; }
 html:root .sn-site .nh-google strong { font-size: 14px; font-weight: 700; line-height: 1; }
 html:root .sn-site .nh-sterren { font-size: 15px; line-height: 1; color: #F5B300; letter-spacing: 0; margin-right: 4px; }
-html:root .sn-site .nh-google-aantal { font-size: 13px; font-weight: 500; line-height: 1; color: #ffffffb3; }
+html:root .sn-site .nh-google-aantal { font-size: 12px; font-weight: 500; line-height: 1; color: #ffffffb3; }
 html:root .sn-site .nh-google:hover .nh-google-aantal { color: #fff; }
 html:root .sn-site .nh-hero-team { width: 600px; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 html:root .sn-site .nh-hero-team figure { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -82,14 +86,25 @@ html:root .sn-site .nh-stap-nr { font-size: 20px; font-weight: 700; line-height:
 html:root .sn-site .nh-stappen b { margin-top: 8px; font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--nh-inkt); }
 html:root .sn-site .nh-stap-tekst { text-wrap: pretty; font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
 
+html:root .sn-site .nh-partners { margin-top: 40px; padding-top: 28px; border-top: 1px solid #0b0e0d1f; text-align: center; }
+html:root .sn-site .nh-partners > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1060px; margin: 18px auto 0; }
+html:root .sn-site .nh-partners a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: #111; font-size: 23px; font-weight: 800; text-decoration: none; }
+html:root body .sn-site .nh-partners img { max-width: 100%; height: auto; }
+html:root .sn-site .nh-partners .nh-komen { filter: brightness(0); }
+html:root .sn-site .nh-partners code { color: inherit; font: 700 24px/1.2 ui-monospace, monospace; }
+html:root .sn-site .nh-partners a:focus-visible { outline: 2px solid #1760cc; outline-offset: 2px; }
+@media (max-width: 900px) {
+  html:root .sn-site .nh-partners > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  html:root .sn-site .nh-partners a, html:root .sn-site .nh-partners code { font-size: 20px; }
+}
+
 /* ── In de praktijk en cases ──────────────────────────────────────────────── */
 html:root .sn-site .nh-praktijk { padding: 96px var(--nh-zij) 0; }
 html:root .sn-site .nh-kopregel { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
-html:root .sn-site .nh-google-groot { margin-top: 0; padding-bottom: 8px; }
-html:root .sn-site .nh-google-groot strong { font-size: 16px; }
-html:root .sn-site .nh-google-groot .nh-sterren { font-size: 16px; margin-right: 0; }
-html:root .sn-site .nh-google-groot .nh-google-aantal { font-size: 14px; }
-html:root .sn-site .nh-google-lees { margin-left: 8px; font-size: 14px; font-weight: 700; line-height: 1; border-bottom: 1px solid #fff; padding-bottom: 4px; }
+html:root .sn-site .nh-google-groot { margin-top: 0; padding-bottom: 4px; gap: 6px; }
+html:root .sn-site .nh-google-groot strong { font-size: 13px; }
+html:root .sn-site .nh-google-groot .nh-sterren { font-size: 12px; margin-right: 0; }
+html:root .sn-site .nh-google-lees { margin-left: 6px; font-size: 12px; font-weight: 550; line-height: 1.2; text-decoration: underline; text-underline-offset: 3px; }
 html:root .sn-site .nh-pager { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; }
 html:root .sn-site .nh-pager-stippen { display: flex; align-items: center; gap: 8px; }
 html:root .sn-site .nh-pager-stippen i { width: 8px; height: 8px; border-radius: 999px; background: #ffffff33; }
@@ -124,7 +139,7 @@ html:root .sn-site .nh-reviews { padding: 128px var(--nh-zij) 0; }
 html:root .sn-site .nh-score { display: flex; align-items: center; gap: 16px; }
 html:root .sn-site .nh-score strong { font-size: 48px; font-weight: 700; line-height: 1; }
 html:root .sn-site .nh-score-rechts { display: flex; flex-direction: column; gap: 8px; }
-html:root .sn-site .nh-score-sterren, html:root .sn-site .nh-review-sterren { display: flex; gap: 4px; }
+html:root .sn-site .nh-score-sterren, html:root .sn-site .nh-review-sterren { display: flex; gap: 2px; }
 html:root .sn-site .nh-score a { font-size: 14px; font-weight: 700; line-height: 1; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 4px; }
 html:root .sn-site .nh-review-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 html:root .sn-site .nh-review { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; background: var(--nh-inkt); border: 1px solid #ffffff1f; }
@@ -170,13 +185,20 @@ html:root .sn-site .nh-kennis-knop:hover { background: var(--nh-contact-blauw-ho
 html:root .sn-site .nh-kennis-status { font-size: 13px !important; font-weight: 500; line-height: 1.2; color: #0b0e0d99; text-align: center; }
 html:root .sn-site .nh-contact > .nh-ey-stip::before { background:var(--nh-contact-blauw); }
 html:root .sn-site .nh-contact :is(a,select):focus-visible { outline:2px solid var(--nh-contact-blauw);outline-offset:3px; }
-@media(prefers-reduced-motion:no-preference) {
-  html:root .sn-site .nh-stappen .nh-flow { animation:nh-marketing-volgorde 5s ease-in-out infinite; }
-  html:root .sn-site .nh-stappen .nh-flow-lead { animation-delay:.4s; }
-  html:root .sn-site .nh-stappen .nh-flow-reply { animation-delay:.8s; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root .sn-site .nh-marketing-balk { transform-origin: center bottom; animation: nh-marketing-groei 6s ease-in-out infinite both; }
+  html:root .sn-site .nh-marketing-lijn { stroke-dasharray: 1; animation: nh-marketing-teken 6s ease-in-out infinite; }
 }
-@keyframes nh-marketing-volgorde { 0%,35%,100% { opacity:.76; } 13%,21% { opacity:1; } }
-
+@keyframes nh-marketing-groei {
+  0%, 100% { transform: scaleY(.22); }
+  21%, 74% { transform: scaleY(1); }
+}
+@keyframes nh-marketing-teken {
+  0%, 15%, 100% { stroke-dashoffset: 1; opacity: 0; }
+  19% { opacity: 1; }
+  54%, 74% { stroke-dashoffset: 0; opacity: 1; }
+  86% { stroke-dashoffset: 0; opacity: 0; }
+}
 
 /* ── Voettekst ────────────────────────────────────────────────────────────── */
 html:root .sn-site .nh-footer { padding: 0 var(--nh-zij) 48px; color: #fff; }
@@ -184,8 +206,14 @@ html:root .sn-site .nh-footer-midden { padding-top: 64px; display: flex; flex-di
 html:root .sn-site .nh-footer .nh-ey { color: #ffffff99; }
 html:root .sn-site .nh-footer-logos { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; }
 html:root .sn-site .nh-footer-logos img { height: 20px; width: auto; display: block; }
+html:root .sn-site:has(main .nh) .nh-footer { padding: 0 var(--nh-zij) 88px; color: #fff; }
+html:root .sn-site:has(main .nh) .nh-footer-midden { padding-top: 32px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+html:root .sn-site:has(main .nh) .nh-footer .nh-ey { color: #ffffffa6; font-size: 10px !important; letter-spacing: .10em; }
+html:root .sn-site:has(main .nh) .nh-footer-logos { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; }
+html:root .sn-site:has(main .nh) .nh-footer-logos img { height: 16px; width: auto; display: block; }
 html:root .sn-site .nh-footer-midden p:not(.nh-ey) { font-size: 14px !important; font-weight: 500; line-height: 1.6; color: #ffffffb3; }
 html:root .sn-site .nh-footer-bedrijf { margin-top: 32px !important; }
+html:root .sn-site:has(main .nh) .nh-footer-bedrijf { margin-top: 18px !important; }
 html:root .sn-site .nh-footer-btw { margin-top: 8px !important; max-width: 64ch !important; text-wrap: balance; }
 html:root .sn-site .nh-footer-btw a { color: inherit; text-decoration: none; border-bottom: 1px solid #ffffff66; }
 html:root .sn-site .nh-footer-btw a:hover { color: #fff; border-color: #fff; }
@@ -294,6 +322,9 @@ html:root .sn-site .h-desktop-nav a.active { color: #fff; box-shadow: inset 0 -2
   html:root .sn-site .nh-kennis-kaart { padding: 16px; }
   html:root .sn-site .nh-footer-logos { gap: 24px 32px; }
   html:root .sn-site .nh-footer-logos img { height: 18px; }
+  html:root .sn-site:has(main .nh) .nh-footer { padding-bottom: 72px; }
+  html:root .sn-site:has(main .nh) .nh-footer-logos { gap: 10px 20px; }
+  html:root .sn-site:has(main .nh) .nh-footer-logos img { height: 14px; }
   html:root .sn-site .nh-footer-eind { justify-content: flex-start; }
   html:root .sn-site .nh-footer-eind > span:first-child { flex-basis: 100%; }
   html:root .sn-site .np-sectie { padding-top: 64px; }

@@ -10,6 +10,7 @@ import { useLanguage } from "./i18n/context";
 import { GoogleG } from "./NieuweHome";
 import FeaturedWork from "./FeaturedWork";
 import { Doorloop } from "./Webtiles";
+import ethuxLogo from "./ethux.svg";
 import FreeWebsite from "./FreeWebsite";
 
 // 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
@@ -114,24 +115,12 @@ const STAPBEELDEN: React.ReactNode[] = [
     <text x="80" y="57" fontSize="13" fontWeight="800" fill="#fff" textAnchor="middle" translate="no">AI</text>
   </>,
   <>
-    {/* Advertentie → aanvraag → opvolging. Geen tweede groeigrafiek naast stap 05. */}
-    <path d="M47 48h14m-5-4 5 4-5 4m43-4h14m-5-4 5 4-5 4" fill="none" stroke="#7186a8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    <g className="nh-flow nh-flow-ad">
-      <rect x="10" y="23" width="37" height="50" rx="8" fill="#1760CC1a" stroke="#1760CC8c" />
-      <path d="M19 48v-5l11-4 5-4v18l-5-4-11-1zm5 1 2 6" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M19 62h19" stroke="#7186a8" strokeWidth="2" strokeLinecap="round" />
-    </g>
-    <g className="nh-flow nh-flow-lead">
-      <rect x="62" y="23" width="37" height="50" rx="8" fill="#1760CC1a" stroke="#1760CC8c" />
-      <circle cx="80.5" cy="40" r="4" fill="none" stroke="#1760CC" strokeWidth="2" />
-      <path d="M73 53v-2a7.5 7.5 0 0 1 15 0v2m-13 9h11" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" />
-    </g>
-    <g className="nh-flow nh-flow-reply">
-      <rect x="114" y="23" width="37" height="50" rx="8" fill="#1760CC26" stroke="#1760CC" />
-      <path d="M123 39h19v12h-9l-5 4v-4h-5z" fill="none" stroke="#1760CC" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="m128 45 3 3 6-6" fill="none" stroke="#1760CC" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M124 62h17" stroke="#7186a8" strokeWidth="2" strokeLinecap="round" />
-    </g>
+    {[18, 30, 26, 43, 58].map((hoogte, i) => (
+      <rect key={i} className="nh-marketing-balk" style={{ animationDelay: `${i * 0.18}s` }}
+        x={20 + i * 26} y={84 - hoogte} width="16" height={hoogte} rx="4" fill="#1760CC40" />
+    ))}
+    <path className="nh-marketing-lijn" pathLength={1} d="M28 58 L50 47 Q54 45 58 46 L76 50 Q80 51 84 48 L106 34 L132 18"
+      fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
   </>,
   <>
     <line x1="14" y1="58" x2="146" y2="58" stroke="#0b0e0d4d" strokeWidth="1.5" strokeDasharray="4 4" />
@@ -160,6 +149,21 @@ function Aanpak() {
         <span className="nh-stap-tekst">{stap.tekst}</span>
       </li>)}
     </ol>
+    <div className="nh-partners" role="group" aria-labelledby="nh-partner-kop">
+      <p className="nh-ey" id="nh-partner-kop">Onze partners</p>
+      <div translate="no">
+        <a href="https://eltlive.com/" target="_blank" rel="noopener noreferrer">
+          <img src="/images/merken/elt-live.webp" alt="ELT Live" width="144" height="36" />
+        </a>
+        <a href="https://www.komenconsultancy.com/" target="_blank" rel="noopener noreferrer">
+          <img className="nh-komen" src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="192" height="31" />
+        </a>
+        <a href="https://www.ethux.net/" target="_blank" rel="noopener noreferrer">
+          <img src={ethuxLogo} alt="" width="38" height="38" />ETHUX
+        </a>
+        <a href="https://www.attesso.com/" aria-label="Attesso" target="_blank" rel="noopener noreferrer"><code>~/attesso</code></a>
+      </div>
+    </div>
   </section>;
 }
 
@@ -170,14 +174,6 @@ function Praktijk() {
         <p className="nh-ey nh-ey-stip">In de praktijk</p>
         <h2 id="nh-praktijk-kop">Ons werk en wat klanten zeggen.</h2>
       </div>
-      <a className="nh-google nh-google-groot" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-        <GoogleG />
-        <strong>5,0</strong>
-        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
-        <span className="nh-google-aantal">12 reviews</span>
-        <span className="nh-google-lees">Lees de reviews op Google</span>
-        <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
-      </a>
     </div>
     {/* Twee delen: eerst ons werk (de cases hieronder), dan wat klanten zeggen (de reviews). De pijl springt naar de reviews. */}
     <div className="nh-pager">
@@ -199,7 +195,7 @@ const REVIEWS = [
   { naam: "Hussein Awqati", bedrijf: "Divine Machines", beeld: "/images/Hussein.webp", tekst: "Erg tevreden met de ervaring en kennis van de team van socialnow. Via via zijn wij in contact gekomen en sindsdien is socialnow de designer van Divine Machines. Ga zo door!" },
   { naam: "Albert Deltour", bedrijf: "ELT Live", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
 ];
-const Ster = () => <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#F5B300" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>;
+const Ster = () => <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#F5B300" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>;
 
 function Reviews() {
   return <section className="nh-reviews" id="ervaring" aria-labelledby="nh-reviews-kop">
@@ -210,7 +206,7 @@ function Reviews() {
       </div>
       {/* 12 december 2026 (Marinus): "die 5,0 mag weg en die andere meer uitgebreid in de plaats". */}
       <a className="nh-google nh-google-groot" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-        <GoogleG />
+        <GoogleG maat={14} />
         <strong>5,0</strong>
         <span className="nh-sterren" aria-hidden="true">★★★★★</span>
         <span className="nh-google-aantal">12 reviews</span>

@@ -14,7 +14,7 @@ export default function BrandFooter() {
     <footer className="nh-footer">
       {metContact && <div className="h-wrap"><ContactSlot /></div>}
       <div className="nh-footer-midden">
-        <p className="nh-ey">Partners en specialiteiten</p>
+        <p className="nh-ey">{pathname === "/" ? "Softwarepartners en specialisaties" : "Partners en specialiteiten"}</p>
         <div className="nh-footer-logos">
           {PARTNERS.map((p) => <img key={p.src} src={p.src} alt={p.alt} width={Math.round(p.w * 28 / 40)} height="28" loading="lazy" decoding="async" />)}
         </div>
