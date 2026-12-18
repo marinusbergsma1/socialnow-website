@@ -10,7 +10,7 @@ export default function BrandFooter() {
       {metContact && <div className="h-wrap"><ContactSlot /></div>}
       <div className="nh-footer-eind">
         <div className="nh-footer-info">
-          <span>© {new Date().getFullYear()} SocialNow · Amsterdam</span>
+          <span translate="no">© {new Date().getFullYear()} SocialNow · Amsterdam</span>
           <a href="https://www.kvk.nl/zoeken/?source=all&q=77146301" target="_blank" rel="noopener noreferrer">KVK 77146301</a>
           <span>Genoemde prijzen zijn exclusief btw.</span>
         </div>
