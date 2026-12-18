@@ -239,7 +239,12 @@ function ProposalShell() {
             to="/"
             aria-label="SocialNow, naar de homepage"
           >
-            <img src="/images/SocialNow-Logo-2026.webp" alt="SocialNow" width="200" height="31" />
+            <img
+              src="/images/klein/SocialNow-Logo-2026-400.webp"
+              srcSet="/images/klein/SocialNow-Logo-2026-400.webp 400w, /images/klein/SocialNow-Logo-2026-600.webp 600w, /images/SocialNow-Logo-2026.webp 1556w"
+              sizes="(max-width: 760px) 145px, 200px"
+              alt="SocialNow" width="200" height="31"
+            />
           </Link>
           <nav className="h-desktop-nav" aria-label="Hoofdnavigatie">
             {nav.map(([path, title]) => path === "/diensten" ? <DienstenMenu key={path} /> : (

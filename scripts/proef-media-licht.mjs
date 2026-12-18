@@ -109,8 +109,9 @@ const eisen = [
     /beeld\.removeAttribute\("srcset"\);\s*beeld\.src = origineel;/.test(licht)],
   ["logobalk: merklogo's hoogstens 120 px hoog (balk is 58 px), blijven eager in de strook",
     merken.length >= 6 && merken.every((u) => (webpMaat(pub(u))?.hoog || 999) <= 120) && lees("proposal/ui.tsx").includes('loading={kort ? "eager" : "lazy"}')],
-  ["kop: woordmerk in 400 en 600 px in plaats van 1556 px",
-    kopLogo.length >= 2 && kopLogo.every((u) => u.includes("/klein/")) && [400, 600].every((m) => webpMaat(`public/images/klein/SocialNow-Logo-2026-${m}.webp`)?.breed === m)],
+  ["kop: standaard 400 px, met 600 en 1556 px voor hoge pixeldichtheid",
+    kopLogo[0] === "/images/klein/SocialNow-Logo-2026-400.webp" &&
+    [400, 600, 1556].every((m) => kopLogo.some((u) => kop.includes(`${u} ${m}w`) && webpMaat(pub(u))?.breed === m))],
   [`films onder de vouw: preload="none" (${films.length} films${verkeerd.length ? `; fout: ${verkeerd.map((v) => v.f).join(", ")}` : ""})`,
     films.length >= 8 && verkeerd.length === 0 && ambientPasBijZicht],
   ["veiligheidsfilm in de hero: film en poster pas als het blok dichtbij komt",
