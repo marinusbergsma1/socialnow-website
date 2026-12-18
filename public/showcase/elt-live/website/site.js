@@ -173,7 +173,7 @@
         '<div class="v-kol">' + el("h3", "ui.partners") + "<ul>" + partners + "</ul></div>" +
       "</div>" +
       '<div class="breed v-onder"><span>© ' + new Date().getFullYear() + " " + esc(A.bedrijfsnaam) + ". <span" + di("ui.rechten") + ">" + esc(U.rechten) + "</span></span>" +
-      '<span class="v-maker"><span' + di("ui.gemaaktDoor") + ">" + esc(U.gemaaktDoor) + '</span> <a href="https://socialnow.nl" rel="noopener noreferrer" target="_blank" aria-label="SocialNow"><img src="beeld/logo/socialnow-zwart.webp" alt="SocialNow" width="720" height="132"></a></span></div></footer>';
+      '<span class="v-maker"><span' + di("ui.gemaaktDoor") + ">" + esc(U.gemaaktDoor) + '</span> <a href="https://socialnow.nl" rel="noopener noreferrer" target="_blank" aria-label="SocialNow"><img src="beeld/logo/socialnow-licht-2048.png" alt="" width="26" height="26"><span>SocialNow</span></a></span></div></footer>';
   }
 
   /* ---------- paginakop met foto (binnenpagina's) ---------- */

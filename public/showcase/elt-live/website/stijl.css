@@ -654,3 +654,6 @@ body:not(.menu-open) .kopbalk.op-licht .talen{color:#1c1c1f}
 .talen a[aria-current]:after{content:'';width:6px;height:6px;border-radius:50%;background:var(--oranje)}
 @media(max-width:620px){.kopbalk-acties .knop-klein{display:none}.kopbalk .merk img{width:clamp(164px,50vw,210px)}.talen a{min-height:44px}}
 @media(max-width:380px){.kopbalk-in{gap:4px;padding-inline:14px}.talen summary{padding-inline:6px}}
+
+.v-maker a{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.v-maker a img{width:26px;height:auto}
