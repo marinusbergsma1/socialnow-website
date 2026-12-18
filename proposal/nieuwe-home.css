@@ -105,7 +105,7 @@ html:root .sn-site .nh-stappen b { margin-top: 8px; font-size: 22px; font-weight
 html:root .sn-site .nh-stap-tekst { text-wrap: pretty; font-size: 16px; font-weight: 500; line-height: 1.5; color: #0b0e0db3; }
 
 html:root .sn-site .nh-wit.nh-aanpak { padding-bottom: 40px; }
-html:root .sn-site .nh-partners { padding: 28px 16px 32px; background: #101b2b; text-align: center; }
+html:root .sn-site .nh-partners { padding: 28px 16px 32px; background: #060e1b; text-align: center; }
 html:root .sn-site .nh-partners .nh-ey { color: #d6e3f1; }
 html:root .sn-site .nh-partners > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1060px; margin: 18px auto 0; }
 html:root .sn-site .nh-partners a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; color: #fff; font-size: 23px; font-weight: 800; text-decoration: none; }
