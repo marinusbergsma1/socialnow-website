@@ -80,7 +80,7 @@ export function HomeHero() {
       <h1>Partner voor AI en groei.</h1>
       <p className="nh-hero-sub">
         <strong>Binnen 3 maanden is AI onderdeel van hoe je je bedrijf runt en laat groeien.</strong>{" "}
-        <strong>Wij doen het werk.</strong> Van branding en een interactieve website met realtime statistieken tot marketing en het automatiseren van je bedrijfsprocessen. We brengen alles samen in één AI-systeem op maat dat lokaal draait. Voor elk onderdeel dat voor jouw bedrijf telt, zetten we onze AI-specialisten in.
+        <strong>Wij doen het werk.</strong> Van branding tot automatisering, in één AI-systeem op maat dat lokaal draait.
       </p>
       <div className="nh-hero-knoppen">
         <Pil naar={boekingsPlannerUrl}>Plan een call</Pil>

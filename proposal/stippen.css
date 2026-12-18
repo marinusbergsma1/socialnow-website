@@ -51,8 +51,6 @@
 :root .h-hero:after, :root .sn-site .h-hero:after { background: none; }
 :root .sn-site .h-clients-kort > .h-clients-strook::before,
 :root .sn-site .h-clients-kort > .h-clients-strook::after { background: none; }
-/* Kopbalk ook puur zwart (was rgba 11,15,18 uit concept.css). */
-:root .sn-site .h-header { background: rgba(0, 0, 0, .86); }
 
 /* Basis en gekleurde stippen delen na canvasinitialisatie één raster. */
 :root.sn-stipveld-ready body { background-image: none !important; }
@@ -69,5 +67,5 @@
 :root .sn-site :is(.sn-web-tile, .sn-samen, .sn-samen-blok, .sn-samen-partner, .h-terminal, li.is-mens, .h-verhaal-waarom,
   .h-partner-uitleg, .h-bedankt, .sn-infrastructure, .sn-infrastructure article, .sn-infra-strip, .prijs-usps, .prijs-kaart,
   .prijs-vergelijk, .prijs-los li, .sn-explainer-cover) { background-color: transparent !important; }
-/* Uitklapmenu's liggen over de pagina heen en moeten leesbaar blijven: zwart, met hetzelfde raster erin. */
-:root .sn-site .h-producten-menu { background-color: #000 !important; background-image: radial-gradient(circle at 16px 16px, rgba(255, 255, 255, .13) 1px, transparent 1.6px) !important; background-size: 32px 32px !important; }
+/* Uitklapmenu's liggen over de pagina heen en moeten leesbaar blijven: marineblauw, met hetzelfde raster erin. */
+:root .sn-site .h-producten-menu { background-image: radial-gradient(circle at 16px 16px, rgba(255, 255, 255, .13) 1px, transparent 1.6px) !important; background-size: 32px 32px !important; }

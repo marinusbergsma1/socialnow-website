@@ -156,7 +156,13 @@ html:root .sn-site .nh-score-rechts { display: flex; flex-direction: column; gap
 html:root .sn-site .nh-score-sterren, html:root .sn-site .nh-review-sterren { display: flex; gap: 2px; }
 html:root .sn-site .nh-score a { font-size: 14px; font-weight: 700; line-height: 1; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 4px; }
 html:root .sn-site .nh-review-rij { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-html:root .sn-site .nh-review { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px; background: var(--nh-inkt); border: 1px solid #ffffff1f; }
+html:root .sn-site .nh-review { display: flex; flex-direction: column; gap: 24px; padding: 32px; border-radius: 24px;
+  background: linear-gradient(145deg, #27466a66, transparent 48%), linear-gradient(170deg, #102643d9, #071326eb);
+  border: 1px solid #a1c9ff29;
+  border-top-color: #cee3ff52;
+  box-shadow: inset 0 1px 0 #ffffff0f, inset 0 -2px 6px #030c1b33, 0 12px 28px #0003;
+  backdrop-filter: blur(12px);
+}
 html:root .sn-site .nh-review-boven { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 500; line-height: 1; color: #ffffff80; }
 html:root .sn-site .nh-review blockquote { font-size: 18px; font-weight: 500; line-height: 1.5; color: #fff; }
 html:root .sn-site .nh-review figcaption { margin-top: auto; padding-top: 24px; border-top: 1px solid #ffffff14; display: flex; align-items: center; gap: 16px; }
