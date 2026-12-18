@@ -4,8 +4,7 @@
 // actually shows, in all ten languages. Google rewrote the old, generic descriptions into body text
 // ("SocialNow verbindt klanten en zelfstandige partners. Samen ..."). Rules: no model names, Odoo never "AI-based",
 // no dashes in the text, no amounts. Proof: scripts/proef-seo-techniek.mjs.
-// 3 December 2026 (Marinus, KERNTEKST-20261203.md): homepage and /het-os follow the core text: AI in your company and
-// new AI native companies, profitable within three months; the OS is called SocialNow Operation and Management System.
+// 18 December 2026: the homepage describes SocialNow as an AI and growth partner, in all ten languages.
 // 3 December 2026 (Marinus): /team, /producten, /diensten (and so /prijzen) and /contact follow the core text too;
 // Google still showed the old partner network texts. Proof: scripts/proef-seo-subpaginas.mjs.
 // /prijzen is a 308 redirect to /diensten#prijzen and /gratis-website goes to /black-friday: no metadata here.
@@ -14,8 +13,8 @@
 const metadata = {
   en: {
     '/': [
-      'SocialNow Amsterdam: AI in your company and new AI native companies',
-      'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.',
+      'SocialNow Amsterdam | AI and Growth Partner',
+      'In 3 months, AI becomes part of how you run and grow your business. We handle branding, websites, marketing and automation in one custom AI system that runs locally.',
     ],
     '/producten': [
       'SocialNow Operation and Management System and Connect',
@@ -64,8 +63,8 @@ const metadata = {
   },
   nl: {
     '/': [
-      'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven',
-      'Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.',
+      'SocialNow Amsterdam | Partner voor AI en groei',
+      'Binnen 3 maanden is AI onderdeel van hoe je je bedrijf runt en laat groeien. We verzorgen je branding, website, marketing en automatisering met één lokaal AI-systeem op maat.',
     ],
     '/producten': [
       'SocialNow Operation and Management System en Connect',
@@ -114,8 +113,8 @@ const metadata = {
   },
   de: {
     '/': [
-      'SocialNow Amsterdam: KI in deinem Unternehmen und neue KI native Firmen',
-      'Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten und innerhalb von drei Monaten profitabel sind.',
+      'SocialNow Amsterdam | Partner für KI und Wachstum',
+      'In 3 Monaten ist KI ein fester Bestandteil deines Geschäftsalltags und hilft dir, dein Unternehmen weiterzuentwickeln. Wir verbinden Branding, Website, Marketing und Automatisierung in einem lokalen KI-System nach Maß.',
     ],
     '/producten': [
       'SocialNow Operation and Management System und Connect',
@@ -164,8 +163,8 @@ const metadata = {
   },
   fr: {
     '/': [
-      'SocialNow Amsterdam : l’IA dans votre entreprise et de nouvelles entreprises IA',
-      'Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native, rentables en trois mois.',
+      'SocialNow Amsterdam | Partenaire en IA et en croissance',
+      'En 3 mois, l’IA fait partie de votre façon de gérer et de développer votre entreprise. Nous intégrons votre site, votre marketing et vos automatisations dans un système d’IA local sur mesure.',
     ],
     '/producten': [
       'SocialNow Operation and Management System et Connect',
@@ -214,8 +213,8 @@ const metadata = {
   },
   es: {
     '/': [
-      'SocialNow Ámsterdam: IA en tu empresa y nuevas empresas nativas de IA',
-      'Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native, rentables en tres meses.',
+      'SocialNow Amsterdam | Tu socio en IA y crecimiento',
+      'En 3 meses, la IA forma parte de cómo gestionas y haces crecer tu negocio. Integramos tu marca, web, marketing y automatizaciones en un sistema de IA local a medida.',
     ],
     '/producten': [
       'SocialNow Operation and Management System y Connect',
@@ -264,8 +263,8 @@ const metadata = {
   },
   it: {
     '/': [
-      'SocialNow Amsterdam: IA nella tua azienda e nuove aziende native IA',
-      'Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native, redditizie entro tre mesi.',
+      'SocialNow Amsterdam | Partner per l’IA e la crescita',
+      'In 3 mesi, l’IA entra a far parte del modo in cui gestisci e fai crescere la tua azienda. Integriamo brand, sito, marketing e automazioni in un sistema di IA locale su misura.',
     ],
     '/producten': [
       'SocialNow Operation and Management System e Connect',
@@ -314,8 +313,8 @@ const metadata = {
   },
   pt: {
     '/': [
-      'SocialNow Amesterdão: IA na sua empresa e novas empresas nativas de IA',
-      'Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native, rentáveis em três meses.',
+      'SocialNow Amsterdam | Parceiro em IA e crescimento',
+      'Em 3 meses, a IA passa a fazer parte da forma como gere e faz crescer a sua empresa. Integramos marca, site, marketing e automatizações num sistema de IA local à medida.',
     ],
     '/producten': [
       'SocialNow Operation and Management System e Connect',
@@ -364,8 +363,8 @@ const metadata = {
   },
   pl: {
     '/': [
-      'SocialNow Amsterdam: AI w Twojej firmie i nowe firmy natywne AI',
-      'Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native i są rentowne w ciągu trzech miesięcy.',
+      'SocialNow Amsterdam | Partner w rozwoju firmy i wdrażaniu AI',
+      'W 3 miesiące AI staje się częścią tego, jak prowadzisz i rozwijasz firmę. Łączymy branding, stronę, marketing i automatyzację w lokalnym systemie AI dla Twojej firmy.',
     ],
     '/producten': [
       'SocialNow Operation and Management System i Connect',
@@ -414,8 +413,8 @@ const metadata = {
   },
   sv: {
     '/': [
-      'SocialNow Amsterdam: AI i ditt företag och nya AI native företag',
-      'Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native, lönsamma inom tre månader.',
+      'SocialNow Amsterdam | Din partner för AI och tillväxt',
+      'På 3 månader blir AI en del av hur du driver och utvecklar ditt företag. Vi samlar varumärke, webbplats, marknadsföring och automatisering i ett lokalt AI-system.',
     ],
     '/producten': [
       'SocialNow Operation and Management System och Connect',
@@ -464,8 +463,8 @@ const metadata = {
   },
   da: {
     '/': [
-      'SocialNow Amsterdam: AI i din virksomhed og nye AI native virksomheder',
-      'Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native, rentable inden for tre måneder.',
+      'SocialNow Amsterdam | Din partner i AI og vækst',
+      'På 3 måneder bliver AI en del af den måde, du driver og udvikler din virksomhed på. Vi samler branding, hjemmeside, markedsføring og automatisering i et lokalt AI-system.',
     ],
     '/producten': [
       'SocialNow Operation and Management System og Connect',

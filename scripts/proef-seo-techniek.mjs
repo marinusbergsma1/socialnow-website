@@ -195,9 +195,9 @@ for (const url of inKaart) {
 for (const p of paginas) if (/^\/(voorstel|antwoord-aanvragen)(\/|$)/.test(p.route) && !p.noindex) fout('D', `${p.rel}: concept- of klantroute zonder noindex`);
 
 // ---------- E. kerntekst ------------------------------------------------------------------------------------------
-const KERN_EN = 'We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.';
-const KERN_NL = 'Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.';
-const KOP = { en: 'SocialNow Amsterdam: AI in your company and new AI native companies', nl: 'SocialNow Amsterdam: AI in je bedrijf en nieuwe AI native bedrijven' };
+const KERN_EN = 'In 3 months, AI becomes part of how you run and grow your business. We handle branding, websites, marketing and automation in one custom AI system that runs locally.';
+const KERN_NL = 'Binnen 3 maanden is AI onderdeel van hoe je je bedrijf runt en laat groeien. We verzorgen je branding, website, marketing en automatisering met één lokaal AI-systeem op maat.';
+const KOP = { en: 'SocialNow Amsterdam | AI and Growth Partner', nl: 'SocialNow Amsterdam | Partner voor AI en groei' };
 for (const [taal, zin] of [['en', KERN_EN], ['nl', KERN_NL]]) {
   const p = indexeerbaar.find((x) => x.taal === taal && x.route === '/');
   if (!p) { fout('E', `${taal}/: geen homepage`); continue; }

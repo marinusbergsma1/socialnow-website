@@ -7,10 +7,9 @@ import { klein } from "./licht";
 import { boekingsPlannerUrl } from "./PlanCall";
 import { REVIEWS_URL } from "./os-entry";
 import { useLanguage } from "./i18n/context";
-import { GoogleG } from "./NieuweHome";
+import { GoogleG, PartnerLinks } from "./NieuweHome";
 import FeaturedWork from "./FeaturedWork";
 import { Doorloop } from "./Webtiles";
-import ethuxLogo from "./ethux.svg";
 import FreeWebsite from "./FreeWebsite";
 
 // 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
@@ -156,16 +155,7 @@ function Partners() {
   return <div className="nh-partners" role="group" aria-labelledby="nh-partner-kop">
       <p className="nh-ey" id="nh-partner-kop">Onze partners</p>
       <div translate="no">
-        <a href="https://eltlive.com/" target="_blank" rel="noopener noreferrer">
-          <img src="/images/merken/elt-live-licht.webp" alt="ELT Live" width="144" height="36" />
-        </a>
-        <a href="https://www.komenconsultancy.com/" target="_blank" rel="noopener noreferrer">
-          <img src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="192" height="31" />
-        </a>
-        <a href="https://www.ethux.net/" target="_blank" rel="noopener noreferrer">
-          <img src={ethuxLogo} alt="" width="38" height="38" />ETHUX
-        </a>
-        <a href="https://www.attesso.com/" aria-label="Attesso" target="_blank" rel="noopener noreferrer"><code>~/attesso</code></a>
+        <PartnerLinks />
       </div>
     </div>;
 }

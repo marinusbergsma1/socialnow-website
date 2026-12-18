@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { boekingsPlannerUrl } from "./PlanCall";
+import ethuxLogo from "./ethux.svg";
 import { klein } from "./licht";
 
 // 11 december 2026: de nieuwe homepage naar het goedgekeurde ontwerp "Local AI and Growth Consultancy, team rechts" (1440 breed).
@@ -43,16 +44,52 @@ const HERO_TEAM = [
   { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Extern adviseur", vast: false },
 ];
 
+export function PartnerLinks() {
+  return <>
+    <a href="https://eltlive.com/" target="_blank" rel="noopener noreferrer">
+      <img src="/images/merken/elt-live-licht.webp" alt="ELT Live" width="144" height="36" />
+    </a>
+    <a href="https://www.komenconsultancy.com/" target="_blank" rel="noopener noreferrer">
+      <img src="/images/merken/komen-operation-systems.webp" alt="Komen Consultancy Operation Systems" width="192" height="31" />
+    </a>
+    <a href="https://www.ethux.net/" target="_blank" rel="noopener noreferrer">
+      <img src={ethuxLogo} alt="" width="38" height="38" />ETHUX
+    </a>
+    <a href="https://www.attesso.com/" aria-label="Attesso" target="_blank" rel="noopener noreferrer"><code>~/attesso</code></a>
+  </>;
+}
+
 export function HomeHero() {
+  // Op korte telefoons mag de vaste contactknop de tekst, partnerlogo’s en reviews niet bedekken.
+  const reviews = React.useRef<HTMLAnchorElement>(null);
+  const [ruimteVoorContact, zetRuimteVoorContact] = React.useState(false);
+  React.useEffect(() => {
+    if (!reviews.current || !("IntersectionObserver" in window)) {
+      zetRuimteVoorContact(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([regel]) => {
+      zetRuimteVoorContact(regel.boundingClientRect.bottom <= (regel.rootBounds?.bottom ?? window.innerHeight) + 1);
+    }, { rootMargin: "0px 0px -68px 0px", threshold: [0, 1] });
+    observer.observe(reviews.current);
+    return () => observer.disconnect();
+  }, []);
+
   return <section className="nh-hero" id="home">
     <div className="nh-hero-tekst">
-      <h1>Consultancy voor AI en groei.</h1>
-      <p className="nh-hero-sub">Van het eerste gesprek naar een gezond AI-native bedrijf binnen 3 maanden.<br />Wij doen het werk. We bouwen een systeem op maat dat lokaal draait en waarmee je de dagelijkse bedrijfsvoering aanstuurt.</p>
+      <h1>Partner voor AI en groei.</h1>
+      <p className="nh-hero-sub">
+        <strong>Binnen 3 maanden is AI onderdeel van hoe je je bedrijf runt en laat groeien.</strong>{" "}
+        <strong>Wij doen het werk.</strong> Van branding en een interactieve website met realtime statistieken tot marketing en het automatiseren van je bedrijfsprocessen. We brengen alles samen in één AI-systeem op maat dat lokaal draait. Voor elk onderdeel dat voor jouw bedrijf telt, zetten we onze AI-specialisten in.
+      </p>
       <div className="nh-hero-knoppen">
         <Pil naar={boekingsPlannerUrl}>Plan een call</Pil>
         <Pil naar="/projecten" kleur="wit">Bekijk projecten</Pil>
       </div>
-      <a className="nh-google" href="#ervaring">
+      <div className="nh-hero-partners" role="group" aria-label="Onze partners">
+        <div translate="no"><PartnerLinks /></div>
+      </div>
+      <a className="nh-google" href="#ervaring" ref={reviews} data-contact-vrij={ruimteVoorContact}>
         <GoogleG maat={14} />
         <span className="nh-sterren" aria-hidden="true">★★★★★</span>
         <span className="nh-google-aantal">12 klantreviews op Google</span>

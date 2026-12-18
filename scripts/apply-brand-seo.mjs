@@ -85,6 +85,7 @@ for (const file of files('dist')) {
       ['property', 'og:description', meta.description], ['name', 'twitter:title', meta.title],
       ['name', 'twitter:description', meta.description],
     ]) html = html.replace(new RegExp(`(<meta\\s+${attribute}="${name}"\\s+content=")[^"]*(")`), `$1${esc(value)}$2`);
+    if (route === '/') html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${esc(meta.description)} steef@socialnow.nl</noscript>`);
     corePages++;
   }
   const scripts = additions.map(data => `<script type="application/ld+json" data-socialnow-brand>${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`).join('\n');
