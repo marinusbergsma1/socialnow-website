@@ -130,7 +130,7 @@ export function StappenOverzicht() {
   return <section className="st-wrap st-overzicht" aria-labelledby="st-overzicht-kop">
     <p className="st-label"><i />Onze aanpak</p>
     <h2 id="st-overzicht-kop">In 5 bewezen stappen naar een gezond bedrijf.</h2>
-    <p className="st-intro">Eén team dat verantwoordelijk is voor het geheel. Binnen 3 maanden winstgevend.</p>
+    <p className="st-intro">Eén team dat verantwoordelijk is voor het geheel.</p>
     <ol className="st-lijst">
       {STAPPEN.map((s) => <li key={s.id}>
         <a href={`#${s.id}`} onClick={naar(s.id)}>

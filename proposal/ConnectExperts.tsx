@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import { Knop } from "./Zakelijk";
 import { people, expertGroepen } from "./content";
 import { klein } from "./licht";
-import { mailLink } from "./aanvragen";
 import { useLanguage } from "./i18n/context";
 import "./connect-experts.css";
 
@@ -71,7 +71,6 @@ function Persoon({ naam }: { naam: string }) {
       <strong translate="no">{persoon.name}</strong>
       <span>{persoon.name === "Ruben Spyckerelle" ? "B2B Appointment Setting" : persoon.role}</span>
     </span>
-    <ArrowUpRight className="cx-org-pijl" size={14} aria-hidden="true" />
   </>;
   return <li className="cx-org-persoon">
     {profiel
@@ -125,7 +124,7 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
         <Kop id="team-titel">Vind je expert<span className="cx-punt">.</span></Kop>
         <p className="cx-team">Echte mensen die je bij naam kent: strategen, developers, designers, specialisten in advertenties en financiële experts.</p>
       </div>
-      <p className="cx-zin"><strong>{people.length}</strong> experts in <strong>{expertGroepen.length}</strong> vakgebieden. Zoek, vergelijk en kies zelf.</p>
+      <p className="cx-zin"><strong>{people.length}</strong> experts in <strong>{expertGroepen.length}</strong> vakgebieden.</p>
       <label className="cx-zoek">
         <Search size={18} aria-hidden="true" />
         <input type="search" value={zoek} onChange={(e) => zetZoek(e.target.value)} placeholder="Zoek op naam of vak, bijvoorbeeld Meta Ads" aria-label="Zoek een expert" />
@@ -179,20 +178,11 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
       {leeg && <p className="cx-leeg">Geen expert gevonden. Probeer een ander woord.</p>}
       {/* 20 oktober 2026 (Marinus): "Vulling hier blauw met witte tekst. Verder moet er ook een gedeelte komen met vraag een
           opdracht aan." Twee vakken naast elkaar: opdracht aanvragen en aanmelden als expert, elk met een blauwe knop. */}
-      <div className="cx-onder">
-        <div className="cx-onder-vak">
-          <p>Heb je een opdracht? Vraag hem aan bij Connect.</p>
-          <a className="sn-pill sn-btn3d h-button h-button-secondary cx-blauw-knop" href={mailLink(t("Opdracht aanvragen bij Connect"))}>
-            <span>Vraag een opdracht aan</span><span className="h-button-icon"><ArrowUpRight size={18} aria-hidden="true" /></span>
-          </a>
-        </div>
-        <div className="cx-onder-vak">
-          <p>Ben je expert met een eigen bedrijf? Meld je aan bij Connect.</p>
-          <a className="sn-pill sn-btn3d h-button h-button-secondary cx-blauw-knop" href={mailLink(t("Aanmelden als expert bij Connect"))}>
-            <span>Meld je aan als expert</span><span className="h-button-icon"><ArrowUpRight size={18} aria-hidden="true" /></span>
-          </a>
-        </div>
-      </div>
+      {/* 22 december 2026: de knoppen openden een mailconcept zonder uitleg; nu naar de pagina die Connect uitlegt. */}
+      <div className="zk cx-connect"><div className="zk-helft">
+        <div className="zk-kaart"><h3>Heb je een opdracht en zoek je een specialist?</h3><div className="zk-rij"><Knop naar="/connect" tweede>Lees hoe Connect werkt</Knop></div></div>
+        <div className="zk-kaart"><h3>Ben je specialist met een eigen bedrijf?</h3><div className="zk-rij"><Knop naar="/contact?onderwerp=specialist#bericht" tweede>Stel je voor als specialist</Knop></div></div>
+      </div></div>
     </section>
   </div>;
 }

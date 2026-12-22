@@ -81,7 +81,7 @@ const TEKST = {
     { wie: "Indexworld", rol: "Bouwt SocialNow OS en de gedeelde basis voor OS en Connect: accounts, rechten en audit." },
     { wie: "Uncanny", rol: "Bouwt SocialNow Connect als eigen app, op die gedeelde basis." },
     { wie: "Komen Consultancy Operation Systems", rol: "Brengt kennis van finance, data en operations." },
-    { wie: "Attesso", rol: "Ingebouwd, staat nog uit: agents geven advertentiegeld alleen uit binnen het budget dat jij goedkeurt. Los van betalingen aan experts via Stripe." },
+    { wie: "Attesso", rol: "Ingebouwd, staat nog uit: agents geven advertentiegeld alleen uit binnen het budget dat jij goedkeurt." },
   ],
   cyclusKop: "Zo wordt elke versie beter.",
   // 22 oktober 2026 (Marinus): "dit is denk teveel informatie". Vijf korte stappen en één zin.
@@ -150,7 +150,7 @@ const SAMEN = [
     naam: "Attesso", href: "https://www.attesso.com/", logo: "", wit: false, product: "os",
     // 20 oktober 2026 (02-webtekst §2b): de controle zit in het OS maar staat nog uit in productie; los van Stripe in Connect.
     kop: "Advertentiegeld binnen jouw budget.",
-    tekst: "Jij keurt één keer een budget goed. Attesso controleert elke advertentie-uitgave van een agent daartegen en legt die ondertekend vast. Het zit al in het OS, maar staat nog uit. Betalingen aan experts in Connect lopen apart, via Stripe.",
+    tekst: "Jij keurt één keer een budget goed. Attesso controleert elke advertentie-uitgave van een agent daartegen en legt die ondertekend vast. Het zit al in het OS, maar staat nog uit.",
     // Het cijfer over alle betaalvormen is weg: Attesso gaat hier alleen over advertentie-uitgaven van agents (01-bronnen §2); "#1" mag blijven met de bestaande bron.
     cijfers: ["Meta en Google", "Eén budget per platform", "Ondertekend bewijs", "#1 agentic payment on SaaSHub"],
     partners: [],

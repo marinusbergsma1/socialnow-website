@@ -1,4 +1,4 @@
-import ContactSlot from "./ContactSlot";
+import TeamCallTile from "./TeamCallTile";
 import ConnectExperts from "./ConnectExperts";
 import NulNaarBedrijf from "./NulNaarBedrijf";
 import MensEnAI from "./MensEnAI";
@@ -277,7 +277,7 @@ export function TeamPage() {
   return (
     <>
       <ConnectExperts paginaKop />
-      <div className="h-wrap sn-team-contact"><ContactSlot toonTeamlink={false} /></div>
+      <TeamCallTile />
     </>
   );
 }

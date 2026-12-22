@@ -1,14 +1,30 @@
-import { CalendarDays, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { appLink } from "./aanvragen";
 import { boekingsPlannerUrl } from "./PlanCall";
 import "./bel-app.css";
 
-// 27 oktober 2026 (Marinus): "PLAN EEN CALL mag hier weg. Net als bij FNDR STUDIO rechtsonder iets zodat je lekker snel
-// en zakelijk mij kan bellen of appen." Eén vaste pil rechtsonder, twee helften, rechtstreeks naar Marinus.
+// 27 oktober 2026 (Marinus): snel een call plannen of appen, rechtsonder.
+// 22 december 2026: op desktop weg, want het menu heeft altijd "Plan een gesprek". Op mobiel pas na de opening, en niet zolang een
+// contactblok of formulier ([data-geen-bel]) of de voettekst in beeld is, zodat hij nooit over portretten of velden ligt.
 export function BelApp() {
-  return <nav className="sn-bel-app" aria-label="Bel of app Marinus">
-    <a className="sn-bel-app-call" href={boekingsPlannerUrl}><CalendarDays size={15} aria-hidden="true" /><span>Plan een call</span></a>
-    {/* 27 november 2026 (Marinus): "Bellen mag wel weg hier. Gewoon Plan een Call of Whatsapp." Ook op grote schermen geen Bellen meer. */}
-    <a href={appLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /><span translate="no">WhatsApp</span></a>
+  const { pathname } = useLocation();
+  const [zichtbaar, zetZichtbaar] = useState(false);
+  useEffect(() => {
+    let beeld = 0;
+    const meet = () => {
+      beeld = 0;
+      const inBeeld = [...document.querySelectorAll("[data-geen-bel], .nh-footer")].some((el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+      zetZichtbaar(scrollY > innerHeight && !inBeeld);
+    };
+    const plan = () => { beeld ||= requestAnimationFrame(meet); };
+    plan();
+    addEventListener("scroll", plan, { passive: true });
+    addEventListener("resize", plan);
+    return () => { cancelAnimationFrame(beeld); removeEventListener("scroll", plan); removeEventListener("resize", plan); };
+  }, [pathname]);
+  return <nav className="sn-bel-app" aria-label="Direct contact met Marinus" data-zichtbaar={zichtbaar} inert={!zichtbaar}>
+    <a className="sn-bel-app-call" href={boekingsPlannerUrl}>Plan een gesprek</a>
+    <a href={appLink()} target="_blank" rel="noopener noreferrer" translate="no">WhatsApp</a>
   </nav>;
 }

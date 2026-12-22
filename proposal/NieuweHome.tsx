@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { boekingsPlannerUrl } from "./PlanCall";
 import ethuxLogo from "./ethux.svg";
 import { klein } from "./licht";
+import { Knop } from "./Zakelijk";
 
 // 11 december 2026: de nieuwe homepage naar het goedgekeurde ontwerp "Local AI and Growth Consultancy, team rechts" (1440 breed).
 // Dit bestand zit in het eerste script: alleen de hero. Alles daaronder staat in NieuweHomeOnder.tsx en laadt via later().
@@ -34,14 +35,14 @@ export const PARTNERS = [
   { src: "/images/partners/samen/adobe.svg", alt: "Adobe-partner", w: 268 },
 ];
 
-// Het team rechts in de hero: zes mensen in drie kolommen (variant metAlbert).
+// Het team rechts in de hero: zes mensen als verlichte vakken in dezelfde portrettenmuur als de LinkedIn-banner.
 const HERO_TEAM = [
-  { naam: "Marinus Bergsma", beeld: "marinus-profiel-blauw.webp", rol: "Founder & CEO", vast: true },
-  { naam: "Steef Komen", beeld: "Steef-Komen.webp", rol: "Head of Finance & Data", vast: true },
-  { naam: "Gijsbert Westeneng", beeld: "Gijsbert-Westeneng.webp", rol: "Full Stack AI Engineer", vast: true },
-  { naam: "Douwe Kramer", beeld: "Douwe-Kramer-attesso.webp", rol: "AI & Data Engineer", vast: true },
-  { naam: "Tristan Slobben", beeld: "Tristan-Slobben.webp", rol: "Data & AI Engineer", vast: true },
-  { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Extern adviseur", vast: false },
+  { naam: "Marinus Bergsma", beeld: "marinus-profiel-blauw.webp", rol: "Founder & CEO" },
+  { naam: "Steef Komen", beeld: "Steef-Komen.webp", rol: "Partner · Head of Finance & Data" },
+  { naam: "Gijsbert Westeneng", beeld: "Gijsbert-Westeneng.webp", rol: "Full-Stack AI Engineer" },
+  { naam: "Douwe Kramer", beeld: "Douwe-Kramer-attesso.webp", rol: "AI & Data Engineer" },
+  { naam: "Tristan Slobben", beeld: "Tristan-Slobben.webp", rol: "Data & AI Engineer" },
+  { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Extern adviseur, ELT Live" },
 ];
 
 export function PartnerLinks() {
@@ -59,51 +60,27 @@ export function PartnerLinks() {
   </>;
 }
 
+// 22 december 2026 (Marinus): de opening sluit aan op de LinkedIn-banner: hetzelfde donkerblauwe verloop, dezelfde
+// portrettenmuur en de groene slotpunt. De muur is één beeld (public/images/portrettenmuur.webp, vakken van 176 bij 208 met
+// 4 px ertussen) en hangt aan het teamraster, zodat de zes portretten altijd precies in het raster vallen. Later die dag (Marinus): "Profielen niet zwart wit graag."
 export function HomeHero() {
-  // Op korte telefoons mag de vaste contactknop de tekst, partnerlogo’s en reviews niet bedekken.
-  const reviews = React.useRef<HTMLAnchorElement>(null);
-  const [ruimteVoorContact, zetRuimteVoorContact] = React.useState(false);
-  React.useEffect(() => {
-    if (!reviews.current || !("IntersectionObserver" in window)) {
-      zetRuimteVoorContact(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([regel]) => {
-      zetRuimteVoorContact(regel.boundingClientRect.bottom <= (regel.rootBounds?.bottom ?? window.innerHeight) + 1);
-    }, { rootMargin: "0px 0px -68px 0px", threshold: [0, 1] });
-    observer.observe(reviews.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return <section className="nh-hero" id="home">
-    <div className="nh-hero-tekst">
-      <h1>Partner voor AI en groei.</h1>
-      <p className="nh-hero-sub">
-        <strong>Binnen 3 maanden is AI onderdeel van hoe je je bedrijf runt en laat groeien.</strong>{" "}
-        <strong>Wij doen het werk.</strong> Van branding tot automatisering, in één AI-systeem op maat dat lokaal draait.
-      </p>
-      <div className="nh-hero-knoppen">
-        <Pil naar={boekingsPlannerUrl}>Plan een call</Pil>
-        <Pil naar="/projecten" kleur="wit">Bekijk projecten</Pil>
+  return <section className="zk-held is-navy" id="home">
+    <div className="zk-held-tekst">
+      <h1>Je partner voor AI en groei.</h1>
+      <p className="zk-zacht">Wij bouwen je merk, website, marketing en AI-systeem, en laten ze samenwerken. Met veilige AI, lokaal waar het kan. Eén team, één aanspreekpunt.</p>
+      <div className="zk-rij">
+        <Knop naar={boekingsPlannerUrl}>Plan een gesprek</Knop>
+        <Knop naar="/projecten" tweede>Bekijk ons werk</Knop>
       </div>
-      <div className="nh-hero-partners" role="group" aria-label="Onze partners">
-        <div translate="no"><PartnerLinks /></div>
-      </div>
-      <a className="nh-google" href="#ervaring" ref={reviews} data-contact-vrij={ruimteVoorContact}>
-        <GoogleG maat={14} />
-        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
-        <span className="nh-google-aantal">12 klantreviews op Google</span>
-      </a>
+      <a className="zk-google zk-klein" href="#ervaring"><span className="zk-sterren" aria-hidden="true">★★★★★</span><span>5,0 op Google, 12 klantreviews</span></a>
     </div>
-    <div className="nh-hero-team">
+    <div className="zk-held-team">
+      <div className="zk-muur" aria-hidden="true" />
       {HERO_TEAM.map((lid, i) => <figure key={lid.naam}>
-        {/* Het eerste portret is het grootste beeld boven de vouw en laadt met voorrang. */}
-        <img {...klein(lid.beeld, "(max-width: 700px) 30vw, 184px", [320, 480])} width="184" height="184" alt={lid.naam} translate="no"
+        {/* Het eerste portret laadt met voorrang. */}
+        <img {...klein(lid.beeld, "(max-width: 700px) 50vw, 176px", [320, 480])} width="176" height="208" alt=""
           {...(i === 0 ? { fetchPriority: "high" as const } : { decoding: "async" as const })} />
-        <figcaption>
-          <span className="nh-hero-naam" translate="no">{lid.naam}</span>
-          {lid.vast ? <span className="nh-hero-rol" translate="no">{lid.rol}</span> : <span className="nh-hero-rol">{lid.rol}</span>}
-        </figcaption>
+        <figcaption><b translate="no">{lid.naam}</b><span>{lid.rol}</span></figcaption>
       </figure>)}
     </div>
   </section>;

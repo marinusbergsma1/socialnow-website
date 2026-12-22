@@ -22,7 +22,7 @@ type ConnectionCopy = {
 const copy: Record<Language, ConnectionCopy> = {
   nl: {
     heading: "AI-advies, nieuwe AI-native bedrijven, groei en cybersecurity.",
-    intro: "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.",
+    intro: "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken.",
     links: {
       "/projecten": "Client Cases: ons werk en resultaten",
       "/diensten": "Services: wat we voor je doen",
@@ -32,7 +32,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   en: {
     heading: "AI consultancy, new AI native companies, growth and cybersecurity.",
-    intro: "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.",
+    intro: "We help you implement AI in your company and help you found healthy new companies that work AI native.",
     links: {
       "/projecten": "Client Cases: our work and results",
       "/diensten": "Services: what we do for you",
@@ -42,7 +42,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   de: {
     heading: "KI-Beratung, neue AI-native Unternehmen, Wachstum und Cybersecurity.",
-    intro: "Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten und innerhalb von drei Monaten profitabel sind.",
+    intro: "Wir helfen dir, KI in deinem Unternehmen einzuführen, und helfen dir, gesunde neue Unternehmen zu gründen, die AI native arbeiten.",
     links: {
       "/projecten": "Client Cases: unsere Arbeit und Ergebnisse",
       "/diensten": "Services: was wir für dich tun",
@@ -52,7 +52,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   fr: {
     heading: "Conseil en IA, nouvelles entreprises AI native, croissance et cybersécurité.",
-    intro: "Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native, rentables en trois mois.",
+    intro: "Nous vous aidons à intégrer l’IA dans votre entreprise et à fonder de nouvelles entreprises saines qui fonctionnent en AI native.",
     links: {
       "/projecten": "Client Cases : nos réalisations et résultats",
       "/diensten": "Services : ce que nous faisons pour vous",
@@ -62,7 +62,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   es: {
     heading: "Consultoría de IA, nuevas empresas AI native, crecimiento y ciberseguridad.",
-    intro: "Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native, rentables en tres meses.",
+    intro: "Te ayudamos a implantar la IA en tu empresa y a fundar nuevas empresas sanas que trabajan AI native.",
     links: {
       "/projecten": "Client Cases: nuestro trabajo y resultados",
       "/diensten": "Services: lo que hacemos por ti",
@@ -72,7 +72,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   it: {
     heading: "Consulenza IA, nuove aziende AI native, crescita e cybersecurity.",
-    intro: "Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native, redditizie entro tre mesi.",
+    intro: "Ti aiutiamo a introdurre l’IA nella tua azienda e a fondare nuove aziende sane che lavorano AI native.",
     links: {
       "/projecten": "Client Cases: il nostro lavoro e i risultati",
       "/diensten": "Services: cosa facciamo per te",
@@ -82,7 +82,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   pt: {
     heading: "Consultoria de IA, novas empresas AI native, crescimento e cibersegurança.",
-    intro: "Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native, rentáveis em três meses.",
+    intro: "Ajudamos a implementar IA na sua empresa e a fundar novas empresas saudáveis que trabalham AI native.",
     links: {
       "/projecten": "Client Cases: o nosso trabalho e resultados",
       "/diensten": "Services: o que fazemos por si",
@@ -92,7 +92,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   pl: {
     heading: "Doradztwo AI, nowe firmy AI native, wzrost i cyberbezpieczeństwo.",
-    intro: "Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native i są rentowne w ciągu trzech miesięcy.",
+    intro: "Pomagamy wdrożyć AI w Twojej firmie i zakładać zdrowe nowe firmy, które działają AI native.",
     links: {
       "/projecten": "Client Cases: nasza praca i wyniki",
       "/diensten": "Services: co dla Ciebie robimy",
@@ -102,7 +102,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   sv: {
     heading: "AI-rådgivning, nya AI native-företag, tillväxt och cybersäkerhet.",
-    intro: "Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native, lönsamma inom tre månader.",
+    intro: "Vi hjälper dig att införa AI i ditt företag och att grunda friska nya företag som arbetar AI native.",
     links: {
       "/projecten": "Client Cases: vårt arbete och resultat",
       "/diensten": "Services: vad vi gör för dig",
@@ -112,7 +112,7 @@ const copy: Record<Language, ConnectionCopy> = {
   },
   da: {
     heading: "AI-rådgivning, nye AI native-virksomheder, vækst og cybersikkerhed.",
-    intro: "Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native, rentable inden for tre måneder.",
+    intro: "Vi hjælper dig med at indføre AI i din virksomhed og med at stifte sunde nye virksomheder, der arbejder AI native.",
     links: {
       "/projecten": "Client Cases: vores arbejde og resultater",
       "/diensten": "Services: hvad vi gør for dig",

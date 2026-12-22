@@ -184,7 +184,6 @@ for (const url of inKaart) {
   const p = paginas.find((x) => join(dist, x.rel, 'index.html') === bestand);
   if (p.noindex) { fout('D', `sitemap: ${pad} staat erin maar is noindex`); continue; }
   if ((p.canonical || '').replace(/\/$/, '') !== url.replace(/\/$/, '')) fout('D', `${pad}: canonical ${p.canonical} is niet zelf-canoniek`);
-  if (pad === '/connect') continue; // losse pagina zonder taalversies
   const route = TALEN.includes(pad.split('/')[1]) ? '/' + pad.split('/').slice(2).join('/') : pad;
   for (const t of [...TALEN, 'x-default']) {
     const doel = `${BASE}${t === 'en' || t === 'x-default' ? '' : '/' + t}${route === '/' ? (t === 'en' || t === 'x-default' ? '/' : '') : route}`;

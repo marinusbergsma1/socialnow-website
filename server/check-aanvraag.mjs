@@ -61,7 +61,7 @@ export function bouwMail(a, { naar = process.env.CHECK_MAIL_NAAR || "security@so
 }
 
 let transportGemaakt = null;
-async function standaardTransport() {
+export async function standaardTransport() {
   if (!process.env.CHECK_SMTP_USER || !process.env.CHECK_SMTP_PASS) return null;
   if (!transportGemaakt) {
     const { default: nodemailer } = await import("nodemailer");

@@ -27,6 +27,8 @@ const routeMeta = {
   'het-os': {title: 'Het OS: de AI-gestuurde persoonlijke werkplek | SocialNow', description: 'De AI-gestuurde persoonlijke werkplek, met échte professionals en menselijk contact. WEBSITE → CONTENT → STUDIO. GRATIS tot 10 GB opslag. Hulppakketten met een custom OS en een gratis website, en tokens voor de Studio. Odoo is een optionele koppeling.'},
   contact: {title: 'Contact: persoonlijk contact met het team | SocialNow', description: 'Bespreek je gratis OS, je OS op maat of een losse opdracht met Marinus en het team. Ben je Odoo-implementatiepartner? Praat met Michelle Yang.'},
   diensten: {title: 'Diensten: van merk tot techniek | SocialNow', description: 'Websites, branding, content, advertenties en development. Human creativity, powered by AI technology.'},
+  // 22 december 2026: /connect is een gewone pagina van de app geworden, in alle tien talen.
+  connect: {title: 'SocialNow Connect: de juiste specialist voor je opdracht', description: 'SocialNow Connect is een besloten online omgeving. Je legt je opdracht vast, vindt samen met ons de juiste specialist en houdt alle afspraken op één plek.'},
   projecten: {title: 'Uitgelicht werk en cases | SocialNow', description: 'Bekijk websites, video’s en campagnes van SocialNow. Werk voor onder meer RAVEG, Universal, Sony en AZ.'},
   prijzen: {title: 'Aanbod: gratis OS, tokens en hulppakketten | SocialNow', description: 'De AI-gestuurde persoonlijke werkplek, met échte professionals en menselijk contact. WEBSITE → CONTENT → STUDIO. GRATIS tot 10 GB opslag. Hulppakketten met een custom OS en een gratis website, en tokens voor de Studio. Odoo is een optionele koppeling.'},
   privacy: {title: 'Privacybeleid | SocialNow', description: 'Lees hoe SocialNow omgaat met persoonsgegevens en welke rechten je hebt.'},
@@ -61,6 +63,7 @@ const crumbLabels = {
   'het-os': 'Het OS',
   contact: 'Contact',
   diensten: 'Diensten',
+  connect: 'Connect',
   projecten: 'Projecten',
   prijzen: 'Prijzen',
   privacy: 'Privacybeleid',
@@ -409,14 +412,4 @@ await import("./apply-brand-seo.mjs");
 {
   const kaart = readFileSync('dist/sitemap.xml', 'utf8');
   writeFileSync('dist/sitemap.xml', kaart.replace(/\s*<url>\s*<loc>https:\/\/socialnow\.nl(?:\/[a-z]{2})?\/gratis-website<\/loc>[\s\S]*?<\/url>/g, ''));
-}
-
-// 6 november 2026 (Indexworld M10): /connect is een losse pagina in public/connect, buiten de app. Pas hier in de sitemap,
-// ná prerender en localize-build, want die lezen de sitemap en verwachten bij elke url een app-pagina met een lege root.
-{
-  const kaart = readFileSync('dist/sitemap.xml', 'utf8');
-  const connect = `${BASE}/connect`;
-  if (!kaart.includes(`<loc>${connect}</loc>`)) {
-    writeFileSync('dist/sitemap.xml', kaart.replace('</urlset>', `<url><loc>${connect}</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n</urlset>`));
-  }
 }

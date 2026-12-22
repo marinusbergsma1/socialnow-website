@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useMatch } from "react-router-dom";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { useLanguage } from "./i18n/context";
 import "./hoofdmenu.css";
 
@@ -19,6 +18,7 @@ import "./hoofdmenu.css";
 export const NAV_LINKS: Array<[string, string]> = [
   ["/projecten", "Projecten"],
   ["/diensten", "Diensten"],
+  ["/connect", "Connect"],
   ["/team", "Team"],
   ["/contact", "Contact"],
 ];
@@ -31,11 +31,16 @@ export const PRODUCTEN = [
 // Eén bron voor het Diensten-menu, de footer en de inhoudsopgave op /diensten.
 // `naar` is het anker op /diensten (inhoudsopgave daar); menu en footer gebruiken sinds 25 november 2026 `contact`: alles is
 // maatwerk, dus elke dienst opent /contact met dat onderwerp al gekozen (ContactNieuw.tsx).
+// 22 december 2026: vier vaste namen, gelijk op home, Diensten, Contact en in het menu. Het menu opent het blok op /diensten.
 export const DIENSTEN = [
-  { naar: "/diensten#management-operations", contact: "/contact?onderwerp=management-operations", titel: "Management & Operations", regel: "Meer grip op je processen, systemen en cijfers.", soort: "management-operations" },
-  { naar: "/diensten#groei", contact: "/contact?onderwerp=groei", titel: "Groei", regel: "Persoonlijk advies en marketing die leads oplevert.", soort: "groei" },
-  { naar: "/diensten#websites", contact: "/contact?onderwerp=websites", titel: "Websites", regel: "Een website die past bij je merk en aanvragen oplevert.", soort: "websites" },
-  { naar: "/diensten#cybersecurity", contact: "/contact?onderwerp=cybersecurity", titel: "Cybersecurity", regel: "Vind kwetsbaarheden en pak de belangrijkste aan.", soort: "cybersecurity" },
+  { naar: "/diensten#management-operations", contact: "/contact?onderwerp=management-operations#bericht", titel: "AI en bedrijfsvoering", regel: "Processen, klantgegevens en cijfers in één systeem.", soort: "management-operations",
+    uitleg: "We brengen je processen, klantgegevens en cijfers samen in één systeem. AI neemt terugkerend werk over, lokaal waar het kan. Je team houdt de beslissing." },
+  { naar: "/diensten#websites", contact: "/contact?onderwerp=websites#bericht", titel: "Merk en website", regel: "Een huisstijl en website die laten zien wat je doet.", soort: "websites",
+    uitleg: "We ontwerpen je huisstijl en bouwen je website. Bezoekers zien direct wat je doet en hoe ze contact opnemen." },
+  { naar: "/diensten#groei", contact: "/contact?onderwerp=groei#bericht", titel: "Marketing en groei", regel: "Content, advertenties en opvolging van aanvragen.", soort: "groei",
+    uitleg: "We maken content en advertenties, en zorgen dat aanvragen bij de juiste persoon terechtkomen." },
+  { naar: "/diensten#cybersecurity", contact: "/contact?onderwerp=cybersecurity#bericht", titel: "Cybersecurity", regel: "Zicht op toegang, koppelingen en back-ups.", soort: "cybersecurity",
+    uitleg: "We controleren toegang, koppelingen en back-ups. Je krijgt een kort rapport met wat eerst moet gebeuren." },
 ] as const;
 
 export function Kleurwoord({ tekst }: { tekst: string }) {
@@ -64,7 +69,7 @@ function Uitklapmenu({ naam, label, actief, children }: { naam: string; label: s
   const menuId = `h-${naam}-menu`;
   return <div className={`h-producten h-uitklap-${naam}${open ? " open" : ""}`} ref={plek} onPointerEnter={muis(true)} onPointerLeave={muis(false)}>
     <button ref={knop} type="button" className={`h-producten-knop${actief ? " active" : ""}`} aria-expanded={open} aria-controls={menuId} onClick={() => zetOpen((v) => (viaMuis.current ? true : !v))}>
-      <span>{label}</span><ChevronDown size={14} aria-hidden="true" />
+      <span>{label}</span>
     </button>
     <div id={menuId} className="h-producten-menu" hidden={!open}>
       {children(() => zetOpen(false))}
@@ -76,7 +81,7 @@ export function ProductenMenu() {
   const actief = Boolean(useMatch("/het-os/*"));
   return <Uitklapmenu naam="producten" label="Producten" actief={actief}>
     {(sluit) => PRODUCTEN.map((p) => {
-      const inhoud = <><b translate="no">SocialNow <i className={p.soort}>{p.naam}</i></b><span>{p.regel}</span><ArrowUpRight size={16} aria-hidden="true" /></>;
+      const inhoud = <><b translate="no">SocialNow <i className={p.soort}>{p.naam}</i></b><span>{p.regel}</span></>;
       return "naar" in p
         ? <Link key={p.soort} to={p.naar} onClick={sluit}>{inhoud}</Link>
         : <a key={p.soort} href={p.href}>{inhoud}</a>;
@@ -88,10 +93,10 @@ export function DienstenMenu() {
   const actief = Boolean(useMatch("/diensten/*"));
   return <Uitklapmenu naam="diensten" label="Diensten" actief={actief}>
     {(sluit) => <>
-      {DIENSTEN.map((d) => <Link key={d.soort} to={d.contact} onClick={sluit}>
-        <b>{d.titel}</b><span>{d.regel}</span><ArrowUpRight size={16} aria-hidden="true" />
+      {DIENSTEN.map((d) => <Link key={d.soort} to={d.naar} onClick={sluit}>
+        <b>{d.titel}</b><span>{d.regel}</span>
       </Link>)}
-      <p className="h-diensten-maatwerk"><span>Alles is maatwerk. Je krijgt vooraf een voorstel met een vaste prijs.</span><Link to="/contact" onClick={sluit}>Neem contact op</Link></p>
+      <p className="h-diensten-maatwerk"><span>Je krijgt vooraf een voorstel met een vaste prijs.</span><Link to="/diensten" onClick={sluit}>Bekijk alle diensten</Link></p>
     </>}
   </Uitklapmenu>;
 }

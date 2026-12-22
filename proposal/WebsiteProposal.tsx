@@ -7,7 +7,7 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { CLAIM_URL } from "./os-entry";
 import { Action } from "./ui";
 import { useButtonMagnetism } from "./useButtonMagnetism";
@@ -22,6 +22,8 @@ const BlogPostPage = later(() => import("./paginas").then((m) => m.BlogPostPage)
 const ContactPage = later(() => import("./ContactNieuw").then((m) => m.default));
 const NotFound = later(() => import("./paginas").then((m) => m.NotFound));
 const OsPage = later(() => import("./paginas").then((m) => m.OsPage));
+// 22 december 2026: /connect legt uit wat Connect is; vervangt de losse pagina in public/connect.
+const ConnectPagina = later(() => import("./ConnectPagina").then((m) => m.default));
 const ProjectPage = later(() => import("./paginas").then((m) => m.ProjectPage));
 const ProjectsPage = later(() => import("./paginas").then((m) => m.ProjectsPage));
 const ServicesPage = later(() => import("./ServicesPage").then((m) => m.default));
@@ -91,6 +93,7 @@ const paginaTitels: Record<string, string> = {
   "/het-os": "Het OS",
   "/blog": "Blog",
   "/contact": "Contact",
+  "/connect": "SocialNow Connect: de juiste specialist voor je opdracht",
   "/audit": "Gratis Google Ads audit",
   "/security": "Free Website DEMO & Security SCAN",
   "/gratis-website": "BLACK FRIDAY DEAL",
@@ -254,9 +257,8 @@ function ProposalShell() {
             ))}
           </nav>
           <div className="nh-balk-taal"><LanguageSwitch /></div>
-          <a className="sn-pill h-header-claim nh-balk-call" href={boekingsPlannerUrl}>
-            <span>Plan een call</span>
-            <ArrowUpRight size={15} aria-hidden="true" />
+          <a className="nh-balk-call" href={boekingsPlannerUrl}>
+            Plan een gesprek
           </a>
           <button
             className="h-menu-toggle"
@@ -276,13 +278,13 @@ function ProposalShell() {
           aria-label="Mobiele navigatie"
           hidden={!menuOpen}
         >
-          <NavLink end to="/" onClick={() => setMenuOpen(false)}>Home<ArrowUpRight size={17} /></NavLink>
+          <NavLink end to="/" onClick={() => setMenuOpen(false)}>Home</NavLink>
           {nav.map(([path, title]) => path === "/diensten" ? (
             <React.Fragment key={path}>
               <p className="h-mobile-groep">{title}</p>
               <div className="h-mobile-kaarten">
-                {DIENSTEN.map((d) => <Link key={d.soort} className="h-mobile-product" to={d.contact} onClick={() => setMenuOpen(false)}>
-                  <b>{d.titel}</b><span>{d.regel}</span><ArrowUpRight size={17} aria-hidden="true" />
+                {DIENSTEN.map((d) => <Link key={d.soort} className="h-mobile-product" to={d.naar} onClick={() => setMenuOpen(false)}>
+                  <b>{d.titel}</b><span>{d.regel}</span>
                 </Link>)}
               </div>
             </React.Fragment>
@@ -293,14 +295,12 @@ function ProposalShell() {
               onClick={() => setMenuOpen(false)}
             >
               {title}
-              <ArrowUpRight size={17} />
             </NavLink>
           ))}
           <div className="nh-balk-onder">
             <LanguageSwitch />
             <a className="h-mobile-call" href={boekingsPlannerUrl} onClick={() => setMenuOpen(false)}>
-              Plan een call
-              <ArrowUpRight size={17} />
+              Plan een gesprek
             </a>
           </div>
         </nav>
@@ -318,6 +318,7 @@ function ProposalShell() {
           <Route path="/projecten" element={<ProjectsPage />} />
           <Route path="/project/:slug" element={<ProjectPage />} />
           <Route path="/diensten" element={<ServicesPage />} />
+          <Route path="/connect" element={<ConnectPagina />} />
           {/* 19 oktober 2026 (Marinus): "kan het bij diensten ipv prijzen en prijzen weg?" De prijzen staan op /diensten#prijzen. */}
           <Route path="/prijzen" element={<Navigate to="/diensten#prijzen" replace />} />
           <Route path="/team" element={<TeamPage />} />
@@ -344,10 +345,7 @@ function ProposalShell() {
             path="/contact"
             element={
               <ContactPage
-                key={
-                  new URLSearchParams(location.search).get("onderwerp") ||
-                  "Custom OS"
-                }
+                key={location.search}
               />
             }
           />
@@ -374,7 +372,7 @@ function ProposalShell() {
           <Route path="*" element={<NotFound />} />
         </Routes>
         {["/het-os"].includes(location.pathname) && <BrandFaq />}
-        {["/het-os", "/team", "/contact"].includes(location.pathname) && <ConnectionLinks />}
+        {location.pathname === "/het-os" && <ConnectionLinks />}
         <NaLaden key={location.pathname} klaar={() => {
           zetMeta();
           if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: "start" });

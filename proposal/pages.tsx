@@ -31,6 +31,7 @@ import "./home-simple.css";
 import "./nieuwe-home.css";
 import "./cases-video.css";
 import "./webtiles.css";
+import "./zakelijk.css";
 import React from "react";
 import { useLanguage } from "./i18n/context";
 import { OnderDeVouw, later } from "./later";
@@ -44,7 +45,7 @@ const HomeOnder = later(() => import("./NieuweHomeOnder").then((m) => m.default)
 
 export function Home() {
   useLanguage();
-  return <div className="nh">
+  return <div className="zk">
     <HomeHero />
     <OnderDeVouw><HomeOnder /></OnderDeVouw>
   </div>;

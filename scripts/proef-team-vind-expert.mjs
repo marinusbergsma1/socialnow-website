@@ -16,7 +16,7 @@ const en = JSON.parse(lees("proposal/i18n/en.json"));
 
 eis(/^\s*<ConnectExperts paginaKop \/>/m.test(team.split("return (")[1].replace(/^\s*<>\s*/, "")), "/team begint met het expertblok (Vind je expert)");
 eis(!/<PageHeading|<Verhaal|HomeConnectBand/.test(team), "geen paginakop, verhaal of Connect-band meer boven het expertblok");
-eis(/ContactSlot/.test(team), "pagina eindigt nog bij de contacttegels");
+eis(/<TeamCallTile \/>/.test(team), "pagina eindigt nog bij de contacttegels");
 eis(/const Kop = paginaKop \? "h1" : "h2"/.test(cx), "op /team is Vind je expert de h1 (homepage houdt h2)");
 eis(!/ad-specialisten/.test(cx), "inleiding zonder \"ad-\" die midden in het woord afbreekt");
 eis(/className="cx-filter"/.test(cx) && /Cybersecurity", "ERP & CRM", "Growth"\]/.test(cx), "snelfilters per kernonderdeel onder het zoekveld");

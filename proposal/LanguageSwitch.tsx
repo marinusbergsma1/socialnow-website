@@ -104,7 +104,6 @@ export default function LanguageSwitch() {
       <button ref={button} type="button" className="h-language-current" aria-haspopup="listbox" aria-controls={open ? menuId : undefined} aria-expanded={open} aria-label={`Language: ${LANGUAGE_NAMES[language]}`} onClick={() => { stopTaalwissel(); setOpen((v) => !v); }}>
         <Flag key={`vlag-${vlag}`} code={vlag} />
         <span key={`code-${vlag}`}>{vlag.toUpperCase()}</span>
-        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 3.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
       </button>
       {open ? createPortal(<ul ref={menu} id={menuId} className="h-language-menu h-language-menu-viewport" role="listbox" aria-label="Language" translate="no">
         {LANGUAGES.map((code) => (

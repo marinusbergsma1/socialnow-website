@@ -1,0 +1,286 @@
+/* 22 december 2026 (Marinus): zakelijke stijl voor home, Diensten, Connect en Contact, als vervolg op de LinkedIn-banner.
+   Donker vlak = groen accent, licht vlak = blauw accent. Vier lettermaten. Afstanden uit 4/8/12/16/24/32/48/64/96.
+   Alles hangt onder html:root body .sn-site .zk en koppen krijgen !important, omdat concept-tech.css koppen met !important zet. */
+:root {
+  --z-navy-1: #092c5c; --z-navy-2: #051938; --z-navy-3: #030e22; --z-navy-4: #010611;
+  --z-navy-verloop: linear-gradient(118deg, var(--z-navy-1) 0%, var(--z-navy-2) 29%, var(--z-navy-3) 60%, var(--z-navy-4) 100%);
+  --z-mist: #f3f6fa;
+  --z-t1: 56px; --z-t2: 36px; --z-t3: 18px; --z-t4: 14px;
+  --z-woord: .041em; /* de spatie van TT Norms is zelf 0,20 em; samen 0,24 em */
+  --z-zij: max(80px, calc((100% - 1280px) / 2)); --z-blok: 96px;
+}
+@media (max-width: 1100px) { :root { --z-zij: 32px; --z-t1: 48px; } }
+@media (max-width: 700px) { :root { --z-t1: 40px; --z-t2: 28px; --z-t3: 16px; --z-zij: 16px; --z-blok: 48px; } }
+
+html:root body .sn-site .zk { font: 500 var(--z-t3)/1.5 "TT Norms", Arial, sans-serif; letter-spacing: 0; color: #051938; background: #fff; overflow-x: clip;
+  --accent: #1760cc; --zacht: #46566f; --lijn: #d5dde8; --rand: #7a889d; --vlak: #fff; --fout: #c4281c;
+  --knop: #1760cc; --knop-rand: #1760cc; --knop-hover: #104b9f; --knop-hover-rand: #104b9f; --knop-actief: #0c3a7c;
+  --tweede: #1760cc; --tweede-rand: #1760cc; --tweede-hover: #1760cc; --tweede-hover-rand: #1760cc; --tweede-hover-tekst: #fff; --tweede-actief: #0c3a7c; }
+html:root body .sn-site .zk .is-navy { color: #fff; background: var(--z-navy-verloop);
+  --accent: #25d366; --zacht: #c2d0e4; --lijn: #ffffff24; --rand: #ffffff73; --vlak: #ffffff0d; --fout: #ffb4ab;
+  --knop: #14803f; --knop-rand: #25d366; --knop-hover: #117a3c; --knop-hover-rand: #fff; --knop-actief: #0e6632;
+  --tweede: #fff; --tweede-rand: #ffffff73; --tweede-hover: #ffffff1a; --tweede-hover-rand: #fff; --tweede-hover-tekst: #fff; --tweede-actief: #ffffff2e; }
+html:root body .sn-site .zk .is-wit { background: #fff; }
+html:root body .sn-site .zk .is-mist { background: var(--z-mist); }
+html:root body .sn-site .zk :where(*) { word-spacing: var(--z-woord); }
+html:root body .sn-site .zk :is(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, address) { margin: 0; padding: 0; border: 0; max-width: none; list-style: none; font-style: normal; font-family: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+html:root body .sn-site .zk :is(h1, h2, h3) { font-weight: 700; text-wrap: balance; }
+html:root body .sn-site .zk h1 { font-size: var(--z-t1) !important; line-height: 1.1; }
+html:root body .sn-site .zk h2 { font-size: var(--z-t2) !important; line-height: 1.2; }
+html:root body .sn-site .zk h3, html:root body .sn-site .zk dt, html:root body .sn-site .zk legend { font-size: var(--z-t3) !important; line-height: 1.35; font-weight: 700; }
+html:root body .sn-site .zk :is(p, dd, li, blockquote) { font-size: var(--z-t3); line-height: 1.5; text-wrap: pretty; }
+html:root body .sn-site .zk :is(figcaption, figcaption *) { font-family: inherit !important; letter-spacing: 0 !important; }
+html:root body .sn-site .zk b { font-weight: 700; }
+html:root body .sn-site .zk img { max-width: none; }
+html:root body .sn-site .zk .zk-zacht { color: var(--zacht); }
+html:root body .sn-site .zk .zk-klein, html:root body .sn-site .zk .zk-klein * { font-size: var(--z-t4); line-height: 1.4; }
+html:root body .sn-site .zk .sn-title-dot { color: var(--accent) !important; }
+
+/* Opbouw */
+html:root body .sn-site .zk .zk-blok { padding: var(--z-blok) var(--z-zij); scroll-margin-top: 80px; }
+html:root body .sn-site .zk .heeft-lijn { border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-kop { display: grid; gap: 16px; max-width: 720px; margin-bottom: 48px; }
+html:root body .sn-site .zk .zk-stapel { display: grid; gap: 24px; justify-items: start; align-content: start; }
+html:root body .sn-site .zk .zk-twee { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px 96px; align-items: start; }
+html:root body .sn-site .zk .zk-midden { align-items: center; }
+html:root body .sn-site .zk .zk-vier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+html:root body .sn-site .zk .zk-drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+html:root body .sn-site .zk .zk-helft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+html:root body .sn-site .zk .zk-rij { display: flex; flex-wrap: wrap; gap: 16px; }
+html:root body .sn-site .zk .zk-onder { display: flex; justify-content: space-between; align-items: center; gap: 48px; margin-top: 48px; }
+html:root body .sn-site .zk .zk-onder p { max-width: 680px; }
+html:root body .sn-site .zk .zk-na { margin-top: 32px; }
+
+/* Knoppen en links */
+html:root body .sn-site .zk .zk-knop { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; min-height: 48px; padding: 8px 24px; border: 1px solid var(--knop-rand); border-radius: 999px; background: var(--knop); color: #fff; font: 700 var(--z-t3)/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+html:root body .sn-site .zk .zk-knop:hover { background: var(--knop-hover); border-color: var(--knop-hover-rand); }
+html:root body .sn-site .zk .zk-knop:active { background: var(--knop-actief); }
+html:root body .sn-site .zk .zk-knop.is-tweede { background: transparent; border-color: var(--tweede-rand); color: var(--tweede); }
+html:root body .sn-site .zk .zk-knop.is-tweede:hover { background: var(--tweede-hover); color: var(--tweede-hover-tekst); border-color: var(--tweede-hover-rand); }
+html:root body .sn-site .zk .zk-knop.is-tweede:active { background: var(--tweede-actief); }
+html:root body .sn-site .zk .zk-knop:disabled, html:root body .sn-site .zk .zk-knop[aria-busy="true"] { background: #5c6b82; border-color: #5c6b82; cursor: default; }
+html:root body .sn-site .zk :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+html:root body .sn-site .zk .zk-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; text-decoration: none; }
+html:root body .sn-site .zk .zk-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Opening: portrettenmuur zoals de banner. De muur hangt aan het teamraster: 11 vakken links, 1 rij boven. */
+html:root body .sn-site .zk .zk-held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 536px; gap: 64px; align-items: center; min-height: 640px; padding: 48px var(--z-zij); box-sizing: border-box; }
+html:root body .sn-site .zk .zk-held-tekst { display: grid; gap: 24px; justify-items: start; }
+html:root body .sn-site .zk .zk-held-tekst > p { max-width: 34em; }
+html:root body .sn-site .zk .zk-held-tekst .zk-rij { margin-top: 8px; }
+html:root body .sn-site .zk .zk-google { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: -8px; color: var(--zacht); text-decoration: none; }
+html:root body .sn-site .zk .zk-google:hover { color: #fff; }
+html:root body .sn-site .zk .zk-sterren { color: #f5b300; letter-spacing: 0; }
+html:root body .sn-site .zk .zk-held-team { position: relative; display: grid; grid-template-columns: repeat(3, 176px); grid-auto-rows: 208px; gap: 4px; }
+html:root body .sn-site .zk .zk-muur { position: absolute; z-index: -1; top: -212px; left: -1980px; width: 3596px; height: 1056px; background: url("/images/portrettenmuur.webp") 0 0 / 3596px 1056px no-repeat; mix-blend-mode: luminosity; opacity: .15; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #0009 0, #0009 1800px, #000 1980px); mask-image: linear-gradient(90deg, #0009 0, #0009 1800px, #000 1980px); }
+html:root body .sn-site .zk .zk-held-team figure { position: relative; overflow: hidden; background: var(--z-navy-2); }
+html:root body .sn-site .zk .zk-held-team img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+html:root body .sn-site .zk .zk-held-team figure::after { content: ""; position: absolute; inset: auto 0 0; height: 112px; background: linear-gradient(0deg, #030e22f5 0, #030e22e0 55%, #030e2200 100%); }
+html:root body .sn-site .zk .zk-held-team figcaption { position: absolute; z-index: 1; left: 12px; right: 8px; bottom: 12px; min-height: 57px; color: var(--zacht); }
+html:root body .sn-site .zk .zk-held-team figcaption :is(b, span) { display: block; font-size: var(--z-t4); line-height: 1.35; text-wrap: balance; }
+html:root body .sn-site .zk .zk-held-team figcaption b { color: #fff; }
+
+/* Kop van een vervolgpagina */
+html:root body .sn-site .zk .zk-paginakop { padding: 96px var(--z-zij); }
+html:root body .sn-site .zk .zk-paginakop > .zk-stapel { max-width: 720px; }
+
+/* Klantlogo's */
+html:root body .sn-site .zk .zk-klanten { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 64px; align-items: center; padding: 32px var(--z-zij); background: var(--z-navy-4); color: #fff; }
+html:root body .sn-site .zk .zk-klanten ul { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+html:root body .sn-site .zk .zk-klanten li { display: flex; }
+html:root body .sn-site .zk .zk-klanten img { width: auto; }
+
+/* Kaarten */
+html:root body .sn-site .zk .zk-kaart { display: grid; gap: 12px; align-content: start; box-sizing: border-box; padding: 32px 24px; border: 1px solid var(--lijn); border-radius: 12px; background: var(--vlak); color: inherit; text-decoration: none; }
+html:root body .sn-site .zk a.zk-kaart { transition: border-color .15s, background-color .15s; }
+html:root body .sn-site .zk a.zk-kaart:hover { border-color: var(--accent); background: #f8fbff; }
+html:root body .sn-site .zk a.zk-kaart:hover h3 { color: var(--accent); }
+
+/* Werk */
+html:root body .sn-site .zk .zk-case { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 32px; border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-case > div:last-child { display: grid; gap: 12px; justify-items: start; }
+html:root body .sn-site .zk .zk-case h3 { font-size: 28px !important; line-height: 1.2; }
+html:root body .sn-site .zk .zk-groep { margin-top: 96px; }
+html:root body .sn-site .zk .zk-cijfer { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-weight: 700; }
+html:root body .sn-site .zk .zk-cijfer b { color: var(--accent); font-size: var(--z-t2); line-height: 1.2; font-variant-numeric: tabular-nums; }
+html:root body .sn-site .zk .zk-klant { color: var(--accent); font-weight: 700; }
+html:root body .sn-site .zk .zk-case + .zk-onder { margin-top: 0; padding-top: 32px; border-top: 1px solid var(--lijn); }
+
+/* Stappen */
+html:root body .sn-site .zk .zk-stappen > * { display: grid; gap: 8px; align-content: start; padding-top: 24px; border-top: 2px solid var(--accent); }
+html:root body .sn-site .zk .zk-nr { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+html:root body .sn-site .zk .zk-lijst { border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-lijst > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; padding-block: 24px; border-bottom: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-lijst > li > div { display: grid; gap: 4px; }
+html:root body .sn-site .zk .zk-feiten > li { padding-block: 16px; border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-feiten > li:last-child { border-bottom: 1px solid var(--lijn); }
+
+/* Partners, Connect, livecommunicatie, reviews */
+html:root body .sn-site .zk .zk-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+html:root body .sn-site .zk .zk-partners a { display: grid; grid-template-rows: 64px auto; gap: 16px; justify-items: center; align-content: center; box-sizing: border-box; height: 100%; min-height: 168px; padding: 24px 16px; border: 1px solid var(--lijn); border-radius: 12px; background: #fff; color: #051938; text-align: center; text-decoration: none; transition: border-color .15s, background .15s; }
+html:root body .sn-site .zk .zk-partners a:hover { border-color: var(--accent); background: var(--z-mist); }
+html:root body .sn-site .zk .zk-partnerlogo { display: flex; align-items: center; justify-content: center; gap: 12px; }
+html:root body .sn-site .zk .zk-partnerlogo img { display: block; height: auto; max-width: 100%; }
+html:root body .sn-site .zk .zk-partnerlogo b { font-size: 28px; line-height: 1; }
+html:root body .sn-site .zk .zk-partnerlogo code { font: 500 28px/1 AttessoMono, monospace; letter-spacing: 0; color: #020618; background: none; padding: 0; }
+html:root body .sn-site .zk .zk-alleen-lezer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Bewegende lijniconen (Lijnicoon.tsx): de lijn tekent zichzelf, staat stil, en begint na 7 seconden opnieuw. */
+html:root body .sn-site .zk .li { display: block; margin-left: -8px; overflow: visible; color: inherit; } /* de tekening begint op 7 van 48, dus zo staat zij op de tekstlijn */
+html:root body .sn-site .zk .li-lijn { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; animation: li-teken 7s cubic-bezier(.4, 0, .2, 1) calc(var(--n, 0) * .16s) infinite both; }
+html:root body .sn-site .zk .li-lijn.is-accent { stroke: var(--accent); stroke-width: 2; }
+html:root body .sn-site .zk .li-punt { fill: var(--accent); transform-box: fill-box; transform-origin: center; }
+html:root body .sn-site .zk .li-punt.is-hart { animation: li-hart 3.5s ease-in-out infinite; }
+html:root body .sn-site .zk .li-punt.is-laat { animation: li-laat 7s cubic-bezier(.4, 0, .2, 1) .8s infinite both; }
+html:root body .sn-site .zk .li-draai { transform-box: view-box; transform-origin: 24px 24px; animation: li-draai 7s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes li-teken { 0% { stroke-dashoffset: 1.02; opacity: 1; } 14%, 90% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes li-hart { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes li-laat { 0%, 12% { transform: scale(0); } 18%, 90% { transform: scale(1); } 96%, 100% { transform: scale(0); } }
+@keyframes li-draai { 0%, 35% { transform: rotate(0); } 65%, 100% { transform: rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { html:root body .sn-site .zk :is(.li-lijn, .li-punt, .li-draai) { animation: none !important; stroke-dasharray: none; } }
+
+/* Vijf stappen */
+html:root body .sn-site .zk .zk-vijf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+html:root body .sn-site .zk .zk-vijf > li { display: grid; gap: 24px; align-content: start; padding-top: 32px; border-top: 2px solid var(--accent); }
+html:root body .sn-site .zk .zk-vijf > li > div { display: grid; gap: 8px; }
+html:root body .sn-site .zk .zk-vijf .zk-nr { margin-right: 8px; }
+
+/* Lokale en veilige AI */
+html:root body .sn-site .zk .zk-veilig { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 32px; }
+html:root body .sn-site .zk .zk-veilig > li { display: grid; gap: 8px; align-content: start; }
+html:root body .sn-site .zk .zk-veilig .li { margin-bottom: 8px; }
+
+/* Case met video en stappen */
+html:root body .sn-site .zk .zk-film { position: relative; }
+html:root body .sn-site .zk .zk-film video { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; background: #fff; }
+html:root body .sn-site .zk .zk-filmstappen span { display: block; text-wrap: balance; }
+html:root body .sn-site .zk .zk-filmknop { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 8px 20px; border: 1px solid #ffffff59; border-radius: 999px; background: #051938e6; color: #fff; font: 700 var(--z-t4)/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; cursor: pointer; transition: background .15s; }
+html:root body .sn-site .zk .zk-filmknop:hover { background: #1760cc; }
+html:root body .sn-site .zk .zk-filmstappen { width: 100%; margin-block: 12px; }
+html:root body .sn-site .zk .zk-filmstappen button { display: grid; gap: 4px; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-left: 2px solid var(--lijn); border-radius: 0; background: transparent; color: inherit; font: 500 var(--z-t3)/1.5 "TT Norms", Arial, sans-serif; letter-spacing: 0; text-align: left; cursor: pointer; transition: border-color .2s, background .15s; }
+html:root body .sn-site .zk .zk-filmstappen button:hover { background: #1760cc12; }
+html:root body .sn-site .zk .zk-filmstappen button[aria-current] { border-left-color: var(--accent); }
+html:root body .sn-site .zk .zk-filmstappen button[aria-current] b { color: var(--accent); }
+html:root body .sn-site .zk :is(.zk-filmknop, .zk-filmstappen button, .zk-partners a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+html:root body .sn-site .zk .zk-connect-logo { display: block; width: 304px; height: auto; }
+html:root body .sn-site .zk .zk-verschil { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+html:root body .sn-site .zk .zk-verschil > div { display: grid; gap: 8px; align-content: start; padding: 24px; background: var(--vlak); }
+html:root body .sn-site .zk .zk-beeld { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+html:root body .sn-site .zk .zk-review { display: flex; flex-direction: column; gap: 24px; }
+html:root body .sn-site .zk .zk-review figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+html:root body .sn-site .zk .zk-review img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+html:root body .sn-site .zk .zk-review figcaption :is(b, span span) { display: block; }
+html:root body .sn-site .zk .zk-vragen { gap: 48px 96px; }
+html:root body .sn-site .zk .zk-vragen > div { display: grid; gap: 8px; align-content: start; padding-top: 24px; border-top: 1px solid var(--lijn); }
+
+/* Keuzekaarten */
+html:root body .sn-site .zk fieldset { min-width: 0; }
+html:root body .sn-site .zk .zk-kiezer { display: grid; gap: 24px; }
+html:root body .sn-site .zk .zk-kiezer > .zk-klein { margin-top: -8px; }
+html:root body .sn-site .zk .zk-keuzes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+html:root body .sn-site .zk .zk-keuze { position: relative; display: flex; align-items: center; gap: 12px; box-sizing: border-box; min-height: 80px; margin: 0; padding: 12px; border: 1px solid var(--rand); border-radius: 8px; color: var(--zacht); cursor: pointer; transition: box-shadow .15s, background-color .15s; }
+html:root body .sn-site .zk .zk-keuze input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+html:root body .sn-site .zk .zk-keuze img { flex: none; width: 56px; height: 56px; border-radius: 4px; object-fit: cover; object-position: 50% 20%; }
+html:root body .sn-site .zk .zk-keuze :is(b, span span) { display: block; font-size: var(--z-t4); line-height: 1.35; }
+html:root body .sn-site .zk .zk-keuze b { color: #051938; }
+html:root body .sn-site .zk .is-navy .zk-keuze b { color: #fff; }
+html:root body .sn-site .zk .zk-keuze:hover { border-color: var(--accent); }
+html:root body .sn-site .zk .zk-keuze:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: #e8f0fc; }
+html:root body .sn-site .zk .is-navy .zk-keuze:has(input:checked) { background: #ffffff0d; }
+html:root body .sn-site .zk .zk-keuze:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+html:root body .sn-site .zk .zk-gegevens { display: grid; justify-items: start; color: var(--zacht); }
+html:root body .sn-site .zk .zk-gegevens > * { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--z-t3); color: inherit; text-decoration: none; }
+html:root body .sn-site .zk .zk-gegevens a:hover { color: var(--accent); }
+
+/* Diensten */
+html:root body .sn-site .zk .zk-dienst { scroll-margin-top: 80px; }
+html:root body .sn-site .zk .zk-anker { position: absolute; }
+html:root body .sn-site .zk .zk-vinken > li { position: relative; padding: 16px 0 16px 28px; border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-vinken > li:last-child { border-bottom: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-vinken > li::before { content: ""; position: absolute; left: 4px; top: calc(16px + .75em - 6px); width: 5px; height: 10px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+html:root body .sn-site .zk .zk-onderwerpen > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Formulier */
+html:root body .sn-site .zk .zk-form { display: grid; gap: 24px; scroll-margin-top: 104px; }
+html:root body .sn-site .zk .zk-veld { display: grid; gap: 8px; align-content: start; }
+html:root body .sn-site .zk .zk-veld label { margin: 0; font-size: var(--z-t4); font-weight: 700; line-height: 1.35; }
+html:root body .sn-site .zk .zk-veld :is(input, textarea) { box-sizing: border-box; width: 100%; min-height: 48px; margin: 0; padding: 12px 16px; border: 1px solid var(--rand); border-radius: 8px; background: #fff; color: #051938; font: 500 var(--z-t3)/1.35 "TT Norms", Arial, sans-serif; letter-spacing: 0; appearance: none; transition: border-color .15s; }
+html:root body .sn-site .zk .zk-veld textarea { min-height: 144px; line-height: 1.5; resize: none; field-sizing: content; }
+html:root body .sn-site .zk .zk-veld ::placeholder { color: #5c6b82; opacity: 1; }
+html:root body .sn-site .zk .zk-veld :is(input, textarea):hover { border-color: #051938; }
+html:root body .sn-site .zk .zk-veld :is(input, textarea):focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+html:root body .sn-site .zk .zk-veld [aria-invalid="true"] { border: 2px solid var(--fout); padding: 11px 15px; }
+html:root body .sn-site .zk .zk-fout { color: var(--fout); font-size: var(--z-t4); font-weight: 700; line-height: 1.4; }
+html:root body .sn-site .zk .zk-melding { padding: 24px; border-radius: 8px; background: var(--z-mist); }
+html:root body .sn-site .zk .zk-melding.is-fout { background: #fdeeec; }
+html:root body .sn-site .zk .zk-melding a { color: #1760cc; font-weight: 700; }
+html:root body .sn-site .zk .zk-melding p a.zk-knop { margin-top: 16px; color: #fff; text-decoration: none; }
+html:root body .sn-site .zk .zk-honing { position: absolute; left: -9999px; }
+html:root body .sn-site .zk .zk-persoon { display: flex; align-items: center; gap: 16px; }
+html:root body .sn-site .zk .zk-persoon img { flex: none; width: 72px; height: 72px; border-radius: 8px; object-fit: cover; object-position: 50% 20%; }
+html:root body .sn-site .zk .zk-persoon b { display: block; }
+html:root body .sn-site .zk .zk-form a:not(.zk-knop) { color: #1760cc; }
+
+@media (max-width: 1100px) {
+  html:root body .sn-site .zk .zk-held { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 48px; padding-block: 64px; }
+  html:root body .sn-site .zk .zk-held-team { grid-template-columns: repeat(3, 176px); }
+  /* Tekst staat hier boven het team: de muur loopt twee rijen verder omhoog, met hetzelfde beeld nog eens erboven. */
+  html:root body .sn-site .zk .zk-muur { top: -636px; height: 1692px; background: url("/images/portrettenmuur.webp") 0 424px / 3596px 1056px no-repeat, url("/images/portrettenmuur.webp") 0 -636px / 3596px 1056px no-repeat; }
+  html:root body .sn-site .zk .zk-vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:root body .sn-site .zk .zk-twee { gap: 48px; }
+  html:root body .sn-site .zk .zk-connect, html:root body .sn-site .zk .zk-contact, html:root body .sn-site .zk .zk-formulier { grid-template-columns: minmax(0, 1fr); }
+  html:root body .sn-site .zk .zk-case { gap: 32px; }
+  html:root body .sn-site .zk .zk-klanten { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (max-width: 700px) {
+  html:root body .sn-site .zk .zk-kop { margin-bottom: 32px; }
+  html:root body .sn-site .zk .zk-stapel, html:root body .sn-site .zk .zk-held-tekst { gap: 16px; }
+  html:root body .sn-site .zk .zk-rij { width: 100%; gap: 12px; }
+  html:root body .sn-site .zk .zk-rij .zk-knop, html:root body .sn-site .zk .zk-knop.is-breed, html:root body .sn-site .zk .zk-onder .zk-knop { width: 100%; }
+  /* 20 december 2026 (Marinus, PR 334): de twee knoppen in de hero naast elkaar op mobiel. */
+  html:root body .sn-site .zk .zk-held-tekst .zk-rij { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html:root body .sn-site .zk .zk-held-tekst .zk-rij .zk-knop { padding-inline: 8px; }
+  html:root body .sn-site .zk .zk-stapel > .zk-knop { margin-top: 8px; }
+  html:root body .sn-site .zk .zk-held { padding-block: 48px 0; }
+  html:root body .sn-site .zk .zk-held::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/images/portrettenmuur.webp") -4px 0 / 1962px 576px repeat; mix-blend-mode: luminosity; opacity: .09; }
+  html:root body .sn-site .zk .zk-muur { display: none; }
+  html:root body .sn-site .zk .zk-held-team { grid-template-columns: 1fr 1fr; grid-auto-rows: 176px; width: 100vw; margin-inline: calc(var(--z-zij) * -1); }
+  html:root body .sn-site .zk .zk-held-team figcaption { left: 16px; }
+  html:root body .sn-site .zk .zk-paginakop { padding-block: 48px; }
+  html:root body .sn-site .zk .zk-klanten ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; }
+  html:root body .sn-site .zk .zk-vier, html:root body .sn-site .zk .zk-drie, html:root body .sn-site .zk .zk-helft, html:root body .sn-site .zk .zk-twee, html:root body .sn-site .zk .zk-case { grid-template-columns: minmax(0, 1fr); }
+  html:root body .sn-site .zk .zk-twee { gap: 32px; }
+  html:root body .sn-site .zk .zk-drie, html:root body .sn-site .zk .zk-helft { gap: 12px; }
+  html:root body .sn-site .zk .zk-kaart { padding: 24px; }
+  html:root body .sn-site .zk .zk-gebieden { gap: 0; border-bottom: 1px solid var(--lijn); }
+  html:root body .sn-site .zk .zk-gebieden .zk-kaart { gap: 4px; padding: 16px 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+  html:root body .sn-site .zk .zk-case { gap: 24px; }
+  html:root body .sn-site .zk .zk-case h3 { font-size: 18px !important; }
+  html:root body .sn-site .zk .zk-groep { margin-top: 64px; }
+  html:root body .sn-site .zk .zk-onder { flex-direction: column; align-items: stretch; gap: 24px; margin-top: 32px; }
+  html:root body .sn-site .zk ol.zk-stappen { gap: 0; border-bottom: 1px solid var(--lijn); }
+  html:root body .sn-site .zk ol.zk-stappen > li { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 0; padding-block: 16px; border-top: 1px solid var(--lijn); }
+  html:root body .sn-site .zk ol.zk-stappen .zk-nr { grid-row: 1 / 3; }
+  html:root body .sn-site .zk div.zk-stappen { gap: 24px; }
+  html:root body .sn-site .zk .zk-connect-logo { width: 240px; }
+  html:root body .sn-site .zk .zk-verschil { grid-template-columns: minmax(0, 1fr); }
+  html:root body .sn-site .zk .zk-vragen { gap: 24px; }
+  html:root body .sn-site .zk .zk-keuzes { grid-template-columns: minmax(0, 1fr); }
+  html:root body .sn-site .zk .zk-onderwerpen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { html:root body .sn-site .zk * { transition: none !important; } }
+html:root body .sn-site .zk.cx-connect { margin-top: 24px; background: none; }
+html:root body .sn-site .zk .zk-adres span { display: inline-block; }
+
+@media (max-width: 1000px) {
+  html:root body .sn-site .zk .zk-partnerlogo :is(b, code) { font-size: 18px; }
+  html:root body .sn-site .zk .zk-vijf { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--lijn); }
+  html:root body .sn-site .zk .zk-vijf > li { grid-template-columns: 56px minmax(0, 1fr); align-items: center; padding-block: 24px; border-top: 1px solid var(--lijn); }
+}
+@media (max-width: 700px) {
+  html:root body .sn-site .zk .zk-partners { gap: 8px; }
+  html:root body .sn-site .zk .zk-partners a { padding: 16px 12px; }
+  html:root body .sn-site .zk .zk-veilig { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}

@@ -40,8 +40,6 @@ for (const f of [...bron, ...gebouwd]) eis(!bv.test(lees(f)), `${f}: noemt "Soci
 const schema = lees("scripts/brand-schema.mjs");
 eis(schema.includes(`legalName: '${ENTITEIT}'`), `brand-schema: legalName is niet "${ENTITEIT}"`);
 eis(schema.includes(KVK), "brand-schema: KvK 77146301 ontbreekt bij de juridische naam");
-const connect = lees("public/connect/index.html");
-eis(connect.includes(ENTITEIT) && connect.includes(KVK), `public/connect: voettekst mist "${ENTITEIT}" met KvK ${KVK}`);
 const feiten = lees("public/socialnow-facts.json");
 eis(feiten.includes(ENTITEIT) && feiten.includes(KVK), `socialnow-facts.json: mist "${ENTITEIT}" met KvK ${KVK}`);
 
