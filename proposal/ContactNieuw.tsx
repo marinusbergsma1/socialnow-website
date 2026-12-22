@@ -1,183 +1,145 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { CONTACTEN } from "./contacten";
-import { people } from "./content";
 import { klein } from "./licht";
+import { appLink } from "./aanvragen";
+import { boekingsPlannerUrl } from "./PlanCall";
 import { useLanguage } from "./i18n/context";
-import { heeftWhatsApp, whatsappLink } from "./aanvragen";
-import "./header-algemeen.css";
-import "./contact-nieuw.css";
+import { GESPREKSPARTNERS, Knop, Kop, MARINUS, Werkwijze } from "./Zakelijk";
 
-// /contact, 25 november 2026. MARINUS: "zowel in de footer als header kom je bij contact en eventueel een uitleg dat alles maatwerk is
-// maar wel even een mooi onderscheid en team groot aanwezig met duidelijke uitleg hoe en wat we doen." Dus: bovenaan dat alles
-// maatwerk is, dan kiest de bezoeker een onderwerp en ziet hij direct wie hem helpt (met formulier), daarna hoe we werken, wat we doen
-// per onderdeel en het team groot in beeld. Het Diensten-menu en de footer openen deze pagina met ?onderwerp=<soort> (Producten.tsx).
-// De oude pagina (ContactPage in paginas.tsx, "Begin bij Steef") staat er nog, maar de route gebruikt deze.
-
-type Persoon = "Marinus Bergsma" | "Steef Komen" | "Michelle Yang" | "Ben Sterckx";
-
-const ONDERWERPEN: { soort: string; titel: string; regel: string; wie: Persoon; hint: string }[] = [
-  { soort: "management-operations", titel: "Management & Operations", regel: "Processen, rollen, systemen en Odoo.", wie: "Michelle Yang", hint: "Bijvoorbeeld: welke processen lopen vast, en welke systemen gebruik je nu?" },
-  { soort: "finance", titel: "Finance & Data", regel: "Boekhouding, cijfers en rapportage.", wie: "Steef Komen", hint: "Bijvoorbeeld: welke cijfers mis je nu om goed te kunnen sturen?" },
-  { soort: "os", titel: "Custom OS", regel: "Je eigen OS rond je bedrijf.", wie: "Steef Komen", hint: "Bijvoorbeeld: met hoeveel mensen werk je, en welke tools wil je vervangen?" },
-  { soort: "groei", titel: "Groei", regel: "Koers, marketing, ads en leads.", wie: "Marinus Bergsma", hint: "Bijvoorbeeld: wat wil je de komende 90 dagen bereiken?" },
-  { soort: "websites", titel: "Websites", regel: "Altijd eerst een gratis websitedemo.", wie: "Marinus Bergsma", hint: "Je huidige website, als je die hebt, en wat de nieuwe moet opleveren." },
-  { soort: "cybersecurity", titel: "Cybersecurity", regel: "Kwetsbaarheden vinden en aanpakken.", wie: "Marinus Bergsma", hint: "Welk domein of welke omgeving zullen we bekijken?" },
-  { soort: "belgie", titel: "Odoo in België", regel: "Trajecten en partners in België.", wie: "Ben Sterckx", hint: "Bijvoorbeeld: gebruik je al Odoo, en waar wil je naartoe?" },
-  { soort: "anders", titel: "Iets anders", regel: "Pers, partnerships of een andere vraag.", wie: "Marinus Bergsma", hint: "Vertel kort waar je vraag over gaat." },
+// /contact, 22 december 2026: het formulier verstuurt nu echt (api/contact.js) in plaats van een concept in het mailprogramma van
+// de bezoeker te openen. Lukt het niet, dan blijft de tekst staan en verschijnt het mailadres als uitweg. Menu, Diensten en Connect
+// openen deze pagina met ?onderwerp=<soort>; de keuzekaarten op home met ?wie=<naam>.
+const ONDERWERPEN = [
+  { soort: "management-operations", titel: "AI en bedrijfsvoering", regel: "Processen, systemen en Odoo", wie: "Michelle Yang", hint: "Welke processen lopen vast en welke systemen gebruik je nu?" },
+  { soort: "finance", titel: "Cijfers en rapportage", regel: "Boekhouding en data", wie: "Steef Komen", hint: "Welke cijfers mis je nu om goed te kunnen sturen?" },
+  { soort: "os", titel: "Eigen systeem", regel: "Gebouwd rond je bedrijf", wie: "Steef Komen", hint: "Met hoeveel mensen werk je en welke programma's wil je vervangen?" },
+  { soort: "websites", titel: "Merk en website", regel: "Huisstijl, ontwerp en bouw", wie: MARINUS, hint: "Wat is je huidige website en wat moet de nieuwe opleveren?" },
+  { soort: "groei", titel: "Marketing en groei", regel: "Content en advertenties", wie: MARINUS, hint: "Wat wil je de komende 90 dagen bereiken?" },
+  { soort: "cybersecurity", titel: "Cybersecurity", regel: "Toegang en back-ups", wie: MARINUS, hint: "Welk domein of welke omgeving zullen we bekijken?" },
+  { soort: "connect", titel: "Uitnodiging voor Connect", regel: "Een specialist zoeken", wie: MARINUS, hint: "Wat wil je bereiken en wanneer moet het klaar zijn?" },
+  { soort: "specialist", titel: "Specialist in Connect", regel: "Stel jezelf voor", wie: MARINUS, hint: "Wat is je vak en waar kunnen we je werk zien?" },
+  { soort: "live", titel: "Livecommunicatie", regel: "Evenementen en merken", wie: MARINUS, hint: "Wat voor evenement is het en wanneer vindt het plaats?" },
+  { soort: "belgie", titel: "Odoo in België", regel: "Trajecten en partners", wie: "Ben Sterckx", hint: "Gebruik je al Odoo en waar wil je naartoe?" },
+  { soort: "anders", titel: "Iets anders", regel: "Pers of een andere vraag", wie: MARINUS, hint: "Vertel kort waar je vraag over gaat." },
 ];
+type Stand = "rust" | "bezig" | "gelukt" | "mislukt";
+type Fouten = Partial<Record<"naam" | "email" | "bericht", string>>;
 
-const STAPPEN = [
-  { titel: "Kennismaken", tekst: "Een gesprek van 30 minuten. We horen hoe je bedrijf werkt en waar het knelt." },
-  { titel: "Voorstel op maat", tekst: "Geen pakketten of prijslijsten. Je krijgt een voorstel met een vaste prijs, zodat je vooraf weet waar je aan toe bent." },
-  { titel: "Inrichten en uitvoeren", tekst: "Onze experts doen het werk in je eigen omgeving, met AI waar het tijd scheelt." },
-  { titel: "Samen bijsturen", tekst: "Een vast ritme met cijfers en voortgang, zodat je ziet wat het oplevert." },
-];
-
-const ONDERDELEN = [
-  { soort: "management-operations", titel: "Management & Operations", regel: "Meer grip op je processen, systemen en cijfers.", punten: ["Doorlichting van processen, rollen en knelpunten", "Werkafspraken en een overzicht van de cijfers", "Invoering met Odoo, CRM of een eigen OS"] },
-  { soort: "groei", titel: "Groei", regel: "Persoonlijk advies en marketing die leads oplevert.", punten: ["Koers en een plan voor 90 dagen", "Content en advertenties in je eigen merk", "Leads direct in je CRM"] },
-  { soort: "websites", titel: "Websites", regel: "Een website die past bij je merk en aanvragen oplevert.", punten: ["Altijd eerst een gratis websitedemo", "Ontwerp en bouw voor desktop en mobiel", "Gekoppeld aan je CRM en OS"] },
-  { soort: "cybersecurity", titel: "Cybersecurity", regel: "Vind kwetsbaarheden en pak de belangrijkste aan.", punten: ["Controle van toegang, koppelingen en back-ups", "Kort rapport met prioriteiten", "Verbeteringen doorvoeren en herstel testen"] },
-];
-
-const WAT_ZE_DOEN: Record<Persoon, string> = {
-  "Marinus Bergsma": "Strategie, groei en merk. Je eerste aanspreekpunt als directie of eigenaar.",
-  "Steef Komen": "Cijfers, rapportage en de financiële inrichting in Odoo en je eigen OS.",
-  "Michelle Yang": "Processen, voorraad en de dagelijkse operatie, van order tot levering.",
-  "Ben Sterckx": "Odoo-trajecten en partnerships in België.",
-};
-
-const TEAM: Persoon[] = ["Marinus Bergsma", "Steef Komen", "Michelle Yang", "Ben Sterckx"];
-
-function gegevens(naam: Persoon) {
-  const p = people.find((x) => x.name === naam);
-  const c = CONTACTEN.find((x) => x.naam === naam);
-  return { naam, rol: p?.role ?? "", foto: p?.image ?? "", mail: c?.mail ?? "info@socialnow.nl", tel: c?.tel, telTekst: c?.telTekst };
+function Veld({ naam, label, fout, kinderen }: { naam: string; label: string; fout?: string; kinderen: (a: { id: string; name: string; "aria-invalid"?: true; "aria-describedby"?: string }) => React.ReactNode }) {
+  const id = `zk-veld-${naam}`;
+  return <div className="zk-veld">
+    <label htmlFor={id}>{label}</label>
+    {kinderen({ id, name: naam, ...(fout ? { "aria-invalid": true as const, "aria-describedby": `${id}-fout` } : {}) })}
+    {fout && <p className="zk-fout" id={`${id}-fout`}>{fout}</p>}
+  </div>;
 }
 
 export default function ContactNieuw() {
-  const { t } = useLanguage();
+  const { language } = useLanguage();
   const [params] = useSearchParams();
   const gevraagd = params.get("onderwerp") || "";
-  // Oude links (?onderwerp=Custom OS, Koppelingen, een agentnaam) gingen naar Steef; die komen nu bij Custom OS uit, met hun tekst als onderwerp.
   const bekend = ONDERWERPEN.some((o) => o.soort === gevraagd);
-  const [soort, zetSoort] = useState(bekend ? gevraagd : gevraagd ? "os" : "management-operations");
-  const [klaar, zetKlaar] = useState("");
-  const kies = useRef<HTMLDivElement>(null);
-  const onderwerp = ONDERWERPEN.find((o) => o.soort === soort) ?? ONDERWERPEN[0];
-  const wie = gegevens(onderwerp.wie);
-  const extra = !bekend && gevraagd ? gevraagd : "";
+  const wieGevraagd = GESPREKSPARTNERS.find((g) => g.naam === params.get("wie"))?.naam;
+  // Oude links (?onderwerp=Custom OS, een agentnaam) komen bij het eigen systeem uit, met hun tekst erbij.
+  const [soort, zetSoort] = useState(bekend ? gevraagd : gevraagd ? "os" : wieGevraagd ? "anders" : "management-operations");
+  const [vasteWie, zetVasteWie] = useState(wieGevraagd);
+  const [stand, zetStand] = useState<Stand>("rust");
+  const [fouten, zetFouten] = useState<Fouten>({});
+  const [mailLink, zetMailLink] = useState("");
+  const melding = useRef<HTMLDivElement>(null);
+  const onderwerp = ONDERWERPEN.find((o) => o.soort === soort)!;
+  const wie = GESPREKSPARTNERS.find((g) => g.naam === (vasteWie ?? onderwerp.wie))!;
+  useEffect(() => { if (stand === "gelukt" || stand === "mislukt") melding.current?.focus(); }, [stand]);
 
-  const naarKeuze = (nieuw: string) => {
-    zetSoort(nieuw);
-    zetKlaar("");
-    kies.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const verstuur = (e: React.FormEvent<HTMLFormElement>) => {
+  const verstuur = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const titel = `${t("Aanvraag")}: ${t(onderwerp.titel)}${extra ? ` (${extra})` : ""}`;
-    const tekst = `${t("Naam")}: ${d.get("naam")}\n${t("Bedrijf")}: ${d.get("bedrijf")}\n${t("E-mail")}: ${d.get("email")}\n${t("Telefoon")}: ${d.get("telefoon")}\n\n${d.get("bericht")}`;
-    const href = `mailto:${wie.mail}?subject=${encodeURIComponent(titel)}&body=${encodeURIComponent(tekst)}`;
-    zetKlaar(href);
-    window.location.href = href;
+    if (stand === "bezig") return;
+    const formulier = e.currentTarget;
+    const d = Object.fromEntries(new FormData(formulier)) as Record<string, string>;
+    const nieuw: Fouten = {};
+    if (!d.naam.trim()) nieuw.naam = "Vul je naam in.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) nieuw.email = "Vul een geldig e-mailadres in.";
+    if (!d.bericht.trim()) nieuw.bericht = "Vertel kort waar je aan werkt.";
+    zetFouten(nieuw);
+    const eerste = Object.keys(nieuw)[0];
+    if (eerste) { (formulier.elements.namedItem(eerste) as HTMLElement).focus(); return; }
+    // Vangnet als versturen niet lukt: hetzelfde bericht, klaar in het mailprogramma van de bezoeker.
+    const inhoud = [d.bericht.trim(), "", d.naam.trim(), d.bedrijf.trim(), d.email.trim(), d.telefoon.trim()].filter((w, i) => w || i === 1).join("\n");
+    const link = `mailto:${wie.mail}?subject=${encodeURIComponent(`SocialNow: ${d.bedrijf.trim() || d.naam.trim()}`)}&body=${encodeURIComponent(inhoud.slice(0, 1500))}`;
+    zetMailLink(link);
+    const mislukt = () => { zetStand("mislukt"); window.location.href = link; };
+    zetStand("bezig");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...d, onderwerp: onderwerp.soort, extra: bekend ? "" : gevraagd, wie: wie.naam, taal: language }) });
+      const uit = await r.json();
+      if (r.ok && uit.ok) zetStand("gelukt"); else mislukt();
+    } catch { mislukt(); }
   };
 
-  return <div className="cn">
-    <section className="cn-kop cn-wrap">
-      <p className="sn-alg-label"><i />Contact</p>
-      <h1>Alles maatwerk. <span>Eén vast aanspreekpunt.</span></h1>
-      <p className="cn-intro">We werken niet met vaste pakketten of prijslijsten. Eerst kijken we hoe je bedrijf werkt, daarna krijg je een voorstel met een vaste prijs. Kies waar je vraag over gaat en je komt direct bij de juiste persoon uit ons team.</p>
-    </section>
-
-    <section className="cn-wrap cn-keuze" ref={kies} id="kies" aria-labelledby="cn-kies-kop">
-      <div>
-        <h2 id="cn-kies-kop" className="cn-klein-kop">Waar kunnen we je mee helpen?</h2>
-        <div className="cn-onderwerpen" role="radiogroup" aria-labelledby="cn-kies-kop">
-          {ONDERWERPEN.map((o) => <button key={o.soort} type="button" role="radio" aria-checked={o.soort === soort} className="cn-onderwerp" onClick={() => { zetSoort(o.soort); zetKlaar(""); }}>
-            <b>{o.titel}</b><span>{o.regel}</span><small translate="no">{o.wie}</small>
-          </button>)}
+  return <div className="zk">
+    <section className="zk-paginakop is-navy" aria-labelledby="zk-ct-kop">
+      <div className="zk-stapel">
+        <h1 id="zk-ct-kop">Vertel ons waar je aan werkt.</h1>
+        <p className="zk-zacht">Plan een gesprek van 30 minuten of stuur een bericht. Je komt direct bij de juiste persoon uit ons team.</p>
+        <div className="zk-rij">
+          <Knop naar={boekingsPlannerUrl}>Plan een gesprek</Knop>
+          <Knop naar="#bericht" tweede>Stuur een bericht</Knop>
         </div>
       </div>
+    </section>
 
-      <aside className="cn-paneel" aria-live="polite">
-        <div className="cn-persoon">
-          {wie.foto && <img {...klein(wie.foto, "72px", [96, 160])} alt="" width="72" height="72" />}
-          <div><strong translate="no">{wie.naam}</strong><span>{wie.rol}</span></div>
+    <section className="zk-blok is-wit zk-twee zk-formulier" id="bericht" data-geen-bel aria-labelledby="zk-ct-form">
+      <fieldset>
+        <h2 id="zk-ct-form">Waar gaat je vraag over?</h2>
+        <div className="zk-keuzes zk-onderwerpen" role="radiogroup" aria-labelledby="zk-ct-form" style={{ marginTop: 32 }}>
+          {ONDERWERPEN.map((o) => <label key={o.soort} className="zk-keuze">
+            <input type="radio" name="zk-onderwerp" value={o.soort} checked={o.soort === soort} onChange={() => { zetSoort(o.soort); zetVasteWie(undefined); }} />
+            <span><b>{o.titel}</b><span>{o.regel}</span></span>
+          </label>)}
         </div>
-        <div className="cn-direct">
-          <a href={`mailto:${wie.mail}`}><Mail size={15} aria-hidden="true" /><span translate="no">{wie.mail}</span></a>
-          {wie.tel
-            ? <a href={`tel:${wie.tel}`}><Phone size={15} aria-hidden="true" /><span translate="no">{wie.telTekst}</span></a>
-            : <a href="/afspraak"><ArrowUpRight size={15} aria-hidden="true" /><span>Plan een call</span></a>}
+      </fieldset>
+
+      <div className="zk-stapel">
+        <div className="zk-persoon" aria-live="polite">
+          <img {...klein(wie.lid.image, "72px", [96, 160])} width="72" height="72" alt="" />
+          <div><b translate="no">{wie.naam}</b><p className="zk-klein zk-zacht">{wie.lid.role}</p></div>
         </div>
-        <form className="cn-form" onSubmit={verstuur} onChange={() => zetKlaar("")}>
-          <div className="cn-twee">
-            <label>Naam<input name="naam" required autoComplete="name" maxLength={100} /></label>
-            <label>Bedrijf<input name="bedrijf" autoComplete="organization" maxLength={150} /></label>
-          </div>
-          <div className="cn-twee">
-            <label>E-mail<input name="email" type="email" required autoComplete="email" maxLength={200} /></label>
-            <label>Telefoon<input name="telefoon" type="tel" autoComplete="tel" maxLength={40} /></label>
-          </div>
-          <label>Waar werk je aan?<textarea name="bericht" required rows={4} maxLength={3000} placeholder={onderwerp.hint} /></label>
-          <button type="submit" className="sn-pill"><span>Mail <span translate="no">{wie.naam.split(" ")[0]}</span></span><ArrowUpRight size={16} aria-hidden="true" /></button>
-          <p className="cn-noot">De knop opent een ingevuld concept in je eigen e-mailapp; je verstuurt het daar zelf. <Link to="/privacy">Privacybeleid</Link></p>
-          {klaar && <p className="cn-noot" role="status">Geen e-mailapp geopend? <a href={klaar}>Open het concept opnieuw</a> of mail naar <span translate="no">{wie.mail}</span>.</p>}
-        </form>
-      </aside>
-    </section>
-
-    <section className="cn-wrap cn-sectie" aria-labelledby="cn-hoe-kop">
-      <p className="sn-alg-label"><i />Hoe we werken</p>
-      <h2 id="cn-hoe-kop">Van eerste gesprek tot resultaat.</h2>
-      <ol className="cn-stappen">
-        {STAPPEN.map((s, i) => <li key={s.titel}><span className="cn-nr">0{i + 1}</span><h3>{s.titel}</h3><p>{s.tekst}</p></li>)}
-      </ol>
-    </section>
-
-    <section className="cn-wrap cn-sectie" aria-labelledby="cn-wat-kop">
-      <p className="sn-alg-label"><i />Wat we doen</p>
-      <h2 id="cn-wat-kop">Vier onderdelen. Eén team dat ze verbindt.</h2>
-      <div className="cn-onderdelen">
-        {ONDERDELEN.map((o) => <article key={o.soort} className={o.soort === "management-operations" ? "cn-onderdeel is-kern" : "cn-onderdeel"}>
-          <h3>{o.titel}</h3>
-          <p>{o.regel}</p>
-          <ul>{o.punten.map((p) => <li key={p}>{p}</li>)}</ul>
-          <button type="button" className="cn-link" onClick={() => naarKeuze(o.soort)}>Bespreek {o.titel}<ArrowUpRight size={15} aria-hidden="true" /></button>
-        </article>)}
-      </div>
-    </section>
-
-    <section className="cn-wrap cn-sectie" aria-labelledby="cn-team-kop">
-      <p className="sn-alg-label"><i />Ons team</p>
-      <h2 id="cn-team-kop">Geen accountmanagers. De mensen die het werk doen.</h2>
-      <ul className="cn-team">
-        {TEAM.map((naam) => {
-          const g = gegevens(naam);
-          return <li key={naam}>
-            {g.foto && <img {...klein(g.foto, "(max-width: 700px) 90vw, 300px", [320, 480])} alt={naam} width="480" height="600" loading="lazy" />}
-            <div>
-              <strong translate="no">{naam}</strong>
-              <span className="cn-rol">{g.rol}</span>
-              <p>{WAT_ZE_DOEN[naam]}</p>
-              <a href={`mailto:${g.mail}`}><Mail size={15} aria-hidden="true" /><span translate="no">{g.mail}</span></a>
-              {g.tel && <a href={`tel:${g.tel}`}><Phone size={15} aria-hidden="true" /><span translate="no">{g.telTekst}</span></a>}
+        {stand === "gelukt"
+          ? <div className="zk-melding" role="status" tabIndex={-1} ref={melding}><h3>Je bericht is verstuurd.</h3><p>We reageren per e-mail.</p></div>
+          : <form className="zk-form" style={{ width: "100%" }} onSubmit={verstuur} noValidate>
+            <div className="zk-helft">
+              <Veld naam="naam" label="Naam" fout={fouten.naam} kinderen={(a) => <input {...a} required autoComplete="name" maxLength={100} />} />
+              <Veld naam="bedrijf" label="Bedrijf (mag leeg blijven)" kinderen={(a) => <input {...a} autoComplete="organization" maxLength={150} />} />
+              <Veld naam="email" label="E-mail" fout={fouten.email} kinderen={(a) => <input {...a} type="email" inputMode="email" required autoComplete="email" maxLength={200} />} />
+              <Veld naam="telefoon" label="Telefoon (mag leeg blijven)" kinderen={(a) => <input {...a} type="tel" autoComplete="tel" maxLength={40} />} />
             </div>
-          </li>;
-        })}
-      </ul>
-      <Link className="cn-link cn-teamlink" to="/team">Ontmoet het hele team<ArrowUpRight size={15} aria-hidden="true" /></Link>
+            <Veld naam="bericht" label="Waar werk je aan?" fout={fouten.bericht} kinderen={(a) => <textarea {...a} required maxLength={3000} placeholder={onderwerp.hint} />} />
+            <input className="zk-honing" name="website2" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            {stand === "mislukt" && <div className="zk-melding is-fout" role="alert" tabIndex={-1} ref={melding}>
+              <h3>Je bericht is niet verstuurd.</h3>
+              <p>Je tekst staat er nog. Mail hem in één keer door, of probeer het opnieuw.</p>
+              <p><a className="zk-knop" href={mailLink}>Mail dit bericht</a></p>
+            </div>}
+            <div className="zk-rij"><button className="zk-knop" type="submit" aria-busy={stand === "bezig"} style={{ minWidth: 208 }}>{stand === "bezig" ? "Versturen" : "Verstuur bericht"}</button></div>
+            <p className="zk-klein zk-zacht"><span>We gebruiken je gegevens alleen om te reageren.</span> <Link to="/privacy">Privacybeleid</Link></p>
+          </form>}
+      </div>
     </section>
 
-    <section className="cn-wrap cn-adres">
-      <div><MapPin size={18} aria-hidden="true" /><span>Amstelstraat 43G<br />1017 DA Amsterdam</span></div>
-      <div><Phone size={18} aria-hidden="true" /><a href="tel:+31637404577" translate="no">06 37 40 45 77</a></div>
-      {heeftWhatsApp && <div><MessageCircle size={18} aria-hidden="true" /><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a></div>}
-      <div><Mail size={18} aria-hidden="true" /><a href="mailto:info@socialnow.nl" translate="no">info@socialnow.nl</a></div>
+    <section className="zk-blok is-mist" aria-labelledby="zk-ct-team">
+      <Kop id="zk-ct-team" titel="Direct contact." tekst="Je spreekt met de mensen die het werk doen." />
+      <ul className="zk-vier">
+        {GESPREKSPARTNERS.map((g) => <li key={g.naam} className="zk-kaart">
+          <div className="zk-persoon"><img {...klein(g.lid.image, "72px", [96, 160])} width="72" height="72" alt="" loading="lazy" /></div>
+          <div><h3 translate="no">{g.naam}</h3><p className="zk-klein zk-zacht">{g.lid.role}</p></div>
+          <div className="zk-gegevens zk-klein"><a href={`mailto:${g.mail}`} translate="no">{g.mail}</a>{g.tel && <a href={`tel:${g.tel}`} translate="no">{g.telTekst}</a>}</div>
+        </li>)}
+      </ul>
+      <div className="zk-onder">
+        <p className="zk-zacht zk-adres" translate="no"><span>SocialNow, Amstelstraat 43G,</span> <span>1017 DA Amsterdam</span></p>
+        <Knop naar={appLink()} tweede>Stuur een WhatsApp</Knop>
+      </div>
     </section>
+    <Werkwijze />
   </div>;
 }

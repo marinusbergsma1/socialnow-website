@@ -1,0 +1,57 @@
+// Proef zakelijke site (22 december 2026, Marinus). Statisch: leest de bron. Rood op main van voor die dag, groen erna.
+import { existsSync, readFileSync } from "node:fs";
+import { createServer } from "node:net";
+const lees = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
+const P = "proposal/";
+const home = lees(P + "NieuweHome.tsx"), onder = lees(P + "NieuweHomeOnder.tsx"), dienst = lees(P + "ServicesPage.tsx"), contact = lees(P + "ContactNieuw.tsx"), connect = lees(P + "ConnectPagina.tsx"), gedeeld = lees(P + "Zakelijk.tsx"), css = lees(P + "zakelijk.css"), nav = lees(P + "nav-hero.css"), site = lees(P + "WebsiteProposal.tsx"), prod = lees(P + "Producten.tsx");
+// Pil (met pijl) hoort bij /projecten en staat alleen in dit bestand; telt hier niet mee.
+const nieuw = home.replace(/^import \{ ArrowUpRight[^\n]*\n/m, "").replace(/export function Pil[\s\S]*?\n}\n/, "") + onder + dienst + contact + connect + gedeeld;
+let fout = 0;
+const eis = (naam, ok) => { console.log(`${ok ? "groen" : "ROOD "} ${naam}`); if (!ok) fout++; };
+eis("kop van de homepage volgt de LinkedIn-banner", home.includes("Je partner voor AI en groei."));
+eis("profielen in kleur", css.length > 0 && !/grayscale/.test(css));
+eis("menubalk zwart", /\.h-header\.nh-balk \{ background: #000;/.test(nav));
+eis("Connect in het menu en als route", prod.includes('["/connect", "Connect"]') && site.includes('path="/connect"'));
+eis("nergens een kaal keuzemenu", !/<select\b/.test(nieuw + lees(P + "TeamCallTile.tsx")));
+eis("geen pijltjes op de zakelijke pagina's en in het menu", nieuw.length > 0 && !/ArrowUpRight|ArrowRight|Chevron|[↗→]/.test(nieuw.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "") + prod.replace(/\/\/[^\n]*/g, "") + lees(P + "LanguageSwitch.tsx")));
+eis("geen prijzen op Diensten", !/€\s?\d/.test(dienst));
+eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.test(css));
+// Tweede ronde van Marinus, 22 december 2026: softwarepartners met logo, lokale en veilige AI, video per case, vijf stappen met iconen.
+const heeft = (f) => existsSync(f);
+eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-consultancy-donker.webp"].every((l) => onder.includes(l)));
+eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
+eis("elke case heeft een video met startbeeld", ["az", "universal", "vdz-brigade", "kwh-garant", "elt-live"].every((n) => heeft(`public/video/cases/${n}.mp4`) && heeft(`public/video/cases/${n}.webp`)));
+eis("werk in twee groepen in de volgorde van Marinus", (() => { const p = ['titel="Growth Projects."', 'WerkCase']; const v = ['klant: "AZ"', 'klant: "Universal"', 'klant: "VDZ Brigade"', 'klant: "kWh Garant"', 'klant: "ELT Live"'].map((k) => onder.indexOf(k)); return p.every((k) => onder.includes(k)) && onder.includes("Software en ERP Projects.") && onder.includes("€ 100.000") && v.every((x, i) => x > 0 && (!i || x > v[i - 1])); })());
+eis("VDZ, kWh en ELT tonen een schermopname van de website, zonder stappen", ["VDZ Brigade", "kWh Garant", "ELT Live"].every((k) => onder.includes(`Schermopname van de website van ${k}`)) && !onder.slice(onder.indexOf("const SOFTWARE"), onder.indexOf("function WerkCase")).includes("stappen: ["));
+eis("video's kunnen op pauze en staan stil bij minder beweging", heeft(P + "CaseFilm.tsx") && /Pauzeer/.test(lees(P + "CaseFilm.tsx")) && /prefers-reduced-motion/.test(lees(P + "CaseFilm.tsx")));
+eis("vijf stappen met bewegende iconen", ["basis", "plan", "realisatie", "marketing", "opschalen"].every((n) => lees(P + "Zakelijk.tsx").includes(`icoon: "${n}"`)) && /li-teken/.test(css));
+eis("samenwerking zonder schriftelijk akkoord wordt niet genoemd", !/LIVE Collective/i.test(nieuw));
+// Livegang 22 december 2026: geen belofte zonder bewijs, geen betaalroute die nog niet draait, en het formulier loopt nooit dood.
+const teksten = ["ConnectionLinks.tsx", "MensEnAI.tsx", "Stappenplan.tsx", "brand-faq.ts", "SamenEnVeilig.tsx"].map((f) => lees(P + f)).join("") + ["public/llms.txt", "public/llms-full.txt", "public/socialnow-facts.json", "scripts/partner-entities.mjs", "worker/milo-worker.js", "worker/kennis.txt"].map(lees).join("");
+eis("geen winstbelofte binnen drie maanden", !/winstgevend (binnen|in) (3|drie) maanden|(3|drie) maanden winstgevend|profitable (within|in) (3|three)|drei Monaten profitabel/i.test(teksten));
+eis("geen belofte over betalingen via Stripe", !/via Stripe/.test(teksten.replace(/\/\/[^\n]*/g, "")));
+eis("mislukt versturen opent de mail met het bericht erin", /window\.location\.href = link/.test(contact) && contact.includes("Mail dit bericht"));
+eis("twee knoppen in de hero naast elkaar op mobiel", /\.zk-held-tekst \.zk-rij \{ display: grid; grid-template-columns: repeat\(2/.test(css));
+for (const taal of ["en", "de", "fr", "es", "it", "pt", "pl", "sv", "da"]) {
+  const d = JSON.parse(lees(`${P}i18n/${taal}.json`) || "{}");
+  const mist = ["Je partner voor AI en groei.", "Van opdracht naar akkoord in vier stappen.", "Je bericht is niet verstuurd.", "Mail dit bericht", "Samen verder bouwen.", "Eén voorstel met een vaste prijs."].filter((k) => !d[k]);
+  eis(`vertaald in ${taal}`, !mist.length);
+}
+// Contact: echte SMTP-uitwisseling met een nepserver op deze computer. Er gaat niets naar buiten.
+if (!existsSync("server/contact.mjs")) eis("contactformulier verstuurt via de server", false);
+else {
+  let mail = "";
+  const smtp = createServer((s) => { let data = false; s.write("220 nep\r\n"); s.on("data", (b) => { const t = b.toString(); if (data) { mail += t; if (/\r\n\.\r\n$/.test(mail)) { data = false; s.write("250 ok\r\n"); } return; } for (const r of t.split("\r\n").filter(Boolean)) { if (/^DATA/i.test(r)) { data = true; s.write("354 ga\r\n"); } else if (/^QUIT/i.test(r)) { s.write("221 dag\r\n"); s.end(); } else s.write("250 ok\r\n"); } }); });
+  await new Promise((ok) => smtp.listen(0, "127.0.0.1", ok));
+  const { default: nodemailer } = await import("nodemailer");
+  const m = await import("../server/contact.mjs");
+  const transport = nodemailer.createTransport({ host: "127.0.0.1", port: smtp.address().port, secure: false, ignoreTLS: true });
+  const a = m.leesBericht({ naam: "Test\r\nBcc: x@x.nl", email: "bezoeker@example.com", bericht: "Hallo", wie: "Steef Komen" });
+  eis("goed bericht komt aan bij de gekozen persoon", (await m.verstuurBericht(a, { transport })) && /To: finance@socialnow\.nl/i.test(mail) && /Reply-To: bezoeker@example\.com/i.test(mail));
+  eis("geen extra kopregels via de naam", !/^Bcc:/im.test(mail));
+  eis("onbekende naam gaat naar info@", m.bouwBericht(m.leesBericht({ wie: "aanvaller@example.com" })).to === "info@socialnow.nl");
+  eis("mislukt versturen wordt eerlijk gemeld", (await m.verstuurBericht(a, { transport: { sendMail: async () => { throw Error("stuk"); } }, log: { error() {} } })) === false);
+  smtp.close();
+}
+console.log(fout ? `${fout} rood` : "alles groen");
+process.exit(fout ? 1 : 0);

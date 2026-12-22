@@ -10,7 +10,7 @@ const eis = (ok, tekst) => { console.log(`${ok ? "GROEN" : "ROOD "}  ${tekst}`);
 // Kerntekst van Marinus, 3 december 2026 (07_MARKETING/BIO-LINKEDIN-INSTAGRAM-20261202/KERNTEKST-20261203.md).
 // EN is leidend; kort = de openingszin, lang = de volledige tekst zonder de webadressen.
 const EN = [
-  "We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.",
+  "We help you implement AI in your company and help you found healthy new companies that work AI native.",
   "Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it?",
   "The goal is simple: less manual work, more revenue and room to grow.",
   "In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it.",
@@ -19,7 +19,7 @@ const EN = [
   "Need help implementing AI in your business, or have an idea for a new one? Send us a message or plan a short call via socialnow.nl.",
 ];
 const NL = [
-  "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.",
+  "Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken.",
   "Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen?",
   "Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien.",
   "In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter.",
@@ -76,7 +76,8 @@ for (const [naam, t] of [["llms.txt", llms], ["llms-full.txt", full]]) {
   eis(!ZONDER_BRON.test(t), `${naam}: geen cijfers zonder bron (kWh 100 leads, VDZ € 100.000)`);
   eis(!OUD.test(t), `${naam}: oude kernomschrijving "branding, content, marketing en software" is weg`);
   eis(!/Fincer/i.test(t) && /ETHUX, Attesso, SignalFlow (en|and) Komen Consultancy/.test(t), `${naam}: partners ETHUX, Attesso, SignalFlow en Komen Consultancy, geen Fincer`);
-  eis(/binnen drie maanden|within three months/.test(t), `${naam}: belofte winstgevend binnen drie maanden`);
+  // 22 december 2026: geen bewijs voor "winstgevend binnen drie maanden", dus die belofte staat nergens meer.
+  eis(!/winstgevend binnen|profitable within/i.test(t), `${naam}: geen winstbelofte zonder bewijs`);
   eis(/kWh Garant/.test(t) && /VDZ Brigade/.test(t), `${naam}: cases kWh Garant en VDZ Brigade blijven, zonder cijfers`);
   eis(/Il Gordo[^\n]*SEO 100/.test(t), `${naam}: Il Gordo met gemeten Lighthouse-scores`);
   eis(/Divine Machines/.test(t) && /VASTIQ/.test(t) && /Light Art Collection/.test(t), `${naam}: cases Divine Machines, VASTIQ en Light Art Collection`);
@@ -97,7 +98,7 @@ eis(!ZONDER_BRON.test(factsTekst) && !/Fincer/i.test(factsTekst) && !OUD.test(fa
 eis(kennis.includes(KORT_NL) && !/€ ?4\.000 per maand|Compleet €6\.000/.test(kennis), "worker/kennis.txt is opnieuw gebouwd: kerntekst, geen pakketprijzen");
 eis(!ZONDER_BRON.test(kennis) && !/Fincer/i.test(kennis) && !OUD.test(kennis), "worker/kennis.txt zonder cijfers zonder bron, Fincer of oude kernomschrijving");
 const regels = (lees("worker/milo-worker.js").match(/const REGELS = `([^`]*)`/) || [])[1] || "";
-eis(/AI native/.test(regels) && /binnen drie maanden/.test(regels) && /SocialNow Operation and Management System/.test(regels) && !/verbindt bedrijven met zelfstandige partners|Operation & Management-systeem/.test(regels), "Milo stelt SocialNow voor met de kerntekst (worker/milo-worker.js)");
+eis(/AI native/.test(regels) && !/winstgevend binnen/i.test(regels) && /SocialNow Operation and Management System/.test(regels) && !/verbindt bedrijven met zelfstandige partners|Operation & Management-systeem/.test(regels), "Milo stelt SocialNow voor met de kerntekst (worker/milo-worker.js)");
 eis(/ETHUX, Attesso, SignalFlow en Komen Consultancy/.test(kennis), "worker/kennis.txt noemt de partners ETHUX, Attesso, SignalFlow en Komen Consultancy");
 
 console.log(rood ? `\n${rood} eis(en) rood` : "\nAlles groen");

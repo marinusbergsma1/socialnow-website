@@ -4,15 +4,15 @@ Vastgesteld door Marinus op 3 december 2026 voor website, presentatie en LinkedI
 
 ## Kort (de openingszin)
 
-EN: We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.
+EN: We help you implement AI in your company and help you found healthy new companies that work AI native.
 
-NL: Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.
+NL: Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken.
 
 ## Lang (de volledige tekst)
 
 EN:
 
-We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.
+We help you implement AI in your company and help you found healthy new companies that work AI native.
 
 Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it?
 
@@ -30,7 +30,7 @@ www.socialnow.nl / www.marinusbergsma.nl
 
 NL:
 
-Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden.
+Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken.
 
 Je bedrijf draait. Dan blijven er twee vragen over. Waar kan AI je huidige bedrijf verbeteren? En welk nieuw bedrijf zou je ernaast kunnen bouwen?
 
@@ -46,7 +46,7 @@ Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons e
 
 ## Afspraken bij de kerntekst
 
-- Belofte: winstgevend binnen drie maanden, niet een maand.
+- Geen winstbelofte met een termijn (22 december 2026): er is nog geen bewijs voor "winstgevend binnen drie maanden".
 - Het OS heet voluit SocialNow Operation and Management System: per bedrijf op maat ingericht, maatwerk en lokale AI waar mogelijk. Kort mag SocialNow OS.
 - Partners, in deze volgorde: ETHUX, Attesso, SignalFlow en Komen Consultancy. Geen andere partners noemen.
 - "self learning" en "zelflerend" zonder streepje.
@@ -66,17 +66,17 @@ Hulp nodig bij AI in je bedrijf, of een idee voor een nieuw bedrijf? Stuur ons e
 
 ## Google-profiel, Beschrijving (plakklaar, 909 tekens)
 
-Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken, winstgevend binnen drie maanden. Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.
+Wij helpen je AI in je bedrijf te implementeren en helpen je gezonde nieuwe bedrijven op te richten die AI native werken. Het doel is simpel: minder handwerk, meer omzet en ruimte om te groeien. In je bedrijf richten we je persoonlijke SocialNow Operation and Management System in, gebouwd rond je bedrijf. Het brengt je operatie, koppelingen, advertenties en sales samen, met maatwerk waar je het nodig hebt en lokale AI waar mogelijk, zodat je data bij jou blijft. AI wordt een zelflerend onderdeel van al je processen en maakt een gezonde plek om te groeien, met echte developers en specialisten erachter. Naast je bedrijf bouwen we een nieuw bedrijf vanaf de grond op: merk, website, advertenties en een eigen operation and management system, AI native vanaf dag één. Dat doen we met een klein team experts en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.
 
 Zonder links en zonder prijzen, zoals Google vraagt. Wil Marinus het profiel in het Engels, dan is dit de Engelse versie (898 tekens):
 
-We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months. The goal is simple: less manual work, more revenue and room to grow. In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it. Next to your company, we build a new one from the ground up: brand, website, advertisements and its own operation and management system, AI native from day one. We do this with a small team of experts and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy.
+We help you implement AI in your company and help you found healthy new companies that work AI native. The goal is simple: less manual work, more revenue and room to grow. In your company, we set up your personal SocialNow Operation and Management System, built around your business. It brings your operations, connections, advertising and sales together, with custom solutions where you need them and local AI where possible, so your data stays with you. AI becomes a self learning part of all your operations and creates a healthy place for growth, with real developers and specialists behind it. Next to your company, we build a new one from the ground up: brand, website, advertisements and its own operation and management system, AI native from day one. We do this with a small team of experts and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy.
 
 Hoofdcategorie: Reclamebureau. Extra categorieën die passen: Marketingbureau, Websiteontwerper, Softwarebedrijf, Bedrijfsadviseur.
 
 ## LinkedIn-bedrijfspagina, Overzicht (plakklaar, EN)
 
-We help you implement AI in your company and help you found healthy new companies that work AI native, profitable within three months.
+We help you implement AI in your company and help you found healthy new companies that work AI native.
 
 Your business runs. That leaves two questions. Where can AI improve your current business? And which new company could you build next to it?
 
@@ -92,7 +92,7 @@ Need help implementing AI in your business, or have an idea for a new one? Send 
 
 Zonder prijzen en zonder links in de tekst; de website staat in het eigen veld van LinkedIn. Website: https://socialnow.nl. Sector: IT-diensten en IT-consulting, of Reclame en marketing. Hoofdkantoor: Amsterdam. Opgericht: 2021.
 
-Slogan (max. 120 tekens): "We help you implement AI in your company and found new AI native companies, profitable within three months." (107 tekens)
+Slogan (max. 120 tekens): "We help you implement AI in your company and found new AI native companies." (107 tekens)
 
 ## Regels bij hergebruik
 

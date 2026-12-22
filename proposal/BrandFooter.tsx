@@ -20,7 +20,7 @@ export default function BrandFooter() {
         </div>
         <p className="nh-footer-bedrijf">SocialNow · Software, creatie en marketing. Amsterdam · KVK 77146301.</p>
         {/* 19 september 2026: er zijn zeven juridische documenten; ze staan bij elkaar op /juridisch. */}
-        <p className="nh-footer-btw">Genoemde prijzen zijn exclusief btw. Onze <Link to="/voorwaarden">algemene voorwaarden</Link>, <Link to="/privacy">privacyverklaring</Link> en <Link to="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staan met alle andere documenten op <Link to="/juridisch">juridisch en compliance</Link>.</p>
+        <p className="nh-footer-btw">Onze <Link to="/voorwaarden">algemene voorwaarden</Link>, <Link to="/privacy">privacyverklaring</Link> en <Link to="/verwerkersovereenkomst">verwerkersovereenkomst</Link> staan met alle andere documenten op <Link to="/juridisch">juridisch en compliance</Link>.</p>
       </div>
       <div className="nh-footer-eind">
         <span>© {new Date().getFullYear()} SocialNow. All rights reserved.</span>

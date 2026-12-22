@@ -88,7 +88,7 @@ export default function MensEnAI() {
           <p className="h-mens-belofte-kop">
             Gratis starten.
             <br />
-            <span>Winstgevend in drie maanden.</span>
+            <span>Samen verder bouwen.</span>
           </p>
           <p className="sn-tegel-tekst">
             Daar zijn we zo van overtuigd dat we het eerst gratis bewijzen. Wil je sneller, dan bouwen onze experts

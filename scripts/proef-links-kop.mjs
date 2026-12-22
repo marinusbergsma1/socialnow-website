@@ -47,10 +47,10 @@ async function open(breed, pad) {
   await page.waitForTimeout(2000);
   return page;
 }
-const GOED = ["/projecten", "/diensten", "/black-friday", "/team", "/contact"];
+const GOED = ["/projecten", "/diensten", "/team", "/contact"]; // Black Friday is er sinds 12 december uit
 const blauw = (rgb) => { const [r, g, b] = (rgb.match(/\d+/g) ?? [0, 0, 0]).map(Number); return b > g && b > r + 40; };
 try {
-  for (const pad of ["/team", "/contact"]) {
+  for (const pad of ["/het-os"]) { // 22 december 2026: op /team en /contact is het blok weg, het menu heeft dezelfde links
     const page = await open(1440, pad);
     await page.locator(".sn-connections").first().scrollIntoViewIfNeeded().catch(() => {});
     await page.waitForTimeout(1500);

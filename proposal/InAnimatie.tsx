@@ -77,6 +77,8 @@ export function InAnimatie() {
 
     const voegToe = (wortel: ParentNode) => {
       for (const el of secties(wortel, main)) {
+        // 22 december 2026: niet op de zakelijke pagina's. Bij snel scrollen bleven hele blokken even wit.
+        if (el.closest(".zk")) continue;
         if (gezien.has(el)) continue;
         const stijl = getComputedStyle(el);
         if (stijl.position === "fixed" || stijl.display === "none" || stijl.animationName !== "none") continue;

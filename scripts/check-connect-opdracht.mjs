@@ -8,9 +8,10 @@ import { createRequire } from "node:module";
 const fouten = [];
 const eis = (ok, tekst) => { console.log(`${ok ? "GROEN" : "ROOD "}  ${tekst}`); if (!ok) fouten.push(tekst); };
 const tsx = fs.readFileSync("proposal/ConnectExperts.tsx", "utf8"), css = fs.readFileSync("proposal/connect-experts.css", "utf8");
-eis(tsx.includes("<span>Vraag een opdracht aan</span>") && tsx.includes('mailLink(t("Opdracht aanvragen bij Connect"))'), "vak om een opdracht aan te vragen, met een mail met onderwerp");
-eis((tsx.match(/className="cx-onder-vak"/g) || []).length === 2 && (tsx.match(/cx-blauw-knop/g) || []).length === 2, "twee vakken naast elkaar, elk met een blauwe knop");
-eis(/\.cx-blauw-knop \{[^}]*background: #fff !important;[^}]*color: #00739e !important/.test(css) && /\.cx-blauw-knop::before \{ background: #00739e !important; \}/.test(css), "in rust licht met blauwe tekst, de vulling bij hover is blauw (niet groen)");
+// 22 december 2026: beide vakken openen nu een pagina (uitleg van Connect en het formulier) in plaats van een mailconcept.
+eis(tsx.includes('<Knop naar="/connect" tweede>') && tsx.includes('onderwerp=specialist#bericht'), "vak voor een opdracht en vak voor een specialist, elk met een knop");
+const zk = fs.readFileSync("proposal/zakelijk.css", "utf8");
+eis(/--tweede: #1760cc;[^}]*--tweede-hover: #1760cc;[^}]*--tweede-hover-tekst: #fff/.test(zk), "in rust licht met blauwe tekst, bij hover blauw met witte tekst");
 const kop = ["HeaderBestaand.tsx", "HomeHeader.tsx"].map(f => fs.readFileSync(`proposal/${f}`, "utf8"));
 eis(kop.every(k => k.includes("<h2>AI-powered management &amp; operations.</h2>") && !k.includes("<h2>AI management &amp;")), "kop bij het OS: AI-powered management & operations.");
 for (const t of ["en", "de", "fr", "es", "it", "pt", "pl", "sv", "da"]) {
@@ -29,17 +30,16 @@ if (url) {
   for (const breedte of [1440, 390, 360]) {
     const p = await b.newPage({ viewport: { width: breedte, height: 900 } });
     await p.goto(url, { waitUntil: "load" });
-    const knoppen = p.locator(".cx-onder a");
+    const knoppen = p.locator(".cx-connect a");
     await knoppen.first().scrollIntoViewIfNeeded(); await p.waitForTimeout(600);
-    const kleur = () => p.evaluate(() => [...document.querySelectorAll(".cx-onder a")].map(a => { const span = a.querySelector("span"), voor = getComputedStyle(a, "::before");
-      return { bg: getComputedStyle(a).backgroundColor, wtf: getComputedStyle(span).webkitTextFillColor, vulling: voor.backgroundColor, schuif: voor.transform, regels: Math.round(span.getBoundingClientRect().height / parseFloat(getComputedStyle(span).lineHeight)) }; }));
+    const kleur = () => p.evaluate(() => [...document.querySelectorAll(".cx-connect a")].map(a => { const c = getComputedStyle(a); return { bg: c.backgroundColor, tekst: c.color, hoog: a.offsetHeight }; }));
     const rust = await kleur();
-    await knoppen.last().hover(); await p.waitForTimeout(900);
+    await knoppen.last().hover(); await p.waitForTimeout(500);
     const hover = (await kleur())[1];
-    const BLAUW = "rgb(0, 115, 158)", WIT = "rgb(255, 255, 255)";
-    eis(rust.length === 2 && rust.every(k => k.bg === WIT && k.wtf === BLAUW), `${breedte}px: in rust licht met blauwe tekst (${rust.map(k => k.bg + " " + k.wtf).join(" | ")})`);
-    eis(hover && hover.vulling === BLAUW && /matrix\(1, 0, 0, 1, 0, 0\)|none/.test(hover.schuif) && hover.wtf === WIT, `${breedte}px: bij hover blauw met witte tekst (vulling ${hover?.vulling}, ${hover?.schuif}, tekst ${hover?.wtf})`);
-    eis(rust.every(k => k.regels === 1), `${breedte}px: knoptekst op één regel (${rust.map(k => k.regels).join(", ")})`);
+    const BLAUW = "rgb(23, 96, 204)", WIT = "rgb(255, 255, 255)";
+    eis(rust.length === 2 && rust.every(k => k.bg === "rgba(0, 0, 0, 0)" && k.tekst === BLAUW), `${breedte}px: in rust licht met blauwe tekst`);
+    eis(hover?.bg === BLAUW && hover.tekst === WIT, `${breedte}px: bij hover blauw met witte tekst (${hover?.bg}, ${hover?.tekst})`);
+    eis(rust.every(k => k.hoog === 48), `${breedte}px: knoptekst op één regel`);
     await p.close();
   }
   await b.close();

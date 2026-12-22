@@ -28,6 +28,10 @@ const metadata = {
       'SocialNow team: experts in AI, operations and growth',
       'Meet the small team of experts behind SocialNow and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy.',
     ],
+    '/connect': [
+      'SocialNow Connect: the right specialist for your project',
+      'SocialNow Connect is a private online environment. You describe your project, find the right specialist with us and keep all agreements in one place.',
+    ],
     '/diensten': [
       'Services: AI in your company and new companies | SocialNow',
       'Implement AI in your current company, or build a new AI native company with brand, website, advertisements and its own system. Price on request.',
@@ -77,6 +81,10 @@ const metadata = {
     '/team': [
       'Team SocialNow: experts in AI, operations en groei',
       'Maak kennis met het kleine team van experts achter SocialNow en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.',
+    ],
+    '/connect': [
+      'SocialNow Connect: de juiste specialist voor je opdracht',
+      'SocialNow Connect is een besloten online omgeving. Je legt je opdracht vast, vindt samen met ons de juiste specialist en houdt alle afspraken op één plek.',
     ],
     '/diensten': [
       'Diensten: AI in je bedrijf en nieuwe bedrijven | SocialNow',
@@ -128,6 +136,10 @@ const metadata = {
       'Team SocialNow: Experten für KI, Betrieb und Wachstum',
       'Lerne das kleine Expertenteam hinter SocialNow kennen und unsere Partner ETHUX, Attesso, SignalFlow und Komen Consultancy.',
     ],
+    '/connect': [
+      'SocialNow Connect: der richtige Spezialist für Ihr Projekt',
+      'SocialNow Connect ist eine geschlossene Online-Umgebung. Sie beschreiben Ihr Projekt, finden gemeinsam mit uns den richtigen Spezialisten und halten alle Absprachen an einem Ort.',
+    ],
     '/diensten': [
       'Leistungen: KI im Unternehmen und neue Firmen | SocialNow',
       'KI in deinem Unternehmen einführen oder eine neue AI native Firma aufbauen, mit Marke, Website, Werbung und eigenem System. Preis auf Anfrage.',
@@ -177,6 +189,10 @@ const metadata = {
     '/team': [
       'Équipe SocialNow : experts en IA, opérations et croissance',
       'Découvrez la petite équipe d’experts de SocialNow et nos partenaires ETHUX, Attesso, SignalFlow et Komen Consultancy.',
+    ],
+    '/connect': [
+      'SocialNow Connect : le bon spécialiste pour votre projet',
+      'SocialNow Connect est un environnement en ligne privé. Vous décrivez votre projet, trouvez avec nous le bon spécialiste et réunissez tous les accords au même endroit.',
     ],
     '/diensten': [
       'Services IA et nouvelles entreprises | SocialNow',
@@ -228,6 +244,10 @@ const metadata = {
       'Equipo SocialNow: expertos en IA, operaciones y crecimiento',
       'Conoce al pequeño equipo de expertos de SocialNow y a nuestros socios ETHUX, Attesso, SignalFlow y Komen Consultancy.',
     ],
+    '/connect': [
+      'SocialNow Connect: el especialista adecuado para tu encargo',
+      'SocialNow Connect es un entorno online privado. Describes tu encargo, encuentras con nosotros el especialista adecuado y reúnes todos los acuerdos en un solo lugar.',
+    ],
     '/diensten': [
       'Servicios: IA en tu empresa y nuevas empresas | SocialNow',
       'Implanta la IA en tu empresa actual o crea una nueva empresa AI native con marca, web, anuncios y su propio sistema. Precio bajo consulta.',
@@ -277,6 +297,10 @@ const metadata = {
     '/team': [
       'Team SocialNow: esperti di IA, operazioni e crescita',
       'Conosci il piccolo team di esperti di SocialNow e i nostri partner ETHUX, Attesso, SignalFlow e Komen Consultancy.',
+    ],
+    '/connect': [
+      'SocialNow Connect: lo specialista giusto per il tuo incarico',
+      'SocialNow Connect è un ambiente online riservato. Descrivi il tuo incarico, trovi insieme a noi lo specialista giusto e tieni tutti gli accordi in un unico posto.',
     ],
     '/diensten': [
       'Servizi: IA in azienda e nuove aziende | SocialNow',
@@ -328,6 +352,10 @@ const metadata = {
       'Equipa SocialNow: especialistas em IA e crescimento',
       'Conheça a pequena equipa de especialistas da SocialNow e os nossos parceiros ETHUX, Attesso, SignalFlow e Komen Consultancy.',
     ],
+    '/connect': [
+      'SocialNow Connect: o especialista certo para o teu projeto',
+      'O SocialNow Connect é um ambiente online privado. Descreves o teu projeto, encontras connosco o especialista certo e manténs todos os acordos no mesmo lugar.',
+    ],
     '/diensten': [
       'Serviços: IA na sua empresa e novas empresas | SocialNow',
       'Implementar IA na sua empresa atual ou criar uma nova empresa AI native com marca, website, anúncios e sistema próprio. Preço sob consulta.',
@@ -377,6 +405,10 @@ const metadata = {
     '/team': [
       'Zespół SocialNow: eksperci od AI, operacji i wzrostu',
       'Poznaj mały zespół ekspertów SocialNow i naszych partnerów: ETHUX, Attesso, SignalFlow i Komen Consultancy.',
+    ],
+    '/connect': [
+      'SocialNow Connect: właściwy specjalista do Twojego zlecenia',
+      'SocialNow Connect to zamknięte środowisko online. Opisujesz zlecenie, razem z nami znajdujesz właściwego specjalistę i masz wszystkie ustalenia w jednym miejscu.',
     ],
     '/diensten': [
       'Usługi: AI w Twojej firmie i nowe firmy | SocialNow',
@@ -428,6 +460,10 @@ const metadata = {
       'Team SocialNow: experter på AI, drift och tillväxt',
       'Möt det lilla teamet av experter bakom SocialNow och våra partner ETHUX, Attesso, SignalFlow och Komen Consultancy.',
     ],
+    '/connect': [
+      'SocialNow Connect: rätt specialist för ditt uppdrag',
+      'SocialNow Connect är en sluten onlinemiljö. Du beskriver ditt uppdrag, hittar rätt specialist tillsammans med oss och samlar alla överenskommelser på ett ställe.',
+    ],
     '/diensten': [
       'Tjänster: AI i ditt företag och nya företag | SocialNow',
       'Inför AI i ditt nuvarande företag eller bygg ett nytt AI native företag med varumärke, webbplats, annonser och eget system. Pris på förfrågan.',
@@ -477,6 +513,10 @@ const metadata = {
     '/team': [
       'Team SocialNow: eksperter i AI, drift og vækst',
       'Mød det lille team af eksperter bag SocialNow og vores partnere ETHUX, Attesso, SignalFlow og Komen Consultancy.',
+    ],
+    '/connect': [
+      'SocialNow Connect: den rette specialist til din opgave',
+      'SocialNow Connect er et lukket onlinemiljø. Du beskriver din opgave, finder den rette specialist sammen med os og samler alle aftaler ét sted.',
     ],
     '/diensten': [
       'Ydelser: AI i din virksomhed og nye virksomheder | SocialNow',

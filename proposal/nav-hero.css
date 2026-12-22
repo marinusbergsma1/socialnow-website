@@ -183,3 +183,59 @@ html:root body .sn-site .nh-hero-rol { text-wrap: balance; }
   html:root body .sn-site .nh-hero { align-items: center; }
   html:root body .sn-site .nh-hero-team { margin-top: 0; }
 }
+
+/* ── 22 december 2026: zakelijke menubalk ─────────────────────────────────── */
+/* Zwart (Marinus, 22 december: "Misschien mijn header-menubalk zwart"), menuletter 16 px, klikvlakken van 44 px, geen pijltjes. Open en actief: groene lijn. */
+html:root body .sn-site > .h-header.nh-balk { background: #000; padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #ffffff24; }
+html:root body .sn-site > .h-header.nh-balk::after { display: none; }
+html:root body .sn-site > .h-header.nh-balk > .h-nav { width: auto; max-width: none; margin: 0; padding: 0 max(80px, calc((100% - 1280px) / 2)); min-height: 64px; box-sizing: border-box; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a,
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop { min-height: 44px; padding: 0; font-size: 16px !important; word-spacing: .041em; color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a::after,
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop::after { bottom: 4px; width: 100%; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a:is(:hover, .active)::after,
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop:is(:hover, .active)::after,
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten.open .h-producten-knop::after { opacity: 1; transform: none; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu { width: 400px; max-width: none; border-radius: 12px; border-color: #ffffff24; background: #000; box-shadow: none; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; border-radius: 8px; word-spacing: .041em; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { font-size: 16px; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu :is(span, .h-diensten-maatwerk) { font-size: 14px; font-weight: 500; line-height: 1.4; color: #c2d0e4; word-spacing: .041em; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu .h-diensten-maatwerk a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px !important; }
+html:root body .sn-site > .h-header.nh-balk .h-language-current { min-height: 44px; font-size: 14px !important; font-weight: 700 !important; color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call { display: inline-flex; align-items: center; flex: none; box-sizing: border-box; min-height: 44px; margin-left: 24px; padding: 8px 20px; border: 1px solid #25d366; border-radius: 999px; background: #14803f; color: #fff; font: 700 16px/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; word-spacing: .041em; text-decoration: none; transition: background-color .15s, border-color .15s; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:hover { background: #117a3c; border-color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:active { background: #0e6632; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:focus-visible { outline: 2px solid #25d366; outline-offset: 3px; }
+.h-language-menu.h-language-menu-viewport { background: #000; border-color: #ffffff24; border-radius: 12px; box-shadow: none; padding: 8px; gap: 4px; }
+.h-language-menu.h-language-menu-viewport a { min-height: 44px; font-size: 14px; border-radius: 8px; }
+@media (max-width: 1180px) {
+  html:root body .sn-site > .h-header.nh-balk > .h-nav { padding-inline: 32px; }
+  html:root body .sn-site > .h-header.nh-balk .h-desktop-nav { gap: 24px; }
+  html:root body .sn-site > .h-header.nh-balk .nh-balk-taal { margin-left: 16px; }
+  html:root body .sn-site > .h-header.nh-balk .nh-balk-call { margin-left: 16px; }
+}
+@media (max-width: 1023px) {
+  html:root body .sn-site > .h-header.nh-balk > .h-nav { min-height: 56px; }
+  html:root body .sn-site > .h-header.nh-balk > .h-nav > :is(.h-desktop-nav, .nh-balk-taal, .nh-balk-call) { display: none !important; }
+  html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; }
+  html:root body .sn-site > .h-header.nh-balk > .h-mobile-nav:not([hidden]) { display: block; padding: 8px 32px 24px; background: #000; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav > a { display: flex; align-items: center; min-height: 56px; padding: 0; border-bottom: 1px solid #ffffff24; font-size: 18px; font-weight: 700; color: #fff; word-spacing: .041em; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav .h-mobile-groep { margin: 16px 0 8px; font-family: "TT Norms", Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0; word-spacing: .041em; text-transform: none; color: #fff; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-kaarten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 16px; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-product { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 44px; padding: 12px 16px; border: 0; border-radius: 8px; background: #ffffff0d; word-spacing: .041em; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-product b { font-size: 16px; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-product span { font-size: 14px; line-height: 1.4; color: #c2d0e4; }
+  html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call { display: flex; justify-content: center; padding: 0 24px; border: 1px solid #25d366; border-radius: 999px; background: #14803f; font-size: 16px; color: #fff; }
+}
+@media (max-width: 700px) {
+  html:root body .sn-site > .h-header.nh-balk > .h-nav { padding-inline: 16px; }
+  html:root body .sn-site > .h-header.nh-balk > .h-mobile-nav:not([hidden]) { padding-inline: 16px; }
+}
+
+/* Voettekst: links van 44 px hoog, gewone letter, dezelfde donkerste blauwtint als de klantlogo's. */
+html:root body .sn-site .nh-footer { margin-top: 0; padding-inline: max(80px, calc((100% - 1280px) / 2)); background: #010611; }
+html:root body .sn-site .nh-footer .nh-footer-bedrijf { text-wrap: balance; }
+@media (max-width: 1100px) { html:root body .sn-site .nh-footer { padding-inline: 32px; } }
+@media (max-width: 700px) { html:root body .sn-site .nh-footer { padding-inline: 16px; } }
+html:root body .sn-site .nh-footer .nh-footer-eind :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { color: #fff; }

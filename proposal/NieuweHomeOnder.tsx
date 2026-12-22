@@ -1,294 +1,188 @@
-import React, { useId, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Mail, Phone } from "lucide-react";
-import { people } from "./content";
-import { CONTACTEN } from "./contacten";
-import { klein } from "./licht";
-import { boekingsPlannerUrl } from "./PlanCall";
+import { DIENSTEN } from "./Producten";
 import { REVIEWS_URL } from "./os-entry";
-import { useLanguage } from "./i18n/context";
-import { GoogleG, PartnerLinks } from "./NieuweHome";
-import FeaturedWork from "./FeaturedWork";
-import { Doorloop } from "./Webtiles";
-import FreeWebsite from "./FreeWebsite";
+import { CaseFilm, CaseStappen, useCaseFilm, type CaseStap } from "./CaseFilm";
+import { Lijnicoon, type IcoonNaam } from "./Lijnicoon";
+import ethuxLogo from "./ethux.svg";
+import { ConnectStappen, ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
 
-// 11 december 2026: alles onder de hero van de nieuwe homepage (ontwerp "Local AI and Growth Consultancy, team rechts").
-// Laadt via later() in pages.tsx, dus niet in het eerste script. Volgorde: Trusted by, teamstrook, aanpak in vijf stappen
-// (wit), in de praktijk met de vier cases, reviews, contact (wit). Opmaak: nieuwe-home.css.
+// 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, vier vakgebieden, werk, vijf stappen, lokale en veilige AI,
+// softwarepartners, Connect, livecommunicatie, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
 
-// Trusted by: dezelfde route en logobestanden als het startbeeld van de OS-film (ExplainerPlayer.tsx): AZ en Supperclub
-// direct, daarna Crafture en via Crafture Universal, Warner Bros., MOJO, IMAX en Marvel. Optisch even groot via --maat.
-const DIRECT = [
-  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, maat: 1.15 },
-  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, maat: 1.55 },
+// Optisch even groot: brede woordmerken lager, vierkante merken hoger.
+const MERKEN = [
+  { naam: "AZ", src: "/images/merken/AZ-LOGO-KLEUR.svg", w: 235, h: 115, hoog: 28 },
+  { naam: "Supperclub", src: "/images/merken/SUPPERCLUB-LOGO.webp", w: 109, h: 120, hoog: 38 },
+  { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, hoog: 50 },
+  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, hoog: 37 },
+  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, hoog: 31 },
+  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, hoog: 19 },
+  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, hoog: 17 },
+  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, hoog: 20 },
 ];
-const CRAFTURE = { naam: "Crafture", src: "/images/merken/CRAFTURE-LOGO.svg", w: 527, h: 707, maat: 2.1 };
-const VIA_CRAFTURE = [
-  { naam: "Universal", src: "/images/merken/UNIVERSAL-LOGO-WIT.svg", w: 128, h: 79, maat: 1.55 },
-  { naam: "Warner Bros.", src: "/images/merken/WARNER-BROS-KLEUR.svg", w: 57, h: 80, maat: 1.3 },
-  { naam: "MOJO", src: "/images/merken/MOJO-LOGO.webp", w: 441, h: 120, maat: 0.8 },
-  { naam: "IMAX", src: "/images/merken/IMAX-LOGO-WIT.svg", w: 151, h: 33, maat: 0.7 },
-  { naam: "Marvel", src: "/images/merken/MARVEL-LOGO.svg", w: 1000, h: 402, maat: 0.85 },
-];
-type Merk = typeof CRAFTURE;
-const merk = (m: Merk) => <img key={m.naam} src={m.src} alt={m.naam} translate="no" width={Math.round(m.w * 24 * m.maat / m.h)} height={Math.round(24 * m.maat)} loading="lazy" style={{ height: Math.round(24 * m.maat) }} decoding="async" />;
-
-// 12 december 2026 (Marinus): "de logo's van AZ etc hoe ze waren, geen slider". Vaste rij zoals op 11 december, gecentreerd.
-function TrustedBy() {
-  return <div className="nh-trusted">
-    <p className="nh-trusted-kop">Ons merkwerk en onze advertenties worden vertrouwd door</p>
-    <div className="nh-trusted-rij">
-      {DIRECT.map(merk)}
-      <i aria-hidden="true" />
-      {merk(CRAFTURE)}
-      <i aria-hidden="true" />
-      {VIA_CRAFTURE.map(merk)}
-    </div>
-  </div>;
-}
-
-// Teamstrook: specialisten en partners, in de volgorde van het ontwerp.
-const STROOK: Array<{ naam: string; beeld: string; rol: string; vertaal?: boolean }> = [
-  { naam: "Steven Goudsblom", beeld: "Steven-Goudsblom.webp", rol: "Nieuwe partner · Vermogensbeheer", vertaal: true },
-  { naam: "Daniel Schotman", beeld: "Daniel-Schotman.webp", rol: "Content & Personal Branding · Creator Code" },
-  { naam: "Yvo Overhoff", beeld: "Yvo-Overhoff.webp", rol: "Lead Flow Engineer · Signal Flow" },
-  { naam: "Maurits Poppelaars", beeld: "Maurits-Poppelaars.webp", rol: "Lead Flow Analyst · Signal Flow" },
-  { naam: "Thomas Huijsmans", beeld: "Thomas-Huijsmans.webp", rol: "AI Strategy & Consulting" },
-  { naam: "Hossam Hassan", beeld: "Hossam-Hassan-portret.webp", rol: "Brand and Marketing Consultant" },
-  { naam: "Jos Hollenberg", beeld: "Jos-Hollenberg-1.webp", rol: "Head of Meta Ads" },
-  { naam: "Sergio Jovovic", beeld: "Sergio-Jovovic.webp", rol: "Head of Meta Ads" },
-  { naam: "Carmel Boon", beeld: "Carmel-Boon-V2.webp", rol: "Head of Video Production" },
-  { naam: "Jelle Ursem", beeld: "Jelle-Ursem.webp", rol: "Videograaf", vertaal: true },
-  { naam: "Sam van der Sluis", beeld: "Sam-van-der-Sluis.webp", rol: "Lead Videographer" },
-  { naam: "Emma Peperkamp", beeld: "Emma-Peperkamp-V2.webp", rol: "Lead Photographer" },
-  { naam: "Isa Zoer", beeld: "Isa-Zoer.jpg", rol: "UGC & Content Creation · Social Media" },
-];
-
-// 12 december 2026: de strook loopt weer door, zoals de teamslider op de vorige homepage (Stappenplan.tsx, st-team-loop): stil bij
-// aanwijzen of aanraken, stil bij minder beweging (dan met de hand te scrollen).
-type Lid = (typeof STROOK)[number];
-function TeamStrook() {
-  return <section className="nh-strook" aria-label="Ons team">
-    <Doorloop items={STROOK} sleutel={(lid: Lid) => lid.naam} duur={55} className="nh-strook-baan" kaart={(lid: Lid) => <>
-      <img {...klein(lid.beeld, "128px", [160, 320])} width="128" height="160" alt="" loading="lazy" decoding="async" draggable={false} />
-      <b translate="no">{lid.naam}</b>
-      {lid.vertaal ? <span>{lid.rol}</span> : <span translate="no">{lid.rol}</span>}
-    </>} />
+function Klanten() {
+  return <section className="zk-klanten" aria-labelledby="zk-klanten-kop">
+    <p className="zk-klein" id="zk-klanten-kop">Merken waarvoor we werk maakten</p>
+    <ul>{MERKEN.map((m) => <li key={m.naam}><img src={m.src} alt={m.naam} translate="no" width={Math.round(m.w * m.hoog / m.h)} height={m.hoog} style={{ height: m.hoog }} loading="lazy" decoding="async" /></li>)}</ul>
   </section>;
 }
 
-// Vijf lichte illustraties, 160 bij 100, overgenomen uit het ontwerp.
-const RAND = "#0b0e0d26";
-const STAPBEELDEN: React.ReactNode[] = [
-  <>
-    <rect x="10" y="12" width="140" height="80" rx="10" fill="#fff" stroke={RAND} strokeWidth="2" />
-    <line x1="10" y1="28" x2="150" y2="28" stroke={RAND} strokeWidth="2" />
-    <circle cx="22" cy="20" r="3" fill={RAND} /><circle cx="32" cy="20" r="3" fill={RAND} />
-    <rect className="nh-a-bouw" x="24" y="40" width="64" height="8" rx="4" fill="#0b0e0d" />
-    <rect className="nh-a-bouw nh-d1" x="24" y="54" width="44" height="5" rx="2.5" fill={RAND} />
-    <rect className="nh-a-bouw nh-d2" x="24" y="68" width="32" height="12" rx="6" fill="#2D9CFF" />
-    <rect className="nh-a-pop nh-d3" x="102" y="40" width="36" height="40" rx="6" fill="#1760CC59" />
-  </>,
-  <>
-    <defs>{[30, 55, 80, 105, 130].map((x, i) => <clipPath key={x} id={`nh-stap-c${i}`}><circle cx={x} cy="40" r="15" /></clipPath>)}</defs>
-    {["marinus-profiel-blauw", "Steef-Komen", "Douwe-Kramer-attesso", "Gijsbert-Westeneng", "Tristan-Slobben"].map((stam, i) => {
-      const x = 30 + i * 25;
-      return <g key={stam} className="nh-a-pop" style={{ animationDelay: `${i * 0.18}s` }}>
-        <circle cx={x} cy="40" r="17" fill="#fff" stroke="#2D9CFF" strokeWidth="2" />
-        <image href={`/images/klein/${stam}-96.webp`} x={x - 15} y="25" width="30" height="30" clipPath={`url(#nh-stap-c${i})`} preserveAspectRatio="xMidYMid slice" />
-      </g>;
-    })}
-    <rect className="nh-a-bouw nh-d3" x="24" y="68" width="112" height="7" rx="3.5" fill={RAND} />
-    <rect className="nh-a-bouw nh-d4" x="24" y="81" width="76" height="7" rx="3.5" fill="#2D9CFF" />
-  </>,
-  <>
-    {(() => {
-      const punten: Array<[number, number]> = [[120, 52], [100, 83.2], [60, 83.2], [40, 52], [60, 20.8], [100, 20.8]];
-      return <>
-        {punten.map(([x, y], i) => { const [x2, y2] = punten[(i + 1) % 6]; return <line key={`r${i}`} className="nh-a-teken" pathLength={1} style={{ animationDelay: `${i * 0.12}s` }} x1={x} y1={y} x2={x2} y2={y2} stroke="#2D9CFF" strokeWidth="2" />; })}
-        {punten.map(([x, y], i) => <line key={`s${i}`} className="nh-a-teken nh-d4" pathLength={1} x1="80" y1="52" x2={x} y2={y} stroke="#2D9CFF" strokeOpacity=".45" strokeWidth="1.5" />)}
-        {punten.map(([x, y], i) => <circle key={`c${i}`} className="nh-a-pop" style={{ animationDelay: `${0.2 + i * 0.12}s` }} cx={x} cy={y} r="9" fill="#fff" stroke="#2D9CFF" strokeWidth="2" />)}
-      </>;
-    })()}
-    <circle className="nh-a-puls" cx="80" cy="52" r="16" fill="#2D9CFF" />
-    <text x="80" y="57" fontSize="13" fontWeight="800" fill="#fff" textAnchor="middle" translate="no">AI</text>
-  </>,
-  <>
-    {[18, 30, 26, 43, 58].map((hoogte, i) => (
-      <rect key={i} className="nh-marketing-balk" style={{ animationDelay: `${i * 0.18}s` }}
-        x={20 + i * 26} y={84 - hoogte} width="16" height={hoogte} rx="4" fill="#1760CC40" />
-    ))}
-    <path className="nh-marketing-lijn" pathLength={1} d="M28 58 L50 47 Q54 45 58 46 L76 50 Q80 51 84 48 L106 34 L132 18"
-      fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-  </>,
-  <>
-    <line x1="14" y1="58" x2="146" y2="58" stroke="#0b0e0d4d" strokeWidth="1.5" strokeDasharray="4 4" />
-    <path className="nh-a-teken" pathLength={1} d="M14 84 C50 90 70 76 92 58 S124 26 146 16" fill="none" stroke="#2D9CFF" strokeWidth="3" strokeLinecap="round" />
-    <circle className="nh-a-punt" cx="146" cy="16" r="6" fill="#25D366" />
-  </>,
-];
-const STAPPEN = [
-  { titel: "Fundament", tekst: "We ontwerpen je huisstijl, advertenties en website zodat klanten zien wat je biedt en waarom ze je kunnen vertrouwen." },
-  { titel: "Scope en plan op maat", tekst: "Spreek met ons team precies af wat we bouwen." },
-  { titel: "Bouw en structuur", tekst: "Alle onderdelen verbonden, met AI in het midden." },
-  { titel: "Marketing", tekst: "Advertenties en opvolging die nieuwe klanten opleveren." },
-  { titel: "Opschalen", tekst: "Meten, leren en opschalen tot het rendeert." },
-];
-
-function Aanpak() {
-  return <section className="nh-wit nh-aanpak" id="aanpak" aria-labelledby="nh-aanpak-kop">
-    <p className="nh-ey nh-ey-stip">Onze aanpak</p>
-    <h2 id="nh-aanpak-kop">5 bewezen stappen naar een gezond bedrijf.</h2>
-    <p className="nh-intro">Eén team verantwoordelijk voor het geheel. Winstgevend binnen 3 maanden.</p>
-    <ol className="nh-stappen">
-      {STAPPEN.map((stap, i) => <li key={stap.titel} className={i === 4 ? "is-laatste" : undefined}>
-        <svg viewBox="0 0 160 100" aria-hidden="true">{STAPBEELDEN[i]}</svg>
-        <span className="nh-stap-nr">0{i + 1}</span>
-        <b>{stap.titel}</b>
-        <span className="nh-stap-tekst">{stap.tekst}</span>
-      </li>)}
-    </ol>
+function Vakgebieden() {
+  return <section className="zk-blok is-wit" id="diensten" aria-labelledby="zk-diensten-kop">
+    <Kop id="zk-diensten-kop" titel="Vier vakgebieden. Eén team." tekst="Begin waar het nu nodig is. Wij zorgen dat de rest erop aansluit." />
+    <div className="zk-vier zk-gebieden">
+      {DIENSTEN.map((d) => <Link key={d.soort} className="zk-kaart" to={d.naar}><h3>{d.titel}</h3><p className="zk-zacht">{d.uitleg}</p></Link>)}
+    </div>
+    <div className="zk-onder">
+      <p className="zk-zacht">Wil je naast je bedrijf een nieuw bedrijf starten? Dan bouwen we merk, website, advertenties en systeem vanaf het begin.</p>
+      <Knop naar="/diensten" tweede>Bekijk onze diensten</Knop>
+    </div>
   </section>;
 }
 
-function Partners() {
-  return <div className="nh-partners" role="group" aria-labelledby="nh-partner-kop">
-      <p className="nh-ey" id="nh-partner-kop">Onze partners</p>
-      <div translate="no">
-        <PartnerLinks />
-      </div>
-    </div>;
+type Case = { klant: string; naam: string; naar: string; label: string; kop: string; tekst: string; cijfer?: [string, string]; stappen?: CaseStap[] };
+// 22 december 2026 (Marinus): "Growth Projects en dan AZ en die Universal en dan Software en ERP Projects en dan VDZ met 100.000 omzet,
+// kWh en dan ELT LIVE". The Flash is van Warner Bros. en No Hard Feelings van Sony: daarom staan die apart genoemd.
+const GROWTH: Case[] = [
+  { klant: "AZ", naam: "az", naar: "/project/az-alkmaar-socials", label: "Video: ons werk voor AZ", kop: "De energie van AZ", tekst: "Social artworks, spelersvisuals en campagnebeelden voor AZ. Ontworpen voor de momenten waarop de club en haar supporters samenkomen.",
+    stappen: [{ titel: "Champions League", tekst: "Campagnebeeld voor Europese avonden." }, { titel: "Spelers", tekst: "Een eigen beeld voor elk spelersmoment." }, { titel: "Supporters", tekst: "Een post voor de mijlpaal van 25.000 volgers." }] },
+  { klant: "Universal", naam: "universal", naar: "/project/universal-sony-banners", label: "Video: ons werk voor Universal en andere filmstudio’s", kop: "Filmcampagnes van social tot groot formaat", tekst: "Via Crafture maakten we campagnebeelden voor filmreleases van Universal en andere studio’s.",
+    stappen: [{ titel: "Groot formaat", tekst: "Een perswand voor Fast X." }, { titel: "Digitale schermen", tekst: "Staand campagnebeeld voor Oppenheimer." }, { titel: "Andere studio’s", tekst: "The Flash voor Warner Bros. en No Hard Feelings voor Sony Pictures." }] },
+];
+// Later op 22 december (Marinus): bij VDZ, kWh en ELT "gewoon de website zien als hoogwaardige schermopname loop", dus zonder stappen.
+const SOFTWARE: Case[] = [
+  { klant: "VDZ Brigade", naam: "vdz-brigade", naar: "/project/vdz-brigade-website", label: "Schermopname van de website van VDZ Brigade", kop: "Van nul online zichtbaarheid naar omzet", cijfer: ["€ 100.000", "omzet voor VDZ"], tekst: "Voor VDZ Brigade maakten we de huisstijl, animatie, fotografie, website en een eigen systeem.", },
+  { klant: "kWh Garant", naam: "kwh-garant", naar: "/project/kwh-garant-website", label: "Schermopname van de website van kWh Garant", kop: "Van websitebezoek naar opvolging", tekst: "Voor deze leverancier van thuisbatterijen maakten we de huisstijl, de website en de opvolging van aanvragen.", },
+  { klant: "ELT Live", naam: "elt-live", naar: "", label: "Schermopname van de website van ELT Live", kop: "Een merk voor livecommunicatie", tekst: "Voor dit bureau voor livecommunicatie ontwierpen we een nieuwe huisstijl, een website en advertenties.", },
+];
+function WerkCase({ w }: { w: Case }) {
+  const stuur = useCaseFilm();
+  return <article className="zk-case">
+    <CaseFilm naam={w.naam} label={w.label} stuur={stuur} />
+    <div>
+      <p className="zk-klant" translate="no">{w.klant}</p>
+      <h3>{w.kop}</h3>
+      {w.cijfer && <p className="zk-cijfer"><b>{w.cijfer[0]}</b> <span>{w.cijfer[1]}</span></p>}
+      <p className="zk-zacht">{w.tekst}</p>
+      {w.stappen && <CaseStappen stappen={w.stappen} stuur={stuur} />}
+      {w.naar && <Link className="zk-link" to={w.naar}>Bekijk deze opdracht</Link>}
+    </div>
+  </article>;
 }
-
-function Praktijk() {
-  return <section className="nh-praktijk" id="in-de-praktijk" aria-labelledby="nh-praktijk-kop">
-    <div className="nh-kopregel">
-      <div>
-        <p className="nh-ey nh-ey-stip">In de praktijk</p>
-        <h2 id="nh-praktijk-kop">Ons werk en wat klanten zeggen.</h2>
+function Werk() {
+  return <section className="zk-blok is-mist" id="in-de-praktijk" aria-labelledby="zk-growth-kop">
+    <Kop id="zk-growth-kop" titel="Growth Projects." tekst="Campagnes en beeld waarmee merken hun publiek bereiken." />
+    {GROWTH.map((w) => <WerkCase key={w.klant} w={w} />)}
+    <div className="zk-groep" id="software">
+      <Kop id="zk-software-kop" titel="Software en ERP Projects." tekst="Merk, website en systeem die samen het werk doen." />
+      {SOFTWARE.map((w) => <WerkCase key={w.klant} w={w} />)}
+      <div className="zk-onder">
+        <p className="zk-zacht">VASTIQ en ander werk vind je bij onze projecten.</p>
+        <Knop naar="/projecten" tweede>Bekijk alle projecten</Knop>
       </div>
     </div>
-    {/* Twee delen: eerst ons werk (de cases hieronder), dan wat klanten zeggen (de reviews). De pijl springt naar de reviews. */}
-    <div className="nh-pager">
-      <div className="nh-pager-stippen" aria-hidden="true"><i className="is-actief" /><i /><span>01 / 02</span></div>
-      <div className="nh-pager-knoppen">
-        <span className="nh-pager-knop is-uit" aria-hidden="true"><ArrowLeft size={20} /></span>
-        <a className="nh-pager-knop" href="#ervaring" aria-label="Volgende: wat klanten zeggen"><ArrowRight size={20} /></a>
-      </div>
-    </div>
-    {/* 12 december 2026 (Marinus): "de tiles die ik had": dezelfde FeaturedWork-tegels als op de vorige homepage. */}
-    <FeaturedWork kop={false} alleen={["universal-sony-banners", "az-alkmaar-socials"]} eind={{ tekst: "Meer werk en resultaten van onze klanten.", knop: "Bekijk onze Client Cases" }} />
   </section>;
 }
 
-// Dezelfde vier reviews als CustomerReviews.tsx, met de opmaak van het ontwerp.
+// 22 december 2026 (Marinus): "De logo's van die merken moeten hier en juist graag benoemen dat dit onze software partners zijn".
+// Logo's zoals op hun eigen site. Attesso heeft alleen het woordmerk ~/attesso in Geist Mono (partner-colors.css).
+const PARTNERS = [
+  { naam: "ETHUX", href: "https://www.ethux.net/", rol: "Open AI-modellen in eigen beheer", logo: <><img src={ethuxLogo} alt="" width="40" height="40" /><b>ETHUX</b></> },
+  { naam: "Attesso", href: "https://www.attesso.com/", rol: "AI die betaalt binnen jouw grenzen", logo: <code>~/attesso</code> },
+  { naam: "SignalFlow", href: "https://signalflow-systems.com/", rol: "Aanvragen opvolgen in één systeem", logo: <img src="/images/merken/signalflow.webp" alt="" width="86" height="64" loading="lazy" decoding="async" /> },
+  { naam: "Komen Consultancy", href: "https://www.komenconsultancy.com/", rol: "Financiën, data en Odoo", logo: <img src="/images/merken/komen-consultancy-donker.webp" alt="" width="192" height="28" loading="lazy" decoding="async" /> },
+];
+function Team() {
+  return <section className="zk-blok is-wit zk-twee zk-midden" id="ons-team" aria-labelledby="zk-team-kop">
+    <div className="zk-stapel">
+      <h2 id="zk-team-kop">Onze softwarepartners.</h2>
+      <p className="zk-zacht">Vier gespecialiseerde bedrijven werken met ons mee aan AI, betalingen, opvolging en data. Jij houdt één aanspreekpunt bij SocialNow.</p>
+      <Knop naar="/team" tweede breed>Ontmoet het team</Knop>
+    </div>
+    <ul className="zk-partners">
+      {PARTNERS.map((p) => <li key={p.naam}><a href={p.href} target="_blank" rel="noopener noreferrer"><span className="zk-partnerlogo" translate="no" aria-hidden="true">{p.logo}</span><span className="zk-alleen-lezer" translate="no">{p.naam}</span><span className="zk-klein zk-zacht">{p.rol}</span></a></li>)}
+    </ul>
+  </section>;
+}
+
+function Connect() {
+  return <section className="zk-blok is-navy zk-twee zk-connect" id="connect" aria-labelledby="zk-connect-kop">
+    <div className="zk-stapel">
+      <img className="zk-connect-logo" src="/images/home-header/socialnow-connect.png" alt="SocialNow Connect" width="1362" height="171" loading="lazy" decoding="async" />
+      <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
+      <p className="zk-zacht">Heb je voor een opdracht een specialist nodig? In Connect leg je je vraag vast, vinden we samen de juiste persoon en staan alle afspraken bij elkaar. Connect is op uitnodiging.</p>
+      <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
+    </div>
+    <ConnectStappen kort />
+    <div className="zk-verschil">
+      <div><h3>Het systeem is voor elke dag</h3><p className="zk-zacht">Je eigen team werkt er met klanten, content en cijfers.</p></div>
+      <div><h3>Connect is voor een opdracht</h3><p className="zk-zacht">Je werkt er met een specialist. Dat kan ook zonder het systeem.</p></div>
+    </div>
+  </section>;
+}
+
+function Live() {
+  return <section className="zk-blok is-wit zk-twee zk-midden" id="livecommunicatie" aria-labelledby="zk-live-kop">
+    <div className="zk-stapel">
+      <h2 id="zk-live-kop">Digitaal werk voor livecommunicatie.</h2>
+      <p className="zk-zacht">Een evenement begint vóór de dag zelf en werkt daarna door. SocialNow verzorgt het digitale deel: website, marketing, AI en data. Voor ELT Live ontwierpen we een nieuwe huisstijl en een website in vier talen. Voor Light Art Collection maakten we internationale presentaties en beelden van lichtkunst op locatie.</p>
+      <Knop naar="/contact?onderwerp=live#bericht" tweede breed>Bespreek je evenement</Knop>
+    </div>
+    <img className="zk-beeld" src="/images/Light-Art-Collection.webp" alt="Lichtkunst van Light Art Collection op locatie" width="1920" height="1170" loading="lazy" decoding="async" />
+  </section>;
+}
+
+// 22 december 2026 (Marinus): "focussen op het stukje lokale en veilige AI dat zie ik nog niet zo goed terug". Alleen beloftes die in
+// veiligheid-beloftes.ts en de kerntekst van 3 december staan: "waar het kan" hoort er altijd bij.
+const VEILIG: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
+  { icoon: "lokaal", titel: "Lokaal waar het kan", tekst: "Draait AI lokaal, dan blijven je gegevens in je eigen omgeving." },
+  { icoon: "akkoord", titel: "Jij geeft akkoord", tekst: "Het systeem wijzigt pas iets in je andere software nadat jij het voorstel goedkeurt." },
+  { icoon: "sleutel", titel: "Sleutels blijven geheim", tekst: "Toegangssleutels zijn versleuteld en gaan nooit mee in een vraag aan AI." },
+  { icoon: "logboek", titel: "Elke actie in een logboek", tekst: "Je kunt nalezen wat er is gedaan. Gaat er iets mis met je gegevens, dan melden we dat binnen 24 uur." },
+];
+function Veiligheid() {
+  return <section className="zk-blok is-navy zk-twee" id="veiligheid" aria-labelledby="zk-veilig-kop">
+    <div className="zk-stapel">
+      <h2 id="zk-veilig-kop">Lokale en veilige AI.</h2>
+      <p className="zk-zacht">AI werkt met je klanten, cijfers en afspraken. Daarom kijken we per onderdeel wat lokaal kan draaien, en bepaal jij wat AI mag zien en doen.</p>
+      <Knop naar="/veiligheid" breed>Lees hoe we je gegevens beschermen</Knop>
+    </div>
+    <ul className="zk-veilig">
+      {VEILIG.map((v) => <li key={v.titel}><Lijnicoon naam={v.icoon} /><h3>{v.titel}</h3><p className="zk-zacht">{v.tekst}</p></li>)}
+    </ul>
+  </section>;
+}
+
 const REVIEWS = [
   { naam: "Ellen Sluijs", bedrijf: "kWh Garant", beeld: "/images/Ellen-Sluijs.webp", tekst: "Wij zijn heel erg blij met Marinus. Denkt goed mee en levert op tijd. Topper!" },
-  { naam: "Mike Breggeman", bedrijf: "VDZ Brigade", beeld: "/images/klantlogos/vdz-beeldmerk-donker.png", logo: true, tekst: "Zeer tevreden over dit bedrijf. Wat deze mannen neerzetten in zo’n korte tijd ongelofelijk. Wij gaan zomaar niet weg. Echt een aanrader. Inmiddels al zakenrelaties doorgestuurd. Ga zo door!!" },
   { naam: "Hussein Awqati", bedrijf: "Divine Machines", beeld: "/images/Hussein.webp", tekst: "Erg tevreden met de ervaring en kennis van de team van socialnow. Via via zijn wij in contact gekomen en sindsdien is socialnow de designer van Divine Machines. Ga zo door!" },
-  { naam: "Albert Deltour", bedrijf: "ELT Live", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
+  { naam: "Albert Deltour", bedrijf: "ELT Live, extern adviseur van SocialNow", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
 ];
-const Ster = () => <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="#F5B300" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>;
-
 function Reviews() {
-  return <section className="nh-reviews" id="ervaring" aria-labelledby="nh-reviews-kop">
-    <div className="nh-kopregel">
-      <div>
-        <p className="nh-ey nh-ey-stip">Reviews</p>
-        <h2 id="nh-reviews-kop">Wat onze klanten zeggen.</h2>
-      </div>
-      {/* 12 december 2026 (Marinus): "die 5,0 mag weg en die andere meer uitgebreid in de plaats". */}
-      <a className="nh-google nh-google-groot" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">
-        <GoogleG maat={14} />
-        <strong>5,0</strong>
-        <span className="nh-sterren" aria-hidden="true">★★★★★</span>
-        <span className="nh-google-aantal">12 reviews</span>
-        <span className="nh-google-lees">Lees de reviews op Google</span>
-        <ArrowUpRight size={14} strokeWidth={2.4} aria-hidden="true" />
-      </a>
-    </div>
-    <div className="nh-review-rij">
-      {REVIEWS.map((r) => <figure key={r.naam} className="nh-review">
-        <div className="nh-review-boven"><span className="nh-review-sterren" aria-hidden="true"><Ster /><Ster /><Ster /><Ster /><Ster /></span><span translate="no">Google</span></div>
+  return <section className="zk-blok is-mist" id="ervaring" aria-labelledby="zk-reviews-kop">
+    <Kop id="zk-reviews-kop" titel="Wat klanten zeggen." />
+    <div className="zk-drie">
+      {REVIEWS.map((r) => <figure key={r.naam} className="zk-kaart zk-review">
         <blockquote>{r.tekst}</blockquote>
-        <figcaption>
-          <img className={r.logo ? "is-logo" : undefined} src={r.beeld} alt="" width="48" height="48" loading="lazy" decoding="async" />
-          <span><b translate="no">{r.naam}</b><span translate="no">{r.bedrijf}</span></span>
-        </figcaption>
+        <figcaption className="zk-klein"><img src={r.beeld} alt="" width="48" height="48" loading="lazy" decoding="async" /><span><b translate="no">{r.naam}</b><span className="zk-zacht">{r.bedrijf}</span></span></figcaption>
       </figure>)}
     </div>
-  </section>;
-}
-
-const contactpersonen = CONTACTEN.map((c) => ({ ...c, lid: people.find((p) => p.name === c.naam)! })).filter((c) => c.lid);
-const MARINUS = "Marinus Bergsma";
-
-function Kennismaken() {
-  const { t } = useLanguage();
-  const keuzeId = useId();
-  const [naam, zetNaam] = useState(MARINUS);
-  const gekozen = contactpersonen.find((c) => c.naam === naam)!;
-  const direct = naam === MARINUS;
-  const actie = direct ? boekingsPlannerUrl : `mailto:${gekozen.mail}?subject=${encodeURIComponent(`${t("Kennismaking met")} ${naam}`)}`;
-  return <div className="nh-kennis" id="kennismaken">
-    <div className="nh-kennis-tekst">
-      <p className="nh-ey nh-kennis-ey"><CalendarDays size={16} aria-hidden="true" />Kennismaking</p>
-      <h3>Kies met wie je wilt praten.</h3>
-      <p>Vertel ons waar je aan werkt en kies de persoon die bij jouw vraag past.</p>
-      <Link className="nh-kennis-team" to="/team">Ontmoet het hele team<ArrowUpRight size={16} aria-hidden="true" /></Link>
-    </div>
-    <div className="nh-kennis-kaart">
-      <label className="nh-ey" htmlFor={keuzeId}>Jouw gesprekspartner</label>
-      <span className="nh-keuze">
-        <select id={keuzeId} value={naam} onChange={(e) => zetNaam(e.target.value)} translate="no">
-          {contactpersonen.map((c) => <option key={c.naam} value={c.naam}>{c.naam}</option>)}
-        </select>
-        <ChevronDown size={18} aria-hidden="true" />
-      </span>
-      <div className="nh-kennis-persoon" aria-live="polite">
-        <img {...klein(gekozen.lid.image, "56px", [96, 160])} width="56" height="56" alt="" loading="lazy" decoding="async" />
-        <span><b translate="no">{gekozen.naam}</b><span>{gekozen.lid.role}</span></span>
-      </div>
-      <a className="nh-kennis-knop" href={actie}>
-        <span>{direct ? <><CalendarDays size={18} aria-hidden="true" />Bekijk vrije tijden</> : <><Mail size={18} aria-hidden="true" />Vraag een call aan</>}</span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
-      <p className="nh-kennis-status">{direct ? "30 minuten via Google Meet" : "We stemmen het moment samen af."}</p>
-    </div>
-  </div>;
-}
-
-function Contact() {
-  return <section className="nh-wit nh-contact" id="contact-team" aria-labelledby="nh-contact-kop">
-    <p className="nh-ey nh-ey-stip">Contact</p>
-    <h2 id="nh-contact-kop">Neem contact met ons op.</h2>
-    <div className="nh-contact-rij">
-      {contactpersonen.map((c) => <article key={c.naam} className="nh-contact-kaart">
-        <div className="nh-contact-wie">
-          <img {...klein(c.lid.image, "64px", [96, 160])} width="64" height="64" alt="" loading="lazy" decoding="async" />
-          <span><b translate="no">{c.naam}</b><span>{c.lid.role}</span></span>
-        </div>
-        <div className="nh-contact-hoe">
-          <a href={`mailto:${c.mail}`} translate="no"><Mail size={16} aria-hidden="true" />{c.mail}</a>
-          {c.tel && <a href={`tel:${c.tel}`} translate="no"><Phone size={16} aria-hidden="true" />{c.telTekst}</a>}
-        </div>
-      </article>)}
-    </div>
-    <Kennismaken />
+    <p className="zk-na"><a className="zk-link" href={REVIEWS_URL} target="_blank" rel="noopener noreferrer">Lees de reviews op Google</a></p>
   </section>;
 }
 
 export default function NieuweHomeOnder() {
   return <>
-    <TrustedBy />
-    <TeamStrook />
-    <Aanpak />
-    <Partners />
-    {/* Stap 01 van de aanpak (fundament) direct onder de stappen, zoals de websites op de vorige homepage stap 01 waren. */}
-    {/* 12 december 2026 (Marinus): de websitetegels met de echte screenrecords van de sites, zoals op de vorige homepage. */}
-    <FreeWebsite stap />
-    <Praktijk />
+    <Klanten />
+    <Vakgebieden />
+    <Werk />
+    <Werkwijze />
+    <Veiligheid />
+    <Team />
+    <Connect />
+    <Live />
     <Reviews />
-    <Contact />
+    <ContactBlok />
   </>;
 }
