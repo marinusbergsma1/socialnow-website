@@ -1,5 +1,5 @@
 // Proef zakelijke site (22 december 2026, Marinus). Statisch: leest de bron. Rood op main van voor die dag, groen erna.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:net";
 const lees = (p) => (existsSync(p) ? readFileSync(p, "utf8") : "");
 const P = "proposal/";
@@ -20,7 +20,11 @@ eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.tes
 const heeft = (f) => existsSync(f);
 eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-consultancy-donker.webp"].every((l) => onder.includes(l)));
 eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
-eis("elke case heeft een video met startbeeld", ["az", "universal", "vdz-brigade", "kwh-garant", "elt-live"].every((n) => heeft(`public/video/cases/${n}.mp4`) && heeft(`public/video/cases/${n}.webp`)));
+eis("elke websitecase heeft een video met startbeeld en kleine versie", ["vdz-brigade", "kwh-garant", "elt-live"].every((n) => heeft(`public/video/cases/${n}.mp4`) && heeft(`public/video/cases/${n}.webp`) && heeft(`public/video/cases/${n}-960.mp4`)));
+const kb = (f) => (heeft(f) ? statSync(f).size / 1024 : Infinity);
+eis("Albert is overal Partner ELT Live", home.includes("Partner ELT Live") && !/[Ee]xtern(al)? advis/i.test((home + onder + ["content.ts", "Stappenplan.tsx", "ConnectExperts.tsx", "AdvisoryPartner.tsx"].map((x) => lees(P + x)).join("")).replace(/\/\/[^\n]*/g, "")));
+eis("AZ en de films als één breed beeld met drie staande eronder", ["az-champions-league", "az-speler", "az-25k", "az-bedankt", "fast-x", "the-flash", "oppenheimer", "no-hard-feelings"].every((n) => onder.includes(`"${n}"`) && kb(`public/images/cases/groei/${n}.webp`) < 160));
+eis("fotomuur in de hero blijft licht", kb("public/images/portrettenmuur-klein.webp") < 40 && kb("public/images/portrettenmuur-1798.webp") < 90 && !/portrettenmuur\.webp/.test(css));
 eis("werk in twee groepen in de volgorde van Marinus", (() => { const p = ['titel="Growth Projects."', 'WerkCase']; const v = ['klant: "AZ"', 'klant: "Universal"', 'klant: "VDZ Brigade"', 'klant: "kWh Garant"', 'klant: "ELT Live"'].map((k) => onder.indexOf(k)); return p.every((k) => onder.includes(k)) && onder.includes("Software en ERP Projects.") && onder.includes("€ 100.000") && v.every((x, i) => x > 0 && (!i || x > v[i - 1])); })());
 eis("VDZ, kWh en ELT tonen een schermopname van de website, zonder stappen", ["VDZ Brigade", "kWh Garant", "ELT Live"].every((k) => onder.includes(`Schermopname van de website van ${k}`)) && !onder.slice(onder.indexOf("const SOFTWARE"), onder.indexOf("function WerkCase")).includes("stappen: ["));
 eis("video's kunnen op pauze en staan stil bij minder beweging", heeft(P + "CaseFilm.tsx") && /Pauzeer/.test(lees(P + "CaseFilm.tsx")) && /prefers-reduced-motion/.test(lees(P + "CaseFilm.tsx")));

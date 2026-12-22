@@ -59,7 +59,10 @@ const TWEE_KOLOMMEN = Number(heroCss.match(/@media \(min-width: (\d+)px\)\s*\{\s
 const REACT_BEELDPRELOADS = /^(?:<link rel="preload" as="image"[^>]*\/>)+/;
 const kopLetter = readdirSync("dist/assets").find((f) => /^TTNorms-Bold-.*\.woff2$/.test(f));
 if (!kopLetter) throw new Error("[prerender] TTNorms-Bold woff2 ontbreekt in dist/assets");
-const LETTER = `<link rel="preload" href="/assets/${kopLetter}" as="font" type="font/woff2" crossorigin />`;
+// 22 december 2026: ook de gewone letter vooraf. Zonder dat werd de inleiding op /diensten op mobiel pas na 3 seconden definitief getekend.
+const tekstLetter = readdirSync("dist/assets").find((f) => /^TTNorms-Regular-.*\.woff2$/.test(f));
+if (!tekstLetter) throw new Error("[prerender] TTNorms-Regular woff2 ontbreekt in dist/assets");
+const LETTER = [kopLetter, tekstLetter].map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`).join("\n    ");
 // Een beeld vooraf laden zoals de pagina het zelf zou kiezen: met srcset en sizes als de <img> die heeft.
 const attr = (tag, naam) => tag.match(new RegExp(`\\s${naam}="([^"]*)"`))?.[1];
 function beeldVooraf(tag) {
@@ -111,7 +114,9 @@ for (const pad of paden) {
   const logo = inhoud.match(/<a class="h-brand"[^>]*><img[^>]*>/)?.[0].replace(/^<a[^>]*>/, "");
   const poster = inhoud.match(/<section class="h-hero"[\s\S]*?<\/section>/)?.[0].match(/<video[^>]*\sposter="([^"]+)"/)?.[1];
   const vooraf = LETTER + beeldVooraf(logo)
-    + (poster ? `\n    <link rel="preload" href="${poster}" as="image" media="(min-width: ${TWEE_KOLOMMEN}px)" fetchpriority="high" />` : "");
+    + (poster ? `\n    <link rel="preload" href="${poster}" as="image" media="(min-width: ${TWEE_KOLOMMEN}px)" fetchpriority="high" />` : "")
+    // De portrettenmuur achter de hero staat alleen in de css en werd daardoor als laatste ontdekt (22 december 2026).
+    + (inhoud.includes('class="zk-muur"') ? `\n    <link rel="preload" href="/images/portrettenmuur-klein.webp" as="image" media="(max-width: 700px)" fetchpriority="high" />\n    <link rel="preload" href="/images/portrettenmuur-1798.webp" as="image" media="(min-width: 701px)" />` : "");
   const metInhoud = html
     .replace(/<meta charset="UTF-8" \/>/, `$&\n    ${vooraf}`)
     .replace(LEEG, `<div id="root" data-prerender="${taal}">${inhoud}</div>`);

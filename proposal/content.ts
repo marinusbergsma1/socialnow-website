@@ -13,7 +13,7 @@ export const people: { name: string; role: string; image: string; linkedin?: str
   { name: "Thomas Huijsmans", role: "AI Strategy & Consulting", linkedin: "https://www.linkedin.com/in/thomashuijsmans/", image: "Thomas-Huijsmans.webp", sinds: "2026-10-14" },
   // 19 oktober 2026 (Marinus): "Hossam moet er wel in maar beter op zijn plek gewoon beter in het veld." Eigen uitsnede, hoofd en schouders.
   { name: "Hossam Hassan", role: "Brand and Marketing Consultant", linkedin: "https://www.linkedin.com/in/hossam-hassan-abdelrehim/", image: "Hossam-Hassan-portret.webp", sinds: "2026-10-14" },
-  { name: "Albert Deltour", role: "Extern adviseur en klankbord", image: "Albert-Deltour.webp", linkedin: "https://www.linkedin.com/in/albert-deltour-020a8438/", sinds: "2026-10-07" },
+  { name: "Albert Deltour", role: "Partner ELT Live", image: "Albert-Deltour.webp", linkedin: "https://www.linkedin.com/in/albert-deltour-020a8438/", sinds: "2026-10-07" },
   {
     name: "Marinus Bergsma",
     role: "Founder & CEO",

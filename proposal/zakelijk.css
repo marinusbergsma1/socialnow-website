@@ -72,7 +72,7 @@ html:root body .sn-site .zk .zk-google { display: inline-flex; align-items: cent
 html:root body .sn-site .zk .zk-google:hover { color: #fff; }
 html:root body .sn-site .zk .zk-sterren { color: #f5b300; letter-spacing: 0; }
 html:root body .sn-site .zk .zk-held-team { position: relative; display: grid; grid-template-columns: repeat(3, 176px); grid-auto-rows: 208px; gap: 4px; }
-html:root body .sn-site .zk .zk-muur { position: absolute; z-index: -1; top: -212px; left: -1980px; width: 3596px; height: 1056px; background: url("/images/portrettenmuur.webp") 0 0 / 3596px 1056px no-repeat; mix-blend-mode: luminosity; opacity: .15; pointer-events: none;
+html:root body .sn-site .zk .zk-muur { position: absolute; z-index: -1; top: -212px; left: -1980px; width: 3596px; height: 1056px; background: url("/images/portrettenmuur-1798.webp") 0 0 / 3596px 1056px no-repeat; mix-blend-mode: luminosity; opacity: .15; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, #0009 0, #0009 1800px, #000 1980px); mask-image: linear-gradient(90deg, #0009 0, #0009 1800px, #000 1980px); }
 html:root body .sn-site .zk .zk-held-team figure { position: relative; overflow: hidden; background: var(--z-navy-2); }
 html:root body .sn-site .zk .zk-held-team img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
@@ -101,7 +101,6 @@ html:root body .sn-site .zk a.zk-kaart:hover h3 { color: var(--accent); }
 html:root body .sn-site .zk .zk-case { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; padding-block: 32px; border-top: 1px solid var(--lijn); }
 html:root body .sn-site .zk .zk-case > div:last-child { display: grid; gap: 12px; justify-items: start; }
 html:root body .sn-site .zk .zk-case h3 { font-size: 28px !important; line-height: 1.2; }
-html:root body .sn-site .zk .zk-groep { margin-top: 96px; }
 html:root body .sn-site .zk .zk-cijfer { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; font-weight: 700; }
 html:root body .sn-site .zk .zk-cijfer b { color: var(--accent); font-size: var(--z-t2); line-height: 1.2; font-variant-numeric: tabular-nums; }
 html:root body .sn-site .zk .zk-klant { color: var(--accent); font-weight: 700; }
@@ -152,17 +151,17 @@ html:root body .sn-site .zk .zk-veilig > li { display: grid; gap: 8px; align-con
 html:root body .sn-site .zk .zk-veilig .li { margin-bottom: 8px; }
 
 /* Case met video en stappen */
+html:root body .sn-site .zk .zk-posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html:root body .sn-site .zk .zk-posters img { display: block; width: 100%; height: auto; border-radius: 16px; background: var(--z-navy-2); }
+html:root body .sn-site .zk .zk-posters img:first-child { grid-column: 1 / -1; }
+html:root body .sn-site .zk .zk-werkstappen { display: grid; gap: 12px; margin-block: 12px; }
+html:root body .sn-site .zk .zk-werkstappen :is(b, span) { display: block; }
 html:root body .sn-site .zk .zk-film { position: relative; }
-html:root body .sn-site .zk .zk-film video { display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; background: #fff; }
-html:root body .sn-site .zk .zk-filmstappen span { display: block; text-wrap: balance; }
+html:root body .sn-site .zk .zk-film > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+html:root body .sn-site .zk .zk-film video { position: relative; display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; }
 html:root body .sn-site .zk .zk-filmknop { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 8px 20px; border: 1px solid #ffffff59; border-radius: 999px; background: #051938e6; color: #fff; font: 700 var(--z-t4)/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; cursor: pointer; transition: background .15s; }
 html:root body .sn-site .zk .zk-filmknop:hover { background: #1760cc; }
-html:root body .sn-site .zk .zk-filmstappen { width: 100%; margin-block: 12px; }
-html:root body .sn-site .zk .zk-filmstappen button { display: grid; gap: 4px; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-left: 2px solid var(--lijn); border-radius: 0; background: transparent; color: inherit; font: 500 var(--z-t3)/1.5 "TT Norms", Arial, sans-serif; letter-spacing: 0; text-align: left; cursor: pointer; transition: border-color .2s, background .15s; }
-html:root body .sn-site .zk .zk-filmstappen button:hover { background: #1760cc12; }
-html:root body .sn-site .zk .zk-filmstappen button[aria-current] { border-left-color: var(--accent); }
-html:root body .sn-site .zk .zk-filmstappen button[aria-current] b { color: var(--accent); }
-html:root body .sn-site .zk :is(.zk-filmknop, .zk-filmstappen button, .zk-partners a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+html:root body .sn-site .zk :is(.zk-filmknop, .zk-partners a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 html:root body .sn-site .zk .zk-connect-logo { display: block; width: 304px; height: auto; }
 html:root body .sn-site .zk .zk-verschil { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 html:root body .sn-site .zk .zk-verschil > div { display: grid; gap: 8px; align-content: start; padding: 24px; background: var(--vlak); }
@@ -227,7 +226,7 @@ html:root body .sn-site .zk .zk-form a:not(.zk-knop) { color: #1760cc; }
   html:root body .sn-site .zk .zk-held { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 48px; padding-block: 64px; }
   html:root body .sn-site .zk .zk-held-team { grid-template-columns: repeat(3, 176px); }
   /* Tekst staat hier boven het team: de muur loopt twee rijen verder omhoog, met hetzelfde beeld nog eens erboven. */
-  html:root body .sn-site .zk .zk-muur { top: -636px; height: 1692px; background: url("/images/portrettenmuur.webp") 0 424px / 3596px 1056px no-repeat, url("/images/portrettenmuur.webp") 0 -636px / 3596px 1056px no-repeat; }
+  html:root body .sn-site .zk .zk-muur { top: -636px; height: 1692px; background: url("/images/portrettenmuur-1798.webp") 0 424px / 3596px 1056px no-repeat, url("/images/portrettenmuur-1798.webp") 0 -636px / 3596px 1056px no-repeat; }
   html:root body .sn-site .zk .zk-vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   html:root body .sn-site .zk .zk-twee { gap: 48px; }
   html:root body .sn-site .zk .zk-connect, html:root body .sn-site .zk .zk-contact, html:root body .sn-site .zk .zk-formulier { grid-template-columns: minmax(0, 1fr); }
@@ -244,7 +243,7 @@ html:root body .sn-site .zk .zk-form a:not(.zk-knop) { color: #1760cc; }
   html:root body .sn-site .zk .zk-held-tekst .zk-rij .zk-knop { padding-inline: 8px; }
   html:root body .sn-site .zk .zk-stapel > .zk-knop { margin-top: 8px; }
   html:root body .sn-site .zk .zk-held { padding-block: 48px 0; }
-  html:root body .sn-site .zk .zk-held::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/images/portrettenmuur.webp") -4px 0 / 1962px 576px repeat; mix-blend-mode: luminosity; opacity: .09; }
+  html:root body .sn-site .zk .zk-held::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("/images/portrettenmuur-klein.webp") -4px 0 / 1962px 576px repeat; mix-blend-mode: luminosity; opacity: .09; }
   html:root body .sn-site .zk .zk-muur { display: none; }
   html:root body .sn-site .zk .zk-held-team { grid-template-columns: 1fr 1fr; grid-auto-rows: 176px; width: 100vw; margin-inline: calc(var(--z-zij) * -1); }
   html:root body .sn-site .zk .zk-held-team figcaption { left: 16px; }
@@ -256,9 +255,10 @@ html:root body .sn-site .zk .zk-form a:not(.zk-knop) { color: #1760cc; }
   html:root body .sn-site .zk .zk-kaart { padding: 24px; }
   html:root body .sn-site .zk .zk-gebieden { gap: 0; border-bottom: 1px solid var(--lijn); }
   html:root body .sn-site .zk .zk-gebieden .zk-kaart { gap: 4px; padding: 16px 0; border-width: 1px 0 0; border-radius: 0; background: none; }
+  html:root body .sn-site .zk .zk-posters { gap: 8px; }
+  html:root body .sn-site .zk .zk-posters img { border-radius: 12px; }
   html:root body .sn-site .zk .zk-case { gap: 24px; }
   html:root body .sn-site .zk .zk-case h3 { font-size: 18px !important; }
-  html:root body .sn-site .zk .zk-groep { margin-top: 64px; }
   html:root body .sn-site .zk .zk-onder { flex-direction: column; align-items: stretch; gap: 24px; margin-top: 32px; }
   html:root body .sn-site .zk ol.zk-stappen { gap: 0; border-bottom: 1px solid var(--lijn); }
   html:root body .sn-site .zk ol.zk-stappen > li { grid-template-columns: 32px minmax(0, 1fr); gap: 4px 0; padding-block: 16px; border-top: 1px solid var(--lijn); }

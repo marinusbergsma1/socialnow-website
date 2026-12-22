@@ -42,7 +42,7 @@ const HERO_TEAM = [
   { naam: "Gijsbert Westeneng", beeld: "Gijsbert-Westeneng.webp", rol: "Full-Stack AI Engineer" },
   { naam: "Douwe Kramer", beeld: "Douwe-Kramer-attesso.webp", rol: "AI & Data Engineer" },
   { naam: "Tristan Slobben", beeld: "Tristan-Slobben.webp", rol: "Data & AI Engineer" },
-  { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Extern adviseur, ELT Live" },
+  { naam: "Albert Deltour", beeld: "Albert-Deltour.webp", rol: "Partner ELT Live" },
 ];
 
 export function PartnerLinks() {
@@ -61,7 +61,7 @@ export function PartnerLinks() {
 }
 
 // 22 december 2026 (Marinus): de opening sluit aan op de LinkedIn-banner: hetzelfde donkerblauwe verloop, dezelfde
-// portrettenmuur en de groene slotpunt. De muur is één beeld (public/images/portrettenmuur.webp, vakken van 176 bij 208 met
+// portrettenmuur en de groene slotpunt. De muur is één beeld (public/images/portrettenmuur-1798.webp en -klein.webp, vakken van 176 bij 208 met
 // 4 px ertussen) en hangt aan het teamraster, zodat de zes portretten altijd precies in het raster vallen. Later die dag (Marinus): "Profielen niet zwart wit graag."
 export function HomeHero() {
   return <section className="zk-held is-navy" id="home">

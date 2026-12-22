@@ -32,7 +32,7 @@ const VERSIE = "20261015-team";
 // laatst." De bovenste laag heet nu Directie, met Tristan erbij.
 const DIRECTIE = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
 // Later die avond: "naast Steef graag Albert in Directie als Extern Adviseur gewoon." Proef: scripts/check-directie-albert.mjs.
-const ROL_DIRECTIE: Record<string, string> = { "Albert Deltour": "Extern Adviseur" };
+const ROL_DIRECTIE: Record<string, string> = { "Albert Deltour": "Partner ELT Live" };
 // 4 november 2026 (Marinus): "de developers klopt verder ook niet hier. Haal developers maar gewoon weg." De laag Developers is weg;
 // AI development en Web development staan dus ook niet als vakgebied in het organogram.
 // 6 november 2026 (Marinus): "Belangrijkste onderdelen zijn Cybersecurity - ERP & CRM en Growth", als drie takken naast elkaar

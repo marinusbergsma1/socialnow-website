@@ -42,7 +42,7 @@ const NIET_IN_SLIDER = ["Femke Oostendorp"];
 // vierkante tegels, daaronder iedereen anders in een kleinere doorlopende rij. Op zwart, zoals de rest van de homepage.
 // Proef: scripts/proef-home-board.mjs.
 export const BOARD = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
-const ROL_BOARD: Record<string, string> = { "Albert Deltour": "Extern Adviseur" };
+const ROL_BOARD: Record<string, string> = { "Albert Deltour": "Partner ELT Live" };
 
 export function TeamSlider() {
   const board = BOARD.map((n) => people.find((p) => p.name === n)).filter((p): p is NonNullable<typeof p> => !!p);
