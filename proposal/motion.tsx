@@ -1,10 +1,9 @@
-import React, {
+import React, { startTransition,
   createContext,
   useContext,
   useEffect,
   useRef,
-  useState,
-} from "react";
+  useState, } from "react";
 import { Pause, Play } from "lucide-react";
 
 const MotionContext = createContext({
@@ -18,7 +17,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const [reduced, setReduced] = useState(true);
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(preference.matches);
+    // startTransition (22 december 2026): een gewone update vóór het hydrateren laat React de voorgerenderde pagina weggooien en opnieuw tekenen.
+    const update = () => startTransition(() => setReduced(preference.matches));
     update();
     preference.addEventListener("change", update);
     return () => preference.removeEventListener("change", update);

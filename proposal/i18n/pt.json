@@ -3560,7 +3560,6 @@
   "Geef akkoord": "Dá a tua aprovação",
   "Pas dan staat de afspraak vast.": "Só então o acordo fica fechado.",
   "Pas dan staat de afspraak vast. De betaling en de start regel je daarna apart.": "Só então o acordo fica fechado. O pagamento e o início são tratados depois, à parte.",
-  "Extern adviseur, ELT Live": "Consultor externo, ELT Live",
   "Je partner voor AI en groei.": "O teu parceiro para IA e crescimento.",
   "Wij bouwen je merk, website, marketing en AI-systeem, en laten ze samenwerken. Eén team, één aanspreekpunt, van plan tot uitvoering.": "Criamos a tua marca, o teu website, o teu marketing e o teu sistema de IA, e pomos tudo a trabalhar em conjunto. Uma equipa, um ponto de contacto, do plano à execução.",
   "Bekijk ons werk": "Ver o nosso trabalho",
@@ -3601,7 +3600,6 @@
   "Elke actie wordt vastgelegd.": "Todas as ações ficam registadas.",
   "Gaat er iets mis met je gegevens, dan melden we dat binnen 24 uur.": "Se algo correr mal com os teus dados, avisamos-te no prazo de 24 horas.",
   "Waar het kan, draait AI lokaal.": "Sempre que possível, a IA funciona localmente.",
-  "ELT Live, extern adviseur van SocialNow": "ELT Live, consultor externo da SocialNow",
   "Wat klanten zeggen.": "O que dizem os clientes.",
   "Voor bedrijven": "Para empresas",
   "Je zoekt voor een afgebakende opdracht een specialist, bijvoorbeeld voor een website, huisstijl, video of campagne.": "Procuras um especialista para um projeto bem definido, por exemplo um website, uma identidade visual, um vídeo ou uma campanha.",
@@ -3757,7 +3755,6 @@
   "Een eigen beeld voor elk spelersmoment.": "Uma imagem própria para cada momento de um jogador.",
   "Supporters": "Adeptos",
   "Een post voor de mijlpaal van 25.000 volgers.": "Uma publicação para o marco de 25.000 seguidores.",
-  "Video: ons werk voor AZ": "Vídeo: o nosso trabalho para o AZ",
   "Filmcampagnes van social tot groot formaat": "Campanhas de cinema, das redes ao grande formato",
   "Via Crafture maakten we campagnebeelden voor filmreleases van Universal en andere studio’s.": "Através da Crafture fizemos imagens de campanha para estreias da Universal e de outros estúdios.",
   "Groot formaat": "Grande formato",
@@ -3766,7 +3763,6 @@
   "Staand campagnebeeld voor Oppenheimer.": "Imagem de campanha vertical para Oppenheimer.",
   "Andere studio’s": "Outros estúdios",
   "The Flash voor Warner Bros. en No Hard Feelings voor Sony Pictures.": "The Flash para a Warner Bros. e No Hard Feelings para a Sony Pictures.",
-  "Video: ons werk voor Universal en andere filmstudio’s": "Vídeo: o nosso trabalho para a Universal e outros estúdios",
   "€ 100.000": "100.000 €",
   "Van nul online zichtbaarheid naar omzet": "De nenhuma visibilidade online a faturação",
   "Voor VDZ Brigade maakten we de huisstijl, animatie, fotografie, website en een eigen systeem.": "Para a VDZ Brigade criámos a identidade visual, a animação, a fotografia, o website e um sistema próprio.",
@@ -3780,5 +3776,8 @@
   "Eén team dat verantwoordelijk is voor het geheel.": "Uma equipa responsável pelo todo.",
   "Samen verder bouwen.": "Vamos construir juntos.",
   "Je tekst staat er nog. Mail hem in één keer door, of probeer het opnieuw.": "O teu texto ainda está aqui. Envia-o já por e-mail ou tenta novamente.",
-  "Mail dit bericht": "Enviar por e-mail"
+  "Mail dit bericht": "Enviar por e-mail",
+  "Campagnebeelden voor AZ": "Imagens de campanha para o AZ",
+  "Filmposters van Fast X, The Flash, Oppenheimer en No Hard Feelings": "Cartazes de Fast X, The Flash, Oppenheimer e No Hard Feelings",
+  "Partner ELT Live": "Partner ELT Live"
 }

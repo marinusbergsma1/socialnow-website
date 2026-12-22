@@ -10,7 +10,7 @@ const css = fs.readFileSync("proposal/connect-experts.css", "utf8");
 const TOP = ["Marinus Bergsma", "Gijsbert Westeneng", "Douwe Kramer", "Tristan Slobben", "Steef Komen", "Albert Deltour"];
 const top = tsx.match(/const DIRECTIE = \[([^\]]*)\]/)?.[1].split(",").map(s => s.trim().replace(/"/g, "")) ?? [];
 eis(top.join("|") === TOP.join("|"), "Directie: Marinus, Gijsbert, Douwe, Tristan, Steef en Albert naast Steef");
-eis(/"Albert Deltour": "Extern Adviseur"/.test(tsx), "Albert staat in Directie als Extern Adviseur");
+eis(/"Albert Deltour": "Partner ELT Live"/.test(tsx), "Albert staat in Directie als Partner ELT Live");
 eis(/\.cx-leiders \{[^}]*repeat\(6,/.test(css), "zes portretten op één rij");
 const takken = tsx.match(/const TAKKEN[\s\S]*?\n\];/)?.[0] ?? "";
 eis(!/naam: "Wealth Management"/.test(takken) && !/FILTERS = \[[^\]]*Wealth Management/.test(tsx), "Wealth Management is weg (geen tak, geen filter)");
@@ -21,7 +21,7 @@ if (process.argv.includes("--dist")) {
   const s = html.indexOf('class="cx-org"'), blok = s < 0 ? "" : html.slice(s, html.indexOf("cx-onder", s));
   const leiders = [...blok.matchAll(/class="cx-leider"[\s\S]*?<strong translate="no">([^<]+)<\/strong>\s*<span>([^<]*)<\/span>/g)].map(m => [m[1], m[2]]);
   eis(leiders.map(l => l[0]).join("|") === TOP.join("|"), `gebouwde pagina: Directie in de juiste volgorde (${leiders.map(l => l[0]).join(", ")})`);
-  eis(leiders.at(-1)?.[1] === "Extern Adviseur", "gebouwde pagina: Albert als Extern Adviseur");
+  eis(leiders.at(-1)?.[1] === "Partner ELT Live", "gebouwde pagina: Albert als Partner ELT Live");
   eis(!blok.includes("Wealth Management") && !html.includes('>Wealth Management</button>') && !html.includes('<span translate="no">Wealth Management</span>'), "gebouwde pagina zonder Wealth Management");
   eis(!blok.includes("Odoo-partner") && blok.includes('aria-label="Indexworld"'), "gebouwde pagina: Indexworld alleen als logo");
   const sg = blok.slice(blok.indexOf("Strategy &amp; guidance"));

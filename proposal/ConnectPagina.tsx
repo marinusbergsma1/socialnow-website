@@ -24,7 +24,7 @@ export default function ConnectPagina() {
   return <div className="zk">
     <section className="zk-paginakop is-navy" aria-labelledby="zk-cp-kop">
       <div className="zk-stapel">
-        <img className="zk-connect-logo" src="/images/home-header/socialnow-connect.png" alt="SocialNow Connect" width="1362" height="171" />
+        <img className="zk-connect-logo" src="/images/home-header/socialnow-connect.webp" alt="SocialNow Connect" width="1362" height="171" />
         <h1 id="zk-cp-kop">De juiste specialist voor je opdracht.</h1>
         <p className="zk-zacht">SocialNow Connect is een besloten online omgeving waarin je een opdracht vastlegt, samen met ons de juiste specialist vindt en alle afspraken op één plek houdt.</p>
         <Knop naar={UITNODIGING} breed>Vraag een uitnodiging aan</Knop>
