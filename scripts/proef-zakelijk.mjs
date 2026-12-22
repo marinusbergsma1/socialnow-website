@@ -18,7 +18,7 @@ eis("geen prijzen op Diensten", !/€\s?\d/.test(dienst));
 eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.test(css));
 // Tweede ronde van Marinus, 22 december 2026: softwarepartners met logo, lokale en veilige AI, video per case, vijf stappen met iconen.
 const heeft = (f) => existsSync(f);
-eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-consultancy-donker.webp"].every((l) => onder.includes(l)));
+eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-operation-systems-licht.webp"].every((l) => onder.includes(l)));
 eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
 eis("elke websitecase heeft een video met startbeeld en kleine versie", ["vdz-brigade", "kwh-garant", "elt-live"].every((n) => heeft(`public/video/cases/${n}.mp4`) && heeft(`public/video/cases/${n}.webp`) && heeft(`public/video/cases/${n}-960.mp4`)));
 const kb = (f) => (heeft(f) ? statSync(f).size / 1024 : Infinity);
