@@ -98,7 +98,7 @@ const PARTNERS = [
   { naam: "ETHUX", href: "https://www.ethux.net/", rol: "Open AI-modellen in eigen beheer", logo: <><img src={ethuxLogo} alt="" width="40" height="40" /><b>ETHUX</b></> },
   { naam: "Attesso", href: "https://www.attesso.com/", rol: "AI die betaalt binnen jouw grenzen", logo: <code>~/attesso</code> },
   { naam: "SignalFlow", href: "https://signalflow-systems.com/", rol: "Aanvragen opvolgen in één systeem", logo: <img src="/images/merken/signalflow.webp" alt="" width="86" height="64" loading="lazy" decoding="async" /> },
-  { naam: "Komen Consultancy", href: "https://www.komenconsultancy.com/", rol: "Financiën, data en Odoo", logo: <img src="/images/merken/komen-consultancy-donker.webp" alt="" width="192" height="28" loading="lazy" decoding="async" /> },
+  { naam: "Komen Consultancy", href: "https://www.komenconsultancy.com/", rol: "Financiën, data en Odoo", logo: <img src="/images/merken/komen-operation-systems-licht.webp" alt="" width="240" height="39" loading="lazy" decoding="async" /> },
 ];
 function Team() {
   return <section className="zk-blok is-wit zk-twee zk-midden" id="ons-team" aria-labelledby="zk-team-kop">
