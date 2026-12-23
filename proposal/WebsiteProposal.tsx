@@ -87,6 +87,14 @@ function NaarBlackFriday() {
   return <Navigate to={`/black-friday${search}${hash}`} replace />;
 }
 
+// 23 december 2026: /connect is Connect zelf en geen scherm van deze app (middleware.ts). Wie er via het menu heen gaat, laadt die
+// pagina dus echt. Komt deze app dan toch terug, dan staat Connect hier nog niet aan en is de uitleg de pagina.
+function NaarConnect() {
+  const eerst = typeof window === "undefined" || new URL(performance.getEntriesByType("navigation")[0]?.name || window.location.href).pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "");
+  useEffect(() => { if (!eerst) window.location.replace(window.location.href); }, [eerst]);
+  return eerst ? <ConnectPagina /> : <div aria-hidden="true" style={{ minHeight: "100vh" }} />;
+}
+
 const nav = NAV_LINKS;
 // Pagina's buiten het menu houden hun eigen titel, ook als je ze rechtstreeks opent.
 const paginaTitels: Record<string, string> = {
@@ -318,7 +326,7 @@ function ProposalShell() {
           <Route path="/projecten" element={<ProjectsPage />} />
           <Route path="/project/:slug" element={<ProjectPage />} />
           <Route path="/diensten" element={<ServicesPage />} />
-          <Route path="/connect" element={<ConnectPagina />} />
+          <Route path="/connect" element={<NaarConnect />} />
           {/* 19 oktober 2026 (Marinus): "kan het bij diensten ipv prijzen en prijzen weg?" De prijzen staan op /diensten#prijzen. */}
           <Route path="/prijzen" element={<Navigate to="/diensten#prijzen" replace />} />
           <Route path="/team" element={<TeamPage />} />
