@@ -243,10 +243,10 @@ function ProposalShell() {
             aria-label="SocialNow, naar de homepage"
           >
             <img
-              src="/images/klein/SocialNow-Logo-2026-400.webp"
-              srcSet="/images/klein/SocialNow-Logo-2026-400.webp 400w, /images/klein/SocialNow-Logo-2026-600.webp 600w, /images/SocialNow-Logo-2026.webp 1556w"
+              src="/images/klein/SocialNow-Logo-2026-op-wit-400.webp"
+              srcSet="/images/klein/SocialNow-Logo-2026-op-wit-400.webp 400w, /images/klein/SocialNow-Logo-2026-op-wit-600.webp 600w, /images/klein/SocialNow-Logo-2026-op-wit-1200.webp 1200w"
               sizes="(max-width: 760px) 145px, 200px"
-              alt="SocialNow" width="200" height="31"
+              alt="SocialNow" width="200" height="36"
             />
           </Link>
           <nav className="h-desktop-nav" aria-label="Hoofdnavigatie">
