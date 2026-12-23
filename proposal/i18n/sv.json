@@ -3791,5 +3791,10 @@
   "Logboek": "Logg",
   "Voorstel gemaakt": "Förslag skapat",
   "Goedgekeurd door jou": "Godkänt av dig",
-  "Agenda bijgewerkt": "Kalender uppdaterad"
+  "Agenda bijgewerkt": "Kalender uppdaterad",
+  "Van advertentie naar opvolging in Odoo": "Från annons till uppföljning i Odoo",
+  "Voor deze leverancier van thuisbatterijen maakten we de huisstijl, de website en de advertenties. Aanvragen komen binnen in Odoo, het ERP-systeem waarin het team klanten en verkoop bijhoudt.": "För den här leverantören av hembatterier skapade vi den visuella identiteten, webbplatsen och annonserna. Förfrågningar kommer in i Odoo, affärssystemet (ERP) där teamet hanterar kunder och försäljning.",
+  "Website, advertenties en ERP op elkaar aangesloten. Met Odoo of een eigen systeem.": "Webbplats, annonser och ERP kopplade till varandra. Med Odoo eller ett eget system.",
+  "ERP, processen, klantgegevens en cijfers in één systeem.": "ERP, processer, kunddata och siffror i ett system.",
+  "We brengen je processen, klantgegevens en cijfers samen in één ERP-systeem zoals Odoo, of in een eigen systeem. AI neemt terugkerend werk over, lokaal waar het kan. Je team houdt de beslissing.": "Vi samlar dina processer, kunddata och siffror i ett ERP-system som Odoo, eller i ett eget system. AI tar över återkommande arbete, lokalt där det går. Ditt team behåller beslutet."
 }

@@ -3790,5 +3790,10 @@
   "Logboek": "Registro",
   "Voorstel gemaakt": "Proposta creata",
   "Goedgekeurd door jou": "Approvato da te",
-  "Agenda bijgewerkt": "Agenda aggiornata"
+  "Agenda bijgewerkt": "Agenda aggiornata",
+  "Van advertentie naar opvolging in Odoo": "Dall’annuncio al follow-up in Odoo",
+  "Voor deze leverancier van thuisbatterijen maakten we de huisstijl, de website en de advertenties. Aanvragen komen binnen in Odoo, het ERP-systeem waarin het team klanten en verkoop bijhoudt.": "Per questo fornitore di batterie domestiche abbiamo creato l’identità visiva, il sito web e gli annunci. Le richieste arrivano in Odoo, il sistema ERP in cui il team gestisce clienti e vendite.",
+  "Website, advertenties en ERP op elkaar aangesloten. Met Odoo of een eigen systeem.": "Sito web, annunci ed ERP collegati tra loro. Con Odoo o con un sistema proprio.",
+  "ERP, processen, klantgegevens en cijfers in één systeem.": "ERP, processi, dati dei clienti e numeri in un unico sistema.",
+  "We brengen je processen, klantgegevens en cijfers samen in één ERP-systeem zoals Odoo, of in een eigen systeem. AI neemt terugkerend werk over, lokaal waar het kan. Je team houdt de beslissing.": "Riuniamo processi, dati dei clienti e numeri in un sistema ERP come Odoo, o in un sistema tuo. L’AI si occupa del lavoro ricorrente, in locale dove possibile. La decisione resta al tuo team."
 }
