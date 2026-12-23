@@ -29,7 +29,7 @@ function Klanten() {
 }
 
 // 23 december 2026 (Marinus over het blok met vier stappen): "Dit wil ik eruit. Het eerste stuk moet gewoon wat uitleggen over Connect."
-// Eén blok: links wat Connect is, rechts de uitleg, daaronder kort de vier vakgebieden. De vier stappen staan op /connect.
+// Eén blok: links wat Connect is, rechts de uitleg, daaronder kort de vier vakgebieden. De vier stappen staan op /over-connect.
 function Connect() {
   return <section className="zk-blok is-wit" id="connect" aria-labelledby="zk-connect-kop">
     <div className="zk-twee">
@@ -40,7 +40,7 @@ function Connect() {
       <div className="zk-stapel">
         <p>SocialNow Connect is een besloten online omgeving waarin je met specialisten samenwerkt aan je projecten.</p>
         <p className="zk-zacht">Je vertelt wat je wilt bereiken en wij zoeken met je mee naar de juiste mensen. Het voorstel, de gesprekken en de afspraken staan daarna op één plek. Connect is op uitnodiging.</p>
-        <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
+        <Knop naar="/over-connect" breed>Lees hoe Connect werkt</Knop>
       </div>
     </div>
     <div className="zk-vakken" id="diensten">

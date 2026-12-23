@@ -12,8 +12,8 @@ import { Lijnicoon, type IcoonNaam } from "./Lijnicoon";
 
 export function Knop({ naar, tweede = false, breed = false, children }: { naar: string; tweede?: boolean; breed?: boolean; children: React.ReactNode }) {
   const klasse = `zk-knop${tweede ? " is-tweede" : ""}${breed ? " is-breed" : ""}`;
-  // De planner (/afspraak), ankers en externe adressen staan buiten de app.
-  return naar.startsWith("/") && naar !== boekingsPlannerUrl
+  // De planner (/afspraak), Connect zelf (/connect), ankers en externe adressen staan buiten de app.
+  return naar.startsWith("/") && naar !== boekingsPlannerUrl && naar !== "/connect"
     ? <Link className={klasse} to={naar}>{children}</Link>
     : <a className={klasse} href={naar}>{children}</a>;
 }

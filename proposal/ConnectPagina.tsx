@@ -1,10 +1,10 @@
 import React from "react";
 import { ConnectStappen, Knop, Kop } from "./Zakelijk";
 
-// /connect, 22 december 2026 (Marinus: "het Connect goed uitlegt"). Vervangt de losse pagina "Coming November 15th".
+// /over-connect (tot 23 december 2026 /connect), 22 december 2026 (Marinus: "het Connect goed uitlegt"). Vervangt de losse pagina "Coming November 15th".
 // Alleen wat Connect nu echt doet: op uitnodiging, SocialNow zoekt mee, nog geen betalingen, geen open marktplaats.
-// 26 december 2026 (Marinus): de pagina linkt door naar Connect zelf. Dit is het adres van productie, connect.socialnow.nl bestaat nog niet.
-const CONNECT = "https://socialnow-connect-production.socialnow-marinus.workers.dev";
+// 29 december 2026 (Marinus): Connect zelf staat op /connect.
+const CONNECT = "/connect";
 const UITNODIGING = "/contact?onderwerp=connect#bericht";
 const VOOR_WIE = [
   { titel: "Voor bedrijven", tekst: "Je zoekt voor een afgebakende opdracht een specialist, bijvoorbeeld voor een website, huisstijl, video of campagne." },

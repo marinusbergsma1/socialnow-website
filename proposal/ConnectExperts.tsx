@@ -180,7 +180,7 @@ export default function ConnectExperts({ paginaKop = false }: { paginaKop?: bool
           opdracht aan." Twee vakken naast elkaar: opdracht aanvragen en aanmelden als expert, elk met een blauwe knop. */}
       {/* 22 december 2026: de knoppen openden een mailconcept zonder uitleg; nu naar de pagina die Connect uitlegt. */}
       <div className="zk cx-connect"><div className="zk-helft">
-        <div className="zk-kaart"><h3>Heb je een opdracht en zoek je een specialist?</h3><div className="zk-rij"><Knop naar="/connect" tweede>Lees hoe Connect werkt</Knop></div></div>
+        <div className="zk-kaart"><h3>Heb je een opdracht en zoek je een specialist?</h3><div className="zk-rij"><Knop naar="/over-connect" tweede>Lees hoe Connect werkt</Knop></div></div>
         <div className="zk-kaart"><h3>Ben je specialist met een eigen bedrijf?</h3><div className="zk-rij"><Knop naar="/contact?onderwerp=specialist#bericht" tweede>Stel je voor als specialist</Knop></div></div>
       </div></div>
     </section>
