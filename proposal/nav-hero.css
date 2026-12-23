@@ -6,10 +6,10 @@
 /* ── Menubalk ─────────────────────────────────────────────────────────────── */
 /* Hoogte 96: 16 boven, 64 balk, 16 onder (de 5 YEARS-regel in hoofdmenu.css zet dezelfde ruimte). */
 html:root body .sn-site > .h-header.nh-balk { padding-top: 16px; padding-bottom: 16px;
-  background: var(--sn-inktlaag) fixed #010204;
+  background: #fff;
 }
-html:root body .sn-site > .h-header.nh-balk .h-mobile-product { background: #080f1b; }
-html:root body .sn-site > .h-header.nh-balk .h-mobile-product:is(:active, :focus-visible) { background: #101b2b; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-product { background: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-product:is(:active, :focus-visible) { background: #f3f6fa; }
 html:root body .sn-site > .h-header.nh-balk > .h-nav { display: flex; align-items: center; gap: 0; min-height: 64px; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav {
   position: static; transform: none; left: auto; top: auto;
@@ -20,51 +20,51 @@ html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop {
   position: relative; display: inline-flex; align-items: center; gap: 4px; padding: 8px 0;
   font-family: "TT Norms", Arial, sans-serif !important; font-size: 14px !important; font-weight: 500 !important;
   letter-spacing: 0 !important; word-spacing: normal; text-transform: none !important; line-height: 1;
-  color: #ffffffb3; box-shadow: none; transition: color .2s;
+  color: #46566f; box-shadow: none; transition: color .2s;
 }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a:is(:hover, :focus-visible, .active),
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop:is(:hover, :focus-visible, .active),
-html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten.open .h-producten-knop { color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten.open .h-producten-knop { color: #051938; }
 /* Actief: een korte groene lijn onder het woord, zoals de groene punt in de koppen. */
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a::after,
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop::after {
   content: ""; display: block; position: absolute; left: 0; bottom: 0; width: 16px; height: 2px; border-radius: 2px;
-  background: #25d366; opacity: 0; transform: scaleX(.4); transform-origin: left; transition: opacity .2s, transform .2s;
+  background: #1760cc; opacity: 0; transform: scaleX(.4); transform-origin: left; transition: opacity .2s, transform .2s;
 }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a.active::after,
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop.active::after { opacity: 1; transform: none; }
-html:root body .sn-site > .h-header.nh-balk .h-desktop-nav :is(a, button):focus-visible { outline: 2px solid #25d366; outline-offset: 4px; border-radius: 4px; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav :is(a, button):focus-visible { outline: 2px solid #1760cc; outline-offset: 4px; border-radius: 4px; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop > svg { opacity: .7; }
 
 /* Diensten: hetzelfde uitklapmenu, rustiger. Gewone letter, ruimte uit het raster, geen mono in de maatwerkregel. */
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu { left: -16px; margin-top: 8px; padding: 8px; gap: 4px; border-radius: 16px; border-color: #ffffff1a; background: #060e1b; box-shadow: 0 24px 64px #000000b3; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu { left: -16px; margin-top: 8px; padding: 8px; gap: 4px; border-radius: 16px; border-color: #d5dde8; background: #fff; box-shadow: 0 24px 64px #000000b3; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a { padding: 12px 16px; border-radius: 12px; gap: 4px 12px; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a::after { display: none; }
-html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a:is(:hover, :focus-visible) { background: #ffffff0d; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a:is(:hover, :focus-visible) { background: #f3f6fa; }
 html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { font-size: 15px; font-weight: 700; }
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu span { font-size: 13px; font-weight: 400; color: #ffffffb3; }
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu .h-diensten-maatwerk { margin: 4px 16px 8px; padding: 16px 0 0; gap: 8px; border-top-color: #ffffff14; font-size: 13px; color: #ffffffb3; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu span { font-size: 13px; font-weight: 400; color: #46566f; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu .h-diensten-maatwerk { margin: 4px 16px 8px; padding: 16px 0 0; gap: 8px; border-top-color: #d5dde8; font-size: 13px; color: #46566f; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu .h-diensten-maatwerk a {
   padding: 0; font-family: "TT Norms", Arial, sans-serif !important; font-size: 13px !important; font-weight: 700 !important;
-  letter-spacing: 0 !important; text-transform: none !important; color: #25d366;
+  letter-spacing: 0 !important; text-transform: none !important; color: #1760cc;
 }
-html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu .h-diensten-maatwerk a:hover { color: #fff; background: none; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu .h-diensten-maatwerk a:hover { color: #051938; background: none; }
 
 /* Taalkeuze: klein en rustig, alleen het vlaggetje en de code, zonder vlak. */
 html:root body .sn-site > .h-header.nh-balk .nh-balk-taal { margin-left: 32px; display: flex; align-items: center; }
 html:root body .sn-site > .h-header.nh-balk .h-language-current {
   min-height: 32px; padding: 0 8px; gap: 8px; border: 1px solid transparent; background: none; box-shadow: none;
   font-family: "TT Norms", Arial, sans-serif !important; font-size: 13px !important; font-weight: 500 !important;
-  letter-spacing: 0 !important; text-transform: uppercase; color: #ffffffb3;
+  letter-spacing: 0 !important; text-transform: uppercase; color: #46566f;
 }
 html:root body .sn-site > .h-header.nh-balk .h-language-current:hover,
-html:root body .sn-site > .h-header.nh-balk .h-language-switch.is-open .h-language-current { border-color: #ffffff26; color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-language-switch.is-open .h-language-current { border-color: #d5dde8; color: #051938; }
 html:root body .sn-site > .h-header.nh-balk .h-language-current .h-flag { width: 16px; height: 16px; border-radius: 50%; }
 
 /* Plan een call: de groene pil (rand #25D366, groene cirkel met pijl), compacter dan in de pagina. Nooit blauw. */
-html:root body .sn-site > .h-header.nh-balk .sn-pill.nh-balk-call { --sn-pill-green: #25d366; --sn-pill-height: 40px; margin-left: 24px; padding-left: 16px; gap: 12px; flex: none; word-spacing: .24em; }
+html:root body .sn-site > .h-header.nh-balk .sn-pill.nh-balk-call { --sn-pill-green: #1760cc; --sn-pill-height: 40px; margin-left: 24px; padding-left: 16px; gap: 12px; flex: none; word-spacing: .24em; }
 
-html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: none; margin-left: auto; padding: 8px; color: #fff; line-height: 0; }
+html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: none; margin-left: auto; padding: 8px; color: #051938; line-height: 0; }
 
 /* Het oude tussengebied (981 tot 1279) klapte de navigatie in; met vier links past hij ruim, dus vanaf 900 px blijft hij staan. */
 @media (min-width: 900px) {
@@ -85,10 +85,10 @@ html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: none; marg
   html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: block; }
 }
 html:root body .sn-site > .h-header.nh-balk .h-mobile-nav a { font-family: "TT Norms", Arial, sans-serif; font-weight: 500; letter-spacing: 0; text-transform: none; }
-html:root body .sn-site > .h-header.nh-balk .h-mobile-nav .h-mobile-groep { margin: 24px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; color: #ffffffb3; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-nav .h-mobile-groep { margin: 24px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; word-spacing: .24em; color: #46566f; }
 html:root body .sn-site > .h-header.nh-balk .nh-balk-onder { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call { flex: 1; margin-top: 0; min-height: 48px; padding: 0 16px 0 24px; border: 2px solid #25d366; background: none; font-weight: 700; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call > svg { color: #25d366; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call { flex: 1; margin-top: 0; min-height: 48px; padding: 0 16px 0 24px; border: 2px solid #1760cc; background: none; font-weight: 700; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call > svg { color: #1760cc; }
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
 /* Het teamraster plakte bijna tegen de menubalk: beide kolommen beginnen nu op dezelfde hoogte, 64 px onder de balk, en de
@@ -185,28 +185,28 @@ html:root body .sn-site .nh-hero-rol { text-wrap: balance; }
 }
 
 /* ── 22 december 2026: zakelijke menubalk ─────────────────────────────────── */
-/* Zwart (Marinus, 22 december: "Misschien mijn header-menubalk zwart"), menuletter 16 px, klikvlakken van 44 px, geen pijltjes. Open en actief: groene lijn. */
-html:root body .sn-site > .h-header.nh-balk { background: #000; padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #ffffff24; }
+/* Wit (Marinus, 23 december: "En kan deze headerbalk wit worden gemaakt?"), dus blauw accent. Menuletter 16 px, klikvlakken van 44 px, geen pijltjes. */
+html:root body .sn-site > .h-header.nh-balk { background: #fff; padding-top: 8px; padding-bottom: 8px; border-bottom: 1px solid #d5dde8; }
 html:root body .sn-site > .h-header.nh-balk::after { display: none; }
 html:root body .sn-site > .h-header.nh-balk > .h-nav { width: auto; max-width: none; margin: 0; padding: 0 max(80px, calc((100% - 1280px) / 2)); min-height: 64px; box-sizing: border-box; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a,
-html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop { min-height: 44px; padding: 0; font-size: 16px !important; word-spacing: .041em; color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop { min-height: 44px; padding: 0; font-size: 16px !important; word-spacing: .041em; color: #051938; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a::after,
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop::after { bottom: 4px; width: 100%; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav > a:is(:hover, .active)::after,
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-knop:is(:hover, .active)::after,
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten.open .h-producten-knop::after { opacity: 1; transform: none; }
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu { width: 400px; max-width: none; border-radius: 12px; border-color: #ffffff24; background: #000; box-shadow: none; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu { width: 400px; max-width: none; border-radius: 12px; border-color: #d5dde8; background: #fff; box-shadow: none; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; border-radius: 8px; word-spacing: .041em; }
 html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { font-size: 16px; }
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu :is(span, .h-diensten-maatwerk) { font-size: 14px; font-weight: 500; line-height: 1.4; color: #c2d0e4; word-spacing: .041em; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu :is(span, .h-diensten-maatwerk) { font-size: 14px; font-weight: 500; line-height: 1.4; color: #46566f; word-spacing: .041em; }
 html:root body .sn-site > .h-header.nh-balk .h-desktop-nav .h-producten-menu .h-diensten-maatwerk a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px !important; }
-html:root body .sn-site > .h-header.nh-balk .h-language-current { min-height: 44px; font-size: 14px !important; font-weight: 700 !important; color: #fff; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-call { display: inline-flex; align-items: center; flex: none; box-sizing: border-box; min-height: 44px; margin-left: 24px; padding: 8px 20px; border: 1px solid #25d366; border-radius: 999px; background: #14803f; color: #fff; font: 700 16px/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; word-spacing: .041em; text-decoration: none; transition: background-color .15s, border-color .15s; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-call:hover { background: #117a3c; border-color: #fff; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-call:active { background: #0e6632; }
-html:root body .sn-site > .h-header.nh-balk .nh-balk-call:focus-visible { outline: 2px solid #25d366; outline-offset: 3px; }
-.h-language-menu.h-language-menu-viewport { background: #000; border-color: #ffffff24; border-radius: 12px; box-shadow: none; padding: 8px; gap: 4px; }
+html:root body .sn-site > .h-header.nh-balk .h-language-current { min-height: 44px; font-size: 14px !important; font-weight: 700 !important; color: #051938; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call { display: inline-flex; align-items: center; flex: none; box-sizing: border-box; min-height: 44px; margin-left: 24px; padding: 8px 20px; border: 1px solid #1760cc; border-radius: 999px; background: #1760cc; color: #fff; font: 700 16px/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; word-spacing: .041em; text-decoration: none; transition: background-color .15s, border-color .15s; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:hover { background: #104b9f; border-color: #104b9f; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:active { background: #0c3a7c; }
+html:root body .sn-site > .h-header.nh-balk .nh-balk-call:focus-visible { outline: 2px solid #1760cc; outline-offset: 3px; }
+.h-language-menu.h-language-menu-viewport { background: #fff; border-color: #d5dde8; border-radius: 12px; box-shadow: none; padding: 8px; gap: 4px; }
 .h-language-menu.h-language-menu-viewport a { min-height: 44px; font-size: 14px; border-radius: 8px; }
 @media (max-width: 1180px) {
   html:root body .sn-site > .h-header.nh-balk > .h-nav { padding-inline: 32px; }
@@ -218,14 +218,14 @@ html:root body .sn-site > .h-header.nh-balk .nh-balk-call:focus-visible { outlin
   html:root body .sn-site > .h-header.nh-balk > .h-nav { min-height: 56px; }
   html:root body .sn-site > .h-header.nh-balk > .h-nav > :is(.h-desktop-nav, .nh-balk-taal, .nh-balk-call) { display: none !important; }
   html:root body .sn-site > .h-header.nh-balk .h-menu-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; }
-  html:root body .sn-site > .h-header.nh-balk > .h-mobile-nav:not([hidden]) { display: block; padding: 8px 32px 24px; background: #000; }
-  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav > a { display: flex; align-items: center; min-height: 56px; padding: 0; border-bottom: 1px solid #ffffff24; font-size: 18px; font-weight: 700; color: #fff; word-spacing: .041em; }
-  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav .h-mobile-groep { margin: 16px 0 8px; font-family: "TT Norms", Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0; word-spacing: .041em; text-transform: none; color: #fff; }
+  html:root body .sn-site > .h-header.nh-balk > .h-mobile-nav:not([hidden]) { display: block; padding: 8px 32px 24px; background: #fff; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav > a { display: flex; align-items: center; min-height: 56px; padding: 0; border-bottom: 1px solid #d5dde8; font-size: 18px; font-weight: 700; color: #051938; word-spacing: .041em; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-nav .h-mobile-groep { margin: 16px 0 8px; font-family: "TT Norms", Arial, sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 0; word-spacing: .041em; text-transform: none; color: #051938; }
   html:root body .sn-site > .h-header.nh-balk .h-mobile-kaarten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 0 0 16px; }
-  html:root body .sn-site > .h-header.nh-balk .h-mobile-product { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 44px; padding: 12px 16px; border: 0; border-radius: 8px; background: #ffffff0d; word-spacing: .041em; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-product { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-height: 44px; padding: 12px 16px; border: 0; border-radius: 8px; background: #f3f6fa; word-spacing: .041em; }
   html:root body .sn-site > .h-header.nh-balk .h-mobile-product b { font-size: 16px; }
-  html:root body .sn-site > .h-header.nh-balk .h-mobile-product span { font-size: 14px; line-height: 1.4; color: #c2d0e4; }
-  html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call { display: flex; justify-content: center; padding: 0 24px; border: 1px solid #25d366; border-radius: 999px; background: #14803f; font-size: 16px; color: #fff; }
+  html:root body .sn-site > .h-header.nh-balk .h-mobile-product span { font-size: 14px; line-height: 1.4; color: #46566f; }
+  html:root body .sn-site > .h-header.nh-balk .nh-balk-onder .h-mobile-call { display: flex; justify-content: center; padding: 0 24px; border: 1px solid #1760cc; border-radius: 999px; background: #1760cc; font-size: 16px; color: #fff; }
 }
 @media (max-width: 700px) {
   html:root body .sn-site > .h-header.nh-balk > .h-nav { padding-inline: 16px; }
@@ -238,4 +238,11 @@ html:root body .sn-site .nh-footer .nh-footer-bedrijf { text-wrap: balance; }
 @media (max-width: 1100px) { html:root body .sn-site .nh-footer { padding-inline: 32px; } }
 @media (max-width: 700px) { html:root body .sn-site .nh-footer { padding-inline: 16px; } }
 html:root body .sn-site .nh-footer .nh-footer-eind :is(a, span) { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { color: #fff; }
+html:root body .sn-site > .h-header.nh-balk .h-producten-menu b { color: #051938; }
+.h-language-menu.h-language-menu-viewport a { color: #051938; }
+.h-language-menu.h-language-menu-viewport a small { color: #46566f; }
+.h-language-menu.h-language-menu-viewport a:is(:hover, :focus-visible) { color: #051938; background: #f3f6fa; }
+.h-language-menu.h-language-menu-viewport a[aria-current="true"], .h-language-menu.h-language-menu-viewport a[aria-current="true"] small { color: #1760cc; }
+.h-language-menu.h-language-menu-viewport a:focus-visible { outline: 2px solid #1760cc; outline-offset: -2px; }
+html:root body .sn-site > .h-header.nh-balk .h-mobile-product b { color: #051938; }
+html:root body .sn-site > .h-header.nh-balk > .h-mobile-nav { width: auto; max-width: none; margin-inline: 0; }

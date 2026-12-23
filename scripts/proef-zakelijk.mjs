@@ -10,7 +10,7 @@ let fout = 0;
 const eis = (naam, ok) => { console.log(`${ok ? "groen" : "ROOD "} ${naam}`); if (!ok) fout++; };
 eis("kop van de homepage volgt de LinkedIn-banner", home.includes("Je partner voor AI en groei."));
 eis("profielen in kleur", css.length > 0 && !/grayscale/.test(css));
-eis("menubalk zwart", /\.h-header\.nh-balk \{ background: #000;/.test(nav));
+eis("menubalk wit, met het logo voor wit", /\.h-header\.nh-balk \{ background: #fff;/.test(nav) && lees(P + "WebsiteProposal.tsx").includes("SocialNow-Logo-2026-op-wit-400.webp"));
 eis("Connect in het menu en als route", prod.includes('["/connect", "Connect"]') && site.includes('path="/connect"'));
 eis("nergens een kaal keuzemenu", !/<select\b/.test(nieuw + lees(P + "TeamCallTile.tsx")));
 eis("geen pijltjes op de zakelijke pagina's en in het menu", nieuw.length > 0 && !/ArrowUpRight|ArrowRight|Chevron|[↗→]/.test(nieuw.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "") + prod.replace(/\/\/[^\n]*/g, "") + lees(P + "LanguageSwitch.tsx")));
@@ -20,6 +20,7 @@ eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.tes
 const heeft = (f) => existsSync(f);
 eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-operation-systems-licht.webp"].every((l) => onder.includes(l)));
 eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
+eis("veilige AI als één voorbeeld: omgeving, voorstel, logboek", ["is-omgeving", "is-voorstel", "is-log"].every((x) => onder.includes(`zk-vb ${x}`)) && /prefers-reduced-motion: reduce\) \{ [^}]*\.zk-vb \*/.test(lees(P + "zakelijk.css")));
 const kb = (f) => (heeft(f) ? statSync(f).size / 1024 : Infinity);
 // 23 december 2026 (Marinus): alleen de header van elke klantwebsite, in een loop. Nieuwe namen, zodat niemand de oude video uit de cache ziet.
 const FILMS = ["vdz-brigade", "kwh-garant", "elt-live"], film = lees(P + "CaseFilm.tsx");

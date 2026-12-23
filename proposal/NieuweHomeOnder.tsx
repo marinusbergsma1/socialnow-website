@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { DIENSTEN } from "./Producten";
 import { REVIEWS_URL } from "./os-entry";
 import { CaseFilm } from "./CaseFilm";
-import { Lijnicoon, type IcoonNaam } from "./Lijnicoon";
+import { Lijnicoon } from "./Lijnicoon";
 import ethuxLogo from "./ethux.svg";
 import { ConnectStappen, ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
 
@@ -142,22 +142,47 @@ function Live() {
 
 // 22 december 2026 (Marinus): "focussen op het stukje lokale en veilige AI dat zie ik nog niet zo goed terug". Alleen beloftes die in
 // veiligheid-beloftes.ts en de kerntekst van 3 december staan: "waar het kan" hoort er altijd bij.
-const VEILIG: { icoon: IcoonNaam; titel: string; tekst: string }[] = [
-  { icoon: "lokaal", titel: "Lokaal waar het kan", tekst: "Draait AI lokaal, dan blijven je gegevens in je eigen omgeving." },
-  { icoon: "akkoord", titel: "Jij geeft akkoord", tekst: "Het systeem wijzigt pas iets in je andere software nadat jij het voorstel goedkeurt." },
-  { icoon: "sleutel", titel: "Sleutels blijven geheim", tekst: "Toegangssleutels zijn versleuteld en gaan nooit mee in een vraag aan AI." },
-  { icoon: "logboek", titel: "Elke actie in een logboek", tekst: "Je kunt nalezen wat er is gedaan. Gaat er iets mis met je gegevens, dan melden we dat binnen 24 uur." },
-];
+// 23 december 2026 (Marinus over de vier iconen): "Hier ben ik nog geen fan van." Nu één voorbeeld in drie beelden: AI leest in je eigen
+// omgeving, jij keurt het voorstel goed, en het staat in het logboek. De beelden zijn een voorbeeld; de tekst eronder is de belofte.
+const LOG = [["10:02", "Voorstel gemaakt"], ["10:05", "Goedgekeurd door jou"], ["10:05", "Agenda bijgewerkt"]];
 function Veiligheid() {
-  return <section className="zk-blok is-navy zk-twee" id="veiligheid" aria-labelledby="zk-veilig-kop">
-    <div className="zk-stapel">
-      <h2 id="zk-veilig-kop">Lokale en veilige AI.</h2>
-      <p className="zk-zacht">AI werkt met je klanten, cijfers en afspraken. Daarom kijken we per onderdeel wat lokaal kan draaien, en bepaal jij wat AI mag zien en doen.</p>
-      <Knop naar="/veiligheid" breed>Lees hoe we je gegevens beschermen</Knop>
-    </div>
-    <ul className="zk-veilig">
-      {VEILIG.map((v) => <li key={v.titel}><Lijnicoon naam={v.icoon} /><h3>{v.titel}</h3><p className="zk-zacht">{v.tekst}</p></li>)}
+  return <section className="zk-blok is-navy" id="veiligheid" aria-labelledby="zk-veilig-kop">
+    <Kop id="zk-veilig-kop" titel="Lokale en veilige AI." tekst="AI werkt met je klanten, cijfers en afspraken. Daarom kijken we per onderdeel wat lokaal kan draaien, en bepaal jij wat AI mag zien en doen." />
+    <ul className="zk-drie zk-veilig">
+      <li>
+        <div className="zk-vb is-omgeving zk-klein" aria-hidden="true">
+          <b>Jouw omgeving</b>
+          <div className="zk-vb-stroom">
+            <div className="zk-vb-bronnen"><span>Klanten</span><span>Cijfers</span><span>Afspraken</span></div>
+            <svg viewBox="0 0 64 136" preserveAspectRatio="none" focusable="false"><path d="M0 20 C40 20 24 68 64 68" /><path d="M0 68 H64" /><path d="M0 116 C40 116 24 68 64 68" /></svg>
+            <span className="zk-vb-ai">Lokale AI</span>
+          </div>
+        </div>
+        <h3>Lokaal waar het kan</h3>
+        <p className="zk-zacht">Draait AI lokaal, dan blijven je gegevens in je eigen omgeving.</p>
+      </li>
+      <li>
+        <div className="zk-vb is-voorstel zk-klein" aria-hidden="true">
+          <span className="zk-zacht">Voorstel van AI</span>
+          <b className="zk-vb-groot">Afspraak verzetten naar 14:00</b>
+          <div className="zk-vb-stand"><span className="is-wacht">Wacht op jouw akkoord</span><span className="is-goed"><svg viewBox="0 0 16 16" width="16" height="16" focusable="false"><path d="M3 8.5 L6.5 12 L13 4.5" /></svg>Goedgekeurd</span></div>
+        </div>
+        <h3>Jij geeft akkoord</h3>
+        <p className="zk-zacht">Het systeem wijzigt pas iets in je andere software nadat jij het voorstel goedkeurt.</p>
+      </li>
+      <li>
+        <div className="zk-vb is-log zk-klein" aria-hidden="true">
+          <b>Logboek</b>
+          <div className="zk-vb-log">{LOG.map(([tijd, wat]) => <div key={wat}><i /><span className="zk-zacht">{tijd}</span><span>{wat}</span></div>)}</div>
+        </div>
+        <h3>Elke actie in een logboek</h3>
+        <p className="zk-zacht">Je kunt nalezen wat er is gedaan. Gaat er iets mis met je gegevens, dan melden we dat binnen 24 uur.</p>
+      </li>
     </ul>
+    <div className="zk-onder">
+      <p className="zk-zacht">Toegangssleutels zijn versleuteld en gaan nooit mee in een vraag aan AI.</p>
+      <Knop naar="/veiligheid">Lees hoe we je gegevens beschermen</Knop>
+    </div>
   </section>;
 }
 

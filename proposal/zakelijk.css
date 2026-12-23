@@ -146,9 +146,32 @@ html:root body .sn-site .zk .zk-vijf > li > div { display: grid; gap: 8px; }
 html:root body .sn-site .zk .zk-vijf .zk-nr { margin-right: 8px; }
 
 /* Lokale en veilige AI */
-html:root body .sn-site .zk .zk-veilig { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 32px; }
 html:root body .sn-site .zk .zk-veilig > li { display: grid; gap: 8px; align-content: start; }
-html:root body .sn-site .zk .zk-veilig .li { margin-bottom: 8px; }
+html:root body .sn-site .zk .zk-veilig > li > p { text-wrap: balance; }
+html:root body .sn-site .zk .zk-vb { display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; height: 224px; margin-bottom: 16px; padding: 24px; border: 1px solid var(--lijn); border-radius: 12px; background: #ffffff0d; }
+html:root body .sn-site .zk .zk-vb.is-omgeving { border: 1px dashed var(--accent); }
+html:root body .sn-site .zk .zk-vb-stroom { display: grid; grid-template-columns: auto minmax(32px, 1fr) auto; align-items: center; }
+html:root body .sn-site .zk .zk-vb-bronnen { display: grid; gap: 8px; }
+html:root body .sn-site .zk .zk-vb-bronnen span { display: grid; align-items: center; box-sizing: border-box; height: 40px; padding: 0 16px; border: 1px solid var(--lijn); border-radius: 8px; background: #051938; }
+html:root body .sn-site .zk .zk-vb-stroom svg { width: 100%; height: 136px; fill: none; stroke: var(--accent); stroke-width: 1.5; }
+html:root body .sn-site .zk .zk-vb-stroom path { vector-effect: non-scaling-stroke; stroke-dasharray: 4 8; animation: vb-stroom 1.2s linear infinite; }
+html:root body .sn-site .zk .zk-vb-ai { display: grid; place-items: center; box-sizing: border-box; min-height: 64px; padding: 8px 16px; border: 1px solid #25d366; border-radius: 12px; background: #14803f; color: #fff; font-weight: 700; text-align: center; }
+html:root body .sn-site .zk .zk-vb-groot { font-size: var(--z-t3); line-height: 1.35; text-wrap: balance; }
+html:root body .sn-site .zk .zk-vb.is-voorstel { gap: 8px; }
+html:root body .sn-site .zk .zk-vb-stand { display: grid; justify-items: start; margin-top: auto; }
+html:root body .sn-site .zk .zk-vb-stand span { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; min-height: 40px; padding: 8px 16px; border: 1px solid var(--rand); border-radius: 8px; font-weight: 700; }
+html:root body .sn-site .zk .zk-vb-stand .is-wacht { opacity: 0; animation: vb-wacht 9s infinite both; }
+html:root body .sn-site .zk .zk-vb-stand .is-goed { border-color: #25d366; background: #14803f; color: #fff; animation: vb-goed 9s infinite both; }
+html:root body .sn-site .zk .zk-vb-stand svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:root body .sn-site .zk .zk-vb-log > div { display: grid; grid-template-columns: 8px 40px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 40px; border-top: 1px solid var(--lijn); }
+html:root body .sn-site .zk .zk-vb-log i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+html:root body .sn-site .zk .zk-vb-log > div:nth-child(2) > * { animation: vb-goed 9s infinite both; }
+html:root body .sn-site .zk .zk-vb-log > div:nth-child(3) > * { animation: vb-daarna 9s infinite both; }
+@keyframes vb-stroom { to { stroke-dashoffset: -12; } }
+@keyframes vb-wacht { 0%, 24% { opacity: 1; } 28%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes vb-goed { 0%, 24% { opacity: 0; } 28%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes vb-daarna { 0%, 34% { opacity: 0; } 38%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html:root body .sn-site .zk .zk-vb * { animation: none !important; } }
 
 /* Case met video en stappen */
 html:root body .sn-site .zk .zk-posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -280,5 +303,5 @@ html:root body .sn-site .zk .zk-adres span { display: inline-block; }
 @media (max-width: 700px) {
   html:root body .sn-site .zk .zk-partners { gap: 8px; }
   html:root body .sn-site .zk .zk-partners a { padding: 16px 12px; }
-  html:root body .sn-site .zk .zk-veilig { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  html:root body .sn-site .zk .zk-veilig { gap: 48px; }
 }
