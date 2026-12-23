@@ -8,7 +8,7 @@ import ethuxLogo from "./ethux.svg";
 import { ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
 
 // 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, Connect met de vier vakgebieden, werk, vijf stappen, lokale en veilige AI,
-// softwarepartners, livecommunicatie, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
+// softwarepartners, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
 
 // Optisch even groot: brede woordmerken lager, vierkante merken hoger.
 const MERKEN = [
@@ -129,17 +129,6 @@ function Team() {
   </section>;
 }
 
-function Live() {
-  return <section className="zk-blok is-mist zk-twee zk-midden" id="livecommunicatie" aria-labelledby="zk-live-kop">
-    <div className="zk-stapel">
-      <h2 id="zk-live-kop">Digitaal werk voor livecommunicatie.</h2>
-      <p className="zk-zacht">Een evenement begint vóór de dag zelf en werkt daarna door. SocialNow verzorgt het digitale deel: website, marketing, AI en data. Voor ELT Live ontwierpen we een nieuwe huisstijl en een website in vier talen. Voor Light Art Collection maakten we internationale presentaties en beelden van lichtkunst op locatie.</p>
-      <Knop naar="/contact?onderwerp=live#bericht" tweede breed>Bespreek je evenement</Knop>
-    </div>
-    <img className="zk-beeld" src="/images/Light-Art-Collection.webp" alt="Lichtkunst van Light Art Collection op locatie" width="1920" height="1170" loading="lazy" decoding="async" />
-  </section>;
-}
-
 // 22 december 2026 (Marinus): "focussen op het stukje lokale en veilige AI dat zie ik nog niet zo goed terug". Alleen beloftes die in
 // veiligheid-beloftes.ts en de kerntekst van 3 december staan: "waar het kan" hoort er altijd bij.
 // 23 december 2026 (Marinus over de vier iconen): "Hier ben ik nog geen fan van." Nu één voorbeeld in drie beelden: AI leest in je eigen
@@ -192,7 +181,7 @@ const REVIEWS = [
   { naam: "Albert Deltour", bedrijf: "Partner ELT Live", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
 ];
 function Reviews() {
-  return <section className="zk-blok is-wit" id="ervaring" aria-labelledby="zk-reviews-kop">
+  return <section className="zk-blok is-mist" id="ervaring" aria-labelledby="zk-reviews-kop">
     <Kop id="zk-reviews-kop" titel="Wat klanten zeggen." />
     <div className="zk-drie">
       {REVIEWS.map((r) => <figure key={r.naam} className="zk-kaart zk-review">
@@ -212,7 +201,6 @@ export default function NieuweHomeOnder() {
     <Werkwijze />
     <Veiligheid />
     <Team />
-    <Live />
     <Reviews />
     <ContactBlok />
   </>;
