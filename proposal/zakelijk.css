@@ -159,9 +159,7 @@ html:root body .sn-site .zk .zk-werkstappen :is(b, span) { display: block; }
 html:root body .sn-site .zk .zk-film { position: relative; }
 html:root body .sn-site .zk .zk-film > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 html:root body .sn-site .zk .zk-film video { position: relative; display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; }
-html:root body .sn-site .zk .zk-filmknop { position: absolute; right: 12px; bottom: 12px; min-height: 44px; padding: 8px 20px; border: 1px solid #ffffff59; border-radius: 999px; background: #051938e6; color: #fff; font: 700 var(--z-t4)/1.2 "TT Norms", Arial, sans-serif; letter-spacing: 0; cursor: pointer; transition: background .15s; }
-html:root body .sn-site .zk .zk-filmknop:hover { background: #1760cc; }
-html:root body .sn-site .zk :is(.zk-filmknop, .zk-partners a):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+html:root body .sn-site .zk .zk-partners a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 html:root body .sn-site .zk .zk-connect-logo { display: block; width: 304px; height: auto; }
 html:root body .sn-site .zk .zk-verschil { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 html:root body .sn-site .zk .zk-verschil > div { display: grid; gap: 8px; align-content: start; padding: 24px; background: var(--vlak); }
