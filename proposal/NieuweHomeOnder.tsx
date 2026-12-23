@@ -38,8 +38,8 @@ function Connect() {
         <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
       </div>
       <div className="zk-stapel">
-        <p>SocialNow Connect is een besloten online omgeving waarin je met een specialist samenwerkt aan een opdracht.</p>
-        <p className="zk-zacht">Je vertelt wat je wilt bereiken en wij zoeken met je mee naar de juiste persoon. Het voorstel, de gesprekken en de afspraken staan daarna op één plek. Connect is op uitnodiging.</p>
+        <p>SocialNow Connect is een besloten online omgeving waarin je met specialisten samenwerkt aan je projecten.</p>
+        <p className="zk-zacht">Je vertelt wat je wilt bereiken en wij zoeken met je mee naar de juiste mensen. Het voorstel, de gesprekken en de afspraken staan daarna op één plek. Connect is op uitnodiging.</p>
         <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
       </div>
     </div>

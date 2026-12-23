@@ -17,6 +17,8 @@ eis("AZ en de filmcampagnes staan naast elkaar", /zk-paar">\{GROWTH\.map/.test(o
 eis("softwareprojecten wisselen beeld links en beeld rechts af", /#software \.zk-case:nth-of-type\(even\) > :first-child \{ order: 1; \}/.test(css));
 eis("kWh toont 100 leads in één week en het ERP-werk in Odoo", onder.includes('["100", "leads in één week"]') && /kWh Garant.*Odoo, het ERP-systeem/.test(onder) && /ERP-systeem zoals Odoo/.test(prod));
 // 23 december 2026 (Marinus): het oude Connect-logo stond scheef en de boog bij de roze bol was donker. De oude bestanden mogen niet terugkomen.
+// 23 december 2026 (Marinus): "Maak dit meer specialisten en projecten."
+eis("Connect gaat over specialisten en projecten, in het meervoud", onder.includes("waarin je met specialisten samenwerkt aan je projecten.") && !onder.includes("met een specialist samenwerkt"));
 eis("de oude logobestanden zijn weg", ["home-header/socialnow-connect.webp", "home-header/socialnow-connect.png", "home-header/socialnow-connect-op-wit.webp", "merk/socialnow-connect.webp", "klein/SocialNow-Logo-2026-op-wit-400.webp", "klein/socialnow-logo-zwart-horizontaal-48.webp", "SocialNow-OS-Logo.webp", "SocialNow-OS-Logo-transparant.webp", "merk/socialnow-os-bijgesneden.webp"].every((f) => !existsSync("public/images/" + f)) && !/socialnow-connect\.(webp|png)/.test(onder + connect + lees(P + "HomeHeader.tsx")));
 eis("nergens een kaal keuzemenu", !/<select\b/.test(nieuw + lees(P + "TeamCallTile.tsx")));
 eis("geen pijltjes op de zakelijke pagina's en in het menu", nieuw.length > 0 && !/ArrowUpRight|ArrowRight|Chevron|[↗→]/.test(nieuw.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "") + prod.replace(/\/\/[^\n]*/g, "") + lees(P + "LanguageSwitch.tsx")));
