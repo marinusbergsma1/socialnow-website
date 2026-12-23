@@ -10,11 +10,14 @@ let fout = 0;
 const eis = (naam, ok) => { console.log(`${ok ? "groen" : "ROOD "} ${naam}`); if (!ok) fout++; };
 eis("kop van de homepage volgt de LinkedIn-banner", home.includes("Je partner voor AI en groei."));
 eis("profielen in kleur", css.length > 0 && !/grayscale/.test(css));
-eis("menubalk wit, met het logo voor wit", /\.h-header\.nh-balk \{ background: #fff;/.test(nav) && lees(P + "WebsiteProposal.tsx").includes("SocialNow-Logo-2026-op-wit-400.webp"));
+eis("menubalk wit, met het logo voor wit", /\.h-header\.nh-balk \{ background: #fff;/.test(nav) && lees(P + "WebsiteProposal.tsx").includes("SocialNow-Logo-2026-licht-400.webp"));
 eis("Connect in het menu en als route", prod.includes('["/connect", "Connect"]') && site.includes('path="/connect"'));
-eis("Connect staat op de homepage direct onder de vakgebieden, op licht met het logo voor wit", /<Vakgebieden \/>\s*<Connect \/>\s*<Werk \/>/.test(onder) && onder.includes("socialnow-connect-op-wit.webp") && existsSync("public/images/home-header/socialnow-connect-op-wit.webp"));
+eis("het eerste blok legt Connect uit, zonder stappen en zonder tweede Connect-blok", /<Klanten \/>\s*<Connect \/>\s*<Werk \/>/.test(onder) && onder.includes("SocialNow Connect is een besloten online omgeving") && !/ConnectStappen|zk-verschil/.test(onder) && onder.includes("socialnow-connect-2026-op-wit.webp") && existsSync("public/images/home-header/socialnow-connect-2026-op-wit.webp"));
 eis("AZ en de filmcampagnes staan naast elkaar", /zk-paar">\{GROWTH\.map/.test(onder) && /\.zk-paar \{ display: grid; grid-template-columns: repeat\(2/.test(css));
+eis("softwareprojecten wisselen beeld links en beeld rechts af", /#software \.zk-case:nth-of-type\(even\) > :first-child \{ order: 1; \}/.test(css));
 eis("kWh toont 100 leads in één week en het ERP-werk in Odoo", onder.includes('["100", "leads in één week"]') && /kWh Garant.*Odoo, het ERP-systeem/.test(onder) && /ERP-systeem zoals Odoo/.test(prod));
+// 23 december 2026 (Marinus): het oude Connect-logo stond scheef en de boog bij de roze bol was donker. De oude bestanden mogen niet terugkomen.
+eis("de oude logobestanden zijn weg", ["home-header/socialnow-connect.webp", "home-header/socialnow-connect.png", "home-header/socialnow-connect-op-wit.webp", "merk/socialnow-connect.webp", "klein/SocialNow-Logo-2026-op-wit-400.webp", "klein/socialnow-logo-zwart-horizontaal-48.webp", "SocialNow-OS-Logo.webp", "SocialNow-OS-Logo-transparant.webp", "merk/socialnow-os-bijgesneden.webp"].every((f) => !existsSync("public/images/" + f)) && !/socialnow-connect\.(webp|png)/.test(onder + connect + lees(P + "HomeHeader.tsx")));
 eis("nergens een kaal keuzemenu", !/<select\b/.test(nieuw + lees(P + "TeamCallTile.tsx")));
 eis("geen pijltjes op de zakelijke pagina's en in het menu", nieuw.length > 0 && !/ArrowUpRight|ArrowRight|Chevron|[↗→]/.test(nieuw.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, "") + prod.replace(/\/\/[^\n]*/g, "") + lees(P + "LanguageSwitch.tsx")));
 eis("geen prijzen op Diensten", !/€\s?\d/.test(dienst));

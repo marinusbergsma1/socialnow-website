@@ -5,9 +5,9 @@ import { REVIEWS_URL } from "./os-entry";
 import { CaseFilm } from "./CaseFilm";
 import { Lijnicoon } from "./Lijnicoon";
 import ethuxLogo from "./ethux.svg";
-import { ConnectStappen, ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
+import { ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
 
-// 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, vier vakgebieden, Connect, werk, vijf stappen, lokale en veilige AI,
+// 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, Connect met de vier vakgebieden, werk, vijf stappen, lokale en veilige AI,
 // softwarepartners, livecommunicatie, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
 
 // Optisch even groot: brede woordmerken lager, vierkante merken hoger.
@@ -28,11 +28,26 @@ function Klanten() {
   </section>;
 }
 
-function Vakgebieden() {
-  return <section className="zk-blok is-wit" id="diensten" aria-labelledby="zk-diensten-kop">
-    <Kop id="zk-diensten-kop" titel="Vier vakgebieden. Eén team." tekst="Begin waar het nu nodig is. Wij zorgen dat de rest erop aansluit." />
-    <div className="zk-vier zk-gebieden">
-      {DIENSTEN.map((d) => <Link key={d.soort} className="zk-kaart" to={d.naar}><h3>{d.titel}</h3><p className="zk-zacht">{d.uitleg}</p></Link>)}
+// 23 december 2026 (Marinus over het blok met vier stappen): "Dit wil ik eruit. Het eerste stuk moet gewoon wat uitleggen over Connect."
+// Eén blok: links wat Connect is, rechts de uitleg, daaronder kort de vier vakgebieden. De vier stappen staan op /connect.
+function Connect() {
+  return <section className="zk-blok is-wit" id="connect" aria-labelledby="zk-connect-kop">
+    <div className="zk-twee">
+      <div className="zk-stapel">
+        <img className="zk-connect-logo" src="/images/home-header/socialnow-connect-2026-op-wit.webp" alt="SocialNow Connect" width="1000" height="120" loading="lazy" decoding="async" />
+        <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
+      </div>
+      <div className="zk-stapel">
+        <p>SocialNow Connect is een besloten online omgeving waarin je met een specialist samenwerkt aan een opdracht.</p>
+        <p className="zk-zacht">Je vertelt wat je wilt bereiken en wij zoeken met je mee naar de juiste persoon. Het voorstel, de gesprekken en de afspraken staan daarna op één plek. Connect is op uitnodiging.</p>
+        <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
+      </div>
+    </div>
+    <div className="zk-vakken" id="diensten">
+      <h3>Onze vier vakgebieden</h3>
+      <div className="zk-vier zk-gebieden">
+        {DIENSTEN.map((d) => <Link key={d.soort} className="zk-kaart" to={d.naar}><h4>{d.titel}</h4><p className="zk-zacht">{d.regel}</p></Link>)}
+      </div>
     </div>
     <div className="zk-onder">
       <p className="zk-zacht">Wil je naast je bedrijf een nieuw bedrijf starten? Dan bouwen we merk, website, advertenties en systeem vanaf het begin.</p>
@@ -114,24 +129,6 @@ function Team() {
   </section>;
 }
 
-// 23 december 2026 (Marinus): "Waar staat SocialNow Connect op dit moment?" en "Connect als onderdeel van de website is misschien wel
-// verstandig". Stond onder alle projecten; nu direct onder de vier vakgebieden, op licht met het logo voor wit.
-function Connect() {
-  return <section className="zk-blok is-mist zk-twee zk-connect" id="connect" aria-labelledby="zk-connect-kop">
-    <div className="zk-stapel">
-      <img className="zk-connect-logo" src="/images/home-header/socialnow-connect-op-wit.webp" alt="SocialNow Connect" width="1000" height="125" loading="lazy" decoding="async" />
-      <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
-      <p className="zk-zacht">Heb je voor een opdracht een specialist nodig? In Connect leg je je vraag vast, vinden we samen de juiste persoon en staan alle afspraken bij elkaar. Connect is op uitnodiging.</p>
-      <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
-    </div>
-    <ConnectStappen kort />
-    <div className="zk-verschil">
-      <div><h3>Het systeem is voor elke dag</h3><p className="zk-zacht">Je eigen team werkt er met klanten, content en cijfers.</p></div>
-      <div><h3>Connect is voor een opdracht</h3><p className="zk-zacht">Je werkt er met een specialist. Dat kan ook zonder het systeem.</p></div>
-    </div>
-  </section>;
-}
-
 function Live() {
   return <section className="zk-blok is-mist zk-twee zk-midden" id="livecommunicatie" aria-labelledby="zk-live-kop">
     <div className="zk-stapel">
@@ -210,7 +207,6 @@ function Reviews() {
 export default function NieuweHomeOnder() {
   return <>
     <Klanten />
-    <Vakgebieden />
     <Connect />
     <Werk />
     <Werkwijze />

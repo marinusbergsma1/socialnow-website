@@ -338,7 +338,7 @@ export function Questions() {
 }
 export function Closing({ compact = false }: { compact?: boolean }) {
   if (compact) return <section className="h-final-close sn-home-final" aria-labelledby="final-close-title">
-    <img className="h-final-logo" src="/images/SocialNow-OS-Logo.webp" alt="SocialNow OS" width="900" height="135" loading="lazy" />
+    <img className="h-final-logo" src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" width="900" height="140" loading="lazy" />
     <h2 id="final-close-title">Start gratis met jouw systeem.</h2>
     {/* 19 oktober 2026 (Marinus): "Dit kan ook nog beter plus klopt niet helemaal meer." Dus het gratis pakket van nu en twee
         knoppen in de knopregel (groen met wit, wit met groen), in plaats van de oude afschrijfzin en een zwarte knop. */}
@@ -352,7 +352,7 @@ export function Closing({ compact = false }: { compact?: boolean }) {
     </div>
   </section>;
   return <section className="h-final-close" aria-labelledby="final-close-title">
-    <img className="h-final-logo" src="/images/SocialNow-OS-Logo.webp" alt="SocialNow OS" width="900" height="135" loading="lazy" />
+    <img className="h-final-logo" src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" width="900" height="140" loading="lazy" />
     <p className="sn-product-attribution" lang="en" translate="no">a SocialNow product</p>
     <div className="h-final-characters">
       {agents.map(agent=><MiloMotion key={agent.id} role={agent.id} name={agent.name} maat={256} />)}

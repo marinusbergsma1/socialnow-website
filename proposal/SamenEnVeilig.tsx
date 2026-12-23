@@ -199,7 +199,7 @@ export function SamenParen() {
       {SAMEN.map(b => (
         <article className="sn-samen-partner" key={b.naam}>
           <div className="sn-samen-paar">
-            {b.product === "os" ? <img className="sn-samen-os" src="/images/SocialNow-OS-Logo-transparant.webp" alt="SocialNow OS" /> : <ConnectLogo />}
+            {b.product === "os" ? <img className="sn-samen-os" src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" /> : <ConnectLogo />}
             <X size={18} aria-hidden="true" />
             <a href={b.href} target="_blank" rel="noopener noreferrer">{b.logo ? <img className={b.wit ? "sn-samen-wit" : undefined} src={b.logo} alt={b.naam} /> : <code className="sn-samen-woordmerk" translate="no" aria-label={b.naam}>~/attesso</code>}</a>
           </div>

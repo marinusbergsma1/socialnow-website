@@ -47,6 +47,9 @@ html:root body .sn-site .zk .zk-vier { display: grid; grid-template-columns: rep
 html:root body .sn-site .zk .zk-drie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 html:root body .sn-site .zk .zk-helft { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 html:root body .sn-site .zk .zk-rij { display: flex; flex-wrap: wrap; gap: 16px; }
+html:root body .sn-site .zk .zk-vakken { display: grid; gap: 24px; margin-top: 64px; scroll-margin-top: 112px; }
+html:root body .sn-site .zk .zk-gebieden h4 { margin: 0; font: inherit; font-weight: 700; }
+html:root body .sn-site .zk a.zk-kaart:hover h4 { color: var(--accent); }
 html:root body .sn-site .zk .zk-onder { display: flex; justify-content: space-between; align-items: center; gap: 48px; margin-top: 48px; }
 html:root body .sn-site .zk .zk-onder p { max-width: 680px; }
 html:root body .sn-site .zk .zk-na { margin-top: 32px; }
@@ -179,6 +182,11 @@ html:root body .sn-site .zk .zk-posters img { display: block; width: 100%; heigh
 html:root body .sn-site .zk .zk-posters img:first-child { grid-column: 1 / -1; }
 html:root body .sn-site .zk .zk-werkstappen { display: grid; gap: 12px; margin-block: 12px; }
 html:root body .sn-site .zk .zk-werkstappen :is(b, span) { display: block; }
+/* 23 december 2026 (Marinus): "afbeeldingen tekst rechts, tekst links afbeeldingen". Om en om; op de telefoon staat het beeld altijd boven. */
+@media (min-width: 701px) {
+  html:root body .sn-site .zk #software .zk-case:nth-of-type(even) { grid-template-columns: 1fr 1.2fr; }
+  html:root body .sn-site .zk #software .zk-case:nth-of-type(even) > :first-child { order: 1; }
+}
 /* AZ en de filmcampagnes naast elkaar. Het brede beeld rekt mee (rij 1fr), zodat beide beeldgroepen even hoog zijn zonder de posters bij te snijden. */
 @media (min-width: 701px) {
   html:root body .sn-site .zk .zk-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 64px; padding-top: 32px; border-top: 1px solid var(--lijn); }
@@ -194,8 +202,6 @@ html:root body .sn-site .zk .zk-film > img { position: absolute; inset: 0; width
 html:root body .sn-site .zk .zk-film video { position: relative; display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; }
 html:root body .sn-site .zk .zk-partners a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 html:root body .sn-site .zk .zk-connect-logo { display: block; width: 304px; height: auto; }
-html:root body .sn-site .zk .zk-verschil { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-html:root body .sn-site .zk .zk-verschil > div { display: grid; gap: 8px; align-content: start; padding: 24px; background: var(--vlak); }
 html:root body .sn-site .zk .zk-beeld { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
 html:root body .sn-site .zk .zk-review { display: flex; flex-direction: column; gap: 24px; }
 html:root body .sn-site .zk .zk-review figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
@@ -296,7 +302,6 @@ html:root body .sn-site .zk .zk-form a:not(.zk-knop) { color: #1760cc; }
   html:root body .sn-site .zk ol.zk-stappen .zk-nr { grid-row: 1 / 3; }
   html:root body .sn-site .zk div.zk-stappen { gap: 24px; }
   html:root body .sn-site .zk .zk-connect-logo { width: 240px; }
-  html:root body .sn-site .zk .zk-verschil { grid-template-columns: minmax(0, 1fr); }
   html:root body .sn-site .zk .zk-vragen { gap: 24px; }
   html:root body .sn-site .zk .zk-keuzes { grid-template-columns: minmax(0, 1fr); }
   html:root body .sn-site .zk .zk-onderwerpen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

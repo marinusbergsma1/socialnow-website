@@ -110,7 +110,7 @@ const eisen = [
   ["logobalk: merklogo's hoogstens 120 px hoog (balk is 58 px), blijven eager in de strook",
     merken.length >= 6 && merken.every((u) => (webpMaat(pub(u))?.hoog || 999) <= 120) && lees("proposal/ui.tsx").includes('loading={kort ? "eager" : "lazy"}')],
   ["kop: standaard 400 px, met 600 en 1200 px voor hoge pixeldichtheid",
-    kopLogo[0] === "/images/klein/SocialNow-Logo-2026-op-wit-400.webp" &&
+    kopLogo[0] === "/images/klein/SocialNow-Logo-2026-licht-400.webp" &&
     [400, 600, 1200].every((m) => kopLogo.some((u) => kop.includes(`${u} ${m}w`) && webpMaat(pub(u))?.breed === m))],
   [`films onder de vouw: preload="none" (${films.length} films${verkeerd.length ? `; fout: ${verkeerd.map((v) => v.f).join(", ")}` : ""})`,
     films.length >= 8 && verkeerd.length === 0 && ambientPasBijZicht],

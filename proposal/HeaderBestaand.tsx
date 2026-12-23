@@ -125,7 +125,7 @@ export default function HeaderBestaand({ meet, kop = "Een betrouwbare partner vo
             <div className="intro"><p className="eyebrow">Twee producten. Eén geheel.</p></div>
             <div className="services">
               <article className="service os">
-                <div className="logo-row"><img className="os-logo" src="/images/SocialNow-OS-Logo-transparant.webp" alt="SocialNow OS" /><Downloads /></div>
+                <div className="logo-row"><img className="os-logo" src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" /><Downloads /></div>
                 <div className="bs-switch" role="group" aria-label="Kies OS of Custom OS">
                   <button type="button" aria-pressed={modus === "os"} onClick={() => setModus("os")}>OS</button>
                   {/* 19 oktober 2026 (Marinus): "Dit klopt niet. Wijs gewoon door naar de Dienstenpagina." */}
