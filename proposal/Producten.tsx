@@ -33,8 +33,8 @@ export const PRODUCTEN = [
 // maatwerk, dus elke dienst opent /contact met dat onderwerp al gekozen (ContactNieuw.tsx).
 // 22 december 2026: vier vaste namen, gelijk op home, Diensten, Contact en in het menu. Het menu opent het blok op /diensten.
 export const DIENSTEN = [
-  { naar: "/diensten#management-operations", contact: "/contact?onderwerp=management-operations#bericht", titel: "AI en bedrijfsvoering", regel: "Processen, klantgegevens en cijfers in één systeem.", soort: "management-operations",
-    uitleg: "We brengen je processen, klantgegevens en cijfers samen in één systeem. AI neemt terugkerend werk over, lokaal waar het kan. Je team houdt de beslissing." },
+  { naar: "/diensten#management-operations", contact: "/contact?onderwerp=management-operations#bericht", titel: "AI en bedrijfsvoering", regel: "ERP, processen, klantgegevens en cijfers in één systeem.", soort: "management-operations",
+    uitleg: "We brengen je processen, klantgegevens en cijfers samen in één ERP-systeem zoals Odoo, of in een eigen systeem. AI neemt terugkerend werk over, lokaal waar het kan. Je team houdt de beslissing." },
   { naar: "/diensten#websites", contact: "/contact?onderwerp=websites#bericht", titel: "Merk en website", regel: "Een huisstijl en website die laten zien wat je doet.", soort: "websites",
     uitleg: "We ontwerpen je huisstijl en bouwen je website. Bezoekers zien direct wat je doet en hoe ze contact opnemen." },
   { naar: "/diensten#groei", contact: "/contact?onderwerp=groei#bericht", titel: "Marketing en groei", regel: "Content, advertenties en opvolging van aanvragen.", soort: "groei",

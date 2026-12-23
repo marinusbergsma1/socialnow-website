@@ -7,8 +7,8 @@ import { Lijnicoon } from "./Lijnicoon";
 import ethuxLogo from "./ethux.svg";
 import { ConnectStappen, ContactBlok, Knop, Kop, Werkwijze } from "./Zakelijk";
 
-// 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, vier vakgebieden, werk, vijf stappen, lokale en veilige AI,
-// softwarepartners, Connect, livecommunicatie, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
+// 22 december 2026 (Marinus): zakelijke homepage. Volgorde: klanten, vier vakgebieden, Connect, werk, vijf stappen, lokale en veilige AI,
+// softwarepartners, livecommunicatie, reviews, contact. Laadt via later() in pages.tsx, dus niet in het eerste script. Opmaak: zakelijk.css.
 
 // Optisch even groot: brede woordmerken lager, vierkante merken hoger.
 const MERKEN = [
@@ -53,7 +53,7 @@ const GROWTH: Case[] = [
 // Later op 22 december (Marinus): bij VDZ, kWh en ELT "gewoon de website zien als hoogwaardige schermopname loop", dus zonder stappen.
 const SOFTWARE: Case[] = [
   { klant: "VDZ Brigade", naam: "vdz-brigade", naar: "/project/vdz-brigade-website", label: "Schermopname van de website van VDZ Brigade", kop: "Van nul online zichtbaarheid naar omzet", cijfer: ["€ 100.000", "omzet voor VDZ"], tekst: "Voor VDZ Brigade maakten we de huisstijl, animatie, fotografie, website en een eigen systeem.", },
-  { klant: "kWh Garant", naam: "kwh-garant", naar: "/project/kwh-garant-website", label: "Schermopname van de website van kWh Garant", kop: "Van websitebezoek naar opvolging", tekst: "Voor deze leverancier van thuisbatterijen maakten we de huisstijl, de website en de opvolging van aanvragen.", },
+  { klant: "kWh Garant", naam: "kwh-garant", naar: "/project/kwh-garant-website", label: "Schermopname van de website van kWh Garant", kop: "Van advertentie naar opvolging in Odoo", cijfer: ["100", "leads in één week"], tekst: "Voor deze leverancier van thuisbatterijen maakten we de huisstijl, de website en de advertenties. Aanvragen komen binnen in Odoo, het ERP-systeem waarin het team klanten en verkoop bijhoudt.", },
   { klant: "ELT Live", naam: "elt-live", naar: "", label: "Schermopname van de website van ELT Live", kop: "Een merk voor livecommunicatie", tekst: "Voor dit bureau voor livecommunicatie ontwierpen we een nieuwe huisstijl, een website en advertenties.", },
 ];
 // 22 december 2026 (Marinus, met beeld): AZ en de films "op deze manier": één breed beeld met drie staande beelden eronder.
@@ -79,10 +79,11 @@ function Werk() {
   return <>
     <section className="zk-blok is-navy" id="in-de-praktijk" aria-labelledby="zk-growth-kop">
       <Kop id="zk-growth-kop" titel="Growth Projects." tekst="Campagnes en beeld waarmee merken hun publiek bereiken." />
-      {GROWTH.map((w) => <WerkCase key={w.klant} w={w} />)}
+      {/* 23 december 2026 (Marinus): "Deze 2 mogen wel naast elkaar." Beeld boven, tekst eronder. */}
+      <div className="zk-paar">{GROWTH.map((w) => <WerkCase key={w.klant} w={w} />)}</div>
     </section>
     <section className="zk-blok is-mist" id="software" aria-labelledby="zk-software-kop">
-      <Kop id="zk-software-kop" titel="Software en ERP Projects." tekst="Merk, website en systeem die samen het werk doen." />
+      <Kop id="zk-software-kop" titel="Software en ERP Projects." tekst="Website, advertenties en ERP op elkaar aangesloten. Met Odoo of een eigen systeem." />
       {SOFTWARE.map((w) => <WerkCase key={w.klant} w={w} />)}
       <div className="zk-onder">
         <p className="zk-zacht">VASTIQ en ander werk vind je bij onze projecten.</p>
@@ -113,10 +114,12 @@ function Team() {
   </section>;
 }
 
+// 23 december 2026 (Marinus): "Waar staat SocialNow Connect op dit moment?" en "Connect als onderdeel van de website is misschien wel
+// verstandig". Stond onder alle projecten; nu direct onder de vier vakgebieden, op licht met het logo voor wit.
 function Connect() {
-  return <section className="zk-blok is-navy zk-twee zk-connect" id="connect" aria-labelledby="zk-connect-kop">
+  return <section className="zk-blok is-mist zk-twee zk-connect" id="connect" aria-labelledby="zk-connect-kop">
     <div className="zk-stapel">
-      <img className="zk-connect-logo" src="/images/home-header/socialnow-connect.webp" alt="SocialNow Connect" width="1362" height="171" loading="lazy" decoding="async" />
+      <img className="zk-connect-logo" src="/images/home-header/socialnow-connect-op-wit.webp" alt="SocialNow Connect" width="1000" height="125" loading="lazy" decoding="async" />
       <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
       <p className="zk-zacht">Heb je voor een opdracht een specialist nodig? In Connect leg je je vraag vast, vinden we samen de juiste persoon en staan alle afspraken bij elkaar. Connect is op uitnodiging.</p>
       <Knop naar="/connect" breed>Lees hoe Connect werkt</Knop>
@@ -130,7 +133,7 @@ function Connect() {
 }
 
 function Live() {
-  return <section className="zk-blok is-wit zk-twee zk-midden" id="livecommunicatie" aria-labelledby="zk-live-kop">
+  return <section className="zk-blok is-mist zk-twee zk-midden" id="livecommunicatie" aria-labelledby="zk-live-kop">
     <div className="zk-stapel">
       <h2 id="zk-live-kop">Digitaal werk voor livecommunicatie.</h2>
       <p className="zk-zacht">Een evenement begint vóór de dag zelf en werkt daarna door. SocialNow verzorgt het digitale deel: website, marketing, AI en data. Voor ELT Live ontwierpen we een nieuwe huisstijl en een website in vier talen. Voor Light Art Collection maakten we internationale presentaties en beelden van lichtkunst op locatie.</p>
@@ -192,7 +195,7 @@ const REVIEWS = [
   { naam: "Albert Deltour", bedrijf: "Partner ELT Live", beeld: "/images/klein/Albert-Deltour-160.webp", tekst: "Van ambitieuze en talentvolle stagiair tot een betrouwbare partner. Zo zou ik Marinus omschrijven." },
 ];
 function Reviews() {
-  return <section className="zk-blok is-mist" id="ervaring" aria-labelledby="zk-reviews-kop">
+  return <section className="zk-blok is-wit" id="ervaring" aria-labelledby="zk-reviews-kop">
     <Kop id="zk-reviews-kop" titel="Wat klanten zeggen." />
     <div className="zk-drie">
       {REVIEWS.map((r) => <figure key={r.naam} className="zk-kaart zk-review">
@@ -208,11 +211,11 @@ export default function NieuweHomeOnder() {
   return <>
     <Klanten />
     <Vakgebieden />
+    <Connect />
     <Werk />
     <Werkwijze />
     <Veiligheid />
     <Team />
-    <Connect />
     <Live />
     <Reviews />
     <ContactBlok />
