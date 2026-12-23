@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 
-// Stille schermopname per case, 22 december 2026. Het startbeeld is een gewone afbeelding achter de video, zodat hij pas laadt als hij
-// bijna in beeld is; de video zelf laadt vanaf één scherm ervoor. Telefoons krijgen de kleine versie (-960).
+// Stille schermopname van alleen het eerste scherm (menubalk en hero) van de echte klantwebsite, in een naadloze loop.
+// Marinus, 23 december 2026: "een hoogwaardige schermopname van de header" en "in een loop".
+// Het startbeeld is gelijk aan het eerste beeldje en staat als gewone afbeelding achter de video, zodat hij pas laadt als hij bijna in beeld is; de video zelf laadt vanaf één scherm ervoor. Telefoons krijgen de kleine versie (-960).
 export function CaseFilm({ naam, label }: { naam: string; label: string }) {
   const film = useRef<HTMLVideoElement>(null);
   const zelfGestopt = useRef(false);
@@ -30,10 +31,10 @@ export function CaseFilm({ naam, label }: { naam: string; label: string }) {
     if (v.paused) v.play().catch(() => {}); else v.pause();
   };
   return <div className="zk-film">
-    <img src={`/video/cases/${naam}.webp`} alt="" width="1100" height="619" loading="lazy" decoding="async" fetchPriority="low" />
+    <img src={`/video/cases/${naam}-header.webp`} alt="" width="1100" height="619" loading="lazy" decoding="async" fetchPriority="low" />
     <video ref={film} width="1280" height="720" muted loop playsInline preload="none" aria-label={label} onPlay={() => zetSpeelt(true)} onPause={() => zetSpeelt(false)}>
-      <source src={`/video/cases/${naam}-960.mp4`} type="video/mp4" media="(max-width: 700px)" />
-      <source src={`/video/cases/${naam}.mp4`} type="video/mp4" />
+      <source src={`/video/cases/${naam}-header-960.mp4`} type="video/mp4" media="(max-width: 700px)" />
+      <source src={`/video/cases/${naam}-header.mp4`} type="video/mp4" />
     </video>
     <button type="button" className="zk-filmknop" onClick={wissel}>{speelt ? "Pauzeer" : "Speel af"}</button>
   </div>;

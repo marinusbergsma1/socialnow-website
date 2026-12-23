@@ -20,8 +20,13 @@ eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.tes
 const heeft = (f) => existsSync(f);
 eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-operation-systems-licht.webp"].every((l) => onder.includes(l)));
 eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
-eis("elke websitecase heeft een video met startbeeld en kleine versie", ["vdz-brigade", "kwh-garant", "elt-live"].every((n) => heeft(`public/video/cases/${n}.mp4`) && heeft(`public/video/cases/${n}.webp`) && heeft(`public/video/cases/${n}-960.mp4`)));
 const kb = (f) => (heeft(f) ? statSync(f).size / 1024 : Infinity);
+// 23 december 2026 (Marinus): alleen de header van elke klantwebsite, in een loop. Nieuwe namen, zodat niemand de oude video uit de cache ziet.
+const FILMS = ["vdz-brigade", "kwh-garant", "elt-live"], film = lees(P + "CaseFilm.tsx");
+const samen = (eind) => FILMS.reduce((t, n) => t + kb(`public/video/cases/${n}-header${eind}`), 0);
+eis("elke websitecase toont de header als video, met startbeeld en kleine versie", ["-header.mp4", "-header-960.mp4", "-header.webp"].every((x) => film.includes("${naam}" + x) && FILMS.every((n) => heeft(`public/video/cases/${n}${x}`))) && /<video[^>]*\sloop\s/.test(film));
+eis("de oude video's die door de pagina scrollen zijn weg", FILMS.every((n) => [".mp4", "-960.mp4", ".webp"].every((x) => !heeft(`public/video/cases/${n}${x}`))));
+eis("de drie headervideo's zijn samen lichter dan de oude", samen(".mp4") < 11200 && samen("-960.mp4") < 3950 && samen(".webp") < 300);
 eis("Albert is overal Partner ELT Live", home.includes("Partner ELT Live") && !/[Ee]xtern(al)? advis/i.test((home + onder + ["content.ts", "Stappenplan.tsx", "ConnectExperts.tsx", "AdvisoryPartner.tsx"].map((x) => lees(P + x)).join("")).replace(/\/\/[^\n]*/g, "")));
 eis("AZ en de films als één breed beeld met drie staande eronder", ["az-champions-league", "az-speler", "az-25k", "az-bedankt", "fast-x", "the-flash", "oppenheimer", "no-hard-feelings"].every((n) => onder.includes(`"${n}"`) && kb(`public/images/cases/groei/${n}.webp`) < 160));
 eis("fotomuur in de hero blijft licht", kb("public/images/portrettenmuur-klein.webp") < 40 && kb("public/images/portrettenmuur-1798.webp") < 90 && !/portrettenmuur\.webp/.test(css));
