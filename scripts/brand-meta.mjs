@@ -29,7 +29,7 @@ const metadata = {
       'Meet the small team of experts behind SocialNow and our partners ETHUX, Attesso, SignalFlow and Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: the right specialist for your project',
+      'SocialNow Connect: the right specialists for your projects',
       'SocialNow Connect is a private online environment. You describe your project, find the right specialist with us and keep all agreements in one place.',
     ],
     '/diensten': [
@@ -83,7 +83,7 @@ const metadata = {
       'Maak kennis met het kleine team van experts achter SocialNow en onze partners ETHUX, Attesso, SignalFlow en Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: de juiste specialist voor je opdracht',
+      'SocialNow Connect: de juiste specialisten voor je projecten',
       'SocialNow Connect is een besloten online omgeving. Je legt je opdracht vast, vindt samen met ons de juiste specialist en houdt alle afspraken op één plek.',
     ],
     '/diensten': [
@@ -137,7 +137,7 @@ const metadata = {
       'Lerne das kleine Expertenteam hinter SocialNow kennen und unsere Partner ETHUX, Attesso, SignalFlow und Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: der richtige Spezialist für Ihr Projekt',
+      'SocialNow Connect: die richtigen Spezialisten für Ihre Projekte',
       'SocialNow Connect ist eine geschlossene Online-Umgebung. Sie beschreiben Ihr Projekt, finden gemeinsam mit uns den richtigen Spezialisten und halten alle Absprachen an einem Ort.',
     ],
     '/diensten': [
@@ -191,7 +191,7 @@ const metadata = {
       'Découvrez la petite équipe d’experts de SocialNow et nos partenaires ETHUX, Attesso, SignalFlow et Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect : le bon spécialiste pour votre projet',
+      'SocialNow Connect : les bons spécialistes pour vos projets',
       'SocialNow Connect est un environnement en ligne privé. Vous décrivez votre projet, trouvez avec nous le bon spécialiste et réunissez tous les accords au même endroit.',
     ],
     '/diensten': [
@@ -245,7 +245,7 @@ const metadata = {
       'Conoce al pequeño equipo de expertos de SocialNow y a nuestros socios ETHUX, Attesso, SignalFlow y Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: el especialista adecuado para tu encargo',
+      'SocialNow Connect: los especialistas adecuados para tus proyectos',
       'SocialNow Connect es un entorno online privado. Describes tu encargo, encuentras con nosotros el especialista adecuado y reúnes todos los acuerdos en un solo lugar.',
     ],
     '/diensten': [
@@ -299,7 +299,7 @@ const metadata = {
       'Conosci il piccolo team di esperti di SocialNow e i nostri partner ETHUX, Attesso, SignalFlow e Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: lo specialista giusto per il tuo incarico',
+      'SocialNow Connect: gli specialisti giusti per i tuoi progetti',
       'SocialNow Connect è un ambiente online riservato. Descrivi il tuo incarico, trovi insieme a noi lo specialista giusto e tieni tutti gli accordi in un unico posto.',
     ],
     '/diensten': [
@@ -353,7 +353,7 @@ const metadata = {
       'Conheça a pequena equipa de especialistas da SocialNow e os nossos parceiros ETHUX, Attesso, SignalFlow e Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: o especialista certo para o teu projeto',
+      'SocialNow Connect: os especialistas certos para os teus projetos',
       'O SocialNow Connect é um ambiente online privado. Descreves o teu projeto, encontras connosco o especialista certo e manténs todos os acordos no mesmo lugar.',
     ],
     '/diensten': [
@@ -407,7 +407,7 @@ const metadata = {
       'Poznaj mały zespół ekspertów SocialNow i naszych partnerów: ETHUX, Attesso, SignalFlow i Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: właściwy specjalista do Twojego zlecenia',
+      'SocialNow Connect: właściwi specjaliści do Twoich projektów',
       'SocialNow Connect to zamknięte środowisko online. Opisujesz zlecenie, razem z nami znajdujesz właściwego specjalistę i masz wszystkie ustalenia w jednym miejscu.',
     ],
     '/diensten': [
@@ -461,7 +461,7 @@ const metadata = {
       'Möt det lilla teamet av experter bakom SocialNow och våra partner ETHUX, Attesso, SignalFlow och Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: rätt specialist för ditt uppdrag',
+      'SocialNow Connect: rätt specialister för dina projekt',
       'SocialNow Connect är en sluten onlinemiljö. Du beskriver ditt uppdrag, hittar rätt specialist tillsammans med oss och samlar alla överenskommelser på ett ställe.',
     ],
     '/diensten': [
@@ -515,7 +515,7 @@ const metadata = {
       'Mød det lille team af eksperter bag SocialNow og vores partnere ETHUX, Attesso, SignalFlow og Komen Consultancy.',
     ],
     '/connect': [
-      'SocialNow Connect: den rette specialist til din opgave',
+      'SocialNow Connect: de rette specialister til dine projekter',
       'SocialNow Connect er et lukket onlinemiljø. Du beskriver din opgave, finder den rette specialist sammen med os og samler alle aftaler ét sted.',
     ],
     '/diensten': [

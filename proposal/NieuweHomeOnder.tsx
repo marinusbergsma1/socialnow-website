@@ -35,7 +35,7 @@ function Connect() {
     <div className="zk-twee">
       <div className="zk-stapel">
         <img className="zk-connect-logo" src="/images/home-header/socialnow-connect-2026-op-wit.webp" alt="SocialNow Connect" width="1000" height="120" loading="lazy" decoding="async" />
-        <h2 id="zk-connect-kop">De juiste specialist voor je opdracht.</h2>
+        <h2 id="zk-connect-kop">De juiste specialisten voor je projecten.</h2>
       </div>
       <div className="zk-stapel">
         <p>SocialNow Connect is een besloten online omgeving waarin je met specialisten samenwerkt aan je projecten.</p>

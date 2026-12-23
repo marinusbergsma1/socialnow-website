@@ -93,7 +93,7 @@ const paginaTitels: Record<string, string> = {
   "/het-os": "Het OS",
   "/blog": "Blog",
   "/contact": "Contact",
-  "/connect": "SocialNow Connect: de juiste specialist voor je opdracht",
+  "/connect": "SocialNow Connect: de juiste specialisten voor je projecten",
   "/audit": "Gratis Google Ads audit",
   "/security": "Free Website DEMO & Security SCAN",
   "/gratis-website": "BLACK FRIDAY DEAL",
