@@ -23,7 +23,7 @@ import { useLanguage } from "./i18n/context";
 function HomeTechniek() {
   return <Bento id="techniek" label="Technologie met een duidelijke rol" titel={<>Een sterke basis.<br /><span>Plug and play.</span></>} className="sn-home-techniek">
     <Tegel kop="SocialNow OS" breed={6}>
-      <img className="sn-techniek-os" src="/images/SocialNow-OS-Logo-transparant.webp" alt="SocialNow OS" loading="lazy" width="170" />
+      <img className="sn-techniek-os" src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" loading="lazy" width="170" />
       <h3 className="sn-tegel-titel">Samen laten werken.</h3>
       <p className="sn-tegel-tekst">Odoo, Zernio en je OS komen samen. Je OS, Studio, Ads en Sales. Met persoonlijke ondersteuning.</p>
       <div className="sn-tegel-onder"><TextLink to="/het-os">Ontdek je OS</TextLink></div>

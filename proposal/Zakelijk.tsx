@@ -85,13 +85,13 @@ export function Werkwijze() {
 }
 
 export const CONNECT_STAPPEN = [
-  { titel: "Leg je opdracht vast", kort: "Beschrijf wat je wilt bereiken.", tekst: "Beschrijf wat je wilt bereiken. Budget en datum mogen erbij, maar hoeven niet." },
-  { titel: "Vind je specialist", kort: "SocialNow zoekt met je mee.", tekst: "SocialNow zoekt met je mee. Zie je zelf een passend profiel, dan kies je dat." },
-  { titel: "Bespreek het voorstel", kort: "Je ziet wat de specialist gaat doen en wat het kost.", tekst: "Je ziet wat de specialist gaat doen en wat het kost. Vragen stel je in hetzelfde gesprek." },
-  { titel: "Geef akkoord", kort: "Pas dan staat de afspraak vast.", tekst: "Pas dan staat de afspraak vast. De betaling en de start regel je daarna apart." },
+  { titel: "Leg je opdracht vast", tekst: "Beschrijf wat je wilt bereiken. Budget en datum mogen erbij, maar hoeven niet." },
+  { titel: "Vind je specialist", tekst: "SocialNow zoekt met je mee. Zie je zelf een passend profiel, dan kies je dat." },
+  { titel: "Bespreek het voorstel", tekst: "Je ziet wat de specialist gaat doen en wat het kost. Vragen stel je in hetzelfde gesprek." },
+  { titel: "Geef akkoord", tekst: "Pas dan staat de afspraak vast. De betaling en de start regel je daarna apart." },
 ];
-export function ConnectStappen({ kort = false }: { kort?: boolean }) {
+export function ConnectStappen() {
   return <ol className="zk-lijst">
-    {CONNECT_STAPPEN.map((s, i) => <li key={s.titel}><span className="zk-nr" aria-hidden="true">{i + 1}</span><div><h3>{s.titel}</h3><p className="zk-zacht">{kort ? s.kort : s.tekst}</p></div></li>)}
+    {CONNECT_STAPPEN.map((s, i) => <li key={s.titel}><span className="zk-nr" aria-hidden="true">{i + 1}</span><div><h3>{s.titel}</h3><p className="zk-zacht">{s.tekst}</p></div></li>)}
   </ol>;
 }

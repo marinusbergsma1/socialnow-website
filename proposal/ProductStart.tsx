@@ -19,7 +19,7 @@ export function ProductOffer() {
   return (
     <>
     <div className="sn-product-brand" translate="no">
-      <img src="/images/SocialNow-OS-Logo-transparant.webp" alt="SocialNow OS" width="600" height="92" />
+      <img src="/images/SocialNow-OS-Logo-2026.webp" alt="SocialNow OS" width="900" height="140" />
     </div>
     <div className="sn-product-offer">
       <p><strong>GRATIS tot 10 GB opslag</strong><span>Meer opslag? Neem contact op</span><span className="sn-product-attribution" lang="en" translate="no">a SocialNow product</span></p>

@@ -37,11 +37,12 @@ eis(/\{start\s*\?\s*<button className="sn-explainer-cover sn-explainer-start"/.t
 eis(/poster=\{start \? undefined : poster\}/.test(speler), "ook in de speler geen zwembadframe als poster bij de OS-film");
 
 // 2. Logo's boven: SocialNow even groot, Connect zonder schuine streep, met de partners.
-const os = webpMaat("public/images/merk/socialnow-os-bijgesneden.webp"), con = webpMaat("public/images/merk/socialnow-connect.webp");
+const os = webpMaat("public/images/SocialNow-OS-Logo-2026.webp"), con = webpMaat("public/images/home-header/socialnow-connect-2026-op-donker.webp");
 // Later op 22 oktober: boven geen paren meer maar Software Partners met één balk, zie scripts/proef-software-partners.mjs.
 eis(start.includes("Software Partners") && !start.includes("sn-startbeeld-paren"), "boven Software Partners in plaats van de paren");
-eis(os?.join("x") === "596x88", `OS-logo is de brein-uitsnede 596x88: ${os?.join("x") ?? "ontbreekt"}`);
-eis(con && Math.abs(con[0] / con[1] - 1359 / 153) < 0.05, `Connect-logo is het site-logo, bijgesneden tot 1359x153: ${con?.join("x") ?? "ontbreekt"}`);
+eis(os?.join("x") === "900x140", `OS-logo is het rechte logo van 23 december, 900x140: ${os?.join("x") ?? "ontbreekt"}`);
+// 23 december 2026: nieuw Connect-logo, met Connect op dezelfde lijn als SocialNow.
+eis(con?.join("x") === "1000x109", `Connect-logo is het rechte logo van 23 december, 1000x109: ${con?.join("x") ?? "ontbreekt"}`);
 eis(/\.sn-startbeeld-connect\{height:calc\(var\(--logo-h\) \* 1\.017\)\}/.test(css) && /\.sn-startbeeld-os\{height:var\(--logo-h\)\}/.test(css), "Connect op 1,017 x de hoogte: woord SocialNow even breed als in het OS-logo (3,955 tegen 3,889)");
 eis(start.includes('src="/images/home-header/indexworld.png"') && start.includes('src="/images/home-header/uncanny-op-zwart.svg"'), "partners Indexworld en Uncanny staan in het startbeeld");
 

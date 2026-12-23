@@ -197,7 +197,7 @@ try {
   }
   assert(!rendered.get("/").includes(">Samen met<"), "Samen met label removed");
   assert(
-    rendered.get("/").includes("SocialNow-OS-Logo.webp"),
+    rendered.get("/").includes("SocialNow-OS-Logo-2026.webp"),
     "SocialNow OS logo retained",
   );
   assert(
