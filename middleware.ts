@@ -1,15 +1,17 @@
 import { rewrite } from "@vercel/functions/middleware";
 
-// 23 december 2026 (Marinus): "ik wil Connect eigenlijk laten runnen als pagina van SocialNow.nl." Alles onder /connect komt van
-// Connect zelf. CONNECT_URL is het adres van Connect, CONNECT_KEY de sleutel die alleen de site en Connect kennen (PAGE_KEY daar).
-// Zonder die twee gaat /connect naar de uitleg op /over-connect. Terugzetten: CONNECT_URL weghalen en opnieuw uitrollen.
+// 23 december 2026 (Marinus): wie op socialnow.nl op Connect klikt, komt in Connect zelf. Er zijn twee standen.
+// 1. Zonder CONNECT_KEY stuurt /connect door naar het eigen adres van Connect. Site en Connect delen dan niets.
+// 2. Met CONNECT_KEY (en PUBLIC_URL en PAGE_KEY bij Connect) draait Connect als pagina op /connect: alles eronder komt van Connect.
+// CONNECT_URL is alleen nodig als het adres van Connect verandert.
+const ADRES = "https://socialnow-connect-production.socialnow-marinus.workers.dev";
 export const config = { matcher: ["/connect", "/connect/:path*", "/:taal(nl|de|fr|es|it|pt|pl|sv|da)/connect"] };
 
 export default function middleware(request: Request): Response {
-  const naar = process.env.CONNECT_URL, sleutel = process.env.CONNECT_KEY ?? "";
-  const url = new URL(request.url), taal = /^\/([a-z]{2})\/connect$/.exec(url.pathname)?.[1];
+  const naar = process.env.CONNECT_URL || ADRES, sleutel = process.env.CONNECT_KEY ?? "";
+  const url = new URL(request.url), taal = !/^\/connect(\/|$)/.test(url.pathname);
   const door = (pad: string) => new Response(null, { status: 307, headers: { location: pad + url.search } });
-  if (!naar || sleutel.length < 32) return door(`${taal ? `/${taal}` : ""}/over-connect`);
+  if (sleutel.length < 32) return door(new URL("/", naar).href);
   // Connect is er alleen in het Nederlands, dus op één adres.
   if (taal) return door("/connect");
   const headers = new Headers(request.headers);

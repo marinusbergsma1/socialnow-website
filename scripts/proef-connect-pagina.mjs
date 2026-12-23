@@ -2,9 +2,12 @@
 import middleware, { config } from "../middleware.ts";
 let fout = 0; const eis = (goed, wat) => { console.log(goed ? "GOED" : "FOUT", wat); if (!goed) fout += 1; };
 const vraag = (pad, headers = {}) => middleware(new Request("https://socialnow.nl" + pad, { headers })), sleutel = "fictieve-sleutel-van-meer-dan-32-tekens";
-for (const [url, key, wat] of [["", "", "niets ingesteld"], ["https://connect.test", "kort", "te korte sleutel"], ["", sleutel, "geen adres"]]) {
-  Object.assign(process.env, { CONNECT_URL: url, CONNECT_KEY: key }); eis(vraag("/connect").headers.get("location") === "/over-connect" && vraag("/nl/connect?ref=a").headers.get("location") === "/nl/over-connect?ref=a", `${wat}: /connect gaat naar de uitleg`);
+const NU = "https://socialnow-connect-production.socialnow-marinus.workers.dev/";
+for (const [url, key, wat, doel] of [["", "", "niets ingesteld", NU], ["https://connect.test", "kort", "te korte sleutel", "https://connect.test/"]]) {
+  Object.assign(process.env, { CONNECT_URL: url, CONNECT_KEY: key });
+  for (const pad of ["/connect", "/connect/", "/nl/connect", "/connect/api/session"]) { const r = vraag(pad + "?ref=a"); eis(r.status === 307 && r.headers.get("location") === doel + "?ref=a" && !r.headers.get("x-middleware-rewrite"), `${wat}: ${pad} gaat naar Connect zelf`); }
 }
+Object.assign(process.env, { CONNECT_URL: "", CONNECT_KEY: sleutel }); eis(vraag("/connect").headers.get("x-middleware-rewrite") === NU + "connect", "met alleen de sleutel draait Connect als pagina vanaf het vaste adres");
 Object.assign(process.env, { CONNECT_URL: "https://connect.test", CONNECT_KEY: sleutel });
 const a = vraag("/connect/api/requests?x=1", { "x-real-ip": "198.51.100.7", "x-connect-key": "nep", "x-connect-visitor": "1.2.3.4", cookie: "a=b" });
 eis(a.headers.get("x-middleware-rewrite") === "https://connect.test/connect/api/requests?x=1", "het pad en de vraag gaan ongewijzigd mee");
