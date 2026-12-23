@@ -118,7 +118,7 @@ html:root body .sn-site .zk .zk-lijst > li > div { display: grid; gap: 4px; }
 html:root body .sn-site .zk .zk-feiten > li { padding-block: 16px; border-top: 1px solid var(--lijn); }
 html:root body .sn-site .zk .zk-feiten > li:last-child { border-bottom: 1px solid var(--lijn); }
 
-/* Partners, Connect, livecommunicatie, reviews */
+/* Partners, Connect, reviews */
 html:root body .sn-site .zk .zk-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 html:root body .sn-site .zk .zk-partners a { display: grid; grid-template-rows: 64px auto; gap: 16px; justify-items: center; align-content: center; box-sizing: border-box; height: 100%; min-height: 168px; padding: 24px 16px; border: 1px solid var(--lijn); border-radius: 12px; background: #fff; color: #051938; text-align: center; text-decoration: none; transition: border-color .15s, background .15s; }
 html:root body .sn-site .zk .zk-partners a:hover { border-color: var(--accent); background: var(--z-mist); }
@@ -202,7 +202,6 @@ html:root body .sn-site .zk .zk-film > img { position: absolute; inset: 0; width
 html:root body .sn-site .zk .zk-film video { position: relative; display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; }
 html:root body .sn-site .zk .zk-partners a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 html:root body .sn-site .zk .zk-connect-logo { display: block; width: 304px; height: auto; }
-html:root body .sn-site .zk .zk-beeld { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
 html:root body .sn-site .zk .zk-review { display: flex; flex-direction: column; gap: 24px; }
 html:root body .sn-site .zk .zk-review figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
 html:root body .sn-site .zk .zk-review img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
