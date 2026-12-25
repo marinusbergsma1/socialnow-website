@@ -66,8 +66,8 @@ export function PartnerLinks() {
 export function HomeHero() {
   return <section className="zk-held is-navy" id="home">
     <div className="zk-held-tekst">
-      <h1>Je partner voor AI en groei.</h1>
-      <p className="zk-zacht">Wij bouwen je merk, website, marketing en AI-systeem, en laten ze samenwerken. Met veilige AI, lokaal waar het kan. Eén team, één aanspreekpunt.</p>
+      <h1>ERP-software op maat en menselijke expertise</h1>
+      <p className="zk-zacht">Eén AI-systeem, gebouwd rond je bedrijf, met de juiste experts naast je.</p>
       <div className="zk-rij">
         <Knop naar={boekingsPlannerUrl}>Plan een gesprek</Knop>
         <Knop naar="/projecten" tweede>Bekijk ons werk</Knop>
