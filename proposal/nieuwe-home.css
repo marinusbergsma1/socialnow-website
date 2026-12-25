@@ -361,8 +361,10 @@ html:root .sn-site .h-desktop-nav a.active { color: #fff; box-shadow: inset 0 -2
   html:root .sn-site .nh-hero { min-height: 0; gap: 48px; padding-bottom: 48px; padding-top: 16px; }
   html:root .sn-site .nh-hero h1 { margin-top: 16px; font-size: 40px !important; }
   html:root .sn-site .nh-hero-sub { font-size: 16px !important; line-height: 1.45; }
-  html:root .sn-site .nh-hero-knoppen { margin-top: 24px; flex-direction: column; align-items: stretch; }
-  html:root .sn-site .nh-hero-knoppen .nh-pil { justify-content: space-between; }
+  html:root .sn-site .nh-hero-knoppen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 24px; }
+  html:root .sn-site .nh-hero-knoppen .nh-pil { justify-content: space-between; gap: 6px; min-height: 48px; height: auto; padding: 4px 5px 4px 12px; font-size: clamp(11px, 3vw, 12px); letter-spacing: .06em; word-spacing: normal; line-height: 1.15; white-space: normal; }
+  html:root .sn-site .nh-hero-knoppen .nh-pil-rond { width: 28px; height: 28px; }
+  html:root .sn-site .nh-hero-partners { display: none; }
   html:root .sn-site .nh-google { flex-wrap: wrap; }
   html:root .sn-site .nh-hero-team { gap: 24px 12px; }
   html:root .sn-site .nh-hero-team img { height: auto; aspect-ratio: 1; border-radius: 16px; }
