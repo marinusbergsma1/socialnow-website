@@ -184,19 +184,9 @@ html:root body .sn-site .zk .zk-werkstappen { display: grid; gap: 12px; margin-b
 html:root body .sn-site .zk .zk-werkstappen :is(b, span) { display: block; }
 /* 23 december 2026 (Marinus): "afbeeldingen tekst rechts, tekst links afbeeldingen". Om en om; op de telefoon staat het beeld altijd boven. */
 @media (min-width: 701px) {
-  html:root body .sn-site .zk #software .zk-case:nth-of-type(even) { grid-template-columns: 1fr 1.2fr; }
-  html:root body .sn-site .zk #software .zk-case:nth-of-type(even) > :first-child { order: 1; }
+  html:root body .sn-site .zk .zk-case:nth-of-type(even) { grid-template-columns: 1fr 1.2fr; }
+  html:root body .sn-site .zk .zk-case:nth-of-type(even) > :first-child { order: 1; }
 }
-/* AZ en de filmcampagnes naast elkaar. Het brede beeld rekt mee (rij 1fr), zodat beide beeldgroepen even hoog zijn zonder de posters bij te snijden. */
-@media (min-width: 701px) {
-  html:root body .sn-site .zk .zk-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 64px; padding-top: 32px; border-top: 1px solid var(--lijn); }
-  html:root body .sn-site .zk .zk-paar .zk-case { grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); row-gap: 32px; align-items: stretch; padding-block: 0; border-top: 0; }
-  html:root body .sn-site .zk .zk-paar .zk-posters { grid-template-rows: 1fr auto; }
-  html:root body .sn-site .zk .zk-paar .zk-posters img:first-child { height: 100%; object-fit: cover; object-position: 100% 50%; }
-  html:root body .sn-site .zk .zk-paar .zk-case > div:last-child { grid-template-rows: repeat(4, auto) 1fr; }
-  html:root body .sn-site .zk .zk-paar .zk-link { align-self: end; }
-}
-@media (min-width: 701px) and (max-width: 1100px) { html:root body .sn-site .zk .zk-paar { column-gap: 32px; } }
 html:root body .sn-site .zk .zk-film { position: relative; }
 html:root body .sn-site .zk .zk-film > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
 html:root body .sn-site .zk .zk-film video { position: relative; display: block; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--lijn); border-radius: 12px; }

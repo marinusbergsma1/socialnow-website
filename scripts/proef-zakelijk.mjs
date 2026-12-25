@@ -13,8 +13,9 @@ eis("profielen in kleur", css.length > 0 && !/grayscale/.test(css));
 eis("menubalk wit, met het logo voor wit", /\.h-header\.nh-balk \{ background: #fff;/.test(nav) && lees(P + "WebsiteProposal.tsx").includes("SocialNow-Logo-2026-licht-400.webp"));
 eis("Connect in het menu en als route", prod.includes('["/connect", "Connect"]') && site.includes('path="/connect"'));
 eis("het eerste blok legt Connect uit, zonder stappen en zonder tweede Connect-blok", /<Klanten \/>\s*<Connect \/>\s*<Werk \/>/.test(onder) && onder.includes("SocialNow Connect is een besloten online omgeving") && !/ConnectStappen|zk-verschil/.test(onder) && onder.includes("socialnow-connect-2026-op-wit.webp") && existsSync("public/images/home-header/socialnow-connect-2026-op-wit.webp"));
-eis("AZ en de filmcampagnes staan naast elkaar", /zk-paar">\{GROWTH\.map/.test(onder) && /\.zk-paar \{ display: grid; grid-template-columns: repeat\(2/.test(css));
-eis("softwareprojecten wisselen beeld links en beeld rechts af", /#software \.zk-case:nth-of-type\(even\) > :first-child \{ order: 1; \}/.test(css));
+// 25 december 2026 (Marinus): "project tekst, tekst project naast elkaar."
+eis("AZ en de films: project met tekst ernaast, daarna tekst met project ernaast", !/zk-paar/.test(onder + css) && /\{GROWTH\.map\(\(w\) => <WerkCase/.test(onder) && /\.zk \.zk-case:nth-of-type\(even\) > :first-child \{ order: 1; \}/.test(css));
+eis("softwareprojecten wisselen beeld links en beeld rechts af", /\.zk \.zk-case:nth-of-type\(even\) > :first-child \{ order: 1; \}/.test(css));
 eis("kWh toont 100 leads in één week en het ERP-werk in Odoo", onder.includes('["100", "leads in één week"]') && /kWh Garant.*Odoo, het ERP-systeem/.test(onder) && /ERP-systeem zoals Odoo/.test(prod));
 // 23 december 2026 (Marinus): het oude Connect-logo stond scheef en de boog bij de roze bol was donker. De oude bestanden mogen niet terugkomen.
 // 23 december 2026 (Marinus): "Maak dit meer specialisten en projecten."

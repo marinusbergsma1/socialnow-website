@@ -94,8 +94,8 @@ function Werk() {
   return <>
     <section className="zk-blok is-navy" id="in-de-praktijk" aria-labelledby="zk-growth-kop">
       <Kop id="zk-growth-kop" titel="Growth Projects." tekst="Campagnes en beeld waarmee merken hun publiek bereiken." />
-      {/* 23 december 2026 (Marinus): "Deze 2 mogen wel naast elkaar." Beeld boven, tekst eronder. */}
-      <div className="zk-paar">{GROWTH.map((w) => <WerkCase key={w.klant} w={w} />)}</div>
+      {/* 25 december 2026 (Marinus): "project tekst, tekst project naast elkaar." Om en om, net als bij Software. */}
+      {GROWTH.map((w) => <WerkCase key={w.klant} w={w} />)}
     </section>
     <section className="zk-blok is-mist" id="software" aria-labelledby="zk-software-kop">
       <Kop id="zk-software-kop" titel="Software en ERP Projects." tekst="Website, advertenties en ERP op elkaar aangesloten. Met Odoo of een eigen systeem." />
