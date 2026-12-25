@@ -8,7 +8,10 @@ const home = lees(P + "NieuweHome.tsx"), onder = lees(P + "NieuweHomeOnder.tsx")
 const nieuw = home.replace(/^import \{ ArrowUpRight[^\n]*\n/m, "").replace(/export function Pil[\s\S]*?\n}\n/, "") + onder + dienst + contact + connect + gedeeld;
 let fout = 0;
 const eis = (naam, ok) => { console.log(`${ok ? "groen" : "ROOD "} ${naam}`); if (!ok) fout++; };
-eis("kop van de homepage volgt de LinkedIn-banner", home.includes("Je partner voor AI en groei."));
+// 25 december 2026 (Marinus): "Dit is perfect. Verwerk op mijn website": Custom ERP Software and Human Expertise, met de zin eronder.
+eis("kop en zin van de homepage volgen de slogan", home.includes("<h1>ERP-software op maat en menselijke expertise</h1>") && home.includes("Eén AI-systeem, gebouwd rond je bedrijf, met de juiste experts naast je."));
+eis("Engelse kop en zin zijn letterlijk de slogan", (() => { const d = JSON.parse(lees(P + "i18n/en.json")); return d["ERP-software op maat en menselijke expertise"] === "Custom ERP Software and Human Expertise" && d["Eén AI-systeem, gebouwd rond je bedrijf, met de juiste experts naast je."] === "One AI-powered system built around your business, with the right experts beside you."; })());
+eis("dezelfde slogan in de gegevens voor zoekmachines en AI", ["scripts/brand-schema.mjs", "public/socialnow-facts.json"].every((f) => lees(f).includes("Custom ERP Software and Human Expertise")));
 eis("profielen in kleur", css.length > 0 && !/grayscale/.test(css));
 eis("menubalk wit, met het logo voor wit", /\.h-header\.nh-balk \{ background: #fff;/.test(nav) && lees(P + "WebsiteProposal.tsx").includes("SocialNow-Logo-2026-licht-400.webp"));
 eis("Connect in het menu en als route", prod.includes('["/connect", "Connect"]') && site.includes('path="/connect"'));
@@ -31,7 +34,7 @@ eis("geen negatieve letterafstand", css.length > 0 && !/letter-spacing:\s*-/.tes
 // Tweede ronde van Marinus, 22 december 2026: softwarepartners met logo, lokale en veilige AI, video per case, vijf stappen met iconen.
 const heeft = (f) => existsSync(f);
 eis("softwarepartners met logo's", onder.includes("Onze softwarepartners.") && ["ethuxLogo", "~/attesso", "signalflow.webp", "komen-operation-systems-licht.webp"].every((l) => onder.includes(l)));
-eis("lokale en veilige AI in de hero en als eigen blok", home.includes("lokaal waar het kan") && onder.includes("Lokale en veilige AI."));
+eis("lokale en veilige AI als eigen blok", onder.includes("Lokale en veilige AI."));
 eis("veilige AI als één voorbeeld: omgeving, voorstel, logboek", ["is-omgeving", "is-voorstel", "is-log"].every((x) => onder.includes(`zk-vb ${x}`)) && /prefers-reduced-motion: reduce\) \{ [^}]*\.zk-vb \*/.test(lees(P + "zakelijk.css")));
 const kb = (f) => (heeft(f) ? statSync(f).size / 1024 : Infinity);
 // 23 december 2026 (Marinus): alleen de header van elke klantwebsite, in een loop. Nieuwe namen, zodat niemand de oude video uit de cache ziet.
@@ -56,7 +59,7 @@ eis("mislukt versturen opent de mail met het bericht erin", /window\.location\.h
 eis("twee knoppen in de hero naast elkaar op mobiel", /\.zk-held-tekst \.zk-rij \{ display: grid; grid-template-columns: repeat\(2/.test(css));
 for (const taal of ["en", "de", "fr", "es", "it", "pt", "pl", "sv", "da"]) {
   const d = JSON.parse(lees(`${P}i18n/${taal}.json`) || "{}");
-  const mist = ["Je partner voor AI en groei.", "Van opdracht naar akkoord in vier stappen.", "Je bericht is niet verstuurd.", "Mail dit bericht", "Samen verder bouwen.", "Eén voorstel met een vaste prijs."].filter((k) => !d[k]);
+  const mist = ["ERP-software op maat en menselijke expertise", "Eén AI-systeem, gebouwd rond je bedrijf, met de juiste experts naast je.", "Van opdracht naar akkoord in vier stappen.", "Je bericht is niet verstuurd.", "Mail dit bericht", "Samen verder bouwen.", "Eén voorstel met een vaste prijs."].filter((k) => !d[k]);
   eis(`vertaald in ${taal}`, !mist.length);
 }
 // Contact: echte SMTP-uitwisseling met een nepserver op deze computer. Er gaat niets naar buiten.

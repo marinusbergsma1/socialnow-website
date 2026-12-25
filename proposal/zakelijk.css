@@ -69,7 +69,7 @@ html:root body .sn-site .zk .zk-link:hover { text-decoration: underline; text-un
 /* Opening: portrettenmuur zoals de banner. De muur hangt aan het teamraster: 11 vakken links, 1 rij boven. */
 html:root body .sn-site .zk .zk-held { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 536px; gap: 64px; align-items: center; min-height: 640px; padding: 48px var(--z-zij); box-sizing: border-box; }
 html:root body .sn-site .zk .zk-held-tekst { display: grid; gap: 24px; justify-items: start; }
-html:root body .sn-site .zk .zk-held-tekst > p { max-width: 34em; }
+html:root body .sn-site .zk .zk-held-tekst > p { max-width: 34em; text-wrap: balance; }
 html:root body .sn-site .zk .zk-held-tekst .zk-rij { margin-top: 8px; }
 html:root body .sn-site .zk .zk-google { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: -8px; color: var(--zacht); text-decoration: none; }
 html:root body .sn-site .zk .zk-google:hover { color: #fff; }

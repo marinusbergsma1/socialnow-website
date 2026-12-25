@@ -120,7 +120,7 @@ export function brandGraph(route, language = 'en') {
         logo: { '@type': 'ImageObject', url: `${BASE}/icon-512.png`, width: 512, height: 512 },
         image: `${BASE}/images/og-socialnow.jpg`,
         description: brandMeta('/', language).description,
-        slogan: 'Human Connection. Powered by AI Technology.',
+        slogan: 'Custom ERP Software and Human Expertise',
         address: { ...ADDRESS },
         sameAs: [...SAME_AS],
       },
