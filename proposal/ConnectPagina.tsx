@@ -3,6 +3,8 @@ import { ConnectStappen, Knop, Kop } from "./Zakelijk";
 
 // /connect, 22 december 2026 (Marinus: "het Connect goed uitlegt"). Vervangt de losse pagina "Coming November 15th".
 // Alleen wat Connect nu echt doet: op uitnodiging, SocialNow zoekt mee, nog geen betalingen, geen open marktplaats.
+// 26 december 2026 (Marinus): de pagina linkt door naar Connect zelf. Dit is het adres van productie, connect.socialnow.nl bestaat nog niet.
+const CONNECT = "https://socialnow-connect-production.socialnow-marinus.workers.dev";
 const UITNODIGING = "/contact?onderwerp=connect#bericht";
 const VOOR_WIE = [
   { titel: "Voor bedrijven", tekst: "Je zoekt voor een afgebakende opdracht een specialist, bijvoorbeeld voor een website, huisstijl, video of campagne." },
@@ -27,7 +29,10 @@ export default function ConnectPagina() {
         <img className="zk-connect-logo" src="/images/home-header/socialnow-connect-2026-op-donker.webp" alt="SocialNow Connect" width="1000" height="109" />
         <h1 id="zk-cp-kop">De juiste specialisten voor je projecten.</h1>
         <p className="zk-zacht">SocialNow Connect is een besloten online omgeving waarin je een opdracht vastlegt, samen met ons de juiste specialist vindt en alle afspraken op één plek houdt.</p>
-        <Knop naar={UITNODIGING} breed>Vraag een uitnodiging aan</Knop>
+        <div className="zk-rij">
+          <Knop naar={CONNECT}>Open Connect</Knop>
+          <Knop naar={UITNODIGING} tweede>Vraag een uitnodiging aan</Knop>
+        </div>
       </div>
     </section>
     <section className="zk-blok is-wit zk-twee" aria-labelledby="zk-cp-hoe">

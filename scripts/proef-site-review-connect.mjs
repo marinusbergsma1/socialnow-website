@@ -20,6 +20,14 @@ const eisen = [
   ["geen open marktplaats", !/marketplace/i.test(zichtbaar)],
   ["geen modelnamen", !/\bClaude\b/i.test(zichtbaar)],
 ];
+// 26 december 2026 (Marinus): "kan je de connectpagina op SocialNow.nl door laten linken naar het Connect gedeelte".
+const CONNECT = "https://socialnow-connect-production.socialnow-marinus.workers.dev";
+const OPEN = { en: "Open Connect", nl: "Open Connect", de: "Connect öffnen", fr: "Ouvrir Connect", es: "Abrir Connect", it: "Apri Connect", pt: "Abrir o Connect", pl: "Otwórz Connect", sv: "Öppna Connect", da: "Åbn Connect" };
+for (const [taal, woord] of Object.entries(OPEN)) {
+  const pad = taal === "en" ? "dist/connect/index.html" : `dist/${taal}/connect/index.html`;
+  const pagina = existsSync(pad) ? readFileSync(pad, "utf8") : "";
+  eisen.push([`${taal}: knop "${woord}" opent Connect`, new RegExp(`<a[^>]*href="${CONNECT.replaceAll(".", "\\.")}"[^>]*>${woord}</a>`).test(pagina)]);
+}
 let fout = 0;
 for (const [naam, ok] of eisen) { console.log(`${ok ? "groen" : "ROOD "} ${naam}`); if (!ok) fout++; }
 console.log(fout ? `${fout} van ${eisen.length} rood` : `alles groen (${eisen.length} eisen)`);
