@@ -9,7 +9,7 @@ const fouten = [];
 const eis = (ok, tekst) => { console.log(`${ok ? "GROEN" : "ROOD "}  ${tekst}`); if (!ok) fouten.push(tekst); };
 const tsx = fs.readFileSync("proposal/ConnectExperts.tsx", "utf8"), css = fs.readFileSync("proposal/connect-experts.css", "utf8");
 // 22 december 2026: beide vakken openen nu een pagina (uitleg van Connect en het formulier) in plaats van een mailconcept.
-eis(tsx.includes('<Knop naar="/connect" tweede>') && tsx.includes('onderwerp=specialist#bericht'), "vak voor een opdracht en vak voor een specialist, elk met een knop");
+eis(tsx.includes('<Knop naar="/over-connect" tweede>') && tsx.includes('onderwerp=specialist#bericht'), "vak voor een opdracht en vak voor een specialist, elk met een knop");
 const zk = fs.readFileSync("proposal/zakelijk.css", "utf8");
 eis(/--tweede: #1760cc;[^}]*--tweede-hover: #1760cc;[^}]*--tweede-hover-tekst: #fff/.test(zk), "in rust licht met blauwe tekst, bij hover blauw met witte tekst");
 const kop = ["HeaderBestaand.tsx", "HomeHeader.tsx"].map(f => fs.readFileSync(`proposal/${f}`, "utf8"));

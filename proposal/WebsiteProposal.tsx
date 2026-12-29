@@ -22,7 +22,7 @@ const BlogPostPage = later(() => import("./paginas").then((m) => m.BlogPostPage)
 const ContactPage = later(() => import("./ContactNieuw").then((m) => m.default));
 const NotFound = later(() => import("./paginas").then((m) => m.NotFound));
 const OsPage = later(() => import("./paginas").then((m) => m.OsPage));
-// 22 december 2026: /connect legt uit wat Connect is; vervangt de losse pagina in public/connect.
+// 22 december 2026, sinds 23 december op /over-connect: legt uit wat Connect is; vervangt de losse pagina in public/connect.
 const ConnectPagina = later(() => import("./ConnectPagina").then((m) => m.default));
 const ProjectPage = later(() => import("./paginas").then((m) => m.ProjectPage));
 const ProjectsPage = later(() => import("./paginas").then((m) => m.ProjectsPage));
@@ -87,13 +87,21 @@ function NaarBlackFriday() {
   return <Navigate to={`/black-friday${search}${hash}`} replace />;
 }
 
+// 23 december 2026: /connect is Connect zelf en geen scherm van deze app (middleware.ts). Het menu opent
+// hem daarom als gewone pagina (reloadDocument), zodat ook de terugknop klopt. Zonder middleware (alleen lokaal) komt deze app terug; dan is de uitleg de pagina.
+function NaarConnect() {
+  const terug = new URL(performance.getEntriesByType("navigation")[0]?.name || window.location.href).pathname.replace(/\/$/, "") === window.location.pathname.replace(/\/$/, "");
+  useEffect(() => { if (!terug) window.location.replace("/connect"); }, [terug]);
+  return terug ? <Navigate to="/over-connect" replace /> : <div aria-hidden="true" style={{ minHeight: "100vh" }} />;
+}
+
 const nav = NAV_LINKS;
 // Pagina's buiten het menu houden hun eigen titel, ook als je ze rechtstreeks opent.
 const paginaTitels: Record<string, string> = {
   "/het-os": "Het OS",
   "/blog": "Blog",
   "/contact": "Contact",
-  "/connect": "SocialNow Connect: de juiste specialisten voor je projecten",
+  "/over-connect": "SocialNow Connect: de juiste specialisten voor je projecten",
   "/audit": "Gratis Google Ads audit",
   "/security": "Free Website DEMO & Security SCAN",
   "/gratis-website": "BLACK FRIDAY DEAL",
@@ -251,7 +259,7 @@ function ProposalShell() {
           </Link>
           <nav className="h-desktop-nav" aria-label="Hoofdnavigatie">
             {nav.map(([path, title]) => path === "/diensten" ? <DienstenMenu key={path} /> : (
-              <NavLink key={path} to={path}>
+              <NavLink key={path} to={path} reloadDocument={path === "/connect"}>
                 {title}
               </NavLink>
             ))}
@@ -292,6 +300,7 @@ function ProposalShell() {
             <NavLink
               key={path}
               to={path}
+              reloadDocument={path === "/connect"}
               onClick={() => setMenuOpen(false)}
             >
               {title}
@@ -318,7 +327,8 @@ function ProposalShell() {
           <Route path="/projecten" element={<ProjectsPage />} />
           <Route path="/project/:slug" element={<ProjectPage />} />
           <Route path="/diensten" element={<ServicesPage />} />
-          <Route path="/connect" element={<ConnectPagina />} />
+          <Route path="/connect" element={<NaarConnect />} />
+          <Route path="/over-connect" element={<ConnectPagina />} />
           {/* 19 oktober 2026 (Marinus): "kan het bij diensten ipv prijzen en prijzen weg?" De prijzen staan op /diensten#prijzen. */}
           <Route path="/prijzen" element={<Navigate to="/diensten#prijzen" replace />} />
           <Route path="/team" element={<TeamPage />} />
