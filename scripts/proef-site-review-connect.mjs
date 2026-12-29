@@ -18,7 +18,7 @@ const eisen = [
   ["zegt dat Connect geen betalingen verwerkt", /does not process payments/.test(zichtbaar)],
   ["geen aankondiging van 15 november", !/November 15|Coming/i.test(zichtbaar)],
   ["geen open marktplaats", !/marketplace/i.test(zichtbaar)],
-  ["knop naar Connect zelf", /<a[^>]+href="\/connect"[^>]*>Open Connect</.test(html) && /<a[^>]+href="\/connect"[^>]*>Connect openen</.test(nl)],
+  ["knop naar Connect zelf", /<a[^>]+href="\/connect"[^>]*>Open Connect</.test(html) && /<a[^>]+href="\/connect"[^>]*>Open Connect</.test(nl)],
   ["de uitleg staat niet meer ook op /connect", !existsSync("dist/connect/index.html") && !kaart.includes("<loc>https://socialnow.nl/connect</loc>")],
   ["de homepage verwijst met de uitleg naar /over-connect", /href="\/over-connect"[^>]*>Read how Connect works/.test(readFileSync("dist/index.html", "utf8"))],
   ["geen modelnamen", !/\bClaude\b/i.test(zichtbaar)],
@@ -27,7 +27,7 @@ const eisen = [
 const CONNECT = "/connect";
 const OPEN = { en: "Open Connect", nl: "Open Connect", de: "Connect öffnen", fr: "Ouvrir Connect", es: "Abrir Connect", it: "Apri Connect", pt: "Abrir o Connect", pl: "Otwórz Connect", sv: "Öppna Connect", da: "Åbn Connect" };
 for (const [taal, woord] of Object.entries(OPEN)) {
-  const pad = taal === "en" ? "dist/connect/index.html" : `dist/${taal}/connect/index.html`;
+  const pad = taal === "en" ? "dist/over-connect/index.html" : `dist/${taal}/over-connect/index.html`;
   const pagina = existsSync(pad) ? readFileSync(pad, "utf8") : "";
   eisen.push([`${taal}: knop "${woord}" opent Connect`, new RegExp(`<a[^>]*href="${CONNECT.replaceAll(".", "\\.")}"[^>]*>${woord}</a>`).test(pagina)]);
 }
