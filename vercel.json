@@ -95,6 +95,16 @@
       "source": "/:taal(nl|de|fr|es|it|pt|pl|sv|da)/php-check",
       "destination": "/:taal/security",
       "permanent": true
+    },
+    {
+      "source": "/:pad(vacature|vacatures)",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/:taal(nl|de|fr|es|it|pt|pl|sv|da)/:pad(vacature|vacatures)",
+      "destination": "/:taal/contact",
+      "permanent": false
     }
   ],
   "rewrites": [
